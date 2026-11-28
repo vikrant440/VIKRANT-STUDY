@@ -15,7 +15,8 @@ button{touch-action:manipulation}
 .app{max-width:900px;margin:auto;min-height:100vh;padding-bottom:95px}
 .top{position:sticky;top:0;z-index:5;padding:15px 18px;background:#080d18ef;backdrop-filter:blur(15px);border-bottom:1px solid #243247;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:11px}
-.logo{width:47px;height:47px;border-radius:15px;background:linear-gradient(145deg,#e9fbff,#3cbbeb);color:#071522;display:grid;place-items:center;font-weight:950;font-size:15px;box-shadow:0 0 22px #48cfff38}
+.logo{width:47px;height:47px;border-radius:15px;background:linear-gradient(145deg,#e9fbff,#3cbbeb);color:#071522;display:grid;place-items:center;font-weight:950;font-size:15px;box-shadow:0 0 22px #48cfff38;overflow:hidden;position:relative}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
 .brand h1{font-size:19px;letter-spacing:.3px;margin:0}
 .brand small{color:var(--cyan);font-weight:750;letter-spacing:1px;font-size:10px}
 .admin{border:1px solid var(--line);background:#152236;color:white;border-radius:14px;width:44px;height:44px;font-size:20px;cursor:pointer}
@@ -26,7 +27,15 @@ main{padding:25px 17px}
 .hero h2 span{color:var(--cyan)}
 .search{width:100%;padding:16px 19px;border:1px solid #29384e;background:#101827;color:white;border-radius:30px;font-size:15px;outline:none;box-shadow:inset 0 2px 8px #0005}
 .search:focus{border-color:var(--cyan)}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:28px 2px 13px}
+
+/* Study Activity Tracker Strip */
+.tracker-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 6px;background:#0e1726;border:1px solid #243850;border-radius:18px;padding:12px}
+.stat-box{text-align:center;padding:6px 4px;border-radius:12px;background:#121f33}
+.stat-box b{display:block;font-size:15px;color:var(--cyan);margin-bottom:2px}
+.stat-box span{font-size:10px;color:var(--muted);display:block}
+@media(max-width:520px){.tracker-bar{grid-template-columns:repeat(2,1fr)}}
+
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 13px}
 .sectionhead h3{font-size:15px;margin:0}
 .sectionhead span{font-size:12px;color:var(--muted)}
 .tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 5px;margin:13px 0 17px;scrollbar-width:thin}
@@ -40,46 +49,87 @@ main{padding:25px 17px}
 .details p{margin:0;color:var(--muted);font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
 .tag{font-size:10px;color:#9ceaff;background:#143347;padding:4px 7px;border-radius:8px}
+.tag.done{color:#7dffb3;background:#113826}
 .arrow{border:1px solid #24516a;background:#102b3b;color:var(--cyan);width:43px;height:43px;border-radius:50%;font-size:22px;cursor:pointer;flex:none}
 .empty{padding:28px;text-align:center;border:1px dashed #33465d;border-radius:16px;color:var(--muted);font-size:13px;line-height:1.6}
-.bottom{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:8;width:min(430px,calc(100% - 28px));display:flex;gap:7px;padding:8px;background:#111827ed;border:1px solid #29394e;border-radius:28px;box-shadow:0 12px 40px #0009;backdrop-filter:blur(16px)}
-.bottom button{flex:1;border:0;background:transparent;color:#8292a8;border-radius:22px;padding:10px 5px;font-size:11px;font-weight:700;cursor:pointer}
+.bottom{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:8;width:min(480px,calc(100% - 24px));display:flex;gap:5px;padding:7px;background:#111827ed;border:1px solid #29394e;border-radius:28px;box-shadow:0 12px 40px #0009;backdrop-filter:blur(16px)}
+.bottom button{flex:1;border:0;background:transparent;color:#8292a8;border-radius:22px;padding:9px 4px;font-size:10.5px;font-weight:700;cursor:pointer}
 .bottom button.active{background:#123449;color:var(--cyan);box-shadow:inset 0 0 0 1px #24516a}
-.bottom b{display:block;font-size:18px;margin-bottom:3px}
+.bottom b{display:block;font-size:17px;margin-bottom:2px}
 .overlay{display:none;position:fixed;inset:0;z-index:20;background:#02060dcc;backdrop-filter:blur(7px);padding:18px;overflow:auto}
-.modal{max-width:540px;margin:5vh auto;background:#111b2b;border:1px solid #30445c;border-radius:22px;padding:20px;box-shadow:0 20px 70px #000b}
-.modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.modal{max-width:600px;margin:4vh auto;background:#111b2b;border:1px solid #30445c;border-radius:22px;padding:20px;box-shadow:0 20px 70px #000b}
+.modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .modal h3{margin:0;font-size:19px}
 .close{border:1px solid #34475e;background:#1a2a3e;color:white;border-radius:10px;padding:7px 11px;cursor:pointer;flex:none}
 .field{display:grid;gap:6px;margin:12px 0}
 .field label{font-size:12px;color:#b8c7d9}
 .field input,.field select,.field textarea{width:100%;border:1px solid #30445c;border-radius:11px;padding:12px;background:#0a1321;color:white;font:inherit;min-width:0}
-.field textarea{min-height:75px;resize:vertical}
-.primary,.secondary{border:0;border-radius:12px;padding:12px 16px;font-weight:800;cursor:pointer}
+.primary,.secondary{border:0;border-radius:12px;padding:11px 15px;font-weight:800;cursor:pointer;font-size:13px}
 .primary{background:linear-gradient(90deg,#26a9d4,#5ad9ff);color:#06131e}
 .secondary{background:#1b2b40;color:#dcecff;border:1px solid #344b64}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
 .hint{font-size:11px;color:#8fa2b9;line-height:1.6}
 .contentlinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .contentlinks a{color:#7fe2ff;background:#133247;text-decoration:none;border:1px solid #28546b;border-radius:9px;padding:8px 11px;font-size:12px}
+
+/* Folder list inside modals */
+.folder-list{display:grid;gap:10px;margin-top:14px}
+.folder-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:#0c1523;border:1px solid #25384f;text-decoration:none;color:var(--text)}
+.folder-item:hover{border-color:var(--cyan);background:#122438}
+.folder-info{display:flex;align-items:center;gap:10px;min-width:0}
+.folder-icon{font-size:20px;flex:none}
+.folder-text b{display:block;font-size:14px;color:#eaf6ff}
+.folder-text small{font-size:11px;color:var(--muted);display:block;line-height:1.4}
+.folder-actions{display:flex;align-items:center;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
+.folder-badge{font-size:11px;color:var(--cyan);background:#133347;padding:6px 10px;border-radius:8px;white-space:nowrap;text-decoration:none;border:1px solid #24516a;cursor:pointer}
+.check-btn{font-size:11px;padding:6px 9px;border-radius:8px;border:1px solid #2e4863;background:#162538;color:#b8c7d9;cursor:pointer}
+.check-btn.completed{background:#113b27;border-color:#268055;color:#7dffb3;font-weight:700}
+
+/* UPSC Info Boxes & Tables */
+.info-box{background:#0b1320;border:1px solid #243850;border-radius:14px;padding:14px;margin-top:12px;font-size:12.5px;line-height:1.6;color:#d6e4f5}
+.info-box h4{margin:0 0 8px;color:var(--cyan);font-size:14px}
+.exam-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px}
+.exam-table th,.exam-table td{border:1px solid #263952;padding:7px 8px;text-align:left}
+.exam-table th{background:#13263b;color:var(--cyan)}
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.book-card{background:#0e1929;border:1px solid #263952;border-radius:12px;padding:10px;text-align:center}
+.book-cover{height:82px;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:12px;padding:6px;margin-bottom:7px;color:#fff;text-shadow:0 1px 3px #0008}
+.book-card b{display:block;font-size:12px;color:#f0f7ff;margin-bottom:3px}
+.book-card small{font-size:10.5px;color:#9aa9bd;display:block}
+
 footer{text-align:center;padding:24px 18px;color:#71839a;font-size:11px;line-height:1.6}
-@media(min-width:620px){main{padding-top:32px}.cards{grid-template-columns:1fr 1fr}.hero{margin-bottom:28px}}
-@media(max-width:380px){.brand h1{font-size:16px}.card{padding:11px;gap:9px}.avatar{width:48px;height:48px}.details h4{font-size:14px}.arrow{width:38px;height:38px}}
+@media(min-width:620px){main{padding-top:28px}.cards{grid-template-columns:1fr 1fr}.hero{margin-bottom:20px}}
+@media(max-width:420px){.brand h1{font-size:16px}.card{padding:11px;gap:9px}.avatar{width:48px;height:48px}.details h4{font-size:14px}.arrow{width:38px;height:38px}.folder-item{flex-direction:column;align-items:flex-start}.folder-actions{width:100%;justify-content:flex-start}}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top">
- <div class="brand"><div class="logo">VS</div><div><h1>VIKRANT <span style="color:var(--cyan)">STUDY</span></h1><small>YOUR LEARNING HUB</small></div></div>
- <button class="admin" type="button" title="Admin: add batch" aria-label="Add platform or batch" onclick="openAdmin()">＋</button>
+ <div class="brand">
+  <!-- PNG Photo Logo: GitHub पर अपनी फ़ोटो का नाम logo.png रखें -->
+  <div class="logo">
+   <img src="logo.png" alt="VIKRANT STUDY Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+   <span style="display:none">VS</span>
+  </div>
+  <div><h1>VIKRANT <span style="color:var(--cyan)">STUDY</span></h1><small>YOUR LEARNING HUB</small></div>
+ </div>
+ <button class="admin" type="button" title="Admin: add batch or link" aria-label="Add platform or batch" onclick="openAdmin()">＋</button>
 </header>
 
 <main>
  <section class="hero">
   <div class="eyebrow">● ALL-IN-ONE EDUCATION HUB</div>
   <h2>Choose Your <span>Platform</span></h2>
-  <input id="search" class="search" type="search" placeholder="Search platforms, batches, notes..." aria-label="Search platforms" oninput="render()">
+  <input id="search" class="search" type="search" placeholder="Search platforms, Lucent, UPSC, NCERT, notes..." aria-label="Search platforms" oninput="render()">
  </section>
+
+ <!-- Live Study Time & Progress Bar -->
+ <div class="tracker-bar" aria-label="Study Activity Tracker">
+  <div class="stat-box"><b id="statTime">0m 0s</b><span>⏱️ कुल पढ़ाई समय</span></div>
+  <div class="stat-box"><b id="statVisits">0</b><span>📂 फ़ोल्डर विज़िट</span></div>
+  <div class="stat-box"><b id="statVideos">0</b><span>🎬 वीडियो / ऑडियो</span></div>
+  <div class="stat-box"><b id="statPdfs">0</b><span>📄 PDF पढ़े गए</span></div>
+ </div>
 
  <div class="sectionhead"><h3 id="sectionTitle">Learning Platforms</h3><span id="count"></span></div>
  <div class="tabs" id="filters">
@@ -92,6 +142,7 @@ footer{text-align:center;padding:24px 18px;color:#71839a;font-size:11px;line-hei
 
  <section class="cards" id="cards" aria-live="polite"></section>
  <section id="upcoming" style="display:none"></section>
+ <section id="trackerTab" style="display:none"></section>
  <section id="pyq" style="display:none">
   <div class="empty" style="margin-bottom:14px;text-align:left">📁 <b>VikPreviousYear Paper Study</b><br>Choose an exam folder, then open the official question-paper archive. Hindi / English availability depends on the exam and paper.</div>
   <div class="cards">
@@ -114,21 +165,22 @@ footer{text-align:center;padding:24px 18px;color:#71839a;font-size:11px;line-hei
 <nav class="bottom" aria-label="Main navigation">
  <button class="active" id="tabPlatforms" type="button" onclick="showTab('platforms')"><b>⌂</b>Platforms</button>
  <button id="tabPYQ" type="button" onclick="showTab('pyq')"><b>▤</b>PYQ Folders</button>
+ <button id="tabTracker" type="button" onclick="showTab('tracker')"><b>⏱</b>Study Report</button>
  <button id="tabUpcoming" type="button" onclick="showTab('upcoming')"><b>▦</b>Upcoming</button>
 </nav>
 
 <div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
  <div class="modal">
-  <div class="modalhead"><h3 id="adminTitle">Add a platform / batch</h3><button class="close" type="button" onclick="closeAdmin()">✕</button></div>
+  <div class="modalhead"><h3 id="adminTitle">Add a platform / batch / folder</h3><button class="close" type="button" onclick="closeAdmin()">✕</button></div>
   <form id="batchForm">
-   <div class="field"><label for="fName">Platform / Coaching name *</label><input id="fName" required placeholder="e.g. My Coaching"></div>
-   <div class="field"><label for="fBatch">Batch name *</label><input id="fBatch" required placeholder="e.g. Class 10 Maths 2027"></div>
+   <div class="field"><label for="fName">Platform / Folder name *</label><input id="fName" required placeholder="e.g. History Notes / My Coaching"></div>
+   <div class="field"><label for="fBatch">Batch / Subtitle *</label><input id="fBatch" required placeholder="e.g. Class 10 Maths / PDF Notes"></div>
    <div class="field"><label for="fCategory">Category</label><select id="fCategory"><option>School</option><option>JEE / NEET</option><option>Government Exams</option><option>Other</option></select></div>
    <div class="field"><label for="fDesc">Short description</label><input id="fDesc" placeholder="e.g. Maths, Science, live classes"></div>
-   <div class="field"><label for="fLink">Platform / batch website link</label><input id="fLink" type="url" placeholder="https://..."></div>
+   <div class="field"><label for="fLink">Platform / Google Drive / Telegram link</label><input id="fLink" type="url" placeholder="https://..."></div>
    <div class="field"><label for="fContent">Video / notes / PDF link (optional)</label><input id="fContent" type="url" placeholder="https://..."></div>
    <div class="field"><label for="fDate">Upcoming class date &amp; time (optional)</label><input id="fDate" type="datetime-local"></div>
-   <p class="hint">आपके जोड़े गए बैच इस ब्राउज़र और डिवाइस में सेव होंगे। सभी यूज़र्स के साथ डेटा साझा करने के लिए सर्वर/डेटाबेस की आवश्यकता होगी। केवल अधिकृत लिंक जोड़ें।</p>
+   <p class="hint">आपके जोड़े गए बैच और लिंक इस ब्राउज़र और डिवाइस में सेव होंगे। केवल अधिकृत लिंक जोड़ें।</p>
    <div class="actions"><button class="primary" type="submit">Save batch</button><button class="secondary" type="button" onclick="closeAdmin()">Cancel</button></div>
   </form>
  </div>
@@ -140,7 +192,46 @@ footer{text-align:center;padding:24px 18px;color:#71839a;font-size:11px;line-hei
 "use strict";
 
 const seed = [
- {name:"VIKRANT STUDY",batch:"200+ apps & server",category:"Other",desc:"Open the learning collection.",initial:"VS",link:"https://sites.google.com/u/0/d/1y4nocmRxsasjHVcWlaiOuIp9_9R5BGxm/preview"},
+ {
+  name:"VIKRANT STUDY",
+  batch:"KGS PDF, Gyan Bindu, PW Mind Map, NCERT & Notes",
+  category:"Other",
+  desc:"सभी स्टडी फ़ोल्डर, माइंड मैप नोट्स और NCERT बुक्स एक ही जगह।",
+  initial:"VS",
+  link:"https://sites.google.com/u/0/d/1y4nocmRxsasjHVcWlaiOuIp9_9R5BGxm/preview",
+  folders:[
+   {id:"vs_kgs", title:"KGS PDF Folder", sub:"Khan Global Studies PDF Notes", type:"pdf", url:"", icon:"📁"},
+   {id:"vs_gb", title:"Gyan Bindu PDF", sub:"Gyan Bindu GS Academy PDF", type:"pdf", url:"", icon:"📁"},
+   {id:"vs_pw", title:"PW Mind Map Notes", sub:"Google Drive Folder (Mind Maps)", type:"pdf", url:"https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS", icon:"🧠"},
+   {id:"vs_ncert", title:"NCERT Books", sub:"Google Drive Folder (Class 6 to 12)", type:"pdf", url:"https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1", icon:"📚"},
+   {id:"vs_other", title:"Other Notes Folder", sub:"Extra Hand-written & Revision Notes", type:"pdf", url:"", icon:"📂"},
+   {id:"vs_tg", title:"Telegram Channel / Support", sub:"प्राइवेसी के लिए पर्सनल नंबर नहीं जोड़ा गया है (चैनल लिंक यहाँ लगाएँ)", type:"link", url:"", icon:"✈️"}
+  ]
+ },
+ {
+  name:"Lucent GK (लुसेंट सामान्य ज्ञान)",
+  batch:"Lucent Book PDF, Audio Lectures & वस्तुनिष्ठ (Objective)",
+  category:"Government Exams",
+  desc:"हिंदी माध्यम: लुसेंट सामान्य ज्ञान बुक, ऑडियो नोट्स और वस्तुनिष्ठ प्रश्न बैंक।",
+  initial:"LU",
+  folders:[
+   {id:"lu_book", title:"लुसेंट सामान्य ज्ञान (Lucent GK Book PDF)", sub:"इतिहास, भूगोल, संविधान, अर्थव्यवस्था, विज्ञान (हिंदी)", type:"pdf", url:"", icon:"📕"},
+   {id:"lu_audio", title:"लुसेंट ऑडियो लेक्चर (Lucent GK Audio)", sub:"अध्याय-वार सुनने के लिए ऑडियो फ़ोल्डर (Audio Revision)", type:"video", url:"", icon:"🎧"},
+   {id:"lu_obj", title:"लुसेंट वस्तुनिष्ठ सामान्य ज्ञान (Objective GK)", sub:"प्रैक्टिस के लिए MCQ और वस्तुनिष्ठ प्रश्न-उत्तर PDF", type:"pdf", url:"", icon:"📝"}
+  ]
+ },
+ {
+  name:"UPSC Details (UPSC संपूर्ण जानकारी)",
+  batch:"Prelims & Mains पैटर्न, अंक (Marks) और हिंदी बुकलिस्ट",
+  category:"Government Exams",
+  desc:"UPSC CSE प्रारंभिक व मुख्य परीक्षा के अंकों का विवरण और प्रमुख किताबों की सूची।",
+  initial:"UPSC",
+  isUpscDetails:true,
+  folders:[
+   {id:"upsc_syllabus", title:"UPSC Official Syllabus & Notification", sub:"संघ लोक सेवा आयोग (UPSC) आधिकारिक वेबसाइट", type:"pdf", url:"https://www.upsc.gov.in/", icon:"🏛️"},
+   {id:"upsc_pyq", title:"UPSC Previous Year Papers (Hindi)", sub:"पिछले वर्षों के प्रश्न पत्र डाउनलोड करें", type:"pdf", url:"https://www.upsc.gov.in/examinations/previous-question-papers", icon:"📄"}
+  ]
+ },
  {name:"Career Will",batch:"Learning platform",category:"Government Exams",desc:"Explore career and exam preparation.",initial:"CW"},
  {name:"Physics Wallah",batch:"PW batches",category:"School",desc:"School and competitive exam learning.",initial:"PW"},
  {name:"UTKARSH CLASS",batch:"Learning platform",category:"School",desc:"School and competitive exam learning.",initial:"UT"},
@@ -156,13 +247,103 @@ const seed = [
 ];
 
 const STORAGE_KEY = "vikrantStudyBatches";
+const STATS_KEY = "vikrantStudyAnalytics_v1";
+const CUSTOM_LINKS_KEY = "vikrantStudyFolderLinks_v1";
+
 let userItems = [];
 try {
  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
  userItems = Array.isArray(saved) ? saved.filter(x => x && typeof x === "object") : [];
-} catch (error) {
- console.warn("Saved batches could not be read:", error);
+} catch (error) { console.warn(error); }
+
+let customFolderLinks = {};
+try {
+ customFolderLinks = JSON.parse(localStorage.getItem(CUSTOM_LINKS_KEY) || "{}") || {};
+} catch (e) { customFolderLinks = {}; }
+
+function saveCustomFolderLinks(){
+ try { localStorage.setItem(CUSTOM_LINKS_KEY, JSON.stringify(customFolderLinks)); } catch(e){}
 }
+
+let analytics = {
+ totalSeconds: 0,
+ folderVisits: {},
+ completedVideos: [],
+ readPdfs: []
+};
+try {
+ const savedStats = JSON.parse(localStorage.getItem(STATS_KEY) || "null");
+ if (savedStats && typeof savedStats === "object") {
+  analytics = {
+   totalSeconds: Number(savedStats.totalSeconds) || 0,
+   folderVisits: savedStats.folderVisits || {},
+   completedVideos: Array.isArray(savedStats.completedVideos) ? savedStats.completedVideos : [],
+   readPdfs: Array.isArray(savedStats.readPdfs) ? savedStats.readPdfs : []
+  };
+ }
+} catch (e) { console.warn(e); }
+
+function saveAnalytics(){
+ try { localStorage.setItem(STATS_KEY, JSON.stringify(analytics)); } catch(e){}
+ updateTopStats();
+}
+
+function formatDuration(sec){
+ sec = Math.floor(sec || 0);
+ const h = Math.floor(sec / 3600);
+ const m = Math.floor((sec % 3600) / 60);
+ const s = sec % 60;
+ if (h > 0) return `${h}h ${m}m`;
+ return `${m}m ${s}s`;
+}
+
+function updateTopStats(){
+ $("statTime").textContent = formatDuration(analytics.totalSeconds);
+ const totalVisits = Object.values(analytics.folderVisits).reduce((acc, v) => acc + (v.count || 0), 0);
+ $("statVisits").textContent = totalVisits;
+ $("statVideos").textContent = analytics.completedVideos.length;
+ $("statPdfs").textContent = analytics.readPdfs.length;
+}
+
+let activeFolderName = null;
+setInterval(() => {
+ if (!document.hidden) {
+  analytics.totalSeconds += 1;
+  if (activeFolderName) {
+   if (!analytics.folderVisits[activeFolderName]) {
+    analytics.folderVisits[activeFolderName] = { count: 1, seconds: 0, lastVisit: new Date().toLocaleString() };
+   }
+   analytics.folderVisits[activeFolderName].seconds += 1;
+  }
+  if (analytics.totalSeconds % 5 === 0) {
+   saveAnalytics();
+  } else {
+   $("statTime").textContent = formatDuration(analytics.totalSeconds);
+  }
+ }
+}, 1000);
+
+function recordFolderVisit(folderName){
+ activeFolderName = folderName;
+ if (!analytics.folderVisits[folderName]) {
+  analytics.folderVisits[folderName] = { count: 0, seconds: 0, lastVisit: "" };
+ }
+ analytics.folderVisits[folderName].count += 1;
+ analytics.folderVisits[folderName].lastVisit = new Date().toLocaleString();
+ saveAnalytics();
+}
+
+function toggleProgress(type, itemId, itemTitle){
+ const list = type === "video" ? analytics.completedVideos : analytics.readPdfs;
+ const idx = list.findIndex(x => x.id === itemId);
+ if (idx === -1) {
+  list.push({ id: itemId, title: itemTitle, date: new Date().toLocaleString() });
+ } else {
+  list.splice(idx, 1);
+ }
+ saveAnalytics();
+}
+
 let filter = "all";
 let tab = "platforms";
 const $ = id => document.getElementById(id);
@@ -182,8 +363,7 @@ function saveItems(){
   localStorage.setItem(STORAGE_KEY, JSON.stringify(userItems));
   return true;
  } catch (error) {
-  alert("इस डिवाइस में डेटा सेव नहीं हो पाया। ब्राउज़र की storage setting जाँचें।");
-  console.error(error);
+  alert("इस डिवाइस में डेटा सेव नहीं हो पाया।");
   return false;
  }
 }
@@ -196,11 +376,17 @@ function render(){
  );
  $("cards").innerHTML = items.map(x => {
   const index = allItems().indexOf(x);
+  const vInfo = analytics.folderVisits[x.name];
+  const visitBadge = vInfo ? `<span class='tag done'>👁️ ${vInfo.count} बार • ${formatDuration(vInfo.seconds)}</span>` : "";
   return `<article class="card">
    <div class="avatar">${esc(x.initial || String(x.name || "").slice(0,2).toUpperCase())}</div>
    <div class="details"><h4>${esc(x.name)}</h4>
     <p>${esc(x.batch)}${x.desc ? " • " + esc(x.desc) : ""}</p>
-    <div class="meta"><span class="tag">${esc(x.category)}</span>${x.content ? "<span class='tag'>Video / Notes</span>" : ""}</div>
+    <div class="meta">
+     <span class="tag">${esc(x.category)}</span>
+     ${x.folders ? `<span class="tag">${x.folders.length} Folders</span>` : ""}
+     ${visitBadge}
+    </div>
    </div>
    <button class="arrow" type="button" aria-label="Open ${esc(x.name)}" onclick="openDetail(${index})">›</button>
   </article>`;
@@ -222,15 +408,62 @@ function showTab(nextTab){
  $("tabPlatforms").classList.toggle("active", nextTab === "platforms");
  $("tabUpcoming").classList.toggle("active", nextTab === "upcoming");
  $("tabPYQ").classList.toggle("active", nextTab === "pyq");
+ $("tabTracker").classList.toggle("active", nextTab === "tracker");
  $("filters").style.display = nextTab === "platforms" ? "flex" : "none";
- $("search").style.display = nextTab === "pyq" ? "none" : "block";
- $("sectionTitle").textContent = nextTab === "platforms" ? "Learning Platforms" : nextTab === "pyq" ? "Previous Year Papers" : "Upcoming Classes";
+ $("search").style.display = (nextTab === "pyq" || nextTab === "tracker") ? "none" : "block";
+ $("sectionTitle").textContent = nextTab === "platforms" ? "Learning Platforms" : nextTab === "pyq" ? "Previous Year Papers" : nextTab === "tracker" ? "Study Activity & Progress Report" : "Upcoming Classes";
  $("cards").style.display = nextTab === "platforms" ? "grid" : "none";
  $("upcoming").style.display = nextTab === "upcoming" ? "block" : "none";
  $("pyq").style.display = nextTab === "pyq" ? "block" : "none";
+ $("trackerTab").style.display = nextTab === "tracker" ? "block" : "none";
  $("count").textContent = nextTab === "platforms" ? $("count").textContent : "";
  if (nextTab === "upcoming") renderUpcoming();
+ if (nextTab === "tracker") renderTrackerReport();
 }
+
+function renderTrackerReport(){
+ const visitsEntries = Object.entries(analytics.folderVisits).sort((a,b) => b[1].seconds - a[1].seconds);
+ let html = `<div class="info-box" style="margin-top:0">
+  <h4>📊 आपकी पढ़ाई का पूरा रिकॉर्ड (Study Analytics)</h4>
+  <p><b>कुल सक्रिय पढ़ाई समय (Total Read Time):</b> ${formatDuration(analytics.totalSeconds)}<br>
+  <b>कुल देखे गए वीडियो / ऑडियो (Videos Watched):</b> ${analytics.completedVideos.length}<br>
+  <b>कुल पढ़े गए PDF / नोट्स (PDFs Read):</b> ${analytics.readPdfs.length}</p>
+ </div>`;
+
+ html += `<div class="info-box"><h4>📂 फ़ोल्डर विज़िट और समय (Folder Visit & Time Log)</h4>`;
+ if (visitsEntries.length) {
+  html += `<table class="exam-table"><tr><th>फ़ोल्डर / प्लेटफ़ॉर्म</th><th>विज़िट</th><th>पढ़ाई समय</th><th>अंतिम बार देखा</th></tr>` +
+   visitsEntries.map(([name, d]) => `<tr><td>${esc(name)}</td><td>${d.count} बार</td><td>${formatDuration(d.seconds)}</td><td>${esc(d.lastVisit)}</td></tr>`).join("") +
+   `</table>`;
+ } else {
+  html += `<p class="hint">अभी तक किसी फ़ोल्डर को खोला नहीं गया है। किसी भी फ़ोल्डर पर क्लिक करते ही समय और विज़िट रिकॉर्ड होने लगेंगे।</p>`;
+ }
+ html += `</div>`;
+
+ html += `<div class="info-box"><h4>🎬 देखे गए वीडियो / ऑडियो (Watched List)</h4>` +
+  (analytics.completedVideos.length
+   ? `<ul style="margin:6px 0;padding-left:18px">` + analytics.completedVideos.map(v => `<li><b>${esc(v.title)}</b> <small style="color:#9aa9bd">(${esc(v.date)})</small></li>`).join("") + `</ul>`
+   : `<p class="hint">अभी कोई वीडियो Marked नहीं है। किसी भी वीडियो/ऑडियो फ़ोल्डर के अंदर "Mark Video" बटन दबाएँ।</p>`) +
+  `</div>`;
+
+ html += `<div class="info-box"><h4>📄 पढ़े गए PDF / नोट्स (PDFs Read List)</h4>` +
+  (analytics.readPdfs.length
+   ? `<ul style="margin:6px 0;padding-left:18px">` + analytics.readPdfs.map(p => `<li><b>${esc(p.title)}</b> <small style="color:#9aa9bd">(${esc(p.date)})</small></li>`).join("") + `</ul>`
+   : `<p class="hint">अभी कोई PDF Marked नहीं है। किसी भी PDF फ़ोल्डर के अंदर "Mark Read" बटन दबाएँ।</p>`) +
+  `</div>`;
+
+ html += `<div class="actions"><button class="secondary" type="button" onclick="resetStats()">Reset Study Report</button></div>`;
+ $("trackerTab").innerHTML = html;
+}
+
+function resetStats(){
+ if (!confirm("क्या आप अपना सारा पढ़ाई समय और रिकॉर्ड रीसेट करना चाहते हैं?")) return;
+ analytics = { totalSeconds: 0, folderVisits: {}, completedVideos: [], readPdfs: [] };
+ saveAnalytics();
+ renderTrackerReport();
+ render();
+}
+
 function renderUpcoming(){
  const items = userItems.filter(x => x.date).sort((a,b) => a.date.localeCompare(b.date));
  $("upcoming").innerHTML = items.length
@@ -265,23 +498,178 @@ $("batchForm").addEventListener("submit", event => {
  alert("Batch इस डिवाइस में सेव हो गया!");
 });
 
+function getUpscDetailsHtml(){
+ return `
+ <div class="info-box">
+  <h4>1️⃣ प्रारंभिक परीक्षा (UPSC Prelims) — कुल 400 अंक</h4>
+  <table class="exam-table">
+   <tr><th>पेपर</th><th>विषय</th><th>प्रश्न</th><th>अंक (Marks)</th><th>समय</th></tr>
+   <tr><td>Paper-I</td><td>सामान्य अध्ययन (GS) — मेरिट आधारित</td><td>100</td><td>200 अंक</td><td>2 घंटे</td></tr>
+   <tr><td>Paper-II</td><td>CSAT (केवल क्वालीफाइंग - 33% अनिवार्य)</td><td>80</td><td>200 अंक</td><td>2 घंटे</td></tr>
+  </table>
+  <small style="color:#9aa9bd;display:block;margin-top:5px">* गलत उत्तर पर 1/3 (एक-तिहाई) निगेटिव मार्किंग होती है।</small>
+ </div>
+
+ <div class="info-box">
+  <h4>2️⃣ मुख्य परीक्षा (UPSC Mains) & इंटरव्यू — कुल 2025 अंक</h4>
+  <table class="exam-table">
+   <tr><th>पेपर</th><th>विषय</th><th>अंक (Marks)</th></tr>
+   <tr><td>Paper-A</td><td>भारतीय भाषा (क्वालीफाइंग - 25%)</td><td>300 (मेरिट में नहीं जुड़ते)</td></tr>
+   <tr><td>Paper-B</td><td>अंग्रेजी (क्वालीफाइंग - 25%)</td><td>300 (मेरिट में नहीं जुड़ते)</td></tr>
+   <tr><td>Paper-I</td><td>निबंध (Essay)</td><td>250 अंक</td></tr>
+   <tr><td>Paper-II</td><td>GS-1 (इतिहास, भूगोल, भारतीय समाज)</td><td>250 अंक</td></tr>
+   <tr><td>Paper-III</td><td>GS-2 (संविधान, राजव्यवस्था, शासन, IR)</td><td>250 अंक</td></tr>
+   <tr><td>Paper-IV</td><td>GS-3 (अर्थव्यवस्था, विज्ञान, पर्यावरण, सुरक्षा)</td><td>250 अंक</td></tr>
+   <tr><td>Paper-V</td><td>GS-4 (नीतिशास्त्र / Ethics)</td><td>250 अंक</td></tr>
+   <tr><td>Paper-VI & VII</td><td>वैकल्पिक विषय (Optional Paper 1 & 2)</td><td>250 + 250 = 500 अंक</td></tr>
+   <tr><td colspan="2"><b>मुख्य परीक्षा लिखित कुल (Written Total)</b></td><td><b>1750 अंक</b></td></tr>
+   <tr><td colspan="2"><b>व्यक्तित्व परीक्षण (Interview / Personality Test)</b></td><td><b>275 अंक</b></td></tr>
+   <tr><td colspan="2"><b>अंतिम मेरिट कुल योग (Grand Total)</b></td><td><b>2025 अंक</b></td></tr>
+  </table>
+ </div>
+
+ <div class="info-box">
+  <h4>3️⃣ UPSC मुख्य किताबों की सूची (Standard Booklist in Hindi)</h4>
+  <div class="book-grid">
+   <div class="book-card">
+    <div class="book-cover" style="background:linear-gradient(135deg,#1d4ed8,#0f172a)">भारत की राजव्यवस्था<br>(M. Laxmikanth)</div>
+    <b>भारतीय राजव्यवस्था</b>
+    <small>एम. लक्ष्मीकांत (Polity)</small>
+   </div>
+   <div class="book-card">
+    <div class="book-cover" style="background:linear-gradient(135deg,#b45309,#451a03)">आधुनिक भारत का इतिहास<br>(Spectrum)</div>
+    <b>आधुनिक भारत</b>
+    <small>स्पेक्ट्रम (राजीव अहीर)</small>
+   </div>
+   <div class="book-card">
+    <div class="book-cover" style="background:linear-gradient(135deg,#047857,#064e3b)">भारतीय अर्थव्यवस्था<br>(Ramesh Singh / Nitin)</div>
+    <b>भारतीय अर्थव्यवस्था</b>
+    <small>रमेश सिंह / संजीव वर्मा</small>
+   </div>
+   <div class="book-card">
+    <div class="book-cover" style="background:linear-gradient(135deg,#0369a1,#0c4a6e)">भारत एवं विश्व भूगोल<br>(NCERT + Majid Husain)</div>
+    <b>भूगोल (Geography)</b>
+    <small>कक्षा 6–12 NCERT + माजिद हुसैन</small>
+   </div>
+   <div class="book-card">
+    <div class="book-cover" style="background:linear-gradient(135deg,#7e22ce,#3b0764)">भारतीय कला एवं संस्कृति<br>(Nitin Singhania)</div>
+    <b>कला एवं संस्कृति</b>
+    <small>नितिन सिंघानिया</small>
+   </div>
+   <div class="book-card">
+    <div class="book-cover" style="background:linear-gradient(135deg,#15803d,#14532d)">पर्यावरण एवं पारिस्थितिकी<br>(Drishti / Shankar)</div>
+    <b>पर्यावरण (Environment)</b>
+    <small>दृष्टि IAS क्विक बुक</small>
+   </div>
+  </div>
+ </div>`;
+}
+
+function setFolderCustomLink(index, itemId, folderTitle){
+ const current = customFolderLinks[itemId] || "";
+ const input = prompt(`"${folderTitle}" के लिए अपना Google Drive, YouTube या Telegram लिंक पेस्ट करें:`, current);
+ if (input === null) return;
+ const trimmed = input.trim();
+ if (trimmed === "") {
+  delete customFolderLinks[itemId];
+  saveCustomFolderLinks();
+  openDetail(index);
+  return;
+ }
+ const valid = safeUrl(trimmed);
+ if (!valid) {
+  alert("कृपया सही https:// या http:// लिंक डालें।");
+  return;
+ }
+ customFolderLinks[itemId] = valid;
+ saveCustomFolderLinks();
+ openDetail(index);
+}
+
+function handleSubFolderClick(folderTitle){
+ recordFolderVisit(folderTitle);
+}
+
+function handleMarkItem(index, type, itemId, itemTitle){
+ toggleProgress(type, itemId, itemTitle);
+ openDetail(index);
+}
+
 function openDetail(index){
  const x = allItems()[index];
  if (!x) return;
+ recordFolderVisit(x.name);
+
  const platformLink = safeUrl(x.link);
  const contentLink = safeUrl(x.content);
+ const vInfo = analytics.folderVisits[x.name] || { count: 1, seconds: 0 };
+
  let html = `<div class="modalhead"><h3>${esc(x.name)}</h3><button class="close" type="button" onclick="closeDetail()">✕</button></div>
- <p style="color:#aabbd0">${esc(x.batch)} • ${esc(x.category)}</p><p>${esc(x.desc)}</p><div class="contentlinks">`;
- if (platformLink) html += `<a href="${esc(platformLink)}" target="_blank" rel="noopener noreferrer">Open platform ↗</a>`;
- if (contentLink) html += `<a href="${esc(contentLink)}" target="_blank" rel="noopener noreferrer">Open video / notes / PDF ↗</a>`;
- if (!platformLink && !contentLink) html += '<span class="hint">Admin has not added links for this platform yet. Use the + button to add an authorized website or learning resource.</span>';
+ <p style="color:#aabbd0;margin:0 0 6px">${esc(x.batch)} • ${esc(x.category)}</p>
+ <div class="meta" style="margin-bottom:10px">
+  <span class="tag done">👁️ कुल विज़िट: ${vInfo.count} बार</span>
+  <span class="tag done">⏱️ बिताया समय: ${formatDuration(vInfo.seconds)}</span>
+ </div>
+ <p style="font-size:13px">${esc(x.desc)}</p>`;
+
+ if (x.isUpscDetails) {
+  html += getUpscDetailsHtml();
+ }
+
+ if (Array.isArray(x.folders) && x.folders.length) {
+  html += `<div class="folder-list">` + x.folders.map((f, fIdx) => {
+   const itemId = f.id || `${x.name}_${fIdx}`;
+   const fUrl = safeUrl(customFolderLinks[itemId] || f.url);
+   const isVideo = f.type === "video";
+   const isDone = isVideo
+    ? analytics.completedVideos.some(v => v.id === itemId)
+    : analytics.readPdfs.some(p => p.id === itemId);
+   const markLabel = isVideo ? (isDone ? "✓ Watched" : "Mark Video") : (isDone ? "✓ PDF Read" : "Mark Read");
+   const trackType = isVideo ? "video" : "pdf";
+   const subVisit = analytics.folderVisits[f.title];
+   const subStatsText = subVisit ? ` • 👁️ ${subVisit.count} बार देखा` : "";
+
+   return `<div class="folder-item">
+    <div class="folder-info">
+     <span class="folder-icon">${esc(f.icon || "📁")}</span>
+     <div class="folder-text">
+      <b>${esc(f.title)}</b>
+      <small>${esc(f.sub || "")}${subStatsText}</small>
+     </div>
+    </div>
+    <div class="folder-actions">
+     ${f.type !== "link" ? `<button type="button" class="check-btn ${isDone ? "completed" : ""}" onclick="handleMarkItem(${index}, '${trackType}', '${esc(itemId)}', '${esc(f.title)}')">${markLabel}</button>` : ""}
+     <button type="button" class="check-btn" title="Add or edit link" onclick="setFolderCustomLink(${index}, '${esc(itemId)}', '${esc(f.title)}')">🔗 Link</button>
+     ${fUrl
+      ? `<a class="folder-badge" href="${esc(fUrl)}" target="_blank" rel="noopener noreferrer" onclick="handleSubFolderClick('${esc(f.title)}')">Open ↗</a>`
+      : `<button type="button" class="folder-badge" style="color:#9aa9bd;background:#19283b" onclick="setFolderCustomLink(${index}, '${esc(itemId)}', '${esc(f.title)}')">+ Add URL</button>`}
+    </div>
+   </div>`;
+  }).join("") + `</div>`;
+ }
+
+ html += `<div class="contentlinks">`;
+ if (platformLink) html += `<a href="${esc(platformLink)}" target="_blank" rel="noopener noreferrer" onclick="recordFolderVisit('${esc(x.name)} - Main Site')">Open Main Site ↗</a>`;
+ if (contentLink) {
+  const cId = `custom_${index}`;
+  const isRead = analytics.readPdfs.some(p => p.id === cId);
+  html += `<a href="${esc(contentLink)}" target="_blank" rel="noopener noreferrer" onclick="recordFolderVisit('${esc(x.name)} - Notes')">Open video / notes / PDF ↗</a>
+  <button type="button" class="check-btn ${isRead ? "completed" : ""}" onclick="handleMarkItem(${index}, 'pdf', '${cId}', '${esc(x.name)} Notes')">${isRead ? "✓ Read / Watched" : "Mark Completed"}</button>`;
+ }
+ if (!platformLink && !contentLink && !x.folders && !x.isUpscDetails) {
+  html += '<span class="hint">Admin has not added links for this platform yet. Use the + button to add an authorized website or learning resource.</span>';
+ }
  html += "</div>";
  const userIndex = userItems.indexOf(x);
  if (userIndex !== -1) html += `<div class="actions"><button class="secondary" type="button" onclick="deleteItem(${userIndex})">Delete this batch</button></div>`;
  $("detailModal").innerHTML = html;
  $("detailOverlay").style.display = "block";
 }
-function closeDetail(){ $("detailOverlay").style.display = "none"; }
+function closeDetail(){
+ $("detailOverlay").style.display = "none";
+ activeFolderName = null;
+ render();
+}
 function deleteItem(index){
  if (!confirm("Delete this batch from this device?")) return;
  const removed = userItems.splice(index,1);
@@ -292,30 +680,34 @@ function deleteItem(index){
 }
 
 const pyqData = {
- bihar10:{title:"Bihar Board Class 10 — Matric",url:"https://biharboardonline.com/modelpapermatric.html",archive:"https://biharboardonline.com/",note:"Official BSEB Matric Model Question Paper page. Subject-wise papers are provided for download; select the subject code and language shown on the page. These are model papers, not necessarily scanned past-year exam papers."},
- bihar12:{title:"Bihar Board Class 12 — Intermediate",url:"https://biharboardonline.com/modelpaperinter.html",archive:"https://biharboardonline.com/",note:"Official BSEB Intermediate Model Question Paper page. Choose your stream and subject. Hindi and English language subjects are listed. These are model papers, not necessarily scanned past-year exam papers."},
- cbse10:{title:"CBSE Class 10 Sample Papers",url:"https://www.cbse.gov.in/cbsenew/samplepaper.html",archive:"https://cbseacademic.nic.in/SQP_CLASSX_2026-27.html",note:"Official CBSE sample-paper and marking-scheme pages. Select Class X and the academic session. Language depends on subject."},
- cbse12:{title:"CBSE Class 12 Sample Papers",url:"https://www.cbse.gov.in/cbsenew/samplepaper.html",archive:"https://cbseacademic.nic.in/SQP_CLASSXII_2026-27.html",note:"Official CBSE sample-paper and marking-scheme pages. Select Class XII and the academic session. Language depends on subject."},
- upschindi:{title:"UPSC Latest Papers — Hindi",url:"https://www.upsc.gov.in/examinations/previous-question-papers",archive:"https://www.upsc.gov.in/previous-exam-details/",note:"Official UPSC question-paper archive. Use the year and exam filters, then select Hindi papers where listed. Not every UPSC paper has a Hindi version."},
- upscenglish:{title:"UPSC Latest Papers — English",url:"https://www.upsc.gov.in/examinations/previous-question-papers",archive:"https://www.upsc.gov.in/previous-exam-details/",note:"Official UPSC question-paper archive. Use the year and exam filters, then select English papers where listed. Not every UPSC paper has a separate English-only version."},
- bpsc:{title:"BPSC Previous Year Papers",url:"https://bpsc.bihar.gov.in/hi/question-booklets-2/",archive:"https://bpsc.bihar.gov.in/candidate-corner/",note:"Official BPSC question-booklet page and Candidate Corner. Many General Studies booklets print questions in both Hindi and English. Availability varies by exam."},
- jee:{title:"JEE Main Previous Year Papers",url:"https://jeemain.nta.nic.in/",archive:"https://jeemain.nta.nic.in/question-papers-2025/",note:"Official NTA JEE Main site. Open Question Papers and select year, session and shift. Paper language availability varies by session."},
- neet:{title:"NEET UG Previous Year Papers",url:"https://neet.nta.nic.in/archive/",archive:"https://neet.nta.nic.in/documents/",note:"Official NTA NEET archive and documents. Some archived question papers are listed as English & Hindi sets; check the exact paper and year."}
+ bihar10:{title:"Bihar Board Class 10 — Matric",url:"https://biharboardonline.com/modelpapermatric.html",archive:"https://biharboardonline.com/",note:"Official BSEB Matric Model Question Paper page. Subject-wise papers are provided for download."},
+ bihar12:{title:"Bihar Board Class 12 — Intermediate",url:"https://biharboardonline.com/modelpaperinter.html",archive:"https://biharboardonline.com/",note:"Official BSEB Intermediate Model Question Paper page. Choose your stream and subject."},
+ cbse10:{title:"CBSE Class 10 Sample Papers",url:"https://www.cbse.gov.in/cbsenew/samplepaper.html",archive:"https://cbseacademic.nic.in/SQP_CLASSX_2026-27.html",note:"Official CBSE sample-paper and marking-scheme pages."},
+ cbse12:{title:"CBSE Class 12 Sample Papers",url:"https://www.cbse.gov.in/cbsenew/samplepaper.html",archive:"https://cbseacademic.nic.in/SQP_CLASSXII_2026-27.html",note:"Official CBSE sample-paper and marking-scheme pages."},
+ upschindi:{title:"UPSC Latest Papers — Hindi",url:"https://www.upsc.gov.in/examinations/previous-question-papers",archive:"https://www.upsc.gov.in/previous-exam-details/",note:"Official UPSC question-paper archive (Hindi)."},
+ upscenglish:{title:"UPSC Latest Papers — English",url:"https://www.upsc.gov.in/examinations/previous-question-papers",archive:"https://www.upsc.gov.in/previous-exam-details/",note:"Official UPSC question-paper archive (English)."},
+ bpsc:{title:"BPSC Previous Year Papers",url:"https://bpsc.bihar.gov.in/hi/question-booklets-2/",archive:"https://bpsc.bihar.gov.in/candidate-corner/",note:"Official BPSC question-booklet page and Candidate Corner."},
+ jee:{title:"JEE Main Previous Year Papers",url:"https://jeemain.nta.nic.in/",archive:"https://jeemain.nta.nic.in/question-papers-2025/",note:"Official NTA JEE Main site."},
+ neet:{title:"NEET UG Previous Year Papers",url:"https://neet.nta.nic.in/archive/",archive:"https://neet.nta.nic.in/documents/",note:"Official NTA NEET archive and documents."}
 };
 function openPYQ(key){
  const x = pyqData[key];
  if (!x) return;
+ recordFolderVisit("PYQ: " + x.title);
  $("pyqModal").innerHTML = `<div class="modalhead"><h3>${esc(x.title)}</h3><button class="close" type="button" onclick="closePYQ()">✕</button></div>
  <p style="color:#aabbd0;line-height:1.6">${esc(x.note)}</p>
- <div class="contentlinks"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Open official PYQ folder ↗</a><a href="${esc(x.archive)}" target="_blank" rel="noopener noreferrer">More papers / archive ↗</a></div>
- <p class="hint" style="margin-top:15px">Language note: this folder links to official sources. It does not claim that every year's paper exists in both Hindi and English. Select the language shown on the official page.</p>`;
+ <div class="contentlinks"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Open official PYQ folder ↗</a><a href="${esc(x.archive)}" target="_blank" rel="noopener noreferrer">More papers / archive ↗</a></div>`;
  $("pyqOverlay").style.display = "block";
 }
-function closePYQ(){ $("pyqOverlay").style.display = "none"; }
+function closePYQ(){ $("pyqOverlay").style.display = "none"; activeFolderName = null; }
 
 ["adminOverlay","detailOverlay","pyqOverlay"].forEach(id => {
  $(id).addEventListener("click", event => {
-  if (event.target === $(id)) $(id).style.display = "none";
+  if (event.target === $(id)) {
+   $(id).style.display = "none";
+   activeFolderName = null;
+   render();
+  }
  });
 });
 document.addEventListener("keydown", event => {
@@ -324,6 +716,7 @@ document.addEventListener("keydown", event => {
  }
 });
 
+updateTopStats();
 render();
 </script>
 </body>
