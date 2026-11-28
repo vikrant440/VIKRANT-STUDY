@@ -86,10 +86,10 @@ main{padding:25px 17px}
 @media(max-width:480px){.quick-grid{grid-template-columns:1fr}}
 
 /* Multi-Row Dynamic Builder */
-.multi-row{display:grid;grid-template-columns:110px 1fr 1.2fr 34px;gap:6px;align-items:center;margin-top:8px}
+.multi-row{display:grid;grid-template-columns:105px 1fr 1.1fr 1.1fr 34px;gap:6px;align-items:center;margin-top:8px}
 .multi-row select,.multi-row input{padding:9px;font-size:12px;border-radius:9px;border:1px solid #2b4059;background:#0a1321;color:white}
 .row-del{border:1px solid #592433;background:#2e131b;color:#ff9eb5;border-radius:9px;height:36px;cursor:pointer}
-@media(max-width:540px){.multi-row{grid-template-columns:1fr 1fr;background:#0f1a2b;padding:8px;border-radius:10px}.multi-row input:nth-child(3){grid-column:1/-1}}
+@media(max-width:600px){.multi-row{grid-template-columns:1fr 1fr;background:#0f1a2b;padding:8px;border-radius:10px}.multi-row input:nth-child(3),.multi-row input:nth-child(4){grid-column:1/-1}}
 
 /* Folder list inside modals */
 .folder-list{display:grid;gap:10px;margin-top:14px}
@@ -97,7 +97,8 @@ main{padding:25px 17px}
 .folder-item:hover{border-color:var(--cyan);background:#122438}
 .folder-top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
 .folder-info{display:flex;align-items:center;gap:10px;min-width:0}
-.folder-icon{font-size:20px;flex:none}
+.folder-icon{width:34px;height:34px;border-radius:10px;background:#15253a;border:1px solid #2b4463;display:grid;place-items:center;font-size:18px;flex:none;overflow:hidden}
+.folder-icon img{width:100%;height:100%;object-fit:cover;display:block}
 .folder-text b{display:block;font-size:14px;color:#eaf6ff}
 .folder-text small{font-size:11px;color:var(--muted);display:block;line-height:1.4}
 .folder-actions{display:flex;align-items:center;gap:6px;flex:none;flex-wrap:wrap;justify-content:flex-end}
@@ -271,7 +272,17 @@ const seed = [
  {name:"PW Books",batch:"Books & study",category:"School",desc:"Books and learning resources.",initial:"PB"},
  {name:"Khan Global",batch:"Learning platform",category:"Government Exams",desc:"Explore available courses.",initial:"KG"},
  {name:"GYAN BINDU",batch:"Learning platform",category:"Government Exams",desc:"Explore available courses.",initial:"GB"},
- {name:"TARGET BOARD",batch:"School batches",category:"School",desc:"School learning platform.",initial:"TB"},
+ {
+  name:"TARGET BOARD",
+  batch:"Target Board Batches & Live Classes",
+  category:"School",
+  desc:"Target Board के सभी बैच, लाइव क्लासेस और PDF नोट्स।",
+  initial:"TB",
+  link:"https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046",
+  folders:[
+   {id:"tb_batch_main", title:"Target Board Batch (6ac23cd8...)", sub:"Target Board Batch Portal & Classes", type:"video", url:"https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046", pdfUrl:"", icon:"🎓"}
+  ]
+ },
  {name:"Study IQ",batch:"Exam preparation",category:"Government Exams",desc:"Explore exam preparation.",initial:"IQ"},
  {name:"Unacademy",batch:"Learning platform",category:"JEE / NEET",desc:"Explore available courses.",initial:"UA"}
 ];
@@ -297,6 +308,7 @@ function saveCustomFolderLinks(){
  try { localStorage.setItem(CUSTOM_LINKS_KEY, JSON.stringify(customFolderLinks)); } catch(e){}
 }
 
+// Companion PDF link attached to any Video/Folder item
 let customPdfPairs = {};
 try {
  customPdfPairs = JSON.parse(localStorage.getItem(CUSTOM_PDF_PAIR_KEY) || "{}") || {};
@@ -402,10 +414,18 @@ function toggleProgress(type, itemId, itemTitle){
 
 let filter = "all";
 let tab = "platforms";
-let addMode = "pair";
+let addMode = "pair"; // "pair" | "multi" | "bulk"
 const $ = id => document.getElementById(id);
 
 function allItems(){ return [...seed, ...userItems]; }
+function renderIconHtml(iconVal, fallbackEmoji){
+ const safeImg = safeUrl(iconVal);
+ if (safeImg) {
+  return `<img src="${esc(safeImg)}" alt="Icon" onerror="this.remove()">`;
+ }
+ return esc(iconVal || fallbackEmoji || "📁");
+}
+
 function esc(value){
  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
@@ -649,6 +669,7 @@ function getUpscDetailsHtml(){
  </div>`;
 }
 
+// Switch between 3 modes: Video+PDF Pair | Multiple Rows | Bulk Paste
 function switchQuickMode(mode){
  addMode = mode;
  const pPair = $("panelVideoPdfPair");
@@ -667,6 +688,7 @@ function switchQuickMode(mode){
  }
 }
 
+// Save Video + PDF Together as One Combined Lecture Item!
 function saveVideoWithPdf(event, index){
  event.preventDefault();
  const x = allItems()[index];
@@ -690,6 +712,11 @@ function saveVideoWithPdf(event, index){
   return;
  }
 
+ const rawIcon = $("pairIconUrl") ? $("pairIconUrl").value.trim() : "";
+ if (rawIcon && !safeUrl(rawIcon)) {
+  alert("कृपया सही https:// आइकन इमेज लिंक डालें।");
+  return;
+ }
  const validVid = safeUrl(rawVid);
  const validPdf = safeUrl(rawPdf);
  const hasBoth = Boolean(validVid && validPdf);
@@ -702,7 +729,7 @@ function saveVideoWithPdf(event, index){
   type: validVid ? "video" : "pdf",
   url: validVid || validPdf,
   pdfUrl: hasBoth ? validPdf : "",
-  icon: hasBoth ? "🎬📄" : (validVid ? "🎬" : "📄"),
+  icon: safeUrl(rawIcon) || (hasBoth ? "🎬📄" : (validVid ? "🎬" : "📄")),
   isCustomSub: true
  });
 
@@ -711,6 +738,7 @@ function saveVideoWithPdf(event, index){
  render();
 }
 
+// Attach or edit a Companion PDF link directly on ANY existing Video/Folder item!
 function attachPdfToItem(index, itemId, folderTitle){
  const currentPdf = customPdfPairs[itemId] || "";
  const input = prompt(`"${folderTitle}" वीडियो के साथ जोड़ने के लिए PDF लिंक पेस्ट करें (https://...):`, currentPdf);
@@ -732,6 +760,7 @@ function attachPdfToItem(index, itemId, folderTitle){
  openDetail(index);
 }
 
+// Add another row to the Multi-Row builder
 function appendMultiRow(){
  const container = $("multiRowsContainer");
  if (!container) return;
@@ -739,18 +768,20 @@ function appendMultiRow(){
  row.className = "multi-row";
  row.innerHTML = `
   <select class="mr-type">
-   <option value="pdf">📄 PDF</option>
-   <option value="video">🎬 Video / Audio</option>
    <option value="batch">🎓 Batch</option>
+   <option value="video">🎬 Video</option>
+   <option value="pdf">📄 PDF</option>
    <option value="url">🔗 URL</option>
   </select>
-  <input class="mr-title" placeholder="नाम (जैसे: Part 2 PDF)">
-  <input class="mr-url" type="url" placeholder="https://...">
+  <input class="mr-title" placeholder="बैच / क्लास नाम">
+  <input class="mr-url" type="url" placeholder="Batch / Video URL (https://...)">
+  <input class="mr-pdf" type="url" placeholder="साथ में PDF URL (वैकल्पिक)">
   <button type="button" class="row-del" title="Remove row" onclick="this.parentElement.remove()">✕</button>
  `;
  container.appendChild(row);
 }
 
+// Save all rows from Multi-Row Builder at once
 function saveMultipleRows(event, index){
  event.preventDefault();
  const x = allItems()[index];
@@ -762,20 +793,21 @@ function saveMultipleRows(event, index){
   const type = r.querySelector(".mr-type").value;
   const title = r.querySelector(".mr-title").value.trim();
   const rawUrl = r.querySelector(".mr-url").value.trim();
-  if (!title && !rawUrl) continue;
+  const rawPdf = r.querySelector(".mr-pdf") ? r.querySelector(".mr-pdf").value.trim() : "";
+  if (!title && !rawUrl && !rawPdf) continue;
   if (!title) {
    alert("कृपया हर भरी हुई लाइन में नाम (Title) लिखें।");
    return;
   }
-  if (rawUrl && !safeUrl(rawUrl)) {
-   alert("कृपया सही https:// या http:// लिंक डालें:\\n" + rawUrl);
+  if ((rawUrl && !safeUrl(rawUrl)) || (rawPdf && !safeUrl(rawPdf))) {
+   alert("कृपया सही https:// या http:// लिंक डालें:\n" + (rawUrl || rawPdf));
    return;
   }
-  toAdd.push({ type, title, url: safeUrl(rawUrl) });
+  toAdd.push({ type, title, url: safeUrl(rawUrl), pdfUrl: safeUrl(rawPdf) });
  }
 
  if (!toAdd.length) {
-  alert("कृपया कम से कम एक PDF, Video या URL भरें।");
+  alert("कृपया कम से कम एक Batch, PDF, Video या URL भरें।");
   return;
  }
 
@@ -784,14 +816,15 @@ function saveMultipleRows(event, index){
 
  if (!Array.isArray(extraFolderItems[x.name])) extraFolderItems[x.name] = [];
  toAdd.forEach((item, i) => {
+  const hasBoth = Boolean(item.url && item.pdfUrl);
   extraFolderItems[x.name].push({
    id: "sub_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2,5),
    title: item.title,
-   sub: subMap[item.type] || "Study Resource",
-   type: item.type === "video" ? "video" : (item.type === "url" ? "url" : "pdf"),
-   url: item.url,
-   pdfUrl: "",
-   icon: iconMap[item.type] || "📁",
+   sub: hasBoth ? `${subMap[item.type]} + 📄 PDF` : (subMap[item.type] || "Study Resource"),
+   type: (item.type === "video" || item.type === "batch") ? "video" : (item.type === "url" ? "url" : "pdf"),
+   url: item.url || item.pdfUrl,
+   pdfUrl: hasBoth ? item.pdfUrl : "",
+   icon: hasBoth ? "🎓📄" : (iconMap[item.type] || "📁"),
    isCustomSub: true
   });
  });
@@ -801,13 +834,14 @@ function saveMultipleRows(event, index){
  render();
 }
 
+// Save Bulk Paste Multiple URLs at once
 function saveBulkUrls(event, index){
  event.preventDefault();
  const x = allItems()[index];
  if (!x) return;
 
  const defaultType = $("bulkType").value;
- const basePrefix = $("bulkPrefix").value.trim() || "Study Link";
+ const basePrefix = $("bulkPrefix").value.trim() || "Batch / Link";
  const rawText = $("bulkUrls").value.trim();
  if (!rawText) {
   alert("कृपया कम से कम एक लिंक पेस्ट करें।");
@@ -819,19 +853,26 @@ function saveBulkUrls(event, index){
  for (let i = 0; i < lines.length; i++) {
   let customTitle = "";
   let rawLink = lines[i];
+  let rawPdfLink = "";
   if (lines[i].includes("|")) {
-   const parts = lines[i].split("|");
-   customTitle = parts[0].trim();
-   rawLink = parts.slice(1).join("|").trim();
+   const parts = lines[i].split("|").map(p => p.trim());
+   customTitle = parts[0] || "";
+   rawLink = parts[1] || "";
+   rawPdfLink = parts[2] || "";
   }
   const valid = safeUrl(rawLink);
   if (!valid) {
-   alert(`लाइन ${i + 1} में सही https:// लिंक नहीं है:\\n${lines[i]}`);
+   alert(`लाइन ${i + 1} में सही https:// लिंक नहीं है:\n${lines[i]}`);
+   return;
+  }
+  if (rawPdfLink && !safeUrl(rawPdfLink)) {
+   alert(`लाइन ${i + 1} के PDF लिंक में सही https:// नहीं है:\n${rawPdfLink}`);
    return;
   }
   parsed.push({
    title: customTitle || `${basePrefix} #${i + 1}`,
-   url: valid
+   url: valid,
+   pdfUrl: safeUrl(rawPdfLink)
   });
  }
 
@@ -840,14 +881,15 @@ function saveBulkUrls(event, index){
 
  if (!Array.isArray(extraFolderItems[x.name])) extraFolderItems[x.name] = [];
  parsed.forEach((item, i) => {
+  const hasBoth = Boolean(item.url && item.pdfUrl);
   extraFolderItems[x.name].push({
    id: "bulk_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2,5),
    title: item.title,
-   sub: subMap[defaultType] || "Study Resource",
-   type: defaultType === "video" ? "video" : (defaultType === "url" ? "url" : "pdf"),
+   sub: hasBoth ? `${subMap[defaultType]} + 📄 PDF` : (subMap[defaultType] || "Study Resource"),
+   type: (defaultType === "video" || defaultType === "batch") ? "video" : (defaultType === "url" ? "url" : "pdf"),
    url: item.url,
-   pdfUrl: "",
-   icon: iconMap[defaultType] || "📄",
+   pdfUrl: hasBoth ? item.pdfUrl : "",
+   icon: hasBoth ? "🎓📄" : (iconMap[defaultType] || "📄"),
    isCustomSub: true
   });
  });
@@ -857,8 +899,9 @@ function saveBulkUrls(event, index){
  render();
 }
 
+// Add MORE PDF / Video / URL links inside ANY existing sub-folder item!
 function addMoreLinkToSubItem(index, itemId, folderTitle){
- const choice = prompt(`"${folderTitle}" के अंदर नया लिंक जोड़ें:\\nनाम लिखें (जैसे: Part 2 PDF या Class 2 Video):`);
+ const choice = prompt(`"${folderTitle}" के अंदर नया लिंक जोड़ें:\nनाम लिखें (जैसे: Part 2 PDF या Class 2 Video):`);
  if (choice === null) return;
  const linkTitle = choice.trim() || "Extra Link";
 
@@ -897,6 +940,33 @@ function deleteCustomSubItem(index, itemId){
  saveExtraFolderItems();
  openDetail(index);
  render();
+}
+
+function setItemIconLink(index, itemId, folderTitle){
+ const x = allItems()[index];
+ if (!x) return;
+ const list = getCombinedFolders(x);
+ const target = list.find((item, i) => (item.id || `${x.name}_${i}`) === itemId);
+ const currentVal = (target && safeUrl(target.icon)) ? target.icon : "";
+ const input = prompt(`"${folderTitle}" के लिए Icon इमेज का लिंक डालें (https://...png/jpg/webp):`, currentVal);
+ if (input === null) return;
+ const trimmed = input.trim();
+ if (trimmed === "") {
+  if (target) target.icon = "🎓";
+  saveExtraFolderItems();
+  openDetail(index);
+  return;
+ }
+ const valid = safeUrl(trimmed);
+ if (!valid) {
+  alert("कृपया सही https:// या http:// इमेज लिंक डालें।");
+  return;
+ }
+ if (target) {
+  target.icon = valid;
+  saveExtraFolderItems();
+ }
+ openDetail(index);
 }
 
 function setFolderCustomLink(index, itemId, folderTitle){
@@ -948,6 +1018,7 @@ function openDetail(index){
  </div>
  <p style="font-size:13px">${esc(x.desc)}</p>`;
 
+ // Multi-Add Box with dedicated "Video + PDF Together" option inside EVERY folder
  html += `
  <div class="quick-add-box">
   <div class="quick-add-head">
@@ -981,6 +1052,10 @@ function openDetail(index){
      <input id="pairPdfUrl" type="url" placeholder="https://drive.google.com/...">
     </div>
    </div>
+   <div class="field" style="margin:8px 0 0">
+    <label for="pairIconUrl">🖼️ Batch / Folder Icon Link (आइकन फ़ोटो का लिंक - वैकल्पिक)</label>
+    <input id="pairIconUrl" type="url" placeholder="https://example.com/icon.png (या खाली छोड़ें)">
+   </div>
    <div class="actions" style="margin-top:10px">
     <button type="submit" class="primary">+ Save Video &amp; PDF Together</button>
    </div>
@@ -991,24 +1066,26 @@ function openDetail(index){
    <div id="multiRowsContainer">
     <div class="multi-row">
      <select class="mr-type">
-      <option value="pdf">📄 PDF</option>
-      <option value="video">🎬 Video / Audio</option>
       <option value="batch">🎓 Batch</option>
+      <option value="video">🎬 Video</option>
+      <option value="pdf">📄 PDF</option>
       <option value="url">🔗 URL</option>
      </select>
-     <input class="mr-title" placeholder="नाम (जैसे: Class 1 PDF)">
-     <input class="mr-url" type="url" placeholder="https://...">
+     <input class="mr-title" placeholder="बैच / क्लास नाम">
+     <input class="mr-url" type="url" placeholder="Batch / Video URL (https://...)">
+     <input class="mr-pdf" type="url" placeholder="साथ में PDF URL (वैकल्पिक)">
      <button type="button" class="row-del" title="Remove row" onclick="this.parentElement.remove()">✕</button>
     </div>
     <div class="multi-row">
      <select class="mr-type">
-      <option value="video">🎬 Video / Audio</option>
-      <option value="pdf">📄 PDF</option>
       <option value="batch">🎓 Batch</option>
+      <option value="video">🎬 Video</option>
+      <option value="pdf">📄 PDF</option>
       <option value="url">🔗 URL</option>
      </select>
-     <input class="mr-title" placeholder="नाम (जैसे: Class 1 Video)">
-     <input class="mr-url" type="url" placeholder="https://...">
+     <input class="mr-title" placeholder="बैच / क्लास नाम 2">
+     <input class="mr-url" type="url" placeholder="Batch / Video URL (https://...)">
+     <input class="mr-pdf" type="url" placeholder="साथ में PDF URL (वैकल्पिक)">
      <button type="button" class="row-del" title="Remove row" onclick="this.parentElement.remove()">✕</button>
     </div>
    </div>
@@ -1077,7 +1154,7 @@ function openDetail(index){
    return `<div class="folder-item">
     <div class="folder-top-row">
      <div class="folder-info">
-      <span class="folder-icon">${esc(f.icon || "📁")}</span>
+      <span class="folder-icon">${renderIconHtml(f.icon, "📁")}</span>
       <div class="folder-text">
        <b>${esc(f.title)}</b>
        <small>${esc(f.sub || "")}${subStatsText}</small>
@@ -1091,6 +1168,7 @@ function openDetail(index){
       ${pairedPdfUrl
        ? `<a class="pdf-pair-badge" href="${esc(pairedPdfUrl)}" target="_blank" rel="noopener noreferrer" onclick="handleSubFolderClick('${esc(f.title)} (PDF)')">📄 Open PDF ↗</a>`
        : `<button type="button" class="check-btn" title="इस वीडियो/क्लास के साथ PDF लिंक जोड़ें" onclick="attachPdfToItem(${index}, '${esc(itemId)}', '${esc(f.title)}')">+ PDF</button>`}
+      <button type="button" class="check-btn" title="Batch / Folder Icon Link बदलें या जोड़ें" onclick="setItemIconLink(${index}, '${esc(itemId)}', '${esc(f.title)}')">🖼️ Icon</button>
       <button type="button" class="check-btn" title="इस फ़ोल्डर में और PDF / Video / Link जोड़ें" onclick="addMoreLinkToSubItem(${index}, '${esc(itemId)}', '${esc(f.title)}')">+ More</button>
       <button type="button" class="check-btn" title="मुख्य लिंक बदलें" onclick="setFolderCustomLink(${index}, '${esc(itemId)}', '${esc(f.title)}')">🔗</button>
       ${f.isCustomSub ? `<button type="button" class="check-btn" style="color:#ff9eb5;border-color:#6b2436" title="Delete item" onclick="deleteCustomSubItem(${index}, '${esc(itemId)}')">✕</button>` : ""}
@@ -1195,7 +1273,7 @@ function openPYQ(key){
   customHtml = `<div class="folder-list">` + customList.map(item => `
    <div class="folder-item">
     <div class="folder-top-row">
-     <div class="folder-info"><span class="folder-icon">${esc(item.icon)}</span><div class="folder-text"><b>${esc(item.title)}</b><small>PYQ Resource</small></div></div>
+     <div class="folder-info"><span class="folder-icon">${renderIconHtml(item.icon, "📄")}</span><div class="folder-text"><b>${esc(item.title)}</b><small>PYQ Resource</small></div></div>
      <div class="folder-actions">
       <a class="folder-badge" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" onclick="handleSubFolderClick('${esc(item.title)}')">${item.type === "video" ? "▶ Video ↗" : "Open ↗"}</a>
       ${item.pdfUrl ? `<a class="pdf-pair-badge" href="${esc(item.pdfUrl)}" target="_blank" rel="noopener noreferrer" onclick="handleSubFolderClick('${esc(item.title)} PDF')">📄 PDF ↗</a>` : ""}
