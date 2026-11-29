@@ -1,25 +1,234 @@
 {
-  "slug": "lucent-gk",
-  "name": "Lucent GK (लुसेंट सामान्य ज्ञान)",
-  "category": "Government Exams",
-  "desc": "लुसेंट सामान्य ज्ञान, सामान्य विज्ञान और वस्तुनिष्ठ PDF (हिंदी)",
-  "initial": "LU",
-  "items": [
+  "brand": "VIKRANT STUDY",
+  "language": "hi",
+  "books_library": [
     {
-      "id": "lu_sci_1",
-      "title": "लुसेंट सामान्य विज्ञान PDF (हिंदी)",
-      "sub": "भौतिकी, रसायन और जीवविज्ञान",
-      "videoUrl": "",
-      "pdfUrl": "",
-      "webUrl": ""
+      "id": "bk_cb_10",
+      "board": "CBSE",
+      "title": "CBSE Class 10 NCERT Books (All Subjects)",
+      "pdfUrl": "https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1"
     },
     {
-      "id": "lu_obj_1",
-      "title": "लुसेंट वस्तुनिष्ठ सामान्य ज्ञान PDF (हिंदी)",
-      "sub": "वस्तुनिष्ठ प्रश्न (MCQ)",
-      "videoUrl": "",
-      "pdfUrl": "",
-      "webUrl": ""
+      "id": "bk_cb_12",
+      "board": "CBSE",
+      "title": "CBSE Class 12 NCERT Books (Physics, Chem, Maths, Bio)",
+      "pdfUrl": "https://cbseacademic.nic.in/"
+    },
+    {
+      "id": "bk_bh_10",
+      "board": "Bihar Board",
+      "title": "Bihar Board (BSEB) Class 10 Textbooks",
+      "pdfUrl": "https://biharboardonline.com/modelpapermatric.html"
+    },
+    {
+      "id": "bk_bh_12",
+      "board": "Bihar Board",
+      "title": "Bihar Board (BSEB) Class 12 Textbooks",
+      "pdfUrl": "https://biharboardonline.com/modelpaperinter.html"
+    },
+    {
+      "id": "bk_upsc_1",
+      "board": "UPSC / Exam",
+      "title": "UPSC & GS Foundation Reference Books",
+      "pdfUrl": "https://www.upsc.gov.in/"
     }
-  ]
+  ],
+  "lucent_pdfs_hindi": [
+    {
+      "id": "lg_1",
+      "category": "Lucent GK",
+      "subject": "इतिहास",
+      "title": "लुसेंट सामान्य ज्ञान — प्राचीन, मध्यकालीन व आधुनिक इतिहास PDF",
+      "desc": "महत्वपूर्ण तथ्य व वन-लाइनर नोट्स (हिंदी)",
+      "url": ""
+    },
+    {
+      "id": "lg_2",
+      "category": "Lucent GK",
+      "subject": "भूगोल",
+      "title": "लुसेंट सामान्य ज्ञान — भारत व विश्व का भूगोल PDF",
+      "desc": "नदियाँ, पर्वत, जलवायु व मानचित्र तथ्य (हिंदी)",
+      "url": ""
+    },
+    {
+      "id": "lg_3",
+      "category": "Lucent GK",
+      "subject": "भारतीय संविधान",
+      "title": "लुसेंट सामान्य ज्ञान — भारतीय राजव्यवस्था एवं संविधान PDF",
+      "desc": "अनुच्छेद, संशोधन, संसद व न्यायपालिका (हिंदी)",
+      "url": ""
+    },
+    {
+      "id": "lg_4",
+      "category": "Lucent GK",
+      "subject": "अर्थव्यवस्था",
+      "title": "लुसेंट सामान्य ज्ञान — भारतीय अर्थव्यवस्था PDF",
+      "desc": "बजट, योजनाएँ, RBI व बैंकिंग (हिंदी)",
+      "url": ""
+    },
+    {
+      "id": "sc_1",
+      "category": "Lucent Science",
+      "subject": "भौतिक विज्ञान",
+      "title": "लुसेंट सामान्य विज्ञान — भौतिक विज्ञान (Physics) PDF",
+      "desc": "मात्रक, गति, ऊष्मा, प्रकाश, विद्युत व आधुनिक भौतिकी (हिंदी)",
+      "url": ""
+    },
+    {
+      "id": "sc_2",
+      "category": "Lucent Science",
+      "subject": "रसायन विज्ञान",
+      "title": "लुसेंट सामान्य विज्ञान — रसायन विज्ञान (Chemistry) PDF",
+      "desc": "परमाणु संरचना, आवर्त सारणी, अम्ल-क्षार, धातु व अधातु (हिंदी)",
+      "url": ""
+    },
+    {
+      "id": "sc_3",
+      "category": "Lucent Science",
+      "subject": "जीव विज्ञान",
+      "title": "लुसेंट सामान्य विज्ञान — जीव विज्ञान (Biology) PDF",
+      "desc": "कोशिका, मानव तंत्र, पोषण, रोग व वनस्पति विज्ञान (हिंदी)",
+      "url": ""
+    },
+    {
+      "id": "vk_1",
+      "category": "Lucent Vastunishth",
+      "subject": "विविध",
+      "title": "लुसेंट वस्तुनिष्ठ सामान्य ज्ञान — MCQ PDF",
+      "desc": "वस्तुनिष्ठ प्रश्न बैंक (हिंदी)",
+      "url": ""
+    }
+  ],
+  "batches": [
+    {
+      "slug": "vikrant-study",
+      "name": "VIKRANT STUDY",
+      "category": "Other",
+      "desc": "KGS PDF, Gyan Bindu, PW Mind Map, NCERT और स्टडी नोट्स",
+      "initial": "VS",
+      "items": [
+        {
+          "id": "vs_1",
+          "title": "PW Mind Map Notes",
+          "sub": "Google Drive फ़ोल्डर",
+          "videoUrl": "",
+          "pdfUrl": "https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS",
+          "webUrl": ""
+        },
+        {
+          "id": "vs_2",
+          "title": "KGS & Gyan Bindu Notes",
+          "sub": "GS नोट्स फ़ोल्डर",
+          "videoUrl": "",
+          "pdfUrl": "",
+          "webUrl": ""
+        }
+      ]
+    },
+    {
+      "slug": "upsc-new-papers",
+      "name": "UPSC New Papers (Hindi & English)",
+      "category": "Government Exams",
+      "desc": "UPSC नए प्रश्न पत्र — हिंदी और अंग्रेजी माध्यम",
+      "initial": "UPSC",
+      "items": [
+        {
+          "id": "unp_hi",
+          "title": "UPSC New Papers — हिंदी (Hindi Medium)",
+          "sub": "नए प्रश्न पत्र (Hindi)",
+          "videoUrl": "",
+          "pdfUrl": "https://www.upsc.gov.in/examinations/previous-question-papers",
+          "webUrl": "https://www.upsc.gov.in/"
+        },
+        {
+          "id": "unp_en",
+          "title": "UPSC New Papers — English (English Medium)",
+          "sub": "Latest Question Papers (English)",
+          "videoUrl": "",
+          "pdfUrl": "https://www.upsc.gov.in/examinations/previous-question-papers",
+          "webUrl": "https://www.upsc.gov.in/previous-exam-details/"
+        }
+      ]
+    },
+    {
+      "slug": "bpsc-exam",
+      "name": "BPSC Exam & PYQ",
+      "category": "Government Exams",
+      "desc": "BPSC Prelims, Mains, Previous Year Questions व नोट्स",
+      "initial": "BPSC",
+      "items": [
+        {
+          "id": "bp_1",
+          "title": "BPSC Previous Year Question Booklets",
+          "sub": "पिछले वर्षों के प्रश्न पत्र",
+          "videoUrl": "",
+          "pdfUrl": "https://bpsc.bihar.gov.in/hi/question-booklets-2/",
+          "webUrl": "https://bpsc.bihar.gov.in/"
+        }
+      ]
+    },
+    {
+      "slug": "railway-all-exams",
+      "name": "Railway All Exams (NTPC, Group D, ALP, JE)",
+      "category": "Government Exams",
+      "desc": "रेलवे की सभी परीक्षाओं के Previous Year Questions व क्लासेस",
+      "initial": "RLY",
+      "items": [
+        {
+          "id": "rl_1",
+          "title": "RRB NTPC / Group D / ALP PYQ Set",
+          "sub": "रेलवे पुराने प्रश्न पत्र",
+          "videoUrl": "",
+          "pdfUrl": "",
+          "webUrl": ""
+        }
+      ]
+    },
+    {
+      "slug": "class-10-12-pyq",
+      "name": "Class 10 & 12 PYQ (CBSE & Bihar Board)",
+      "category": "School",
+      "desc": "कक्षा 10 और 12 (CBSE व Bihar Board) के Previous Year Questions",
+      "initial": "10/12",
+      "items": [
+        {
+          "id": "pyq_cb10",
+          "title": "CBSE Class 10 Previous Year Questions",
+          "sub": "Sample & Board Papers",
+          "videoUrl": "",
+          "pdfUrl": "https://www.cbse.gov.in/cbsenew/samplepaper.html",
+          "webUrl": ""
+        },
+        {
+          "id": "pyq_cb12",
+          "title": "CBSE Class 12 Previous Year Questions",
+          "sub": "Sample & Board Papers",
+          "videoUrl": "",
+          "pdfUrl": "https://www.cbse.gov.in/cbsenew/samplepaper.html",
+          "webUrl": ""
+        },
+        {
+          "id": "pyq_bh10",
+          "title": "Bihar Board Class 10 PYQ & Model Papers",
+          "sub": "मैट्रिक प्रश्न पत्र",
+          "videoUrl": "",
+          "pdfUrl": "https://biharboardonline.com/modelpapermatric.html",
+          "webUrl": ""
+        },
+        {
+          "id": "pyq_bh12",
+          "title": "Bihar Board Class 12 PYQ & Model Papers",
+          "sub": "इंटरमीडिएट प्रश्न पत्र",
+          "videoUrl": "",
+          "pdfUrl": "https://biharboardonline.com/modelpaperinter.html",
+          "webUrl": ""
+        }
+      ]
+    }
+  ],
+  "student_report": {
+    "totalSec": 0,
+    "daily": {},
+    "monthly": {}
+  }
 }
