@@ -13,12 +13,15 @@ body{margin:0;background:radial-gradient(ellipse at 50% -15%,#163d50 0%,#0b1422 
 button,input,select,textarea{font:inherit}
 button{touch-action:manipulation}
 .app{max-width:900px;margin:auto;min-height:100vh;padding-bottom:95px}
-.top{position:sticky;top:0;z-index:5;padding:15px 18px;background:#080d18ef;backdrop-filter:blur(15px);border-bottom:1px solid #243247;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:11px}
-.logo{width:47px;height:47px;border-radius:15px;background:linear-gradient(145deg,#e9fbff,#3cbbeb);color:#071522;display:grid;place-items:center;font-weight:950;font-size:15px;box-shadow:0 0 22px #48cfff38;overflow:hidden;position:relative}
+.top{position:sticky;top:0;z-index:5;padding:15px 18px;background:#080d18ef;backdrop-filter:blur(15px);border-bottom:1px solid #243247;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{width:47px;height:47px;border-radius:15px;background:linear-gradient(145deg,#e9fbff,#3cbbeb);color:#071522;display:grid;place-items:center;font-weight:950;font-size:15px;box-shadow:0 0 22px #48cfff38;overflow:hidden;position:relative;flex:none}
 .logo img{width:100%;height:100%;object-fit:cover;display:block}
 .brand h1{font-size:19px;letter-spacing:.3px;margin:0}
 .brand small{color:var(--cyan);font-weight:750;letter-spacing:1px;font-size:10px}
+.top-controls{display:flex;align-items:center;gap:8px;flex:none}
+.owner-pill{border:1px solid #2a556e;background:#10293a;color:#7be3ff;border-radius:12px;padding:8px 11px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.owner-pill.unlocked{border-color:#2b8a5c;background:#113826;color:#7dffb3}
 .admin{border:1px solid var(--line);background:#152236;color:white;border-radius:14px;width:44px;height:44px;font-size:20px;cursor:pointer}
 main{padding:25px 17px}
 .eyebrow{display:table;margin:0 auto 17px;padding:8px 15px;border:1px solid #24536a;background:#102b3b;border-radius:30px;color:var(--cyan);font-weight:800;font-size:12px;letter-spacing:1.4px}
@@ -70,6 +73,7 @@ main{padding:25px 17px}
 .secondary{background:#1b2b40;color:#dcecff;border:1px solid #344b64}
 .danger-btn{background:#3b1620;color:#ff9eb5;border:1px solid #6b2436}
 .mini-btn{padding:6px 10px;font-size:11px;border-radius:9px;background:#162b42;color:#8be4ff;border:1px solid #284e70}
+.del-tiny{border:1px solid #6b2436;background:#36131c;color:#ff9eb5;border-radius:7px;padding:3px 7px;font-size:10.5px;cursor:pointer;font-weight:700}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
 .hint{font-size:11px;color:#8fa2b9;line-height:1.6}
 .contentlinks{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -125,10 +129,12 @@ main{padding:25px 17px}
 .book-cover{height:82px;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:12px;padding:6px;margin-bottom:7px;color:#fff;text-shadow:0 1px 3px #0008}
 .book-card b{display:block;font-size:12px;color:#f0f7ff;margin-bottom:3px}
 .book-card small{font-size:10.5px;color:#9aa9bd;display:block}
+.rec-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #1a2a3d}
+.rec-row:last-child{border-bottom:0}
 
 footer{text-align:center;padding:24px 18px;color:#71839a;font-size:11px;line-height:1.6}
 @media(min-width:620px){main{padding-top:28px}.cards{grid-template-columns:1fr 1fr}.hero{margin-bottom:20px}}
-@media(max-width:420px){.brand h1{font-size:16px}.card{padding:11px;gap:9px}.avatar{width:48px;height:48px}.details h4{font-size:14px}.arrow{width:38px;height:38px}.folder-top-row{flex-direction:column;align-items:flex-start}.folder-actions{width:100%;justify-content:flex-start}}
+@media(max-width:440px){.brand h1{font-size:16px}.card{padding:11px;gap:9px}.avatar{width:48px;height:48px}.details h4{font-size:14px}.arrow{width:38px;height:38px}.folder-top-row{flex-direction:column;align-items:flex-start}.folder-actions{width:100%;justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -141,7 +147,10 @@ footer{text-align:center;padding:24px 18px;color:#71839a;font-size:11px;line-hei
   </div>
   <div><h1>VIKRANT <span style="color:var(--cyan)">STUDY</span></h1><small>YOUR LEARNING HUB</small></div>
  </div>
- <button class="admin" type="button" title="Admin: नया प्लेटफ़ॉर्म या बैच जोड़ें" aria-label="Add platform or batch" onclick="openAdmin()">＋</button>
+ <div class="top-controls">
+  <button class="owner-pill unlocked" id="ownerBtn" type="button" onclick="toggleOwnerMode()" title="Owner Access Control">👑 Owner Mode</button>
+  <button class="admin" id="topAddBtn" type="button" title="Owner: नया फ़ोल्डर या बैच जोड़ें" aria-label="Add platform or batch" onclick="openAdmin()">＋</button>
+ </div>
 </header>
 
 <main>
@@ -151,10 +160,10 @@ footer{text-align:center;padding:24px 18px;color:#71839a;font-size:11px;line-hei
   <input id="search" class="search" type="search" placeholder="Search platforms, Lucent, UPSC, NCERT, notes..." aria-label="Search platforms" oninput="render()">
  </section>
 
- <!-- Live Study Time & Progress Bar -->
+ <!-- Live Study Time & Progress Bar (Daily + Total) -->
  <div class="tracker-bar" aria-label="Study Activity Tracker">
   <div class="stat-box"><b id="statTime">0m 0s</b><span>⏱️ कुल पढ़ाई समय</span></div>
-  <div class="stat-box"><b id="statVisits">0</b><span>📂 फ़ोल्डर विज़िट</span></div>
+  <div class="stat-box"><b id="statDailyTime">0m 0s</b><span>📅 आज का समय (Daily)</span></div>
   <div class="stat-box"><b id="statVideos">0</b><span>🎬 वीडियो / ऑडियो</span></div>
   <div class="stat-box"><b id="statPdfs">0</b><span>📄 PDF पढ़े गए</span></div>
  </div>
@@ -197,20 +206,20 @@ footer{text-align:center;padding:24px 18px;color:#71839a;font-size:11px;line-hei
  <button id="tabUpcoming" type="button" onclick="showTab('upcoming')"><b>▦</b>Upcoming</button>
 </nav>
 
-<!-- Top '+' Modal: Add New Main Platform / Batch -->
+<!-- Owner-Only Top '+' Modal: Add New Main Folder / Batch Card -->
 <div class="overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
  <div class="modal">
-  <div class="modalhead"><h3 id="adminTitle">Add New Platform / Batch Card</h3><button class="close" type="button" onclick="closeAdmin()">✕</button></div>
+  <div class="modalhead"><h3 id="adminTitle">👑 Owner: Add New Folder / Batch Card</h3><button class="close" type="button" onclick="closeAdmin()">✕</button></div>
   <form id="batchForm">
-   <div class="field"><label for="fName">Platform / Folder name *</label><input id="fName" required placeholder="e.g. History Notes / My Coaching"></div>
-   <div class="field"><label for="fBatch">Batch / Subtitle *</label><input id="fBatch" required placeholder="e.g. Class 10 Maths / PDF Notes"></div>
+   <div class="field"><label for="fName">Folder / Platform / Batch name *</label><input id="fName" required placeholder="e.g. Polity Batch / History Folder"></div>
+   <div class="field"><label for="fBatch">Batch / Subtitle *</label><input id="fBatch" required placeholder="e.g. Foundation Batch / PDF Notes"></div>
    <div class="field"><label for="fCategory">Category</label><select id="fCategory"><option>School</option><option>JEE / NEET</option><option>Government Exams</option><option>Other</option></select></div>
-   <div class="field"><label for="fDesc">Short description</label><input id="fDesc" placeholder="e.g. Maths, Science, live classes"></div>
-   <div class="field"><label for="fLink">Main Website / Folder URL (optional)</label><input id="fLink" type="url" placeholder="https://..."></div>
+   <div class="field"><label for="fDesc">Short description</label><input id="fDesc" placeholder="e.g. Classes, PDF notes, links"></div>
+   <div class="field"><label for="fLink">Main Batch / Folder URL (optional)</label><input id="fLink" type="url" placeholder="https://..."></div>
    <div class="field"><label for="fVideoDirect">Video Lecture Link (optional)</label><input id="fVideoDirect" type="url" placeholder="https://youtube.com/..."></div>
    <div class="field"><label for="fPdfDirect">Class Notes / PDF Link (वीडियो के साथ PDF लिंक - optional)</label><input id="fPdfDirect" type="url" placeholder="https://drive.google.com/..."></div>
    <div class="field"><label for="fDate">Upcoming class date &amp; time (optional)</label><input id="fDate" type="datetime-local"></div>
-   <p class="hint">कार्ड सेव होने के बाद आप इसके अंदर जाकर <b>Video + PDF एक साथ</b> या अलग-अलग Multiple लिंक जोड़ सकते हैं।</p>
+   <p class="hint">केवल Owner मोड में ही नया फ़ोल्डर, बैच, वीडियो, PDF या URL जोड़ा और डिलीट किया जा सकता है।</p>
    <div class="actions"><button class="primary" type="submit">Save Card</button><button class="secondary" type="button" onclick="closeAdmin()">Cancel</button></div>
   </form>
  </div>
@@ -288,11 +297,92 @@ const seed = [
 ];
 
 const STORAGE_KEY = "vikrantStudyBatches";
-const STATS_KEY = "vikrantStudyAnalytics_v1";
+const STATS_KEY = "vikrantStudyAnalytics_v2";
 const CUSTOM_LINKS_KEY = "vikrantStudyFolderLinks_v1";
 const CUSTOM_PDF_PAIR_KEY = "vikrantStudyFolderPdfPairs_v1";
 const EXTRA_ITEMS_KEY = "vikrantStudyExtraFolderItems_v1";
 const SUB_MULTI_LINKS_KEY = "vikrantStudySubMultiLinks_v1";
+const OWNER_KEY = "vikrantStudyOwnerPin_v1";
+const OWNER_SESSION_KEY = "vikrantStudyIsOwner_v1";
+
+const $ = id => document.getElementById(id);
+
+function getTodayKey(){
+ const d = new Date();
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+function getMonthKey(){
+ const d = new Date();
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;
+}
+
+let isOwner = true;
+try {
+ const savedRole = localStorage.getItem(OWNER_SESSION_KEY);
+ if (savedRole !== null) isOwner = savedRole === "true";
+} catch(e){}
+
+function updateOwnerUI(){
+ const btn = $("ownerBtn");
+ const addBtn = $("topAddBtn");
+ if (btn) {
+  btn.textContent = isOwner ? "👑 Owner Mode" : "🔒 Viewer (Lock)";
+  btn.classList.toggle("unlocked", isOwner);
+ }
+ if (addBtn) {
+  addBtn.style.display = isOwner ? "inline-grid" : "none";
+ }
+}
+
+function toggleOwnerMode(){
+ if (isOwner) {
+  if (confirm("क्या आप Owner मोड लॉक करके Viewer मोड में जाना चाहते हैं? (Viewer मोड में Add/Delete बटन छिप जाएंगे)")) {
+   isOwner = false;
+   try { localStorage.setItem(OWNER_SESSION_KEY, "false"); } catch(e){}
+   updateOwnerUI();
+   if ($("detailOverlay").style.display === "block" && currentDetailIndex !== null) openDetail(currentDetailIndex);
+   if ($("pyqOverlay").style.display === "block" && currentPyqKey) openPYQ(currentPyqKey);
+   if (tab === "tracker") renderTrackerReport();
+  }
+  return;
+ }
+ const savedPin = localStorage.getItem(OWNER_KEY);
+ if (!savedPin) {
+  const newPin = prompt("Owner पिन सेट करें (कम से कम 4 अंकों का पिन डालें, ताकि केवल आप ही Add/Delete कर सकें):");
+  if (!newPin || newPin.trim().length < 4) {
+   alert("कृपया कम से कम 4 अंकों का पिन डालें।");
+   return;
+  }
+  try {
+   localStorage.setItem(OWNER_KEY, newPin.trim());
+   localStorage.setItem(OWNER_SESSION_KEY, "true");
+  } catch(e){}
+  isOwner = true;
+  alert("Owner पिन सेट हो गया! अब केवल आप ही Add/Delete कर सकते हैं।");
+  updateOwnerUI();
+  return;
+ }
+ const entered = prompt("अपना Owner PIN डालें:");
+ if (entered === null) return;
+ if (entered.trim() === savedPin) {
+  isOwner = true;
+  try { localStorage.setItem(OWNER_SESSION_KEY, "true"); } catch(e){}
+  updateOwnerUI();
+  if ($("detailOverlay").style.display === "block" && currentDetailIndex !== null) openDetail(currentDetailIndex);
+  if ($("pyqOverlay").style.display === "block" && currentPyqKey) openPYQ(currentPyqKey);
+  if (tab === "tracker") renderTrackerReport();
+ } else {
+  alert("गलत PIN! केवल Owner ही Add/Delete कर सकता है।");
+ }
+}
+
+function requireOwner(){
+ if (!isOwner) {
+  alert("यह कार्य केवल Owner कर सकता है। ऊपर '🔒 Viewer (Lock)' पर क्लिक करके Owner PIN डालें।");
+  return false;
+ }
+ return true;
+}
 
 let userItems = [];
 try {
@@ -308,7 +398,6 @@ function saveCustomFolderLinks(){
  try { localStorage.setItem(CUSTOM_LINKS_KEY, JSON.stringify(customFolderLinks)); } catch(e){}
 }
 
-// Companion PDF link attached to any Video/Folder item
 let customPdfPairs = {};
 try {
  customPdfPairs = JSON.parse(localStorage.getItem(CUSTOM_PDF_PAIR_KEY) || "{}") || {};
@@ -335,6 +424,8 @@ function saveSubMultiLinks(){
 
 let analytics = {
  totalSeconds: 0,
+ dailySeconds: {},
+ monthlySeconds: {},
  folderVisits: {},
  completedVideos: [],
  readPdfs: []
@@ -344,7 +435,9 @@ try {
  if (savedStats && typeof savedStats === "object") {
   analytics = {
    totalSeconds: Number(savedStats.totalSeconds) || 0,
-   folderVisits: savedStats.folderVisits || {},
+   dailySeconds: savedStats.dailySeconds && typeof savedStats.dailySeconds === "object" ? savedStats.dailySeconds : {},
+   monthlySeconds: savedStats.monthlySeconds && typeof savedStats.monthlySeconds === "object" ? savedStats.monthlySeconds : {},
+   folderVisits: savedStats.folderVisits && typeof savedStats.folderVisits === "object" ? savedStats.folderVisits : {},
    completedVideos: Array.isArray(savedStats.completedVideos) ? savedStats.completedVideos : [],
    readPdfs: Array.isArray(savedStats.readPdfs) ? savedStats.readPdfs : []
   };
@@ -366,17 +459,25 @@ function formatDuration(sec){
 }
 
 function updateTopStats(){
+ const todayKey = getTodayKey();
+ const monthKey = getMonthKey();
  $("statTime").textContent = formatDuration(analytics.totalSeconds);
- const totalVisits = Object.values(analytics.folderVisits).reduce((acc, v) => acc + (v.count || 0), 0);
- $("statVisits").textContent = totalVisits;
- $("statVideos").textContent = analytics.completedVideos.length;
- $("statPdfs").textContent = analytics.readPdfs.length;
+ $("statDailyTime").textContent = formatDuration(analytics.dailySeconds[todayKey] || 0);
+ const monthVideos = analytics.completedVideos.filter(v => v.monthKey === monthKey).length;
+ const monthPdfs = analytics.readPdfs.filter(p => p.monthKey === monthKey).length;
+ $("statVideos").textContent = `${analytics.completedVideos.length} (${monthVideos}m)`;
+ $("statPdfs").textContent = `${analytics.readPdfs.length} (${monthPdfs}m)`;
 }
 
 let activeFolderName = null;
 setInterval(() => {
  if (!document.hidden) {
+  const todayKey = getTodayKey();
+  const monthKey = getMonthKey();
   analytics.totalSeconds += 1;
+  analytics.dailySeconds[todayKey] = (analytics.dailySeconds[todayKey] || 0) + 1;
+  analytics.monthlySeconds[monthKey] = (analytics.monthlySeconds[monthKey] || 0) + 1;
+
   if (activeFolderName) {
    if (!analytics.folderVisits[activeFolderName]) {
     analytics.folderVisits[activeFolderName] = { count: 1, seconds: 0, lastVisit: new Date().toLocaleString() };
@@ -387,6 +488,7 @@ setInterval(() => {
    saveAnalytics();
   } else {
    $("statTime").textContent = formatDuration(analytics.totalSeconds);
+   $("statDailyTime").textContent = formatDuration(analytics.dailySeconds[todayKey] || 0);
   }
  }
 }, 1000);
@@ -405,7 +507,13 @@ function toggleProgress(type, itemId, itemTitle){
  const list = type === "video" ? analytics.completedVideos : analytics.readPdfs;
  const idx = list.findIndex(x => x.id === itemId);
  if (idx === -1) {
-  list.push({ id: itemId, title: itemTitle, date: new Date().toLocaleString() });
+  list.push({
+   id: itemId,
+   title: itemTitle,
+   date: new Date().toLocaleString(),
+   dayKey: getTodayKey(),
+   monthKey: getMonthKey()
+  });
  } else {
   list.splice(idx, 1);
  }
@@ -414,8 +522,10 @@ function toggleProgress(type, itemId, itemTitle){
 
 let filter = "all";
 let tab = "platforms";
-let addMode = "pair"; // "pair" | "multi" | "bulk"
-const $ = id => document.getElementById(id);
+let addMode = "pair";
+let reportScope = "all";
+let currentDetailIndex = null;
+let currentPyqKey = null;
 
 function allItems(){ return [...seed, ...userItems]; }
 function renderIconHtml(iconVal, fallbackEmoji){
@@ -506,44 +616,136 @@ function showTab(nextTab){
  if (nextTab === "tracker") renderTrackerReport();
 }
 
+function setReportScope(scope){
+ reportScope = scope;
+ renderTrackerReport();
+}
+
+function deleteDailyLog(dayKey){
+ if (!requireOwner()) return;
+ if (!confirm(`${dayKey} का Daily Record डिलीट करें?`)) return;
+ delete analytics.dailySeconds[dayKey];
+ saveAnalytics();
+ renderTrackerReport();
+}
+
+function deleteMonthlyLog(monthKey){
+ if (!requireOwner()) return;
+ if (!confirm(`${monthKey} का Monthly Record डिलीट करें?`)) return;
+ delete analytics.monthlySeconds[monthKey];
+ saveAnalytics();
+ renderTrackerReport();
+}
+
+function deleteFolderVisitLog(folderName){
+ if (!requireOwner()) return;
+ if (!confirm(`"${folderName}" का विज़िट रिकॉर्ड डिलीट करें?`)) return;
+ delete analytics.folderVisits[folderName];
+ saveAnalytics();
+ renderTrackerReport();
+ render();
+}
+
+function deleteTrackedMedia(type, itemId){
+ if (!requireOwner()) return;
+ if (!confirm("इस रिकॉर्ड को डिलीट करें?")) return;
+ if (type === "video") {
+  analytics.completedVideos = analytics.completedVideos.filter(v => v.id !== itemId);
+ } else {
+  analytics.readPdfs = analytics.readPdfs.filter(p => p.id !== itemId);
+ }
+ saveAnalytics();
+ renderTrackerReport();
+}
+
 function renderTrackerReport(){
- const visitsEntries = Object.entries(analytics.folderVisits).sort((a,b) => b[1].seconds - a[1].seconds);
- let html = `<div class="info-box" style="margin-top:0">
-  <h4>📊 आपकी पढ़ाई का पूरा रिकॉर्ड (Study Analytics)</h4>
-  <p><b>कुल सक्रिय पढ़ाई समय (Total Read Time):</b> ${formatDuration(analytics.totalSeconds)}<br>
-  <b>कुल देखे गए वीडियो / ऑडियो (Videos Watched):</b> ${analytics.completedVideos.length}<br>
-  <b>कुल पढ़े गए PDF / नोट्स (PDFs Read):</b> ${analytics.readPdfs.length}</p>
+ const todayKey = getTodayKey();
+ const monthKey = getMonthKey();
+
+ const filteredVideos = reportScope === "daily"
+  ? analytics.completedVideos.filter(v => v.dayKey === todayKey)
+  : (reportScope === "monthly" ? analytics.completedVideos.filter(v => v.monthKey === monthKey) : analytics.completedVideos);
+
+ const filteredPdfs = reportScope === "daily"
+  ? analytics.readPdfs.filter(p => p.dayKey === todayKey)
+  : (reportScope === "monthly" ? analytics.readPdfs.filter(p => p.monthKey === monthKey) : analytics.readPdfs);
+
+ const activeTimeDisplay = reportScope === "daily"
+  ? formatDuration(analytics.dailySeconds[todayKey] || 0)
+  : (reportScope === "monthly" ? formatDuration(analytics.monthlySeconds[monthKey] || 0) : formatDuration(analytics.totalSeconds));
+
+ let html = `<div class="mode-switch" style="margin-top:0">
+  <button type="button" class="mode-tab ${reportScope === "all" ? "active" : ""}" onclick="setReportScope('all')">📊 कुल रिकॉर्ड (All Time)</button>
+  <button type="button" class="mode-tab ${reportScope === "daily" ? "active" : ""}" onclick="setReportScope('daily')">📅 आज का रिकॉर्ड (Daily)</button>
+  <button type="button" class="mode-tab ${reportScope === "monthly" ? "active" : ""}" onclick="setReportScope('monthly')">🗓️ इस महीने का रिकॉर्ड (Monthly)</button>
  </div>`;
 
- html += `<div class="info-box"><h4>📂 फ़ोल्डर विज़िट और समय (Folder Visit & Time Log)</h4>`;
- if (visitsEntries.length) {
-  html += `<table class="exam-table"><tr><th>फ़ोल्डर / प्लेटफ़ॉर्म</th><th>विज़िट</th><th>पढ़ाई समय</th><th>अंतिम बार देखा</th></tr>` +
-   visitsEntries.map(([name, d]) => `<tr><td>${esc(name)}</td><td>${d.count} बार</td><td>${formatDuration(d.seconds)}</td><td>${esc(d.lastVisit)}</td></tr>`).join("") +
+ html += `<div class="info-box">
+  <h4>${reportScope === "daily" ? `📅 आज का Read Record (${todayKey})` : (reportScope === "monthly" ? `🗓️ इस महीने का Read Record (${monthKey})` : "📊 कुल Read & Study Record")}</h4>
+  <p><b>पढ़ाई समय (Read Time):</b> ${activeTimeDisplay}<br>
+  <b>देखे गए वीडियो / ऑडियो:</b> ${filteredVideos.length}<br>
+  <b>पढ़े गए PDF / नोट्स:</b> ${filteredPdfs.length}</p>
+ </div>`;
+
+ const dailyEntries = Object.entries(analytics.dailySeconds).sort((a,b) => b[0].localeCompare(a[0]));
+ html += `<div class="info-box"><h4>📅 Daily Read Record (दिन-प्रतिदिन)</h4>`;
+ if (dailyEntries.length) {
+  html += `<table class="exam-table"><tr><th>तारीख (Date)</th><th>पढ़ाई समय</th>${isOwner ? "<th>Delete</th>" : ""}</tr>` +
+   dailyEntries.map(([dKey, sec]) => `<tr><td>${esc(dKey)}</td><td>${formatDuration(sec)}</td>${isOwner ? `<td><button type="button" class="del-tiny" onclick="deleteDailyLog('${esc(dKey)}')">✕ Delete</button></td>` : ""}</tr>`).join("") +
    `</table>`;
  } else {
-  html += `<p class="hint">अभी तक किसी फ़ोल्डर को खोला नहीं गया है। किसी भी फ़ोल्डर पर क्लिक करते ही समय और विज़िट रिकॉर्ड होने लगेंगे।</p>`;
+  html += `<p class="hint">अभी कोई Daily समय रिकॉर्ड नहीं है।</p>`;
  }
  html += `</div>`;
 
- html += `<div class="info-box"><h4>🎬 देखे गए वीडियो / ऑडियो (Watched List)</h4>` +
-  (analytics.completedVideos.length
-   ? `<ul style="margin:6px 0;padding-left:18px">` + analytics.completedVideos.map(v => `<li><b>${esc(v.title)}</b> <small style="color:#9aa9bd">(${esc(v.date)})</small></li>`).join("") + `</ul>`
-   : `<p class="hint">अभी कोई वीडियो Marked नहीं है। किसी भी वीडियो/ऑडियो फ़ोल्डर के अंदर "Mark Video" बटन दबाएँ।</p>`) +
-  `</div>`;
+ const monthlyEntries = Object.entries(analytics.monthlySeconds).sort((a,b) => b[0].localeCompare(a[0]));
+ html += `<div class="info-box"><h4>🗓️ Monthly Read Record (महीने-वार)</h4>`;
+ if (monthlyEntries.length) {
+  html += `<table class="exam-table"><tr><th>महीना (Month)</th><th>पढ़ाई समय</th>${isOwner ? "<th>Delete</th>" : ""}</tr>` +
+   monthlyEntries.map(([mKey, sec]) => `<tr><td>${esc(mKey)}</td><td>${formatDuration(sec)}</td>${isOwner ? `<td><button type="button" class="del-tiny" onclick="deleteMonthlyLog('${esc(mKey)}')">✕ Delete</button></td>` : ""}</tr>`).join("") +
+   `</table>`;
+ } else {
+  html += `<p class="hint">अभी कोई Monthly समय रिकॉर्ड नहीं है।</p>`;
+ }
+ html += `</div>`;
 
- html += `<div class="info-box"><h4>📄 पढ़े गए PDF / नोट्स (PDFs Read List)</h4>` +
-  (analytics.readPdfs.length
-   ? `<ul style="margin:6px 0;padding-left:18px">` + analytics.readPdfs.map(p => `<li><b>${esc(p.title)}</b> <small style="color:#9aa9bd">(${esc(p.date)})</small></li>`).join("") + `</ul>`
-   : `<p class="hint">अभी कोई PDF Marked नहीं है। किसी भी PDF फ़ोल्डर के अंदर "Mark Read" बटन दबाएँ।</p>`) +
-  `</div>`;
+ const visitsEntries = Object.entries(analytics.folderVisits).sort((a,b) => b[1].seconds - a[1].seconds);
+ html += `<div class="info-box"><h4>📂 फ़ोल्डर विज़िट और समय (Folder Visit Log)</h4>`;
+ if (visitsEntries.length) {
+  html += `<table class="exam-table"><tr><th>फ़ोल्डर / बैच</th><th>विज़िट</th><th>समय</th>${isOwner ? "<th>Delete</th>" : ""}</tr>` +
+   visitsEntries.map(([name, d]) => `<tr><td>${esc(name)}</td><td>${d.count} बार</td><td>${formatDuration(d.seconds)}</td>${isOwner ? `<td><button type="button" class="del-tiny" onclick="deleteFolderVisitLog('${esc(name)}')">✕</button></td>` : ""}</tr>`).join("") +
+   `</table>`;
+ } else {
+  html += `<p class="hint">अभी किसी फ़ोल्डर का विज़िट रिकॉर्ड नहीं है।</p>`;
+ }
+ html += `</div>`;
 
- html += `<div class="actions"><button class="secondary" type="button" onclick="resetStats()">Reset Study Report</button></div>`;
+ html += `<div class="info-box"><h4>🎬 देखे गए वीडियो / ऑडियो (${filteredVideos.length})</h4>`;
+ if (filteredVideos.length) {
+  html += filteredVideos.map(v => `<div class="rec-row"><span><b>${esc(v.title)}</b> <small style="color:#9aa9bd">(${esc(v.date)})</small></span>${isOwner ? `<button type="button" class="del-tiny" onclick="deleteTrackedMedia('video', '${esc(v.id)}')">✕ Delete</button>` : ""}</div>`).join("");
+ } else {
+  html += `<p class="hint">इस अवधि में कोई वीडियो रिकॉर्ड नहीं है।</p>`;
+ }
+ html += `</div>`;
+
+ html += `<div class="info-box"><h4>📄 पढ़े गए PDF / नोट्स (${filteredPdfs.length})</h4>`;
+ if (filteredPdfs.length) {
+  html += filteredPdfs.map(p => `<div class="rec-row"><span><b>${esc(p.title)}</b> <small style="color:#9aa9bd">(${esc(p.date)})</small></span>${isOwner ? `<button type="button" class="del-tiny" onclick="deleteTrackedMedia('pdf', '${esc(p.id)}')">✕ Delete</button>` : ""}</div>`).join("");
+ } else {
+  html += `<p class="hint">इस अवधि में कोई PDF रिकॉर्ड नहीं है।</p>`;
+ }
+ html += `</div>`;
+
+ if (isOwner) {
+  html += `<div class="actions"><button class="danger-btn" type="button" onclick="resetStats()">Reset All Study Report</button></div>`;
+ }
  $("trackerTab").innerHTML = html;
 }
 
 function resetStats(){
+ if (!requireOwner()) return;
  if (!confirm("क्या आप अपना सारा पढ़ाई समय और रिकॉर्ड रीसेट करना चाहते हैं?")) return;
- analytics = { totalSeconds: 0, folderVisits: {}, completedVideos: [], readPdfs: [] };
+ analytics = { totalSeconds: 0, dailySeconds: {}, monthlySeconds: {}, folderVisits: {}, completedVideos: [], readPdfs: [] };
  saveAnalytics();
  renderTrackerReport();
  render();
@@ -553,14 +755,18 @@ function renderUpcoming(){
  const items = userItems.filter(x => x.date).sort((a,b) => a.date.localeCompare(b.date));
  $("upcoming").innerHTML = items.length
   ? '<div class="cards">' + items.map(x => `<article class="card"><div class="avatar">▦</div><div class="details"><h4>${esc(x.batch)}</h4><p>${esc(x.name)} • ${esc(new Date(x.date).toLocaleString())}</p></div></article>`).join("") + '</div>'
-  : '<div class="empty">No upcoming classes added yet.<br>Admin can add a batch with its class date and time.</div>';
+  : '<div class="empty">No upcoming classes added yet.<br>Owner can add a batch with its class date and time.</div>';
 }
 
-function openAdmin(){ $("adminOverlay").style.display = "block"; }
+function openAdmin(){
+ if (!requireOwner()) return;
+ $("adminOverlay").style.display = "block";
+}
 function closeAdmin(){ $("adminOverlay").style.display = "none"; }
 
 $("batchForm").addEventListener("submit", event => {
  event.preventDefault();
+ if (!requireOwner()) return;
  const name = $("fName").value.trim();
  const batch = $("fBatch").value.trim();
  const link = $("fLink").value.trim();
@@ -599,7 +805,7 @@ $("batchForm").addEventListener("submit", event => {
  closeAdmin();
  showTab("platforms");
  render();
- alert("कार्ड सेव हो गया! अब आप इसके अंदर जाकर Video के साथ PDF जोड़ सकते हैं।");
+ alert("नया फ़ोल्डर / बैच कार्ड सेव हो गया!");
 });
 
 function getUpscDetailsHtml(){
@@ -669,7 +875,6 @@ function getUpscDetailsHtml(){
  </div>`;
 }
 
-// Switch between 3 modes: Video+PDF Pair | Multiple Rows | Bulk Paste
 function switchQuickMode(mode){
  addMode = mode;
  const pPair = $("panelVideoPdfPair");
@@ -688,9 +893,9 @@ function switchQuickMode(mode){
  }
 }
 
-// Save Video + PDF Together as One Combined Lecture Item!
 function saveVideoWithPdf(event, index){
  event.preventDefault();
+ if (!requireOwner()) return;
  const x = allItems()[index];
  if (!x) return;
 
@@ -738,8 +943,8 @@ function saveVideoWithPdf(event, index){
  render();
 }
 
-// Attach or edit a Companion PDF link directly on ANY existing Video/Folder item!
 function attachPdfToItem(index, itemId, folderTitle){
+ if (!requireOwner()) return;
  const currentPdf = customPdfPairs[itemId] || "";
  const input = prompt(`"${folderTitle}" वीडियो के साथ जोड़ने के लिए PDF लिंक पेस्ट करें (https://...):`, currentPdf);
  if (input === null) return;
@@ -760,8 +965,8 @@ function attachPdfToItem(index, itemId, folderTitle){
  openDetail(index);
 }
 
-// Add another row to the Multi-Row builder
 function appendMultiRow(){
+ if (!requireOwner()) return;
  const container = $("multiRowsContainer");
  if (!container) return;
  const row = document.createElement("div");
@@ -781,9 +986,9 @@ function appendMultiRow(){
  container.appendChild(row);
 }
 
-// Save all rows from Multi-Row Builder at once
 function saveMultipleRows(event, index){
  event.preventDefault();
+ if (!requireOwner()) return;
  const x = allItems()[index];
  if (!x) return;
 
@@ -834,9 +1039,9 @@ function saveMultipleRows(event, index){
  render();
 }
 
-// Save Bulk Paste Multiple URLs at once
 function saveBulkUrls(event, index){
  event.preventDefault();
+ if (!requireOwner()) return;
  const x = allItems()[index];
  if (!x) return;
 
@@ -899,8 +1104,8 @@ function saveBulkUrls(event, index){
  render();
 }
 
-// Add MORE PDF / Video / URL links inside ANY existing sub-folder item!
 function addMoreLinkToSubItem(index, itemId, folderTitle){
+ if (!requireOwner()) return;
  const choice = prompt(`"${folderTitle}" के अंदर नया लिंक जोड़ें:\nनाम लिखें (जैसे: Part 2 PDF या Class 2 Video):`);
  if (choice === null) return;
  const linkTitle = choice.trim() || "Extra Link";
@@ -926,6 +1131,7 @@ function addMoreLinkToSubItem(index, itemId, folderTitle){
 }
 
 function deleteSubMultiLink(index, itemId, linkId){
+ if (!requireOwner()) return;
  if (!Array.isArray(subMultiLinks[itemId])) return;
  subMultiLinks[itemId] = subMultiLinks[itemId].filter(l => l.id !== linkId);
  saveSubMultiLinks();
@@ -933,9 +1139,10 @@ function deleteSubMultiLink(index, itemId, linkId){
 }
 
 function deleteCustomSubItem(index, itemId){
+ if (!requireOwner()) return;
  const x = allItems()[index];
  if (!x || !Array.isArray(extraFolderItems[x.name])) return;
- if (!confirm("क्या आप इस आइटम को हटाना चाहते हैं?")) return;
+ if (!confirm("क्या आप इस आइटम को डिलीट करना चाहते हैं?")) return;
  extraFolderItems[x.name] = extraFolderItems[x.name].filter(item => item.id !== itemId);
  saveExtraFolderItems();
  openDetail(index);
@@ -943,6 +1150,7 @@ function deleteCustomSubItem(index, itemId){
 }
 
 function setItemIconLink(index, itemId, folderTitle){
+ if (!requireOwner()) return;
  const x = allItems()[index];
  if (!x) return;
  const list = getCombinedFolders(x);
@@ -970,6 +1178,7 @@ function setItemIconLink(index, itemId, folderTitle){
 }
 
 function setFolderCustomLink(index, itemId, folderTitle){
+ if (!requireOwner()) return;
  const current = customFolderLinks[itemId] || "";
  const input = prompt(`"${folderTitle}" का मुख्य लिंक सेट/बदलें (https://...):`, current);
  if (input === null) return;
@@ -1002,6 +1211,7 @@ function handleMarkItem(index, type, itemId, itemTitle){
 function openDetail(index){
  const x = allItems()[index];
  if (!x) return;
+ currentDetailIndex = index;
  recordFolderVisit(x.name);
 
  const platformLink = safeUrl(x.link);
@@ -1018,109 +1228,107 @@ function openDetail(index){
  </div>
  <p style="font-size:13px">${esc(x.desc)}</p>`;
 
- // Multi-Add Box with dedicated "Video + PDF Together" option inside EVERY folder
- html += `
- <div class="quick-add-box">
-  <div class="quick-add-head">
-   <b>➕ इस फ़ोल्डर में Video के साथ PDF या Multiple लिंक जोड़ें</b>
-  </div>
-  <div class="mode-switch">
-   <button type="button" id="btnModePair" class="mode-tab active" onclick="switchQuickMode('pair')">🎬+📄 Video के साथ PDF</button>
-   <button type="button" id="btnModeMulti" class="mode-tab" onclick="switchQuickMode('multi')">📋 Multiple Rows</button>
-   <button type="button" id="btnModeBulk" class="mode-tab" onclick="switchQuickMode('bulk')">⚡ Bulk Paste Links</button>
-  </div>
+ if (isOwner) {
+  html += `
+  <div class="quick-add-box">
+   <div class="quick-add-head">
+    <b>👑 Owner: इस फ़ोल्डर में Batch / Video / PDF / URL जोड़ें</b>
+   </div>
+   <div class="mode-switch">
+    <button type="button" id="btnModePair" class="mode-tab active" onclick="switchQuickMode('pair')">🎬+📄 Video के साथ PDF</button>
+    <button type="button" id="btnModeMulti" class="mode-tab" onclick="switchQuickMode('multi')">📋 Multiple Rows</button>
+    <button type="button" id="btnModeBulk" class="mode-tab" onclick="switchQuickMode('bulk')">⚡ Bulk Paste Links</button>
+   </div>
 
-  <!-- Mode 1: Video + PDF Together -->
-  <form id="panelVideoPdfPair" onsubmit="saveVideoWithPdf(event, ${index})" style="margin-top:8px">
-   <div class="quick-grid">
-    <div class="field" style="margin:0">
-     <label for="pairTitle">क्लास / टॉपिक का नाम (Title) *</label>
-     <input id="pairTitle" required placeholder="जैसे: Class 01 - भारतीय संविधान">
+   <form id="panelVideoPdfPair" onsubmit="saveVideoWithPdf(event, ${index})" style="margin-top:8px">
+    <div class="quick-grid">
+     <div class="field" style="margin:0">
+      <label for="pairTitle">क्लास / बैच / टॉपिक का नाम *</label>
+      <input id="pairTitle" required placeholder="जैसे: Class 01 - भारतीय संविधान">
+     </div>
+     <div class="field" style="margin:0">
+      <label for="pairSub">विवरण (वैकल्पिक)</label>
+      <input id="pairSub" placeholder="जैसे: Batch / Notes">
+     </div>
     </div>
-    <div class="field" style="margin:0">
-     <label for="pairSub">विवरण (Description - वैकल्पिक)</label>
-     <input id="pairSub" placeholder="जैसे: Khan Sir / PW Notes">
+    <div class="quick-grid">
+     <div class="field" style="margin:0">
+      <label for="pairVideoUrl">🎬 Video / Batch URL लिंक</label>
+      <input id="pairVideoUrl" type="url" placeholder="https://...">
+     </div>
+     <div class="field" style="margin:0">
+      <label for="pairPdfUrl">📄 साथ में PDF लिंक</label>
+      <input id="pairPdfUrl" type="url" placeholder="https://drive.google.com/...">
+     </div>
     </div>
-   </div>
-   <div class="quick-grid">
-    <div class="field" style="margin:0">
-     <label for="pairVideoUrl">🎬 Video / Audio लिंक (YouTube / Drive)</label>
-     <input id="pairVideoUrl" type="url" placeholder="https://youtube.com/...">
+    <div class="field" style="margin:8px 0 0">
+     <label for="pairIconUrl">🖼️ Icon फ़ोटो का URL लिंक (वैकल्पिक)</label>
+     <input id="pairIconUrl" type="url" placeholder="https://example.com/icon.png">
     </div>
-    <div class="field" style="margin:0">
-     <label for="pairPdfUrl">📄 साथ में PDF नोट्स लिंक (Google Drive PDF)</label>
-     <input id="pairPdfUrl" type="url" placeholder="https://drive.google.com/...">
+    <div class="actions" style="margin-top:10px">
+     <button type="submit" class="primary">+ Save Video &amp; PDF Together</button>
     </div>
-   </div>
-   <div class="field" style="margin:8px 0 0">
-    <label for="pairIconUrl">🖼️ Batch / Folder Icon Link (आइकन फ़ोटो का लिंक - वैकल्पिक)</label>
-    <input id="pairIconUrl" type="url" placeholder="https://example.com/icon.png (या खाली छोड़ें)">
-   </div>
-   <div class="actions" style="margin-top:10px">
-    <button type="submit" class="primary">+ Save Video &amp; PDF Together</button>
-   </div>
-  </form>
+   </form>
 
-  <!-- Mode 2: Multiple Rows -->
-  <form id="panelMultiRows" style="display:none" onsubmit="saveMultipleRows(event, ${index})">
-   <div id="multiRowsContainer">
-    <div class="multi-row">
-     <select class="mr-type">
-      <option value="batch">🎓 Batch</option>
-      <option value="video">🎬 Video</option>
-      <option value="pdf">📄 PDF</option>
-      <option value="url">🔗 URL</option>
-     </select>
-     <input class="mr-title" placeholder="बैच / क्लास नाम">
-     <input class="mr-url" type="url" placeholder="Batch / Video URL (https://...)">
-     <input class="mr-pdf" type="url" placeholder="साथ में PDF URL (वैकल्पिक)">
-     <button type="button" class="row-del" title="Remove row" onclick="this.parentElement.remove()">✕</button>
+   <form id="panelMultiRows" style="display:none" onsubmit="saveMultipleRows(event, ${index})">
+    <div id="multiRowsContainer">
+     <div class="multi-row">
+      <select class="mr-type">
+       <option value="batch">🎓 Batch</option>
+       <option value="video">🎬 Video</option>
+       <option value="pdf">📄 PDF</option>
+       <option value="url">🔗 URL</option>
+      </select>
+      <input class="mr-title" placeholder="बैच / क्लास नाम">
+      <input class="mr-url" type="url" placeholder="Batch / Video URL (https://...)">
+      <input class="mr-pdf" type="url" placeholder="साथ में PDF URL (वैकल्पिक)">
+      <button type="button" class="row-del" title="Remove row" onclick="this.parentElement.remove()">✕</button>
+     </div>
+     <div class="multi-row">
+      <select class="mr-type">
+       <option value="batch">🎓 Batch</option>
+       <option value="video">🎬 Video</option>
+       <option value="pdf">📄 PDF</option>
+       <option value="url">🔗 URL</option>
+      </select>
+      <input class="mr-title" placeholder="बैच / क्लास नाम 2">
+      <input class="mr-url" type="url" placeholder="Batch / Video URL (https://...)">
+      <input class="mr-pdf" type="url" placeholder="साथ में PDF URL (वैकल्पिक)">
+      <button type="button" class="row-del" title="Remove row" onclick="this.parentElement.remove()">✕</button>
+     </div>
     </div>
-    <div class="multi-row">
-     <select class="mr-type">
-      <option value="batch">🎓 Batch</option>
-      <option value="video">🎬 Video</option>
-      <option value="pdf">📄 PDF</option>
-      <option value="url">🔗 URL</option>
-     </select>
-     <input class="mr-title" placeholder="बैच / क्लास नाम 2">
-     <input class="mr-url" type="url" placeholder="Batch / Video URL (https://...)">
-     <input class="mr-pdf" type="url" placeholder="साथ में PDF URL (वैकल्पिक)">
-     <button type="button" class="row-del" title="Remove row" onclick="this.parentElement.remove()">✕</button>
+    <div class="actions" style="margin-top:10px">
+     <button type="button" class="mini-btn" onclick="appendMultiRow()">+ Add More Row</button>
+     <button type="submit" class="primary">Save All Items</button>
     </div>
-   </div>
-   <div class="actions" style="margin-top:10px">
-    <button type="button" class="mini-btn" onclick="appendMultiRow()">+ Add More Row (और लाइन जोड़ें)</button>
-    <button type="submit" class="primary">Save All Items</button>
-   </div>
-  </form>
+   </form>
 
-  <!-- Mode 3: Bulk Paste Multiple Links -->
-  <form id="panelBulkPaste" style="display:none" onsubmit="saveBulkUrls(event, ${index})">
-   <div class="quick-grid">
-    <div class="field" style="margin:0">
-     <label>सभी लिंक का प्रकार</label>
-     <select id="bulkType">
-      <option value="pdf">📄 Multiple PDFs</option>
-      <option value="video">🎬 Multiple Videos / Audio</option>
-      <option value="batch">🎓 Multiple Batches</option>
-      <option value="url">🔗 Multiple URLs</option>
-     </select>
+   <form id="panelBulkPaste" style="display:none" onsubmit="saveBulkUrls(event, ${index})">
+    <div class="quick-grid">
+     <div class="field" style="margin:0">
+      <label>सभी लिंक का प्रकार</label>
+      <select id="bulkType">
+       <option value="batch">🎓 Multiple Batches</option>
+       <option value="pdf">📄 Multiple PDFs</option>
+       <option value="video">🎬 Multiple Videos</option>
+       <option value="url">🔗 Multiple URLs</option>
+      </select>
+     </div>
+     <div class="field" style="margin:0">
+      <label>सामान्य नाम (Prefix)</label>
+      <input id="bulkPrefix" placeholder="जैसे: Batch / Notes">
+     </div>
     </div>
-    <div class="field" style="margin:0">
-     <label>सामान्य नाम (Prefix)</label>
-     <input id="bulkPrefix" placeholder="जैसे: Polity Notes / Lecture">
+    <div class="field" style="margin:8px 0 0">
+     <label>हर नई लाइन में एक लिंक पेस्ट करें (या "नाम | लिंक | PDF लिंक") *</label>
+     <textarea id="bulkUrls" placeholder="Batch 1 | https://...&#10;Class 1 | https://video... | https://pdf..."></textarea>
     </div>
-   </div>
-   <div class="field" style="margin:8px 0 0">
-    <label>हर नई लाइन में एक लिंक पेस्ट करें (या "नाम | लिंक" लिखें) *</label>
-    <textarea id="bulkUrls" placeholder="https://drive.google.com/file1&#10;Chapter 2 PDF | https://drive.google.com/file2&#10;Lecture 1 | https://youtube.com/..."></textarea>
-   </div>
-   <div class="actions" style="margin-top:10px">
-    <button type="submit" class="primary">Save All Pasted Links</button>
-   </div>
-  </form>
- </div>`;
+    <div class="actions" style="margin-top:10px">
+     <button type="submit" class="primary">Save All Pasted Links</button>
+    </div>
+   </form>
+  </div>`;
+ }
 
  if (x.isUpscDetails) {
   html += getUpscDetailsHtml();
@@ -1146,7 +1354,7 @@ function openDetail(index){
     extraChipsHtml = `<div class="sub-links-wrap">` + extraSubLinks.map(l => `
      <span class="sub-link-chip">
       <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none" onclick="handleSubFolderClick('${esc(l.title)}')">${esc(l.icon || "📄")} ${esc(l.title)} ↗</a>
-      <span class="sub-link-del" title="Remove link" onclick="deleteSubMultiLink(${index}, '${esc(itemId)}', '${esc(l.id)}')">×</span>
+      ${isOwner ? `<span class="sub-link-del" title="Remove link" onclick="deleteSubMultiLink(${index}, '${esc(itemId)}', '${esc(l.id)}')">×</span>` : ""}
      </span>
     `).join("") + `</div>`;
    }
@@ -1163,15 +1371,17 @@ function openDetail(index){
      <div class="folder-actions">
       ${f.type !== "url" ? `<button type="button" class="check-btn ${isDone ? "completed" : ""}" onclick="handleMarkItem(${index}, '${trackType}', '${esc(itemId)}', '${esc(f.title)}')">${markLabel}</button>` : ""}
       ${fUrl
-       ? `<a class="folder-badge" href="${esc(fUrl)}" target="_blank" rel="noopener noreferrer" onclick="handleSubFolderClick('${esc(f.title)}')">${isVideo ? "▶ Video ↗" : "Open ↗"}</a>`
-       : `<button type="button" class="folder-badge" style="color:#9aa9bd;background:#19283b" onclick="setFolderCustomLink(${index}, '${esc(itemId)}', '${esc(f.title)}')">+ Main URL</button>`}
+       ? `<a class="folder-badge" href="${esc(fUrl)}" target="_blank" rel="noopener noreferrer" onclick="handleSubFolderClick('${esc(f.title)}')">${isVideo ? "▶ Open ↗" : "Open ↗"}</a>`
+       : (isOwner ? `<button type="button" class="folder-badge" style="color:#9aa9bd;background:#19283b" onclick="setFolderCustomLink(${index}, '${esc(itemId)}', '${esc(f.title)}')">+ Main URL</button>` : "")}
       ${pairedPdfUrl
-       ? `<a class="pdf-pair-badge" href="${esc(pairedPdfUrl)}" target="_blank" rel="noopener noreferrer" onclick="handleSubFolderClick('${esc(f.title)} (PDF)')">📄 Open PDF ↗</a>`
-       : `<button type="button" class="check-btn" title="इस वीडियो/क्लास के साथ PDF लिंक जोड़ें" onclick="attachPdfToItem(${index}, '${esc(itemId)}', '${esc(f.title)}')">+ PDF</button>`}
-      <button type="button" class="check-btn" title="Batch / Folder Icon Link बदलें या जोड़ें" onclick="setItemIconLink(${index}, '${esc(itemId)}', '${esc(f.title)}')">🖼️ Icon</button>
-      <button type="button" class="check-btn" title="इस फ़ोल्डर में और PDF / Video / Link जोड़ें" onclick="addMoreLinkToSubItem(${index}, '${esc(itemId)}', '${esc(f.title)}')">+ More</button>
-      <button type="button" class="check-btn" title="मुख्य लिंक बदलें" onclick="setFolderCustomLink(${index}, '${esc(itemId)}', '${esc(f.title)}')">🔗</button>
-      ${f.isCustomSub ? `<button type="button" class="check-btn" style="color:#ff9eb5;border-color:#6b2436" title="Delete item" onclick="deleteCustomSubItem(${index}, '${esc(itemId)}')">✕</button>` : ""}
+       ? `<a class="pdf-pair-badge" href="${esc(pairedPdfUrl)}" target="_blank" rel="noopener noreferrer" onclick="handleSubFolderClick('${esc(f.title)} (PDF)')">📄 PDF ↗</a>`
+       : (isOwner ? `<button type="button" class="check-btn" title="PDF लिंक जोड़ें" onclick="attachPdfToItem(${index}, '${esc(itemId)}', '${esc(f.title)}')">+ PDF</button>` : "")}
+      ${isOwner ? `
+       <button type="button" class="check-btn" title="Icon Link बदलें" onclick="setItemIconLink(${index}, '${esc(itemId)}', '${esc(f.title)}')">🖼️ Icon</button>
+       <button type="button" class="check-btn" title="और लिंक जोड़ें" onclick="addMoreLinkToSubItem(${index}, '${esc(itemId)}', '${esc(f.title)}')">+ More</button>
+       <button type="button" class="check-btn" title="मुख्य लिंक बदलें" onclick="setFolderCustomLink(${index}, '${esc(itemId)}', '${esc(f.title)}')">🔗</button>
+      ` : ""}
+      ${(isOwner && f.isCustomSub) ? `<button type="button" class="check-btn" style="color:#ff9eb5;border-color:#6b2436" title="Delete item" onclick="deleteCustomSubItem(${index}, '${esc(itemId)}')">✕ Delete</button>` : ""}
      </div>
     </div>
     ${extraChipsHtml}
@@ -1194,19 +1404,24 @@ function openDetail(index){
   <button type="button" class="check-btn ${isPdfRead ? "completed" : ""}" onclick="handleMarkItem(${index}, 'pdf', '${pId}', '${esc(x.name)} PDF')">${isPdfRead ? "✓ PDF Read" : "Mark PDF"}</button>`;
  }
  html += "</div>";
+
  const userIndex = userItems.indexOf(x);
- if (userIndex !== -1) html += `<div class="actions"><button class="danger-btn" type="button" onclick="deleteItem(${userIndex})">Delete this Platform Card</button></div>`;
+ if (isOwner && userIndex !== -1) {
+  html += `<div class="actions"><button class="danger-btn" type="button" onclick="deleteItem(${userIndex})">✕ Delete this Folder / Batch Card</button></div>`;
+ }
  $("detailModal").innerHTML = html;
  $("detailOverlay").style.display = "block";
- switchQuickMode(addMode);
+ if (isOwner) switchQuickMode(addMode);
 }
 function closeDetail(){
  $("detailOverlay").style.display = "none";
+ currentDetailIndex = null;
  activeFolderName = null;
  render();
 }
 function deleteItem(index){
- if (!confirm("Delete this platform card from this device?")) return;
+ if (!requireOwner()) return;
+ if (!confirm("Delete this Folder / Batch card from this device?")) return;
  const removed = userItems.splice(index,1);
  if (!saveItems()) { userItems.splice(index,0,...removed); return; }
  closeDetail();
@@ -1228,6 +1443,7 @@ const pyqData = {
 
 function addPyqVideoPdfPair(event, key){
  event.preventDefault();
+ if (!requireOwner()) return;
  const title = $("pyqPairTitle").value.trim();
  const rawVid = $("pyqPairVid").value.trim();
  const rawPdf = $("pyqPairPdf").value.trim();
@@ -1254,6 +1470,7 @@ function addPyqVideoPdfPair(event, key){
 }
 
 function deletePyqCustomItem(key, id){
+ if (!requireOwner()) return;
  const storeKey = "PYQ_" + key;
  if (!Array.isArray(extraFolderItems[storeKey])) return;
  extraFolderItems[storeKey] = extraFolderItems[storeKey].filter(x => x.id !== id);
@@ -1264,6 +1481,7 @@ function deletePyqCustomItem(key, id){
 function openPYQ(key){
  const x = pyqData[key];
  if (!x) return;
+ currentPyqKey = key;
  recordFolderVisit("PYQ: " + x.title);
  const storeKey = "PYQ_" + key;
  const customList = Array.isArray(extraFolderItems[storeKey]) ? extraFolderItems[storeKey] : [];
@@ -1277,35 +1495,46 @@ function openPYQ(key){
      <div class="folder-actions">
       <a class="folder-badge" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" onclick="handleSubFolderClick('${esc(item.title)}')">${item.type === "video" ? "▶ Video ↗" : "Open ↗"}</a>
       ${item.pdfUrl ? `<a class="pdf-pair-badge" href="${esc(item.pdfUrl)}" target="_blank" rel="noopener noreferrer" onclick="handleSubFolderClick('${esc(item.title)} PDF')">📄 PDF ↗</a>` : ""}
-      <button type="button" class="check-btn" style="color:#ff9eb5;border-color:#6b2436" onclick="deletePyqCustomItem('${esc(key)}', '${esc(item.id)}')">✕</button>
+      ${isOwner ? `<button type="button" class="check-btn" style="color:#ff9eb5;border-color:#6b2436" onclick="deletePyqCustomItem('${esc(key)}', '${esc(item.id)}')">✕ Delete</button>` : ""}
      </div>
     </div>
    </div>`).join("") + `</div>`;
+ }
+
+ let addBoxHtml = "";
+ if (isOwner) {
+  addBoxHtml = `<div class="quick-add-box">
+   <div class="quick-add-head"><b>👑 Owner: PYQ Video + PDF जोड़ें</b></div>
+   <form onsubmit="addPyqVideoPdfPair(event, '${esc(key)}')" style="margin-top:8px">
+    <div class="field" style="margin:0 0 8px"><label>पेपर / क्लास का नाम *</label><input id="pyqPairTitle" required placeholder="जैसे: 2025 Shift 1 Solution + Paper PDF"></div>
+    <div class="quick-grid">
+     <div class="field" style="margin:0"><label>🎬 Video Solution लिंक</label><input id="pyqPairVid" type="url" placeholder="https://youtube.com/..."></div>
+     <div class="field" style="margin:0"><label>📄 Question Paper PDF लिंक</label><input id="pyqPairPdf" type="url" placeholder="https://drive.google.com/..."></div>
+    </div>
+    <div class="actions" style="margin-top:10px"><button class="primary" type="submit">+ Save Video &amp; PDF</button></div>
+   </form>
+  </div>`;
  }
 
  $("pyqModal").innerHTML = `<div class="modalhead"><h3>${esc(x.title)}</h3><button class="close" type="button" onclick="closePYQ()">✕</button></div>
  <p style="color:#aabbd0;line-height:1.6">${esc(x.note)}</p>
  <div class="contentlinks"><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Open official PYQ folder ↗</a><a href="${esc(x.archive)}" target="_blank" rel="noopener noreferrer">More papers / archive ↗</a></div>
  ${customHtml}
- <div class="quick-add-box">
-  <div class="quick-add-head"><b>➕ PYQ Video Solution के साथ Question Paper PDF जोड़ें</b></div>
-  <form onsubmit="addPyqVideoPdfPair(event, '${esc(key)}')" style="margin-top:8px">
-   <div class="field" style="margin:0 0 8px"><label>पेपर / क्लास का नाम *</label><input id="pyqPairTitle" required placeholder="जैसे: 2025 Shift 1 Solution + Paper PDF"></div>
-   <div class="quick-grid">
-    <div class="field" style="margin:0"><label>🎬 Video Solution लिंक</label><input id="pyqPairVid" type="url" placeholder="https://youtube.com/..."></div>
-    <div class="field" style="margin:0"><label>📄 Question Paper PDF लिंक</label><input id="pyqPairPdf" type="url" placeholder="https://drive.google.com/..."></div>
-   </div>
-   <div class="actions" style="margin-top:10px"><button class="primary" type="submit">+ Save Video &amp; PDF</button></div>
-  </form>
- </div>`;
+ ${addBoxHtml}`;
  $("pyqOverlay").style.display = "block";
 }
-function closePYQ(){ $("pyqOverlay").style.display = "none"; activeFolderName = null; }
+function closePYQ(){
+ $("pyqOverlay").style.display = "none";
+ currentPyqKey = null;
+ activeFolderName = null;
+}
 
 ["adminOverlay","detailOverlay","pyqOverlay"].forEach(id => {
  $(id).addEventListener("click", event => {
   if (event.target === $(id)) {
    $(id).style.display = "none";
+   if (id === "detailOverlay") currentDetailIndex = null;
+   if (id === "pyqOverlay") currentPyqKey = null;
    activeFolderName = null;
    render();
   }
@@ -1317,6 +1546,7 @@ document.addEventListener("keydown", event => {
  }
 });
 
+updateOwnerUI();
 updateTopStats();
 render();
 </script>
