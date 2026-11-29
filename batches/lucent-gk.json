@@ -40,7 +40,8 @@
       "subject": "इतिहास",
       "title": "लुसेंट सामान्य ज्ञान — प्राचीन, मध्यकालीन व आधुनिक इतिहास PDF",
       "desc": "महत्वपूर्ण तथ्य व वन-लाइनर नोट्स (हिंदी)",
-      "url": ""
+      "url": "https://आपका-PDF-लिंक-यहाँ/history.pdf",
+      "pdfUrl": "https://आपका-PDF-लिंक-यहाँ/history.pdf"
     },
     {
       "id": "lg_2",
@@ -48,7 +49,8 @@
       "subject": "भूगोल",
       "title": "लुसेंट सामान्य ज्ञान — भारत व विश्व का भूगोल PDF",
       "desc": "नदियाँ, पर्वत, जलवायु व मानचित्र तथ्य (हिंदी)",
-      "url": ""
+      "url": "https://आपका-PDF-लिंक-यहाँ/geography.pdf",
+      "pdfUrl": "https://आपका-PDF-लिंक-यहाँ/geography.pdf"
     },
     {
       "id": "lg_3",
@@ -56,7 +58,8 @@
       "subject": "भारतीय संविधान",
       "title": "लुसेंट सामान्य ज्ञान — भारतीय राजव्यवस्था एवं संविधान PDF",
       "desc": "अनुच्छेद, संशोधन, संसद व न्यायपालिका (हिंदी)",
-      "url": ""
+      "url": "https://आपका-PDF-लिंक-यहाँ/polity.pdf",
+      "pdfUrl": "https://आपका-PDF-लिंक-यहाँ/polity.pdf"
     },
     {
       "id": "lg_4",
@@ -64,7 +67,8 @@
       "subject": "अर्थव्यवस्था",
       "title": "लुसेंट सामान्य ज्ञान — भारतीय अर्थव्यवस्था PDF",
       "desc": "बजट, योजनाएँ, RBI व बैंकिंग (हिंदी)",
-      "url": ""
+      "url": "https://आपका-PDF-लिंक-यहाँ/economy.pdf",
+      "pdfUrl": "https://आपका-PDF-लिंक-यहाँ/economy.pdf"
     },
     {
       "id": "sc_1",
@@ -72,7 +76,8 @@
       "subject": "भौतिक विज्ञान",
       "title": "लुसेंट सामान्य विज्ञान — भौतिक विज्ञान (Physics) PDF",
       "desc": "मात्रक, गति, ऊष्मा, प्रकाश, विद्युत व आधुनिक भौतिकी (हिंदी)",
-      "url": ""
+      "url": "https://आपका-PDF-लिंक-यहाँ/physics.pdf",
+      "pdfUrl": "https://आपका-PDF-लिंक-यहाँ/physics.pdf"
     },
     {
       "id": "sc_2",
@@ -80,7 +85,8 @@
       "subject": "रसायन विज्ञान",
       "title": "लुसेंट सामान्य विज्ञान — रसायन विज्ञान (Chemistry) PDF",
       "desc": "परमाणु संरचना, आवर्त सारणी, अम्ल-क्षार, धातु व अधातु (हिंदी)",
-      "url": ""
+      "url": "https://आपका-PDF-लिंक-यहाँ/chemistry.pdf",
+      "pdfUrl": "https://आपका-PDF-लिंक-यहाँ/chemistry.pdf"
     },
     {
       "id": "sc_3",
@@ -88,7 +94,8 @@
       "subject": "जीव विज्ञान",
       "title": "लुसेंट सामान्य विज्ञान — जीव विज्ञान (Biology) PDF",
       "desc": "कोशिका, मानव तंत्र, पोषण, रोग व वनस्पति विज्ञान (हिंदी)",
-      "url": ""
+      "url": "https://आपका-PDF-लिंक-यहाँ/biology.pdf",
+      "pdfUrl": "https://आपका-PDF-लिंक-यहाँ/biology.pdf"
     },
     {
       "id": "vk_1",
@@ -96,10 +103,68 @@
       "subject": "विविध",
       "title": "लुसेंट वस्तुनिष्ठ सामान्य ज्ञान — MCQ PDF",
       "desc": "वस्तुनिष्ठ प्रश्न बैंक (हिंदी)",
-      "url": ""
+      "url": "https://आपका-PDF-लिंक-यहाँ/vastunishth.pdf",
+      "pdfUrl": "https://आपका-PDF-लिंक-यहाँ/vastunishth.pdf"
     }
   ],
   "batches": [
+    {
+      "slug": "lucent-gk",
+      "name": "Lucent GK (लुसेंट सामान्य ज्ञान)",
+      "category": "Government Exams",
+      "desc": "लुसेंट सामान्य ज्ञान बुक और नोट्स (इतिहास, भूगोल, संविधान, अर्थव्यवस्था, विज्ञान व वस्तुनिष्ठ PDF)",
+      "initial": "LU",
+      "items": [
+        {
+          "id": "lucent_item_1",
+          "title": "लुसेंट सामान्य ज्ञान — इतिहास PDF",
+          "sub": "इतिहास (हिंदी)",
+          "videoUrl": "",
+          "pdfUrl": "https://आपका-PDF-लिंक-यहाँ/history.pdf",
+          "webUrl": ""
+        },
+        {
+          "id": "lucent_item_2",
+          "title": "लुसेंट सामान्य ज्ञान — भूगोल PDF",
+          "sub": "भूगोल (हिंदी)",
+          "videoUrl": "",
+          "pdfUrl": "https://आपका-PDF-लिंक-यहाँ/geography.pdf",
+          "webUrl": ""
+        },
+        {
+          "id": "lucent_item_3",
+          "title": "लुसेंट सामान्य ज्ञान — भारतीय संविधान PDF",
+          "sub": "भारतीय संविधान (हिंदी)",
+          "videoUrl": "",
+          "pdfUrl": "https://आपका-PDF-लिंक-यहाँ/polity.pdf",
+          "webUrl": ""
+        },
+        {
+          "id": "lucent_item_4",
+          "title": "लुसेंट सामान्य ज्ञान — अर्थव्यवस्था PDF",
+          "sub": "अर्थव्यवस्था (हिंदी)",
+          "videoUrl": "",
+          "pdfUrl": "https://आपका-PDF-लिंक-यहाँ/economy.pdf",
+          "webUrl": ""
+        },
+        {
+          "id": "lucent_item_5",
+          "title": "लुसेंट सामान्य विज्ञान (भौतिक, रसायन, जीव विज्ञान) PDF",
+          "sub": "सामान्य विज्ञान (हिंदी)",
+          "videoUrl": "",
+          "pdfUrl": "https://आपका-PDF-लिंक-यहाँ/science.pdf",
+          "webUrl": ""
+        },
+        {
+          "id": "lucent_item_6",
+          "title": "लुसेंट वस्तुनिष्ठ सामान्य ज्ञान — MCQ PDF",
+          "sub": "वस्तुनिष्ठ (हिंदी)",
+          "videoUrl": "",
+          "pdfUrl": "https://आपका-PDF-लिंक-यहाँ/vastunishth.pdf",
+          "webUrl": ""
+        }
+      ]
+    },
     {
       "slug": "vikrant-study",
       "name": "VIKRANT STUDY",
