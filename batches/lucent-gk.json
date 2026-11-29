@@ -1,1 +1,356 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>लुसेंट सामान्य विज्ञान व वस्तुनिष्ठ GK PDF — हिंदी</title>
+<style>
+:root{
+ --bg:#070c17;
+ --panel:#111b2d;
+ --line:#29415e;
+ --cyan:#55d8ff;
+ --pink:#ff6ec7;
+ --purple:#9b6bff;
+ --amber:#ffbe42;
+ --emerald:#42f59b;
+ --text:#f5f9ff;
+ --muted:#a4b5cc;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:
+  radial-gradient(circle at 15% 10%, #ff6ec724 0%, transparent 35%),
+  radial-gradient(circle at 85% 12%, #55d8ff28 0%, transparent 38%),
+  radial-gradient(circle at 50% 100%, #9b6bff24 0%, transparent 45%),
+  linear-gradient(180deg, #0b1526 0%, var(--bg) 70%);
+ color:var(--text);
+ font-family:Inter,system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;
+ min-height:100vh;
+}
+button,input,select{font:inherit}
 
+/* बाहरी रंगीन लेयर */
+.outer-layer{
+ max-width:940px;
+ margin:14px auto 40px;
+ padding:3px;
+ border-radius:26px;
+ background:linear-gradient(135deg,#55d8ff,#9b6bff,#ff6ec7,#ffbe42,#42f59b);
+ box-shadow:0 0 32px #55d8ff28, 0 16px 40px #00000099;
+}
+@media(max-width:600px){
+ .outer-layer{margin:0;border-radius:0;padding:0 0 3px}
+}
+.container{
+ background:linear-gradient(180deg,#0c1627 0%,#080e1a 100%);
+ border-radius:23px;
+ padding:20px 18px 28px;
+}
+@media(max-width:600px){.container{border-radius:0}}
+
+header{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+ padding-bottom:14px;border-bottom:1px solid #253b54;
+}
+.title-wrap h1{margin:0;font-size:clamp(19px,3.8vw,25px)}
+.title-wrap h1 span{
+ background:linear-gradient(90deg,#55d8ff,#ffbe42,#ff6ec7);
+ -webkit-background-clip:text;-webkit-text-fill-color:transparent
+}
+.title-wrap small{color:#a4b5cc;font-size:12px}
+
+.mode-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.mode-btn{
+ border:1px solid #2e4866;background:#101d32;color:#cfe0f5;
+ border-radius:14px;padding:9px 15px;font-size:12.5px;font-weight:800;cursor:pointer
+}
+.mode-btn.active{
+ background:linear-gradient(135deg,#15455e,#321d52);
+ border-color:#55d8ff;color:#fff;box-shadow:0 0 14px #55d8ff33
+}
+
+.search-row{margin:12px 0}
+.search-input{
+ width:100%;padding:13px 18px;border-radius:26px;
+ border:1.5px solid #324e6f;background:#0e192b;color:#fff;font-size:14.5px;outline:none
+}
+.search-input:focus{border-color:#55d8ff;box-shadow:0 0 14px #55d8ff33}
+
+.chips{display:flex;gap:8px;overflow:auto;padding-bottom:6px;margin-bottom:14px}
+.chip{
+ white-space:nowrap;border:1px solid #2d4663;background:#101c30;color:#c7d6ea;
+ border-radius:20px;padding:7px 13px;font-size:12px;cursor:pointer
+}
+.chip.active{
+ background:linear-gradient(135deg,#15445e,#321d52);
+ border-color:#55d8ff;color:#fff;font-weight:700
+}
+
+/* नई PDF जोड़ने का बॉक्स */
+.add-box{
+ padding:2px;border-radius:20px;
+ background:linear-gradient(135deg,#55d8ff77,#ffbe4277,#ff6ec777);
+ margin-bottom:18px
+}
+.add-inner{background:#0c1627;border-radius:18px;padding:15px}
+.add-inner h3{margin:0 0 10px;font-size:15px;color:#7be3ff}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:540px){.grid-2{grid-template-columns:1fr}}
+.field{display:grid;gap:5px;margin-bottom:10px}
+.field label{font-size:12px;color:#bdd0e8}
+.field input,.field select{
+ width:100%;padding:10px 12px;border-radius:11px;
+ border:1px solid #314c6b;background:#091220;color:#fff
+}
+.btn-primary{
+ border:0;border-radius:12px;padding:10px 16px;font-weight:800;font-size:13px;cursor:pointer;
+ background:linear-gradient(90deg,#55d8ff,#7be3ff);color:#06131e
+}
+
+/* PDF कार्ड्स */
+.pdf-list{display:grid;gap:12px}
+.pdf-card-outer{
+ padding:2px;border-radius:18px;
+ background:linear-gradient(135deg,#55d8ff66,#9b6bff66,#ff6ec766)
+}
+.pdf-card{
+ background:linear-gradient(145deg,#111d30,#0b1322);
+ border-radius:16px;padding:14px;
+ display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap
+}
+.pdf-meta b{display:block;font-size:15px;color:#fff;margin-bottom:3px}
+.pdf-meta small{color:#a4b5cc;font-size:12px}
+.badge-sub{
+ display:inline-block;margin-top:6px;padding:3px 9px;border-radius:8px;
+ font-size:11px;font-weight:700;color:#ffde8a;background:#36270e;border:1px solid #75531a
+}
+.badge-type{
+ display:inline-block;margin-top:6px;margin-left:6px;padding:3px 9px;border-radius:8px;
+ font-size:11px;font-weight:700;color:#82ffc2;background:#103825;border:1px solid #267a52
+}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.open-btn{
+ text-decoration:none;padding:8px 13px;border-radius:10px;font-size:12px;font-weight:800;
+ background:linear-gradient(135deg,#113b29,#15354a);color:#82ffc2;border:1px solid #2f855c
+}
+.no-link{padding:7px 11px;border-radius:10px;font-size:11.5px;color:#9ab0c9;background:#142236;border:1px solid #2b425e}
+.del-btn{
+ border:1px solid #75273d;background:#38121c;color:#ff9eb5;
+ border-radius:10px;padding:7px 11px;font-size:12px;font-weight:700;cursor:pointer
+}
+</style>
+</head>
+<body>
+<div class="outer-layer">
+ <div class="container">
+  <header>
+   <div class="title-wrap">
+    <h1>🔬 लुसेंट सामान्य विज्ञान व <span>वस्तुनिष्ठ GK PDF (हिंदी)</span></h1>
+    <small>Lucent Science PDF और Lucent GK Vastunishth PDF एक ही जगह (हिंदी)</small>
+   </div>
+  </header>
+
+  <!-- मुख्य फ़ोल्डर / सेक्शन स्विच -->
+  <div class="mode-tabs" id="modeTabs">
+   <button class="mode-btn active" data-mode="all" type="button">📚 सभी PDF (All)</button>
+   <button class="mode-btn" data-mode="science" type="button">🔬 लुसेंट सामान्य विज्ञान PDF</button>
+   <button class="mode-btn" data-mode="vastunishth" type="button">📝 लुसेंट वस्तुनिष्ठ GK PDF</button>
+  </div>
+
+  <div class="search-row">
+   <input id="searchBox" class="search-input" type="search" placeholder="भौतिकी, रसायन, जीवविज्ञान, इतिहास, भूगोल या वस्तुनिष्ठ GK खोजें..." oninput="renderList()">
+  </div>
+
+  <div class="chips" id="subjectChips">
+   <button class="chip active" data-sub="all" type="button">सभी विषय (All)</button>
+   <button class="chip" data-sub="भौतिक विज्ञान" type="button">भौतिक विज्ञान</button>
+   <button class="chip" data-sub="रसायन विज्ञान" type="button">रसायन विज्ञान</button>
+   <button class="chip" data-sub="जीव विज्ञान" type="button">जीव विज्ञान</button>
+   <button class="chip" data-sub="इतिहास" type="button">इतिहास</button>
+   <button class="chip" data-sub="भूगोल" type="button">भूगोल</button>
+   <button class="chip" data-sub="भारतीय संविधान" type="button">भारतीय संविधान</button>
+   <button class="chip" data-sub="अर्थव्यवस्था" type="button">अर्थव्यवस्था</button>
+   <button class="chip" data-sub="विविध" type="button">विविध</button>
+  </div>
+
+  <!-- नया PDF जोड़ने का फ़ॉर्म -->
+  <div class="add-box">
+   <div class="add-inner">
+    <h3>➕ नया Lucent Science या Lucent GK Vastunishth PDF लिंक जोड़ें</h3>
+    <form onsubmit="addPdfItem(event)">
+     <div class="grid-2">
+      <div class="field">
+       <label>फ़ोल्डर प्रकार</label>
+       <select id="pdfMode">
+        <option value="science">लुसेंट सामान्य विज्ञान PDF</option>
+        <option value="vastunishth">लुसेंट वस्तुनिष्ठ GK PDF</option>
+       </select>
+      </div>
+      <div class="field">
+       <label>विषय (Subject)</label>
+       <select id="pdfSubject">
+        <option>भौतिक विज्ञान</option>
+        <option>रसायन विज्ञान</option>
+        <option>जीव विज्ञान</option>
+        <option>इतिहास</option>
+        <option>भूगोल</option>
+        <option>भारतीय संविधान</option>
+        <option>अर्थव्यवस्था</option>
+        <option>विविध</option>
+       </select>
+      </div>
+     </div>
+     <div class="grid-2">
+      <div class="field">
+       <label>PDF / अध्याय का नाम *</label>
+       <input id="pdfTitle" required placeholder="जैसे: लुसेंट वस्तुनिष्ठ इतिहास PDF">
+      </div>
+      <div class="field">
+       <label>PDF / Google Drive लिंक (URL)</label>
+       <input id="pdfUrl" type="url" placeholder="https://drive.google.com/...">
+      </div>
+     </div>
+     <button class="btn-primary" type="submit">PDF जोड़ें</button>
+    </form>
+   </div>
+  </div>
+
+  <div class="pdf-list" id="pdfList"></div>
+ </div>
+</div>
+
+<script>
+"use strict";
+
+const STORAGE_KEY = "lucent_science_vastunishth_hindi_v1";
+
+const defaultPdfs = [
+ /* लुसेंट सामान्य विज्ञान (Lucent Science PDF - हिंदी) */
+ {id:"sc_1", mode:"science", subject:"भौतिक विज्ञान", title:"लुसेंट सामान्य विज्ञान — भौतिक विज्ञान (Physics) PDF", desc:"मात्रक, गति, ऊष्मा, प्रकाश, विद्युत व आधुनिक भौतिकी (हिंदी)", url:""},
+ {id:"sc_2", mode:"science", subject:"रसायन विज्ञान", title:"लुसेंट सामान्य विज्ञान — रसायन विज्ञान (Chemistry) PDF", desc:"परमाणु संरचना, आवर्त सारणी, अम्ल-क्षार, धातु व अधातु (हिंदी)", url:""},
+ {id:"sc_3", mode:"science", subject:"जीव विज्ञान", title:"लुसेंट सामान्य विज्ञान — जीव विज्ञान (Biology) PDF", desc:"कोशिका, मानव तंत्र, पोषण, रोग व वनस्पति विज्ञान (हिंदी)", url:""},
+
+ /* लुसेंट वस्तुनिष्ठ सामान्य ज्ञान (Lucent GK Vastunishth PDF - हिंदी) */
+ {id:"vk_1", mode:"vastunishth", subject:"इतिहास", title:"लुसेंट वस्तुनिष्ठ सामान्य ज्ञान — इतिहास (MCQ) PDF", desc:"प्राचीन, मध्यकालीन व आधुनिक भारत के वस्तुनिष्ठ प्रश्न (हिंदी)", url:""},
+ {id:"vk_2", mode:"vastunishth", subject:"भूगोल", title:"लुसेंट वस्तुनिष्ठ सामान्य ज्ञान — भूगोल (MCQ) PDF", desc:"भारत व विश्व भूगोल के वस्तुनिष्ठ प्रश्न (हिंदी)", url:""},
+ {id:"vk_3", mode:"vastunishth", subject:"भारतीय संविधान", title:"लुसेंट वस्तुनिष्ठ सामान्य ज्ञान — भारतीय संविधान (MCQ) PDF", desc:"संविधान व राजव्यवस्था के वस्तुनिष्ठ प्रश्न (हिंदी)", url:""},
+ {id:"vk_4", mode:"vastunishth", subject:"अर्थव्यवस्था", title:"लुसेंट वस्तुनिष्ठ सामान्य ज्ञान — अर्थव्यवस्था (MCQ) PDF", desc:"भारतीय अर्थव्यवस्था के वस्तुनिष्ठ प्रश्न (हिंदी)", url:""},
+ {id:"vk_5", mode:"vastunishth", subject:"विविध", title:"लुसेंट वस्तुनिष्ठ सामान्य ज्ञान — विविध (MCQ) PDF", desc:"विविध सामान्य ज्ञान के वस्तुनिष्ठ प्रश्न (हिंदी)", url:""}
+];
+
+let selectedMode = "all";
+let selectedSubject = "all";
+let pdfItems = [];
+
+function esc(s){
+ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function safeUrl(u){
+ try{
+  const parsed = new URL(String(u || ""));
+  return (parsed.protocol === "http:" || parsed.protocol === "https:") ? parsed.href : "";
+ }catch{
+  return "";
+ }
+}
+
+function modeLabel(m){
+ return m === "science" ? "लुसेंट सामान्य विज्ञान PDF" : "लुसेंट वस्तुनिष्ठ GK PDF";
+}
+
+function loadItems(){
+ try{
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+  pdfItems = Array.isArray(saved) ? saved : [...defaultPdfs];
+ }catch{
+  pdfItems = [...defaultPdfs];
+ }
+ renderList();
+}
+
+function saveItems(){
+ localStorage.setItem(STORAGE_KEY, JSON.stringify(pdfItems));
+}
+
+function addPdfItem(e){
+ e.preventDefault();
+ const mode = document.getElementById("pdfMode").value;
+ const subject = document.getElementById("pdfSubject").value;
+ const title = document.getElementById("pdfTitle").value.trim();
+ const url = safeUrl(document.getElementById("pdfUrl").value.trim());
+ if(!title) return;
+
+ pdfItems.unshift({
+  id: "lsv_" + Date.now(),
+  mode,
+  subject,
+  title,
+  desc: `${modeLabel(mode)} — ${subject} (हिंदी)`,
+  url
+ });
+ saveItems();
+ e.target.reset();
+ renderList();
+}
+
+function deletePdfItem(id){
+ if(!confirm("क्या आप इस PDF आइटम को हटाना चाहते हैं?")) return;
+ pdfItems = pdfItems.filter(item => item.id !== id);
+ saveItems();
+ renderList();
+}
+
+function renderList(){
+ const q = document.getElementById("searchBox").value.toLowerCase().trim();
+ const filtered = pdfItems.filter(item => {
+  const matchMode = selectedMode === "all" || item.mode === selectedMode;
+  const matchSubject = selectedSubject === "all" || item.subject === selectedSubject;
+  const matchQuery = (`${item.title} ${item.subject} ${item.desc || ""} ${modeLabel(item.mode)}`).toLowerCase().includes(q);
+  return matchMode && matchSubject && matchQuery;
+ });
+
+ document.getElementById("pdfList").innerHTML = filtered.length ? filtered.map(item => `
+  <div class="pdf-card-outer">
+   <div class="pdf-card">
+    <div class="pdf-meta">
+     <b>${esc(item.title)}</b>
+     <small>${esc(item.desc || "")}</small><br>
+     <span class="badge-sub">विषय: ${esc(item.subject)}</span>
+     <span class="badge-type">${esc(modeLabel(item.mode))}</span>
+    </div>
+    <div class="actions">
+     ${item.url
+       ? `<a class="open-btn" href="${esc(item.url)}" target="_blank" rel="noopener">📄 PDF खोलें ↗</a>`
+       : `<span class="no-link">लिंक जोड़ें</span>`
+     }
+     <button class="del-btn" type="button" onclick="deletePdfItem('${esc(item.id)}')">✕ हटाएँ</button>
+    </div>
+   </div>
+  </div>
+ `).join("") : `<p style="color:#a4b5cc;text-align:center;padding:18px">कोई PDF नहीं मिला।</p>`;
+}
+
+document.getElementById("modeTabs").addEventListener("click", e => {
+ const btn = e.target.closest("button[data-mode]");
+ if(!btn) return;
+ selectedMode = btn.dataset.mode;
+ document.querySelectorAll("#modeTabs .mode-btn").forEach(b => b.classList.toggle("active", b === btn));
+ renderList();
+});
+
+document.getElementById("subjectChips").addEventListener("click", e => {
+ const btn = e.target.closest("button[data-sub]");
+ if(!btn) return;
+ selectedSubject = btn.dataset.sub;
+ document.querySelectorAll("#subjectChips .chip").forEach(c => c.classList.toggle("active", c === btn));
+ renderList();
+});
+
+loadItems();
+</script>
+</body>
+</html>
