@@ -33,7 +33,6 @@ body{
 button,input,select,textarea{font:inherit}
 button{touch-action:manipulation}
 
-/* रंगीन बाहरी लेयर (Colorful Outer Layer) */
 .outer-rainbow-shell{
  max-width:980px;
  margin:12px auto 96px;
@@ -157,11 +156,17 @@ main{padding:22px 17px}
 .card-book-bar span{color:#8cffc4;font-weight:700}
 .mini-action{
  border:1px solid #42f59b88;background:#113827;color:#8cffc4;
- border-radius:8px;padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer
+ border-radius:8px;padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none
 }
+.arrow-group{display:flex;flex-direction:column;gap:6px;align-items:center}
 .arrow{
  border:1px solid #55d8ff88;background:linear-gradient(135deg,#133952,#271b47);
- color:#fff;width:40px;height:40px;border-radius:50%;font-size:21px;cursor:pointer;flex:none
+ color:#fff;width:40px;height:40px;border-radius:50%;font-size:21px;cursor:pointer;flex:none;
+ display:grid;place-items:center;text-decoration:none
+}
+.edit-mini{
+ border:1px solid #ffbe4288;background:#2e220e;color:#ffd27d;
+ border-radius:8px;padding:3px 7px;font-size:10px;font-weight:700;cursor:pointer
 }
 
 .panel-box{
@@ -188,7 +193,7 @@ main{padding:22px 17px}
 
 .overlay{display:none;position:fixed;inset:0;z-index:25;background:#02060dd9;backdrop-filter:blur(7px);padding:16px;overflow:auto}
 .modal{
- max-width:690px;margin:3vh auto;padding:2.5px;border-radius:24px;
+ max-width:700px;margin:3vh auto;padding:2.5px;border-radius:24px;
  background:linear-gradient(135deg,#55d8ff,#ff6ec7,#ffbe42,#42f59b)
 }
 .modal-body{background:#101a2c;border-radius:22px;padding:20px}
@@ -200,8 +205,9 @@ main{padding:22px 17px}
 .field label{font-size:12px;color:#c3d3e8}
 .field input,.field select,.field textarea{width:100%;border:1px solid #324b69;border-radius:11px;padding:10px;background:#091220;color:#fff}
 
-.primary,.secondary,.danger-btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;font-size:12.5px}
+.primary,.secondary,.emerald-btn,.danger-btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;font-size:12.5px;text-decoration:none;display:inline-block}
 .primary{background:linear-gradient(90deg,#55d8ff,#7be3ff);color:#06131e}
+.emerald-btn{background:linear-gradient(90deg,#42f59b,#7dffb3);color:#051f12}
 .secondary{background:#1b2d45;color:#e3f2ff;border:1px solid #365375}
 .danger-btn{background:#3d1522;color:#ff9eb5;border:1px solid #75273d}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -227,8 +233,6 @@ main{padding:22px 17px}
 .badge-book{border-color:#267a52;background:#103825;color:#82ffc2}
 .badge-del{border-color:#75273d;background:#38121c;color:#ff9eb5}
 
-.json-export{background:#070e1a;border:1px solid #2d4b6e;border-radius:12px;padding:10px;margin-top:12px;font-size:11.5px;color:#9ceaff;line-height:1.5}
-
 .bottom{
  position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:10;
  width:min(600px,calc(100% - 20px));display:flex;gap:4px;padding:6px;
@@ -253,22 +257,21 @@ footer{text-align:center;padding:22px 18px;color:#7c90ab;font-size:11px;line-hei
      <span style="display:none">VS</span>
     </div>
    </div>
-   <div><h1>VIKRANT <span style="color:var(--cyan)">STUDY</span></h1><small>● ALL-IN-ONE MERGED HUB • BOOKS • PYQ • REPORT</small></div>
+   <div><h1>VIKRANT <span style="color:var(--cyan)">STUDY</span></h1><small>● ALL-IN-ONE MERGED HUB • HTML BATCHES • DIRECT UPDATE</small></div>
   </div>
   <div class="top-controls">
    <button class="owner-pill unlocked" id="ownerBtn" type="button" onclick="toggleOwnerMode()">👑 Owner Mode</button>
-   <button class="admin" id="topAddBtn" type="button" title="नया बैच फ़ोल्डर बनाएँ" onclick="openNewBatchModal()">＋</button>
+   <button class="admin" id="topAddBtn" type="button" title="नया बैच HTML फ़ोल्डर बनाएँ" onclick="openNewBatchModal()">＋</button>
   </div>
  </header>
 
  <main>
   <section class="hero">
    <div class="eyebrow">✨ रंगीन बाहरी लेयर • UPSC (Hindi &amp; English) • BPSC • RAILWAY • CLASS 10 &amp; 12</div>
-   <h2>अपना <span>बैच / फ़ोल्डर</span> चुनें</h2>
-   <input id="search" class="search" type="search" placeholder="बैच, CBSE/Bihar Book, UPSC, BPSC, Railway या PYQ खोजें..." oninput="render()">
+   <h2>अपना <span>बैच / HTML फ़ाइल</span> चुनें</h2>
+   <input id="search" class="search" type="search" placeholder="बैच, HTML फ़ाइल का नाम, Book, UPSC, BPSC या PYQ खोजें..." oninput="render()">
   </section>
 
-  <!-- लाइव स्टडी व रिपोर्ट पट्टी -->
   <div class="tracker-bar" aria-label="Study Tracker">
    <div class="stat-box"><b id="barTotalTime">0m 0s</b><span>⏱️ कुल पढ़ाई समय</span></div>
    <div class="stat-box"><b id="barDailyTime">0m 0s</b><span>📅 आज का समय</span></div>
@@ -284,30 +287,21 @@ footer{text-align:center;padding:22px 18px;color:#7c90ab;font-size:11px;line-hei
    <button class="chip" type="button" data-filter="Other">अन्य (Other)</button>
   </div>
 
-  <!-- 1. मुख्य बैच कार्ड्स -->
   <section class="cards" id="cards"></section>
-
-  <!-- 2. एक ही जगह सभी किताबें -->
   <section id="booksOnePlaceSection" style="display:none"></section>
-
-  <!-- 3. सभी फ़ोल्डर नाम की डायरेक्ट्री -->
   <section id="directorySection" style="display:none"></section>
-
-  <!-- 4. PYQ व UPSC New Papers (Hindi & English) -->
   <section id="pyqSection" style="display:none"></section>
-
-  <!-- 5. Student Report (Daily व Monthly Time Management) -->
   <section id="reportSection" style="display:none"></section>
  </main>
 
- <footer>VIKRANT STUDY • मुख्य फ़ाइल सुरक्षित है — किताबों के लिए <code>batches/books-library.json</code> और हर बैच के लिए <code>batches/&lt;slug&gt;.json</code>।</footer>
+ <footer>VIKRANT STUDY • हर बैच की अपनी <code>batches/&lt;slug&gt;.html</code> फ़ाइल है — सीधे उसी नाम से अपडेट और डाउनलोड करें।</footer>
 </div>
 </div>
 
 <nav class="bottom" aria-label="मुख्य नेविगेशन">
  <button class="active" id="navBatches" type="button" onclick="switchSection('batches')"><b>⌂</b>बैच</button>
  <button id="navBooks" type="button" onclick="switchSection('books')"><b>📚</b>सभी किताबें</button>
- <button id="navDirectory" type="button" onclick="switchSection('directory')"><b>📁</b>फ़ोल्डर</button>
+ <button id="navDirectory" type="button" onclick="switchSection('directory')"><b>📁</b>HTML फ़ाइलें</button>
  <button id="navPyq" type="button" onclick="switchSection('pyq')"><b>📝</b>PYQ / UPSC</button>
  <button id="navReport" type="button" onclick="switchSection('report')"><b>📊</b>Report</button>
 </nav>
@@ -316,9 +310,10 @@ footer{text-align:center;padding:22px 18px;color:#7c90ab;font-size:11px;line-hei
 <div class="overlay" id="newBatchOverlay">
  <div class="modal">
   <div class="modal-body">
-   <div class="modalhead"><h3>👑 नया बैच फ़ोल्डर बनाएँ</h3><button class="close" onclick="closeNewBatchModal()">✕</button></div>
+   <div class="modalhead"><h3>👑 नया बैच HTML फ़ोल्डर बनाएँ</h3><button class="close" onclick="closeNewBatchModal()">✕</button></div>
    <form id="newBatchForm" onsubmit="createNewBatch(event)">
     <div class="field"><label>बैच का नाम *</label><input id="nbName" required placeholder="जैसे: Railway NTPC / BPSC 71st"></div>
+    <div class="field"><label>HTML फ़ाइल का नाम / पाथ (वैकल्पिक)</label><input id="nbHtmlPath" placeholder="जैसे: batches/my-batch.html (खाली छोड़ने पर ऑटो बनेगा)"></div>
     <div class="field"><label>विवरण *</label><input id="nbDesc" required placeholder="क्लासेस, PYQ और नोट्स"></div>
     <div class="field"><label>श्रेणी (Category)</label>
      <select id="nbCat">
@@ -328,19 +323,18 @@ footer{text-align:center;padding:22px 18px;color:#7c90ab;font-size:11px;line-hei
       <option>Other</option>
      </select>
     </div>
-    <div class="actions"><button class="primary" type="submit">बैच फ़ोल्डर बनाएँ</button></div>
+    <div class="actions"><button class="primary" type="submit">बैच HTML फ़ोल्डर बनाएँ</button></div>
    </form>
   </div>
  </div>
 </div>
 
-<!-- बैच के अंदर का मोडल -->
+<!-- बैच की HTML फ़ाइल एडिट और डाउनलोड/अपडेट करने का मोडल -->
 <div class="overlay" id="detailOverlay"><div class="modal" id="detailModal"></div></div>
 
 <script>
 "use strict";
 
-/* एक ही जगह रखी जाने वाली सभी किताबें */
 const defaultOnePlaceBooks = [
  {id:"bk_cb_10", board:"CBSE", title:"CBSE Class 10 NCERT Books (All Subjects)", pdfUrl:"https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1"},
  {id:"bk_cb_12", board:"CBSE", title:"CBSE Class 12 NCERT Books (Physics, Chem, Maths, Bio)", pdfUrl:"https://cbseacademic.nic.in/"},
@@ -349,10 +343,10 @@ const defaultOnePlaceBooks = [
  {id:"bk_upsc_1", board:"UPSC / Exam", title:"UPSC & GS Foundation Reference Books", pdfUrl:"https://www.upsc.gov.in/"}
 ];
 
-/* सभी बैच व फ़ोल्डर */
 const defaultBatches = [
  {
   slug: "vikrant-study",
+  htmlFile: "batches/vikrant-study.html",
   name: "VIKRANT STUDY",
   category: "Other",
   desc: "KGS PDF, Gyan Bindu, PW Mind Map, NCERT और स्टडी नोट्स",
@@ -364,6 +358,7 @@ const defaultBatches = [
  },
  {
   slug: "upsc-new-papers",
+  htmlFile: "batches/upsc-new-papers.html",
   name: "UPSC New Papers (Hindi & English)",
   category: "Government Exams",
   desc: "UPSC नए प्रश्न पत्र — हिंदी और अंग्रेजी माध्यम",
@@ -375,6 +370,7 @@ const defaultBatches = [
  },
  {
   slug: "bpsc-exam",
+  htmlFile: "batches/bpsc-exam.html",
   name: "BPSC Exam & PYQ",
   category: "Government Exams",
   desc: "BPSC Prelims, Mains, Previous Year Questions व नोट्स",
@@ -385,6 +381,7 @@ const defaultBatches = [
  },
  {
   slug: "railway-all-exams",
+  htmlFile: "batches/railway-all-exams.html",
   name: "Railway All Exams (NTPC, Group D, ALP, JE)",
   category: "Government Exams",
   desc: "रेलवे की सभी परीक्षाओं के Previous Year Questions व क्लासेस",
@@ -395,6 +392,7 @@ const defaultBatches = [
  },
  {
   slug: "class-10-12-pyq",
+  htmlFile: "batches/class-10-12-pyq.html",
   name: "Class 10 & 12 PYQ (CBSE & Bihar Board)",
   category: "School",
   desc: "कक्षा 10 और 12 (CBSE व Bihar Board) के Previous Year Questions",
@@ -406,24 +404,24 @@ const defaultBatches = [
    {id:"pyq_bh12", title:"Bihar Board Class 12 PYQ & Model Papers", sub:"इंटरमीडिएट प्रश्न पत्र", videoUrl:"", pdfUrl:"https://biharboardonline.com/modelpaperinter.html", webUrl:""}
   ]
  },
- { slug: "target-board", name: "TARGET BOARD", category: "School", desc: "Target Board क्लासेस और नोट्स", initial: "TB", items: [] },
- { slug: "lucent-gk", name: "Lucent GK (लुसेंट सामान्य ज्ञान)", category: "Government Exams", desc: "लुसेंट सामान्य ज्ञान बुक और नोट्स", initial: "LU", items: [] },
- { slug: "career-will", name: "Career Will", category: "Government Exams", desc: "करियर विल बैच और PYQ", initial: "CW", items: [] },
- { slug: "physics-wallah", name: "Physics Wallah", category: "School", desc: "PW स्कूल व प्रतियोगी बैच", initial: "PW", items: [] },
- { slug: "utkarsh-class", name: "UTKARSH CLASS", category: "School", desc: "उत्कर्ष क्लासेस बैच", initial: "UT", items: [] },
- { slug: "mission-jeet", name: "Mission Jeet", category: "Government Exams", desc: "मिशन जीत कोर्सेज", initial: "MJ", items: [] },
- { slug: "rwa", name: "RWA", category: "School", desc: "रोजगार विद अंकित बैच", initial: "RWA", items: [] },
- { slug: "vidykul", name: "VIDYKUL", category: "School", desc: "विद्याकुल स्कूल बैच", initial: "VK", items: [] },
- { slug: "pw-books", name: "PW Books", category: "School", desc: "PW किताबें व नोट्स", initial: "PB", items: [] },
- { slug: "khan-global", name: "Khan Global", category: "Government Exams", desc: "खान ग्लोबल स्टडीज", initial: "KG", items: [] },
- { slug: "gyan-bindu", name: "GYAN BINDU", category: "Government Exams", desc: "ज्ञान बिंदु GS अकादमी", initial: "GB", items: [] },
- { slug: "study-iq", name: "Study IQ", category: "Government Exams", desc: "स्टडी IQ तैयारी", initial: "IQ", items: [] },
- { slug: "unacademy", name: "Unacademy", category: "JEE / NEET", desc: "अनएकेडमी बैच", initial: "UA", items: [] }
+ { slug: "target-board", htmlFile: "batches/target-board.html", name: "TARGET BOARD", category: "School", desc: "Target Board क्लासेस और नोट्स", initial: "TB", items: [] },
+ { slug: "lucent-gk", htmlFile: "batches/lucent-gk.html", name: "Lucent GK (लुसेंट सामान्य ज्ञान)", category: "Government Exams", desc: "लुसेंट सामान्य ज्ञान बुक और नोट्स", initial: "LU", items: [] },
+ { slug: "career-will", htmlFile: "batches/career-will.html", name: "Career Will", category: "Government Exams", desc: "करियर विल बैच और PYQ", initial: "CW", items: [] },
+ { slug: "physics-wallah", htmlFile: "batches/physics-wallah.html", name: "Physics Wallah", category: "School", desc: "PW स्कूल व प्रतियोगी बैच", initial: "PW", items: [] },
+ { slug: "utkarsh-class", htmlFile: "batches/utkarsh-class.html", name: "UTKARSH CLASS", category: "School", desc: "उत्कर्ष क्लासेस बैच", initial: "UT", items: [] },
+ { slug: "mission-jeet", htmlFile: "batches/mission-jeet.html", name: "Mission Jeet", category: "Government Exams", desc: "मिशन जीत कोर्सेज", initial: "MJ", items: [] },
+ { slug: "rwa", htmlFile: "batches/rwa.html", name: "RWA", category: "School", desc: "रोजगार विद अंकित बैच", initial: "RWA", items: [] },
+ { slug: "vidykul", htmlFile: "batches/vidykul.html", name: "VIDYKUL", category: "School", desc: "विद्याकुल स्कूल बैच", initial: "VK", items: [] },
+ { slug: "pw-books", htmlFile: "batches/pw-books.html", name: "PW Books", category: "School", desc: "PW किताबें व नोट्स", initial: "PB", items: [] },
+ { slug: "khan-global", htmlFile: "batches/khan-global.html", name: "Khan Global", category: "Government Exams", desc: "खान ग्लोबल स्टडीज", initial: "KG", items: [] },
+ { slug: "gyan-bindu", htmlFile: "batches/gyan-bindu.html", name: "GYAN BINDU", category: "Government Exams", desc: "ज्ञान बिंदु GS अकादमी", initial: "GB", items: [] },
+ { slug: "study-iq", htmlFile: "batches/study-iq.html", name: "Study IQ", category: "Government Exams", desc: "स्टडी IQ तैयारी", initial: "IQ", items: [] },
+ { slug: "unacademy", htmlFile: "batches/unacademy.html", name: "Unacademy", category: "JEE / NEET", desc: "अनएकेडमी बैच", initial: "UA", items: [] }
 ];
 
 const OWNER_PIN_KEY = "vs_owner_pin_merged_v1";
 const OWNER_STATE_KEY = "vs_is_owner_merged_v1";
-const LOCAL_BATCHES_KEY = "vs_local_batches_merged_v1";
+const LOCAL_BATCHES_KEY = "vs_local_batches_html_v2";
 const LOCAL_BOOKS_KEY = "vs_local_books_merged_v1";
 const REPORT_KEY = "vs_report_merged_v1";
 
@@ -489,6 +487,20 @@ setInterval(() => {
 function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function safeUrl(u){ try { const x = new URL(String(u||"")); return (x.protocol==="http:"||x.protocol==="https:") ? x.href : ""; } catch { return ""; } }
 function toSlug(name){ return String(name).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || ("batch-" + Date.now()); }
+function getBatchHtmlFile(b){ return b.htmlFile || `batches/${b.slug}.html`; }
+function getBaseFileName(path){ return String(path).split("/").pop() || "batch.html"; }
+
+function triggerDownload(filename, content){
+ const blob = new Blob([content], { type: "text/html;charset=utf-8" });
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+ a.href = url;
+ a.download = filename;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 function updateOwnerUI(){
  const btn = document.getElementById("ownerBtn");
@@ -532,41 +544,15 @@ function toggleOwnerMode(){
  }
 }
 
-async function loadData(){
- let ghBatches = [];
- let ghBooks = null;
-
- try {
-  const bookRes = await fetch("batches/books-library.json?t=" + Date.now());
-  if (bookRes.ok) {
-   const parsedBooks = await bookRes.json();
-   if (Array.isArray(parsedBooks)) ghBooks = parsedBooks;
-   else if (parsedBooks && Array.isArray(parsedBooks.books)) ghBooks = parsedBooks.books;
-  }
- } catch(e){}
-
- try {
-  const listRes = await fetch("batches/list.json?t=" + Date.now());
-  if (listRes.ok) {
-   const slugList = await listRes.json();
-   if (Array.isArray(slugList)) {
-    const resList = await Promise.all(slugList.map(slug =>
-     fetch(`batches/${slug}.json?t=${Date.now()}`).then(r => r.ok ? r.json() : null).catch(() => null)
-    ));
-    ghBatches = resList.filter(Boolean);
-   }
-  }
- } catch(e){}
-
+function loadData(){
  const bMap = new Map();
- defaultBatches.forEach(b => bMap.set(b.slug, { ...b, items: b.items || [] }));
- ghBatches.forEach(b => bMap.set(b.slug, { ...b, items: b.items || [] }));
+ defaultBatches.forEach(b => bMap.set(b.slug, { ...b, htmlFile: getBatchHtmlFile(b), items: b.items || [] }));
  const localB = JSON.parse(localStorage.getItem(LOCAL_BATCHES_KEY) || "{}");
- Object.keys(localB).forEach(slug => bMap.set(slug, { ...localB[slug], items: localB[slug].items || [] }));
+ Object.keys(localB).forEach(slug => bMap.set(slug, { ...localB[slug], htmlFile: getBatchHtmlFile(localB[slug]), items: localB[slug].items || [] }));
  batches = Array.from(bMap.values());
 
  const savedLocalBooks = JSON.parse(localStorage.getItem(LOCAL_BOOKS_KEY) || "null");
- allBooks = Array.isArray(savedLocalBooks) ? savedLocalBooks : (ghBooks || defaultOnePlaceBooks);
+ allBooks = Array.isArray(savedLocalBooks) ? savedLocalBooks : defaultOnePlaceBooks;
 
  updateTrackerBar();
  render();
@@ -609,12 +595,14 @@ function render(){
  if (currentSection === "report") return renderStudentReport();
 
  const filtered = batches.filter(b => {
-  const txt = `${b.name} ${b.slug} ${b.desc} ${(b.items||[]).map(i=>i.title).join(" ")}`.toLowerCase();
+  const htmlPath = getBatchHtmlFile(b);
+  const txt = `${b.name} ${b.slug} ${htmlPath} ${b.desc} ${(b.items||[]).map(i=>i.title).join(" ")}`.toLowerCase();
   return (filter === "all" || b.category === filter) && txt.includes(q);
  });
 
  document.getElementById("cards").innerHTML = filtered.map(b => {
   const itemCount = (b.items || []).length;
+  const htmlPath = getBatchHtmlFile(b);
   return `
   <div class="card-layer">
    <article class="card">
@@ -626,11 +614,14 @@ function render(){
        <p>${esc(b.desc)}</p>
        <div class="meta">
         <span class="tag">${esc(b.category)}</span>
-        <span class="tag file">📁 batches/${esc(b.slug)}.json</span>
+        <span class="tag file">🌐 ${esc(htmlPath)}</span>
         <span class="tag book">📄 ${itemCount} Items</span>
        </div>
       </div>
-      <button class="arrow" title="बैच खोलें" onclick="openBatch('${esc(b.slug)}')">›</button>
+      <div class="arrow-group">
+       <a class="arrow" title="${esc(htmlPath)} खोलें" href="${esc(htmlPath)}">›</a>
+       ${isOwner ? `<button class="edit-mini" type="button" onclick="openBatch('${esc(b.slug)}')">✏️ Edit</button>` : ""}
+      </div>
      </div>
     </div>
 
@@ -662,9 +653,25 @@ function removeOnePlaceBook(bookId){
  renderOnePlaceBooks(document.getElementById("search").value.toLowerCase().trim());
 }
 
-function copyBooksJson(){
- navigator.clipboard.writeText(JSON.stringify(allBooks, null, 2));
- alert("batches/books-library.json का JSON कॉपी हो गया! GitHub पर केवल batches/books-library.json फ़ाइल में पेस्ट करें।");
+function buildBooksHtml(){
+ return `<!doctype html>
+<html lang="hi">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Books | VIKRANT STUDY</title>
+<style>body{font-family:sans-serif;background:#080e1a;color:#fff;padding:20px;max-width:800px;margin:auto}a{color:#55d8ff}.item{background:#111d30;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #273b54}</style>
+</head><body>
+<a href="../index.html">← वापस मुख्य पेज पर जाएँ</a>
+<h2>📚 सभी किताबें (VIKRANT STUDY)</h2>
+${allBooks.map(b => `<div class="item"><b>${esc(b.title)}</b> (${esc(b.board)})<br>${b.pdfUrl ? `<a href="${esc(b.pdfUrl)}" target="_blank">Book खोलें ↗</a>` : ""}</div>`).join("\n")}
+</body></html>`;
+}
+
+function downloadBooksHtml(){
+ triggerDownload("books-library.html", buildBooksHtml());
+}
+
+function copyBooksHtml(){
+ navigator.clipboard.writeText(buildBooksHtml());
+ alert("batches/books-library.html का पूरा HTML कोड कॉपी हो गया!");
 }
 
 function renderOnePlaceBooks(q){
@@ -675,7 +682,7 @@ function renderOnePlaceBooks(q){
 
  document.getElementById("booksOnePlaceSection").innerHTML = `
   <div class="panel-box"><div class="panel-inner">
-   <h3>📚 सभी किताबें एक ही जगह (<code>batches/books-library.json</code>)</h3>
+   <h3>📚 सभी किताबें एक ही जगह (<code>batches/books-library.html</code>)</h3>
    <div class="tabs" style="margin:8px 0 12px">
     <button class="chip ${bookFilter==='all'?'active':''}" onclick="bookFilter='all';renderOnePlaceBooks(document.getElementById('search').value.toLowerCase().trim())">सभी Books (${allBooks.length})</button>
     <button class="chip ${bookFilter==='CBSE'?'active':''}" onclick="bookFilter='CBSE';renderOnePlaceBooks(document.getElementById('search').value.toLowerCase().trim())">CBSE Books</button>
@@ -708,7 +715,8 @@ function renderOnePlaceBooks(q){
       <div class="field" style="margin:8px 0 0"><label>Book / PDF / Drive लिंक</label><input id="opBookUrl" type="url" placeholder="https://..."></div>
       <div class="actions">
        <button type="submit" class="primary">+ Book जोड़ें</button>
-       <button type="button" class="secondary" onclick="copyBooksJson()">📋 books-library.json कॉपी करें</button>
+       <button type="button" class="emerald-btn" onclick="downloadBooksHtml()">💾 books-library.html डाउनलोड करें</button>
+       <button type="button" class="secondary" onclick="copyBooksHtml()">📋 कोड कॉपी करें</button>
       </div>
      </form>
     </div>` : ""}
@@ -716,21 +724,27 @@ function renderOnePlaceBooks(q){
 }
 
 function renderDirectory(q){
- const list = batches.filter(b => (b.name + " " + b.slug + " " + (b.items||[]).map(i=>i.title).join(" ")).toLowerCase().includes(q));
+ const list = batches.filter(b => (b.name + " " + b.slug + " " + getBatchHtmlFile(b) + " " + (b.items||[]).map(i=>i.title).join(" ")).toLowerCase().includes(q));
  document.getElementById("directorySection").innerHTML = `
   <div class="panel-box"><div class="panel-inner">
-   <h3>📁 सभी फ़ोल्डर और बैच की सूची (${list.length})</h3>
+   <h3>📁 सभी HTML फ़ोल्डर और बैच की सूची (${list.length})</h3>
    <table class="dir-table">
-    <tr><th>क्र.</th><th>बैच / फ़ोल्डर नाम</th><th>GitHub फ़ाइल</th><th>अंदर के आइटम</th><th>खोलें</th></tr>
-    ${list.map((b, idx) => `
+    <tr><th>क्र.</th><th>बैच / फ़ोल्डर नाम</th><th>HTML फ़ाइल</th><th>आइटम</th><th>एक्शन</th></tr>
+    ${list.map((b, idx) => {
+     const htmlPath = getBatchHtmlFile(b);
+     return `
      <tr>
       <td>${idx+1}</td>
       <td><b>${esc(b.name)}</b><br><small style="color:#9aa9bd">${esc(b.category)}</small></td>
-      <td><code>batches/${esc(b.slug)}.json</code></td>
-      <td>${(b.items||[]).length} आइटम</td>
-      <td><button class="badge-btn" onclick="openBatch('${esc(b.slug)}')">खोलें ↗</button></td>
-     </tr>
-    `).join("")}
+      <td><code>${esc(htmlPath)}</code></td>
+      <td>${(b.items||[]).length}</td>
+      <td style="display:flex;gap:5px;flex-wrap:wrap">
+       <a class="badge-btn" href="${esc(htmlPath)}">खोलें ↗</a>
+       ${isOwner ? `<button class="badge-btn badge-pdf" onclick="openBatch('${esc(b.slug)}')">✏️ Edit / Update</button>` : ""}
+       ${isOwner ? `<button class="badge-btn badge-book" onclick="downloadBatchHtml('${esc(b.slug)}')">💾 Save</button>` : ""}
+      </td>
+     </tr>`;
+    }).join("")}
    </table>
   </div></div>`;
 }
@@ -742,17 +756,20 @@ function renderPyqAndUpsc(){
   <div class="panel-box"><div class="panel-inner">
    <h3>📝 UPSC (Hindi &amp; English), BPSC, Railway &amp; Class 10/12 PYQ</h3>
    <div class="folder-list">
-    ${pyqBatches.map(b => `
+    ${pyqBatches.map(b => {
+     const htmlPath = getBatchHtmlFile(b);
+     return `
      <div class="folder-item">
       <div class="folder-info">
        <div class="folder-icon">📖</div>
-       <div class="folder-text"><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></div>
+       <div class="folder-text"><b>${esc(b.name)}</b><small>${esc(b.desc)} • <code>${esc(htmlPath)}</code></small></div>
       </div>
       <div class="folder-actions">
-       <button class="badge-btn" onclick="openBatch('${esc(b.slug)}')">फ़ोल्डर खोलें ↗</button>
+       <a class="badge-btn" href="${esc(htmlPath)}">HTML फ़ाइल खोलें ↗</a>
+       ${isOwner ? `<button class="badge-btn badge-pdf" onclick="openBatch('${esc(b.slug)}')">✏️ Edit / Update</button>` : ""}
       </div>
-     </div>
-    `).join("")}
+     </div>`;
+    }).join("")}
    </div>
   </div></div>`;
 }
@@ -801,17 +818,62 @@ function createNewBatch(e){
  e.preventDefault();
  if (!isOwner) return;
  const name = document.getElementById("nbName").value.trim();
+ const customPath = document.getElementById("nbHtmlPath").value.trim();
  const desc = document.getElementById("nbDesc").value.trim();
  const category = document.getElementById("nbCat").value;
  const slug = toSlug(name);
  if (batches.some(b => b.slug === slug)) return alert("इस नाम का बैच पहले से मौजूद है!");
- const newBatch = { slug, name, category, desc, initial: name.slice(0,3).toUpperCase(), items: [] };
+ const htmlFile = customPath || `batches/${slug}.html`;
+ const newBatch = { slug, htmlFile, name, category, desc, initial: name.slice(0,3).toUpperCase(), items: [] };
  batches.push(newBatch);
  saveBatchLocally(newBatch);
  document.getElementById("newBatchForm").reset();
  closeNewBatchModal();
  render();
  openBatch(slug);
+}
+
+function updateBatchHtmlFile(e, slug){
+ e.preventDefault();
+ if (!isOwner) return;
+ const b = batches.find(x => x.slug === slug);
+ if (!b) return;
+ const newPath = document.getElementById("editHtmlPath").value.trim();
+ if (!newPath) return alert("कृपया HTML फ़ाइल का सही नाम/पाथ लिखें।");
+ b.htmlFile = newPath;
+ saveBatchLocally(b);
+ openBatch(slug);
+ render();
+ alert(`HTML फ़ाइल नाम "${newPath}" अपडेट हो गया!`);
+}
+
+/* पुरानी .html फ़ाइल से आइटम्स वापस पढ़कर लोड करना */
+function importExistingHtmlFile(event, slug){
+ const file = event.target.files && event.target.files[0];
+ if (!file) return;
+ const b = batches.find(x => x.slug === slug);
+ if (!b) return;
+ const reader = new FileReader();
+ reader.onload = function(ev){
+  const text = String(ev.target.result || "");
+  const match = text.match(/\/\*VS_BATCH_DATA_START\*\/([\s\S]*?)\/\*VS_BATCH_DATA_END\*\//);
+  if (match && match[1]) {
+   try {
+    const parsed = JSON.parse(match[1].trim());
+    if (Array.isArray(parsed.items)) {
+     b.items = parsed.items;
+     if (parsed.desc) b.desc = parsed.desc;
+     saveBatchLocally(b);
+     openBatch(slug);
+     render();
+     alert(`"${file.name}" का डेटा सफलतापूर्वक लोड हो गया! अब आप इसे एडिट करके वापस सेव कर सकते हैं।`);
+     return;
+    }
+   } catch(err){}
+  }
+  alert("इस HTML फ़ाइल में नया डेटा जोड़ा जा सकता है — नीचे से लिंक जोड़कर वापस डाउनलोड करें।");
+ };
+ reader.readAsText(file);
 }
 
 function addItemToBatch(e, slug){
@@ -843,25 +905,177 @@ function removeItemFromBatch(slug, itemId){
  render();
 }
 
-function copyBatchJson(slug){
+/* हर बैच की अपनी .html फ़ाइल का कोड (जिसके अंदर भी Edit/Update सुविधा है) */
+function buildBatchHtmlContent(b){
+ const htmlPath = getBatchHtmlFile(b);
+ const fileName = getBaseFileName(htmlPath);
+ const embeddedJson = JSON.stringify({ slug: b.slug, name: b.name, desc: b.desc, htmlFile: htmlPath, items: b.items || [] });
+
+ return `<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(b.name)} | VIKRANT STUDY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1a;color:#f5f9ff;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;padding:18px}
+.wrap{max-width:800px;margin:auto}
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.back{color:#55d8ff;text-decoration:none;font-weight:800;font-size:14px}
+.head{background:linear-gradient(135deg,#111d30,#181530);border:1.5px solid #355880;padding:18px;border-radius:18px;margin-bottom:16px}
+.item{background:#0f192b;border:1px solid #273b54;padding:14px;border-radius:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.btn{padding:7px 12px;border-radius:9px;text-decoration:none;font-size:12px;font-weight:700;background:#12334a;color:#7be3ff;border:1px solid #357696;cursor:pointer;display:inline-block}
+.btn-green{background:#113d29;color:#82ffc2;border-color:#2b8559}
+.btn-del{background:#3b1420;color:#ff9eb5;border-color:#75273d}
+.edit-panel{display:none;background:#0b1424;border:1.5px dashed #55d8ff88;padding:14px;border-radius:16px;margin-bottom:16px}
+.edit-panel input{width:100%;padding:9px;margin:5px 0 10px;border-radius:9px;border:1px solid #324b69;background:#070e1a;color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top-bar">
+  <a class="back" href="../index.html">← सभी बैच पर वापस जाएँ</a>
+  <button class="btn" type="button" onclick="toggleEdit()">✏️ इस फ़ाइल (${esc(fileName)}) को Edit / Update करें</button>
+ </div>
+
+ <div class="head">
+  <h2 style="margin:0 0 6px">${esc(b.name)}</h2>
+  <p style="margin:0;color:#a4b5cc;font-size:13px">${esc(b.desc)} • फ़ाइल: <code>${esc(htmlPath)}</code></p>
+ </div>
+
+ <div class="edit-panel" id="editPanel">
+  <b style="color:#55d8ff">👑 सीधे "${esc(fileName)}" में नया लिंक जोड़ें और इसी नाम से सेव करें:</b>
+  <form onsubmit="addNewItem(event)" style="margin-top:8px">
+   <input id="tTitle" required placeholder="टॉपिक / क्लास का नाम *">
+   <input id="tSub" placeholder="विवरण (वैकल्पिक)">
+   <input id="tVideo" type="url" placeholder="🎬 Video URL (https://...)">
+   <input id="tPdf" type="url" placeholder="📄 PDF URL (https://...)">
+   <input id="tWeb" type="url" placeholder="🔗 अन्य URL (https://...)">
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn" type="submit">+ लिस्ट में जोड़ें</button>
+    <button class="btn btn-green" type="button" onclick="saveUpdatedHtmlFile()">💾 ${esc(fileName)} डाउनलोड/अपडेट करें</button>
+   </div>
+  </form>
+ </div>
+
+ <div id="itemsList"></div>
+</div>
+
+<script>
+const FILE_NAME = ${JSON.stringify(fileName)};
+const BATCH_DATA = /*VS_BATCH_DATA_START*/ ${embeddedJson} /*VS_BATCH_DATA_END*/;
+let editMode = false;
+
+function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function toggleEdit(){ editMode = !editMode; document.getElementById("editPanel").style.display = editMode ? "block" : "none"; renderList(); }
+
+function renderList(){
+ const box = document.getElementById("itemsList");
+ if (!BATCH_DATA.items.length) {
+  box.innerHTML = '<p style="color:#a4b5cc">इस बैच में अभी कोई क्लास या PDF नहीं है।</p>';
+  return;
+ }
+ box.innerHTML = BATCH_DATA.items.map((it, idx) => \`
+  <div class="item">
+   <div><b>\${esc(it.title)}</b><br><small style="color:#a4b5cc">\${esc(it.sub || "")}</small></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    \${it.videoUrl ? \`<a class="btn" href="\${esc(it.videoUrl)}" target="_blank">▶ Video ↗</a>\` : ""}
+    \${it.pdfUrl ? \`<a class="btn" href="\${esc(it.pdfUrl)}" target="_blank">📄 PDF ↗</a>\` : ""}
+    \${it.webUrl ? \`<a class="btn" href="\${esc(it.webUrl)}" target="_blank">🔗 URL ↗</a>\` : ""}
+    \${editMode ? \`<button class="btn btn-del" onclick="delItem(\${idx})">✕ हटाएँ</button>\` : ""}
+   </div>
+  </div>
+ \`).join("");
+}
+
+function addNewItem(e){
+ e.preventDefault();
+ const title = document.getElementById("tTitle").value.trim();
+ const sub = document.getElementById("tSub").value.trim();
+ const videoUrl = document.getElementById("tVideo").value.trim();
+ const pdfUrl = document.getElementById("tPdf").value.trim();
+ const webUrl = document.getElementById("tWeb").value.trim();
+ if(!title || (!videoUrl && !pdfUrl && !webUrl)) return alert("नाम और कम से कम एक लिंक डालें।");
+ BATCH_DATA.items.push({ id: "item_" + Date.now(), title, sub, videoUrl, pdfUrl, webUrl });
+ e.target.reset();
+ renderList();
+}
+
+function delItem(idx){
+ if(!confirm("हटाएँ?")) return;
+ BATCH_DATA.items.splice(idx, 1);
+ renderList();
+}
+
+function saveUpdatedHtmlFile(){
+ const currentDoc = document.documentElement.outerHTML;
+ const updatedJson = JSON.stringify(BATCH_DATA);
+ const newHtml = "<!doctype html>\\n" + currentDoc.replace(
+  /\\/\\*VS_BATCH_DATA_START\\*\\/[\\s\\S]*?\\/\\*VS_BATCH_DATA_END\\*\\//,
+  "/*VS_BATCH_DATA_START*/ " + updatedJson + " /*VS_BATCH_DATA_END*/"
+ );
+ const blob = new Blob([newHtml], { type: "text/html;charset=utf-8" });
+ const a = document.createElement("a");
+ a.href = URL.createObjectURL(blob);
+ a.download = FILE_NAME;
+ a.click();
+}
+
+renderList();
+<\/script>
+</body>
+</html>`;
+}
+
+function downloadBatchHtml(slug){
  const b = batches.find(x => x.slug === slug);
  if (!b) return;
- navigator.clipboard.writeText(JSON.stringify(b, null, 2));
- alert(`batches/${slug}.json का JSON कॉपी हो गया! GitHub पर केवल batches/${slug}.json फ़ाइल अपडेट करें।`);
+ const htmlPath = getBatchHtmlFile(b);
+ const fileName = getBaseFileName(htmlPath);
+ triggerDownload(fileName, buildBatchHtmlContent(b));
+}
+
+function copyBatchHtml(slug){
+ const b = batches.find(x => x.slug === slug);
+ if (!b) return;
+ const htmlPath = getBatchHtmlFile(b);
+ navigator.clipboard.writeText(buildBatchHtmlContent(b));
+ alert(`${htmlPath} का पूरा HTML कोड कॉपी हो गया! इसे ${htmlPath} फ़ाइल में पेस्ट करें।`);
 }
 
 function openBatch(slug){
  const b = batches.find(x => x.slug === slug);
  if (!b) return;
  activeBatchSlug = slug;
+ const htmlPath = getBatchHtmlFile(b);
+ const fileName = getBaseFileName(htmlPath);
 
  let html = `<div class="modal-body">
-  <div class="modalhead"><h3>📁 ${esc(b.name)}</h3><button class="close" onclick="closeBatch()">✕</button></div>
-  <p style="color:#a4b5cc;margin:0 0 10px;font-size:12.5px">${esc(b.desc)} • फ़ाइल: <code>batches/${esc(b.slug)}.json</code></p>`;
+  <div class="modalhead"><h3>✏️ ${esc(b.name)} (${esc(fileName)})</h3><button class="close" onclick="closeBatch()">✕</button></div>
+  <p style="color:#a4b5cc;margin:0 0 10px;font-size:12.5px">${esc(b.desc)}</p>
+  <div class="actions" style="margin-bottom:12px">
+   <a class="primary" href="${esc(htmlPath)}">🌐 ${esc(htmlPath)} खोलें ↗</a>
+   ${isOwner ? `<button type="button" class="emerald-btn" onclick="downloadBatchHtml('${esc(b.slug)}')">💾 ${esc(fileName)} डाउनलोड/अपडेट करें</button>` : ""}
+   ${isOwner ? `<button type="button" class="secondary" onclick="copyBatchHtml('${esc(b.slug)}')">📋 कोड कॉपी करें</button>` : ""}
+  </div>`;
 
  if (isOwner) {
-  html += `<div class="quick-add-box">
-   <b style="color:var(--cyan);font-size:13px">👑 सीधे "${esc(b.name)}" में Video, PDF और URL जोड़ें</b>
+  html += `
+  <form onsubmit="updateBatchHtmlFile(event,'${esc(b.slug)}')" class="quick-add-box" style="margin-bottom:12px">
+   <b style="color:#ffd27d;font-size:12.5px">📁 इस बैच की HTML फ़ाइल का नाम/पाथ बदलें:</b>
+   <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+    <input id="editHtmlPath" value="${esc(htmlPath)}" style="flex:1;min-width:200px;border:1px solid #324b69;border-radius:10px;padding:8px;background:#091220;color:#fff" required>
+    <button type="submit" class="primary">फ़ाइल नाम सेव करें</button>
+   </div>
+   <div style="margin-top:10px;font-size:12px;color:#9ceaff">
+    📂 पुरानी <code>${esc(fileName)}</code> फ़ाइल से डेटा लोड करें:
+    <input type="file" accept=".html,.htm" onchange="importExistingHtmlFile(event,'${esc(b.slug)}')" style="margin-top:5px;font-size:11.5px">
+   </div>
+  </form>
+
+  <div class="quick-add-box">
+   <b style="color:var(--cyan);font-size:13px">👑 "${esc(fileName)}" में Video, PDF और URL जोड़ें</b>
    <form onsubmit="addItemToBatch(event,'${esc(b.slug)}')" style="margin-top:8px">
     <div class="quick-grid">
      <div class="field" style="margin:0"><label>टॉपिक / क्लास नाम *</label><input id="itTitle" required placeholder="जैसे: PYQ Set 01"></div>
@@ -874,7 +1088,6 @@ function openBatch(slug){
     <div class="field" style="margin:8px 0 0"><label>🔗 अन्य URL</label><input id="itWeb" type="url" placeholder="https://..."></div>
     <div class="actions">
      <button type="submit" class="primary">+ जोड़ें</button>
-     <button type="button" class="secondary" onclick="copyBatchJson('${esc(b.slug)}')">📋 JSON कॉपी करें</button>
     </div>
    </form>
   </div>`;
