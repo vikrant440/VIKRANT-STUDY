@@ -1,306 +1,323 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>हिंदी सामान्य ज्ञान पुस्तकालय | VIKRANT STUDY</title>
-<style>
-:root{
- --navy:#16345c;
- --orange:#ef9b24;
- --bg:#f3f6fb;
- --ink:#202938;
- --card:#ffffff;
- --border:#e0e7f0;
- --muted:#64748b;
-}
-*{box-sizing:border-box}
-body{
- margin:0;
- background:var(--bg);
- color:var(--ink);
- font-family:Arial,"Noto Sans Devanagari",sans-serif;
- line-height:1.5;
-}
-header{
- background:linear-gradient(120deg,#102849,#24558a);
- color:#fff;
- padding:24px 16px;
- text-align:center;
-}
-header h1{margin:0 0 8px;font-size:clamp(23px,4vw,34px)}
-header p{margin:0;color:#e5edf8}
-nav{
- background:var(--orange);
- padding:10px;
- text-align:center;
- position:sticky;
- top:0;
- z-index:5;
- box-shadow:0 2px 8px rgba(0,0,0,0.08);
-}
-nav a{
- color:#182b45;
- text-decoration:none;
- font-weight:bold;
- margin:0 10px;
- display:inline-block;
- padding:5px 8px;
- border-radius:6px;
-}
-nav a:hover{background:rgba(24,43,69,0.1)}
-main{max-width:1100px;margin:auto;padding:16px}
-.panel{
- background:var(--card);
- border-radius:12px;
- padding:16px;
- margin:14px 0;
- box-shadow:0 3px 14px rgba(22,45,74,0.08);
-}
-h2{color:var(--navy);margin-top:4px}
-input,select,button{
- font:inherit;
- border-radius:8px;
- padding:10px 12px;
- border:1px solid #cbd5e1;
-}
-input[type=search]{width:100%;margin:8px 0 14px}
-button,.btn{
- background:var(--navy);
- color:#fff;
- border:0;
- cursor:pointer;
- text-decoration:none;
- display:inline-block;
- font-weight:600;
-}
-button:hover,.btn:hover{background:#28598d}
-.btn-stop{background:#b91c1c}
-.btn-stop:hover{background:#991b1b}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:12px;
-}
-.topic{
- border:1px solid var(--border);
- border-radius:10px;
- padding:14px;
- background:var(--card);
- display:flex;
- flex-direction:column;
- justify-content:space-between;
-}
-.topic h3{margin:0 0 8px;color:#173b67;font-size:17px}
-.topic p{font-size:14px;line-height:1.5;margin:0 0 12px;color:#334155}
-.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.small{font-size:13px;color:var(--muted)}
-#pdfFrame{
- width:100%;
- height:75vh;
- border:1px solid #cbd5e1;
- border-radius:8px;
- background:#f8fafc;
-}
-.reader-tools{
- display:flex;
- gap:8px;
- flex-wrap:wrap;
- align-items:center;
- margin:10px 0;
-}
-footer{text-align:center;padding:24px;color:var(--muted)}
-.notice{
- background:#fff7e8;
- border-left:4px solid var(--orange);
- padding:12px;
- border-radius:6px;
- line-height:1.5;
-}
-@media(max-width:600px){
- nav a{margin:0 4px;font-size:14px}
- main{padding:10px}
- #pdfFrame{height:65vh}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPSC सिविल सेवा परीक्षा (CSE) - संपूर्ण विवरण एवं परीक्षा पैटर्न</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e2e8f0;
+            background-color: #000000;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #0d1117;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #21262d;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+        }
+        h1 {
+            text-align: center;
+            color: #58a6ff;
+            border-bottom: 3px solid #1f6feb;
+            padding-bottom: 12px;
+        }
+        h2 {
+            color: #79c0ff;
+            margin-top: 28px;
+            border-left: 4px solid #1f6feb;
+            padding-left: 12px;
+        }
+        h3 {
+            color: #a5d6ff;
+        }
+        p, li {
+            font-size: 16px;
+            color: #c9d1d9;
+        }
+        strong {
+            color: #ffffff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #161b22;
+        }
+        th, td {
+            border: 1px solid #30363d;
+            padding: 12px;
+            text-align: left;
+            color: #e2e8f0;
+        }
+        th {
+            background-color: #1f6feb;
+            color: #ffffff;
+        }
+        tr:nth-child(even) {
+            background-color: #0d1117;
+        }
+        .note {
+            background-color: #272115;
+            border-left: 4px solid #d29922;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 6px;
+            color: #f2cc60;
+        }
+        .note strong {
+            color: #ffd33d;
+        }
+        .folder-structure {
+            background-color: #010409;
+            color: #c9d1d9;
+            padding: 18px;
+            border-radius: 8px;
+            border: 1px solid #30363d;
+            font-family: monospace;
+            white-space: pre;
+            overflow-x: auto;
+            font-size: 14px;
+        }
+        .folder-structure a {
+            color: #58a6ff;
+            text-decoration: underline;
+        }
+        .folder-structure a:hover {
+            color: #79c0ff;
+        }
+        .link-card {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            padding: 18px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        .link-card ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .link-card li {
+            margin-bottom: 12px;
+        }
+        .link-card a {
+            color: #58a6ff;
+            font-weight: bold;
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .link-card a:hover {
+            text-decoration: underline;
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .btn-link {
+            display: inline-block;
+            background-color: #1f6feb;
+            color: #ffffff !important;
+            padding: 10px 18px;
+            text-decoration: none !important;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background-color 0.2s ease;
+        }
+        .btn-link:hover {
+            background-color: #388bfd;
+        }
+        .btn-link.green {
+            background-color: #238636;
+        }
+        .btn-link.green:hover {
+            background-color: #2ea043;
+        }
+    </style>
 </head>
 <body>
-<header>
-<h1>📚 हिंदी सामान्य ज्ञान पुस्तकालय</h1>
-<p>GK विषय • PDF रीडर • हिंदी ऑडियो</p>
-</header>
-<nav>
-<a href="#topics">सभी विषय</a>
-<a href="#reader">PDF पुस्तक</a>
-<a href="#audio">ऑडियो सहायता</a>
-</nav>
-<main>
-<section class="panel" id="topics">
-<h2>सभी प्रमुख GK विषय</h2>
-<p>किसी विषय को खोजें, उसका परिचय सुनें या उस विषय के हिंदी ऑडियो पाठ खोजें।</p>
-<input id="search" type="search" placeholder="विषय खोजें जैसे इतिहास, विज्ञान, भूगोल..." oninput="filterTopics()">
-<div class="grid" id="topicGrid"></div>
-</section>
 
-<section class="panel" id="reader">
-<h2>📖 अपनी Lucent GK PDF पढ़ें</h2>
-<div class="notice">अपनी वैध PDF फाइल चुनें। PDF आपके ब्राउज़र में ही खुलेगी; यह वेबसाइट PDF को किसी सर्वर पर अपलोड नहीं करती।</div>
-<div class="reader-tools">
-<input type="file" id="pdfFile" accept="application/pdf,.pdf">
-<button type="button" onclick="openPdfPage()">पेज खोलें</button>
-<input id="pageNo" type="number" min="1" value="1" style="width:90px" aria-label="पेज नंबर">
-<button type="button" onclick="changePage(-1)">पिछला पेज</button>
-<button type="button" onclick="changePage(1)">अगला पेज</button>
+<div class="container">
+    <h1>UPSC सिविल सेवा परीक्षा (CSE) - संपूर्ण विवरण एवं पैटर्न</h1>
+    
+    <p>संघ लोक सेवा आयोग (UPSC) भारत की प्रमुख केंद्रीय भर्ती एजेंसी है। यह भारतीय प्रशासनिक सेवा (IAS), भारतीय पुलिस सेवा (IPS), और भारतीय विदेश सेवा (IFS) सहित विभिन्न प्रतिष्ठित पदों पर भर्ती के लिए सिविल सेवा परीक्षा आयोजित करती है।</p>
+
+    <h2>1. महत्वपूर्ण वेबसाइट एवं PDF डाउनलोड लिंक (सीधे लिंक)</h2>
+    <div class="link-card">
+        <ul>
+            <li>
+                <strong>UPSC सिलेबस / नोट्स PDF (गूगल ड्राइव):</strong><br>
+                <a href="https://drive.google.com/file/d/18hbvgPKCOq-WQOXQCCZPhi63qd2PdeUA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                    https://drive.google.com/file/d/18hbvgPKCOq-WQOXQCCZPhi63qd2PdeUA/view?usp=drivesdk
+                </a>
+            </li>
+            <li>
+                <strong>UPSC मुफ्त अध्ययन सामग्री पोर्टल (UPSCPDF):</strong><br>
+                <a href="https://upscpdf.com/" target="_blank" rel="noopener noreferrer">
+                    https://upscpdf.com/
+                </a>
+            </li>
+        </ul>
+        <div class="btn-group">
+            <a href="https://drive.google.com/file/d/18hbvgPKCOq-WQOXQCCZPhi63qd2PdeUA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="btn-link">
+                📄 गूगल ड्राइव PDF खोलें
+            </a>
+            <a href="https://upscpdf.com/" target="_blank" rel="noopener noreferrer" class="btn-link green">
+                🌐 UPSCPDF.com वेबसाइट खोलें
+            </a>
+        </div>
+    </div>
+
+    <h2>2. UPSC तैयारी के लिए फोल्डर स्ट्रक्चर (Folder Structure)</h2>
+    <p>अपनी डिजिटल अध्ययन सामग्री (नोट्स, PDF, करंट अफेयर्स) को व्यवस्थित रखने के लिए आप नीचे दिए गए फोल्डर स्ट्रक्चर का उपयोग कर सकते हैं:</p>
+    
+    <div class="folder-structure">
+📁 UPSC_तैयारी/
+├── 📁 01_सिलेबस_और_PYQs/
+│   ├── 📄 <a href="https://drive.google.com/file/d/18hbvgPKCOq-WQOXQCCZPhi63qd2PdeUA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">UPSC_सिलेबस_हिंदी.pdf (गूगल ड्राइव पर खोलें)</a>
+│   ├── 📁 प्रारंभिक_परीक्षा_PYQs/
+│   └── 📁 मुख्य_परीक्षा_PYQs/
+├── 📁 02_NCERT_पुस्तकें/
+│   ├── 📁 इतिहास (History)/
+│   ├── 📁 भूगोल (Geography)/
+│   ├── 📁 राजव्यवस्था (Polity)/
+│   └── 📁 अर्थव्यवस्था (Economy)/
+├── 📁 03_सामान्य_अध्ययन_पेपर_1/ (इतिहास, भूगोल, भारतीय समाज)
+├── 📁 04_सामान्य_अध्ययन_पेपर_2/ (राजव्यवस्था, शासन, अंतर्राष्ट्रीय संबंध)
+├── 📁 05_सामान्य_अध्ययन_पेपर_3/ (अर्थव्यवस्था, विज्ञान एवं प्रौद्योगिकी, पर्यावरण)
+├── 📁 06_सामान्य_अध्ययन_पेपर_4/ (नीतिशास्त्र - Ethics)
+├── 📁 07_वैकल्पिक_विषय (Optional)/
+├── 📁 08_CSAT_और_अनिवार्य_भाषाएं/
+├── 📁 09_करंट_अफेयर्स/
+│   ├── 📁 मासिक_पत्रिकाएं/
+│   └── 📁 समाचार_पत्र_नोट्स/
+├── 📁 10_टेस्ट_सीरीज_और_उत्तर_लेखन/
+└── 🔗 <a href="https://upscpdf.com/" target="_blank" rel="noopener noreferrer">UPSCPDF_मुफ्त_अध्ययन_सामग्री (यहाँ क्लिक करें)</a>
+    </div>
+
+    <h2>3. पात्रता मानदंड (Eligibility Criteria)</h2>
+    <ul>
+        <li><strong>शैक्षणिक योग्यता:</strong> किसी भी मान्यता प्राप्त विश्वविद्यालय से किसी भी विषय में स्नातक (Graduation) की डिग्री।</li>
+        <li><strong>आयु सीमा:</strong> न्यूनतम 21 वर्ष और अधिकतम 32 वर्ष (सामान्य वर्ग के लिए)। आरक्षित श्रेणियों (OBC, SC, ST) को नियमानुसार छूट मिलती है।</li>
+        <li><strong>प्रयासों की संख्या:</strong> सामान्य वर्ग के लिए 6 प्रयास, OBC के लिए 9 प्रयास, और SC/ST के लिए असीमित प्रयास (आयु सीमा तक)।</li>
+    </ul>
+
+    <h2>4. परीक्षा पैटर्न (Exam Pattern)</h2>
+    <p>UPSC सिविल सेवा परीक्षा तीन चरणों में आयोजित की जाती है:</p>
+
+    <h3>चरण 1: प्रारंभिक परीक्षा (Preliminary Exam - Prelims)</h3>
+    <p>यह एक वस्तुनिष्ठ (Objective - MCQ) प्रकार की परीक्षा है, जो केवल स्क्रीनिंग के लिए होती है। इसके अंक अंतिम मेरिट में नहीं जुड़ते।</p>
+    <table>
+        <tr>
+            <th>पेपर</th>
+            <th>विषय</th>
+            <th>प्रश्नों की संख्या</th>
+            <th>अधिकतम अंक</th>
+            <th>समय</th>
+        </tr>
+        <tr>
+            <td>पेपर - I</td>
+            <td>सामान्य अध्ययन (General Studies - GS)</td>
+            <td>100</td>
+            <td>200</td>
+            <td>2 घंटे</td>
+        </tr>
+        <tr>
+            <td>पेपर - II</td>
+            <td>CSAT (क्वालीफाइंग - न्यूनतम 33% अंक अनिवार्य)</td>
+            <td>80</td>
+            <td>200</td>
+            <td>2 घंटे</td>
+        </tr>
+    </table>
+    <div class="note">
+        <strong>नोट:</strong> प्रारंभिक परीक्षा में प्रत्येक गलत उत्तर के लिए 1/3 (एक-तिहाई) नकारात्मक अंकन (Negative Marking) का प्रावधान है।
+    </div>
+
+    <h3>चरण 2: मुख्य परीक्षा (Mains Exam)</h3>
+    <p>यह एक वर्णनात्मक (Descriptive/Written) परीक्षा है। इसमें कुल 9 पेपर होते हैं, जिनमें से 2 क्वालीफाइंग होते हैं और 7 पेपरों के अंक मेरिट में जुड़ते हैं।</p>
+    <table>
+        <tr>
+            <th>पेपर</th>
+            <th>विषय</th>
+            <th>अंक</th>
+            <th>समय</th>
+        </tr>
+        <tr>
+            <td>पेपर - A</td>
+            <td>अनिवार्य भारतीय भाषा (क्वालीफाइंग - 25% अंक)</td>
+            <td>300</td>
+            <td>3 घंटे</td>
+        </tr>
+        <tr>
+            <td>पेपर - B</td>
+            <td>अंग्रेजी भाषा (क्वालीफाइंग - 25% अंक)</td>
+            <td>300</td>
+            <td>3 घंटे</td>
+        </tr>
+        <tr>
+            <td>पेपर - I</td>
+            <td>निबंध (Essay)</td>
+            <td>250</td>
+            <td>3 घंटे</td>
+        </tr>
+        <tr>
+            <td>पेपर - II</td>
+            <td>सामान्य अध्ययन - I (इतिहास, भूगोल, भारतीय समाज)</td>
+            <td>250</td>
+            <td>3 घंटे</td>
+        </tr>
+        <tr>
+            <td>पेपर - III</td>
+            <td>सामान्य अध्ययन - II (राजव्यवस्था, शासन, अंतर्राष्ट्रीय संबंध)</td>
+            <td>250</td>
+            <td>3 घंटे</td>
+        </tr>
+        <tr>
+            <td>पेपर - IV</td>
+            <td>सामान्य अध्ययन - III (अर्थव्यवस्था, विज्ञान, पर्यावरण, आंतरिक सुरक्षा)</td>
+            <td>250</td>
+            <td>3 घंटे</td>
+        </tr>
+        <tr>
+            <td>पेपर - V</td>
+            <td>सामान्य अध्ययन - IV (नीतिशास्त्र, सत्यनिष्ठा और अभिरुचि - Ethics)</td>
+            <td>250</td>
+            <td>3 घंटे</td>
+        </tr>
+        <tr>
+            <td>पेपर - VI</td>
+            <td>वैकल्पिक विषय (Optional Subject) - पेपर 1</td>
+            <td>250</td>
+            <td>3 घंटे</td>
+        </tr>
+        <tr>
+            <td>पेपर - VII</td>
+            <td>वैकल्पिक विषय (Optional Subject) - पेपर 2</td>
+            <td>250</td>
+            <td>3 घंटे</td>
+        </tr>
+        <tr>
+            <th colspan="2">कुल मुख्य परीक्षा अंक (मेरिट के लिए)</th>
+            <th>1750</th>
+            <th>-</th>
+        </tr>
+    </table>
+
+    <h3>चरण 3: साक्षात्कार / व्यक्तित्व परीक्षण (Interview / Personality Test)</h3>
+    <ul>
+        <li><strong>अंक:</strong> 275 अंक</li>
+        <li><strong>अंतिम मेरिट:</strong> मुख्य परीक्षा (1750 अंक) + साक्षात्कार (275 अंक) = <strong>कुल 2025 अंक</strong> के आधार पर अंतिम चयन सूची तैयार की जाती है।</li>
+    </ul>
+
 </div>
-<p class="small" id="pdfStatus">पहले अपनी PDF चुनें।</p>
-<iframe id="pdfFrame" title="PDF पुस्तक रीडर"></iframe>
-</section>
 
-<section class="panel" id="audio">
-<h2>🔊 हिंदी ऑडियो सहायता</h2>
-<p>नीचे दिए गए बटन विषय का छोटा हिंदी परिचय बोलकर सुनाते हैं। आवाज़ आपके डिवाइस के हिंदी Text-to-Speech सपोर्ट पर निर्भर करेगी।</p>
-<div class="actions">
-<button type="button" onclick="speakText('हिंदी सामान्य ज्ञान की पढ़ाई में इतिहास, भूगोल, संविधान, अर्थव्यवस्था और विज्ञान जैसे विषय महत्वपूर्ण हैं। नियमित अभ्यास करें और प्रत्येक विषय के मुख्य तथ्यों को दोहराएं।')">सामान्य GK परिचय सुनें</button>
-<button type="button" class="btn-stop" onclick="stopSpeech()">ऑडियो बंद करें</button>
-</div>
-<p class="small">पूरा अध्याय सुनने के लिए संबंधित विषय के “ऑडियो खोजें” लिंक से हिंदी पाठ खोज सकते हैं। ये बाहरी खोज लिंक हैं, किसी विशेष रिकॉर्डिंग की गारंटी नहीं।</p>
-</section>
-
-<section class="panel">
-<h2>महत्वपूर्ण जानकारी</h2>
-<p class="small">यह एक स्वतंत्र अध्ययन रीडर है, आधिकारिक Lucent वेबसाइट नहीं। इसमें पुस्तक का पूरा कॉपीराइट-संरक्षित पाठ शामिल नहीं है। अपलोड की गई PDF को पढ़ने के लिए स्वयं फाइल चुनें।</p>
-</section>
-</main>
-<footer>हिंदी सामान्य ज्ञान अध्ययन • शुभकामनाएँ</footer>
-<script>
-"use strict";
-
-const topics = [
-["प्राचीन भारतीय इतिहास","सिंधु घाटी सभ्यता, वैदिक काल, महाजनपद, मौर्य और गुप्त काल का अध्ययन।"],
-["मध्यकालीन भारतीय इतिहास","दिल्ली सल्तनत, मुगल काल, भक्ति और सूफी आंदोलन।"],
-["आधुनिक भारतीय इतिहास","यूरोपीय आगमन, 1857 का विद्रोह, राष्ट्रीय आंदोलन और स्वतंत्रता।"],
-["विश्व इतिहास","प्रमुख सभ्यताएँ, क्रांतियाँ, युद्ध और ऐतिहासिक घटनाएँ।"],
-["भारत का भूगोल","भारत की स्थिति, पर्वत, नदियाँ, मैदान, जलवायु और मिट्टी।"],
-["विश्व भूगोल","महाद्वीप, महासागर, देश, अक्षांश-देशांतर और प्राकृतिक संसाधन।"],
-["भारतीय संविधान","संविधान निर्माण, प्रस्तावना, मौलिक अधिकार, कर्तव्य और संशोधन।"],
-["भारतीय राजव्यवस्था","राष्ट्रपति, संसद, प्रधानमंत्री, न्यायपालिका और संघीय व्यवस्था।"],
-["भारतीय अर्थव्यवस्था","राष्ट्रीय आय, बैंकिंग, बजट, मुद्रा, योजना और विकास।"],
-["भौतिक विज्ञान","गति, बल, ऊर्जा, प्रकाश, ध्वनि, विद्युत और चुंबकत्व।"],
-["रसायन विज्ञान","तत्व, यौगिक, परमाणु, अम्ल-क्षार, धातु और रासायनिक अभिक्रियाएँ।"],
-["जीव विज्ञान","कोशिका, मानव शरीर, पादप, प्राणी, आनुवंशिकी और रोगों का सामान्य ज्ञान।"],
-["कंप्यूटर","कंप्यूटर की मूल बातें, हार्डवेयर, सॉफ्टवेयर, इंटरनेट और साइबर सुरक्षा।"],
-["कला एवं संस्कृति","भारतीय नृत्य, संगीत, स्थापत्य, चित्रकला, मेले और त्योहार।"],
-["खेलकूद","प्रमुख खेल, नियम, प्रतियोगिताएँ, ट्रॉफियाँ और पुरस्कार।"],
-["पुरस्कार एवं सम्मान","राष्ट्रीय-अंतरराष्ट्रीय पुरस्कार, सम्मान और महत्वपूर्ण उपलब्धियाँ।"],
-["पुस्तकें एवं लेखक","प्रसिद्ध पुस्तकें, लेखक और साहित्यिक पुरस्कार।"],
-["महत्वपूर्ण दिवस","राष्ट्रीय और अंतरराष्ट्रीय दिवस तथा उनकी तिथियाँ।"],
-["विविध सामान्य ज्ञान","राष्ट्रीय प्रतीक, संगठन, मुख्यालय, खोजें और महत्वपूर्ण तथ्य।"]
-];
-
-const grid = document.getElementById("topicGrid");
-
-function renderTopics(list){
- grid.innerHTML = "";
- if (!list.length) {
-  const empty = document.createElement("p");
-  empty.className = "small";
-  empty.textContent = "कोई मेल खाता विषय नहीं मिला।";
-  grid.append(empty);
-  return;
- }
- list.forEach(([name, desc]) => {
-  const card = document.createElement("article");
-  card.className = "topic";
-
-  const content = document.createElement("div");
-  const h = document.createElement("h3");
-  h.textContent = name;
-  const p = document.createElement("p");
-  p.textContent = desc;
-  content.append(h, p);
-
-  const row = document.createElement("div");
-  row.className = "actions";
-
-  const play = document.createElement("button");
-  play.type = "button";
-  play.textContent = "🔊 परिचय सुनें";
-  play.onclick = () => speakText(name + "। " + desc);
-
-  const link = document.createElement("a");
-  link.className = "btn";
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(name + " हिंदी GK audio lecture");
-  link.textContent = "ऑडियो खोजें";
-
-  row.append(play, link);
-  card.append(content, row);
-  grid.append(card);
- });
-}
-
-function filterTopics(){
- const q = document.getElementById("search").value.trim().toLowerCase();
- renderTopics(topics.filter(t => (t[0] + " " + t[1]).toLowerCase().includes(q)));
-}
-
-renderTopics(topics);
-
-let pdfUrl = null;
-let currentPage = 1;
-
-document.getElementById("pdfFile").addEventListener("change", e => {
- const f = e.target.files && e.target.files[0];
- if (!f) return;
- const isPdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
- if (!isPdf) {
-  alert("कृपया PDF फाइल चुनें।");
-  return;
- }
- if (pdfUrl) URL.revokeObjectURL(pdfUrl);
- pdfUrl = URL.createObjectURL(f);
- currentPage = 1;
- document.getElementById("pageNo").value = 1;
- document.getElementById("pdfFrame").src = pdfUrl + "#page=1";
- document.getElementById("pdfStatus").textContent = "खुली हुई फाइल: " + f.name;
-});
-
-function openPdfPage(){
- if (!pdfUrl) {
-  alert("पहले PDF चुनें।");
-  return;
- }
- currentPage = Math.max(1, Number(document.getElementById("pageNo").value) || 1);
- document.getElementById("pageNo").value = currentPage;
- document.getElementById("pdfFrame").src = pdfUrl + "#page=" + currentPage;
-}
-
-function changePage(delta){
- if (!pdfUrl) {
-  alert("पहले PDF चुनें।");
-  return;
- }
- currentPage = Math.max(1, currentPage + delta);
- document.getElementById("pageNo").value = currentPage;
- openPdfPage();
-}
-
-function speakText(text){
- if (!("speechSynthesis" in window)) {
-  alert("इस ब्राउज़र में हिंदी ऑडियो सुविधा उपलब्ध नहीं है।");
-  return;
- }
- speechSynthesis.cancel();
- const u = new SpeechSynthesisUtterance(text);
- u.lang = "hi-IN";
- u.rate = 0.9;
- speechSynthesis.speak(u);
-}
-
-function stopSpeech(){
- if ("speechSynthesis" in window) speechSynthesis.cancel();
-}
-</script>
 </body>
 </html>
