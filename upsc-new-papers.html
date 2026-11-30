@@ -1,1 +1,305 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPSC Daily Newspaper Update (Hindi & English)</title>
+    <style>
+        /* मुख्य कंटेनर - Vikrant Study कलर थीम के साथ */
+        .upsc-news-container {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 850px;
+            margin: 25px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* हेडर सेक्शन */
+        .news-header {
+            background: linear-gradient(135deg, #0a2540 0%, #1d4e89 100%);
+            color: #ffffff;
+            padding: 25px 20px;
+            text-align: center;
+        }
+
+        .news-header h1 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 0.5px;
+        }
+
+        .news-header p {
+            margin: 8px 0 0;
+            color: #f4a261;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        /* लाइव आज की तारीख बैज */
+        .live-date-bar {
+            background: #f0f4f8;
+            padding: 12px 20px;
+            border-bottom: 2px solid #e69d24;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-weight: bold;
+            color: #0a2540;
+        }
+
+        .badge-live {
+            background: #d93025;
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* बॉडी सेक्शन */
+        .news-body {
+            padding: 22px;
+        }
+
+        .section-heading {
+            color: #0a2540;
+            border-left: 4px solid #e69d24;
+            padding-left: 10px;
+            font-size: 18px;
+            margin: 20px 0 12px;
+        }
+
+        /* आज के मुख्य समाचार पत्र कार्ड्स */
+        .today-papers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .paper-card {
+            background: #f8f9fa;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .paper-card h3 {
+            margin: 0 0 10px;
+            font-size: 17px;
+            color: #0a2540;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 6px;
+        }
+
+        .btn-news {
+            display: inline-block;
+            padding: 9px 15px;
+            margin: 5px 4px 0 0;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: bold;
+            color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+        }
+
+        .btn-eng { background-color: #1d4e89; }
+        .btn-hin { background-color: #e69d24; }
+        .btn-editorial { background-color: #01875f; }
+
+        /* Date-by-Date आर्काइव टेबल */
+        .date-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .date-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 14.5px;
+        }
+
+        .date-table th {
+            background-color: #0a2540;
+            color: #ffffff;
+            text-align: left;
+            padding: 12px;
+        }
+
+        .date-table td {
+            padding: 11px 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .date-table tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+
+        .table-link {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            margin-right: 5px;
+        }
+
+        .link-en { background: #e0edff; color: #0a2540; border: 1px solid #b6d4fe; }
+        .link-hi { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+
+        /* फुटर */
+        .news-footer {
+            background: #f8f9fa;
+            padding: 14px 20px;
+            text-align: center;
+            border-top: 1px solid #eee;
+            font-size: 13.5px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="upsc-news-container">
+    <!-- हेडर -->
+    <div class="news-header">
+        <h1>UPSC दैनिक समाचार पत्र (Daily Newspaper Update)</h1>
+        <p>हिंदी एवं अंग्रेजी माध्यम — प्रतिदिन तारीख के अनुसार अपडेट (Date-by-Date)</p>
+    </div>
+
+    <!-- ऑटोमैटिक आज की तारीख बार -->
+    <div class="live-date-bar">
+        <span>📅 आज की तारीख: <span id="auto-hindi-date">लोड हो रहा है...</span></span>
+        <span class="badge-live">● DAILY UPDATED</span>
+    </div>
+
+    <!-- मुख्य भाग -->
+    <div class="news-body">
+        
+        <h2 class="section-heading">आज के प्रमुख समाचार पत्र (Today's Edition)</h2>
+        <div class="today-papers-grid">
+            <!-- अंग्रेजी माध्यम -->
+            <div class="paper-card">
+                <h3>📰 English Medium (UPSC Standard)</h3>
+                <p style="font-size: 13.5px; color: #555; margin: 0 0 10px;">
+                    The Hindu और The Indian Express (संपादकीय व राष्ट्रीय समाचार सहित):
+                </p>
+                <a href="YOUR_THE_HINDU_LINK" target="_blank" rel="noopener noreferrer" class="btn-news btn-eng">📄 The Hindu (PDF)</a>
+                <a href="YOUR_INDIAN_EXPRESS_LINK" target="_blank" rel="noopener noreferrer" class="btn-news btn-eng">📄 Indian Express</a>
+            </div>
+
+            <!-- हिंदी माध्यम -->
+            <div class="paper-card">
+                <h3>📰 हिंदी माध्यम (UPSC राष्ट्रीय संस्करण)</h3>
+                <p style="font-size: 13.5px; color: #555; margin: 0 0 10px;">
+                    दैनिक जागरण (राष्ट्रीय संस्करण) एवं जनसत्ता (संपादकीय विशेष):
+                </p>
+                <a href="YOUR_DAINIK_JAGRAN_LINK" target="_blank" rel="noopener noreferrer" class="btn-news btn-hin">📄 दैनिक जागरण (राष्ट्रीय)</a>
+                <a href="YOUR_JANSATTA_LINK" target="_blank" rel="noopener noreferrer" class="btn-news btn-hin">📄 जनसत्ता</a>
+            </div>
+        </div>
+
+        <!-- Date-by-Date दैनिक अपडेट टेबल -->
+        <h2 class="section-heading">तारीख के अनुसार दैनिक अपडेट (Date-by-Date Archive)</h2>
+        <p style="font-size: 13.5px; color: #555; margin-top: 0;">
+            पिछले दिनों के समाचार पत्र और संपादकीय (Editorial) देखने के लिए तारीख के सामने दिए गए लिंक पर क्लिक करें:
+        </p>
+
+        <div class="date-table-wrapper">
+            <table class="date-table">
+                <thead>
+                    <tr>
+                        <th style="width: 28%;">दिनांक (Date)</th>
+                        <th style="width: 36%;">English (Hindu / Express)</th>
+                        <th style="width: 36%;">हिंदी (जागरण / जनसत्ता)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- नई तारीख जोड़ने के लिए इस <tr> ब्लॉक को कॉपी करके ऊपर पेस्ट करें -->
+                    <tr>
+                        <td><strong>01 दिसंबर 2026</strong></td>
+                        <td>
+                            <a href="YOUR_LINK_HERE" target="_blank" class="table-link link-en">The Hindu</a>
+                            <a href="YOUR_LINK_HERE" target="_blank" class="table-link link-en">Express</a>
+                        </td>
+                        <td>
+                            <a href="YOUR_LINK_HERE" target="_blank" class="table-link link-hi">जागरण</a>
+                            <a href="YOUR_LINK_HERE" target="_blank" class="table-link link-hi">जनसत्ता</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>30 नवंबर 2026</strong></td>
+                        <td>
+                            <a href="YOUR_LINK_HERE" target="_blank" class="table-link link-en">The Hindu</a>
+                            <a href="YOUR_LINK_HERE" target="_blank" class="table-link link-en">Express</a>
+                        </td>
+                        <td>
+                            <a href="YOUR_LINK_HERE" target="_blank" class="table-link link-hi">जागरण</a>
+                            <a href="YOUR_LINK_HERE" target="_blank" class="table-link link-hi">जनसत्ता</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>29 नवंबर 2026</strong></td>
+                        <td>
+                            <a href="YOUR_LINK_HERE" target="_blank" class="table-link link-en">The Hindu</a>
+                            <a href="YOUR_LINK_HERE" target="_blank" class="table-link link-en">Express</a>
+                        </td>
+                        <td>
+                            <a href="YOUR_LINK_HERE" target="_blank" class="table-link link-hi">जागरण</a>
+                            <a href="YOUR_LINK_HERE" target="_blank" class="table-link link-hi">जनसत्ता</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- आधिकारिक ई-पेपर पोर्टल लिंक -->
+        <div style="text-align: center; margin-top: 22px; padding: 15px; background: #eef9f1; border-radius: 8px; border: 1px solid #c3e6cb;">
+            <strong style="color: #155724; display: block; margin-bottom: 8px;">📌 आधिकारिक ई-पेपर एवं संपादकीय पोर्टल (Official Links)</strong>
+            <a href="https://epaper.thehindu.com/" target="_blank" rel="noopener noreferrer" class="btn-news btn-editorial">The Hindu ePaper</a>
+            <a href="https://epaper.indianexpress.com/" target="_blank" rel="noopener noreferrer" class="btn-news btn-editorial">Indian Express ePaper</a>
+            <a href="https://epaper.jagran.com/" target="_blank" rel="noopener noreferrer" class="btn-news btn-editorial">दैनिक जागरण ePaper</a>
+            <a href="https://www.jansatta.com/editorial/" target="_blank" rel="noopener noreferrer" class="btn-news btn-editorial">जनसत्ता संपादकीय</a>
+        </div>
+
+    </div>
+
+    <!-- फुटर -->
+    <div class="news-footer">
+        <strong>UPSC तैयारी टिप:</strong> प्रतिदिन केवल 45–60 मिनट समाचार पत्र के राष्ट्रीय, अंतर्राष्ट्रीय, अर्थव्यवस्था और संपादकीय (Editorial) पृष्ठों को दें।
+    </div>
+</div>
+
+<!-- आज की तारीख को अपने आप हिंदी में दिखाने के लिए JavaScript -->
+<script>
+    (function() {
+        const monthsHindi = [
+            "जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून",
+            "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"
+        ];
+        const daysHindi = [
+            "रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"
+        ];
+        const today = new Date();
+        const dayName = daysHindi[today.getDay()];
+        const dateNum = today.getDate();
+        const monthName = monthsHindi[today.getMonth()];
+        const yearNum = today.getFullYear();
+
+        document.getElementById("auto-hindi-date").textContent = 
+            `${dateNum} ${monthName} ${yearNum} (${dayName})`;
+    })();
+</script>
+
+</body>
+</html>
