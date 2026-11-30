@@ -1,229 +1,480 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UPSC सिविल सेवा परीक्षा (CSE) - संपूर्ण विवरण एवं परीक्षा पैटर्न</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f4f7f6;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            max-width: 900px;
-            margin: auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        h1 {
-            text-align: center;
-            color: #1a365d;
-            border-bottom: 3px solid #2b6cb0;
-            padding-bottom: 10px;
-        }
-        h2 {
-            color: #2b6cb0;
-            margin-top: 25px;
-            border-left: 4px solid #2b6cb0;
-            padding-left: 10px;
-        }
-        h3 {
-            color: #2c5282;
-        }
-        p, li {
-            font-size: 16px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
-        th, td {
-            border: 1px solid #cbd5e0;
-            padding: 12px;
-            text-align: left;
-        }
-        th {
-            background-color: #2b6cb0;
-            color: #fff;
-        }
-        tr:nth-child(even) {
-            background-color: #edf2f7;
-        }
-        .note {
-            background-color: #fefcbf;
-            border-left: 4px solid #d69e2e;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 4px;
-        }
-        .folder-structure {
-            background-color: #1a202c;
-            color: #e2e8f0;
-            padding: 15px;
-            border-radius: 6px;
-            font-family: monospace;
-            white-space: pre;
-            overflow-x: auto;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPSC Previous Year Questions (Year-by-Year Archive)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pure: #000000;
+      --bg-card: #090d16;
+      --bg-elevated: #111827;
+      --bg-hover: #1a2333;
+      --border: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --purple: #a855f7;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --indigo: #6366f1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-pure);
+      color: var(--text-main);
+      padding: 1.5rem 1rem 3rem;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Hero Header */
+    .hero-card {
+      background: linear-gradient(145deg, #0d1322 0%, #050810 100%);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--purple);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 10px 35px rgba(168, 85, 247, 0.1);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #38bdf8, #a855f7, #f43f5e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.78rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .short-desc {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Featured Combined PYQ Card */
+    .featured-pyq {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      text-decoration: none;
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(56, 189, 248, 0.16));
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      padding: 0.95rem 1.2rem;
+      border-radius: 12px;
+      color: var(--text-main);
+      transition: all 0.25s ease;
+    }
+
+    .featured-pyq:hover {
+      transform: translateY(-2px);
+      border-color: var(--emerald);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.22);
+    }
+
+    .featured-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .pill-emerald {
+      background: var(--emerald);
+      color: #000;
+      font-size: 0.72rem;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    /* Filter & Search Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      border-radius: 14px;
+    }
+
+    .search-input {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      width: 240px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tab-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: rgba(168, 85, 247, 0.2);
+      border-color: var(--purple);
+      color: #fff;
+    }
+
+    /* Year-by-Year Grid */
+    .years-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1rem;
+    }
+
+    .year-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+      transition: all 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .year-card:hover {
+      transform: translateY(-3px);
+      background: var(--bg-elevated);
+      border-color: var(--cyan);
+    }
+
+    .year-card.accent-cyan { border-top: 3px solid var(--cyan); }
+    .year-card.accent-purple { border-top: 3px solid var(--purple); }
+    .year-card.accent-emerald { border-top: 3px solid var(--emerald); }
+    .year-card.accent-amber { border-top: 3px solid var(--amber); }
+    .year-card.accent-rose { border-top: 3px solid var(--rose); }
+
+    .year-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .year-num {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .era-tag {
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+    }
+
+    .paper-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .paper-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: #050810;
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .paper-btn:hover {
+      border-color: var(--cyan);
+      background: var(--bg-hover);
+      color: #fff;
+    }
+
+    .paper-btn span.arrow {
+      color: var(--cyan);
+      font-size: 0.8rem;
+    }
+
+    .paper-btn.csat span.arrow {
+      color: var(--amber);
+    }
+
+    .paper-btn.csat:hover {
+      border-color: var(--amber);
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
 
-<div class="container">
-    <h1>UPSC सिविल सेवा परीक्षा (CSE) - संपूर्ण विवरण एवं पैटर्न</h1>
-    
-    <p>संघ लोक सेवा आयोग (UPSC) भारत की प्रमुख केंद्रीय भर्ती एजेंसी है। यह भारतीय प्रशासनिक सेवा (IAS), भारतीय पुलिस सेवा (IPS), और भारतीय विदेश सेवा (IFS) सहित विभिन्न प्रतिष्ठित पदों पर भर्ती के लिए सिविल सेवा परीक्षा आयोजित करती है।</p>
+    <!-- Header Section -->
+    <div class="hero-card">
+      <div class="hero-top">
+        <h1 class="hero-title">📚 UPSC All-Year PYQ Archive (2014–2026)</h1>
+        <span class="badge">Year-by-Year Prelims Papers</span>
+      </div>
+      <p class="short-desc">
+        <strong>UPSC सिविल सेवा प्रारंभिक परीक्षा (Prelims)</strong> के सभी वर्षों के प्रश्न पत्र (<strong>GS Paper-I</strong> और <strong>CSAT Paper-II</strong>) यहाँ वर्षवार (Year-by-Year) व्यवस्थित किए गए हैं। नीचे अपनी Google Drive फाइलों के लिंक अपडेट करके सीधे ओपन कर सकते हैं।
+      </p>
 
-    <h2>1. UPSC तैयारी के लिए फोल्डर स्ट्रक्चर (Folder Structure)</h2>
-    <p>अपनी डिजिटल अध्ययन सामग्री (Notes, PDFs, Current Affairs) को व्यवस्थित रखने के लिए आप नीचे दिए गए फोल्डर स्ट्रक्चर का उपयोग कर सकते हैं:</p>
-    
-    <div class="folder-structure">
-📁 UPSC_Preparation/
-├── 📁 01_Syllabus_and_PYQs/
-│   ├── 📄 UPSC_Syllabus_Hindi.pdf
-│   ├── 📁 Prelims_PYQs/
-│   └── 📁 Mains_PYQs/
-├── 📁 02_NCERT_Books/
-│   ├── 📁 History/
-│   ├── 📁 Geography/
-│   ├── 📁 Polity/
-│   └── 📁 Economy/
-├── 📁 03_GS_Paper_1/ (इतिहास, भूगोल, समाज)
-├── 📁 04_GS_Paper_2/ (राजव्यवस्था, शासन, अंतर्राष्ट्रीय संबंध)
-├── 📁 05_GS_Paper_3/ (अर्थव्यवस्था, विज्ञान एवं प्रौद्योगिकी, पर्यावरण)
-├── 📁 06_GS_Paper_4/ (नीतिशास्त्र - Ethics)
-├── 📁 07_Optional_Subject/ (वैकल्पिक विषय)
-├── 📁 08_CSAT_and_Compulsory_Languages/
-├── 📁 09_Current_Affairs/
-│   ├── 📁 Monthly_Magazines/
-│   └── 📁 Newspaper_Notes/
-└── 📁 10_Test_Series_and_Answer_Writing/
+      <!-- Direct Combined 2019-23 Link -->
+      <a class="featured-pyq" href="https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+        <span class="featured-left">
+          <span class="pill-emerald">COMBINED PDF</span>
+          <span>📝 UPSC PRELIMS PYQ (2019–2023) Master File</span>
+        </span>
+        <span style="color:#34d399; font-size:0.85rem; font-weight:600;">Open Drive ↗</span>
+      </a>
     </div>
 
-    <h2>2. पात्रता मानदंड (Eligibility Criteria)</h2>
-    <ul>
-        <li><strong>शैक्षणिक योग्यता:</strong> किसी भी मान्यता प्राप्त विश्वविद्यालय से किसी भी विषय में स्नातक (Graduation) की डिग्री।</li>
-        <li><strong>आयु सीमा:</strong> न्यूनतम 21 वर्ष और अधिकतम 32 वर्ष (सामान्य वर्ग के लिए)। आरक्षित श्रेणियों (OBC, SC, ST) को नियमानुसार छूट मिलती है।</li>
-        <li><strong>प्रयासों की संख्या:</strong> सामान्य वर्ग के लिए 6 प्रयास, OBC के लिए 9 प्रयास, और SC/ST के लिए असीमित प्रयास (आयु सीमा तक)।</li>
-    </ul>
-
-    <h2>3. परीक्षा पैटर्न (Exam Pattern)</h2>
-    <p>UPSC सिविल सेवा परीक्षा तीन चरणों में आयोजित की जाती है:</p>
-
-    <h3>चरण 1: प्रारंभिक परीक्षा (Preliminary Exam - Prelims)</h3>
-    <p>यह एक वस्तुनिष्ठ (Objective - MCQ) प्रकार की परीक्षा है, जो केवल स्क्रीनिंग के लिए होती है। इसके अंक अंतिम मेरिट में नहीं जुड़ते।</p>
-    <table>
-        <tr>
-            <th>पेपर</th>
-            <th>विषय</th>
-            <th>प्रश्नों की संख्या</th>
-            <th>अधिकतम अंक</th>
-            <th>समय</th>
-        </tr>
-        <tr>
-            <td>पेपर - I</td>
-            <td>सामान्य अध्ययन (General Studies - GS)</td>
-            <td>100</td>
-            <td>200</td>
-            <td>2 घंटे</td>
-        </tr>
-        <tr>
-            <td>पेपर - II</td>
-            <td>CSAT (क्वालीफाइंग - न्यूनतम 33% अंक अनिवार्य)</td>
-            <td>80</td>
-            <td>200</td>
-            <td>2 घंटे</td>
-        </tr>
-    </table>
-    <div class="note">
-        <strong>नोट:</strong> प्रारंभिक परीक्षा में प्रत्येक गलत उत्तर के लिए 1/3 (एक-तिहाई) नकारात्मक अंकन (Negative Marking) का प्रावधान है।
+    <!-- Search & Era Filter Controls -->
+    <div class="controls-bar">
+      <input type="text" id="yearSearch" class="search-input" placeholder="🔍 वर्ष खोजें (जैसे: 2024, 2020)..." onkeyup="filterYears()" />
+      <div class="filter-tabs">
+        <button class="tab-btn active" onclick="setFilter('all', this)">सभी वर्ष (All)</button>
+        <button class="tab-btn" onclick="setFilter('recent', this)">2024–2026</button>
+        <button class="tab-btn" onclick="setFilter('2019-2023', this)">2019–2023</button>
+        <button class="tab-btn" onclick="setFilter('2014-2018', this)">2014–2018</button>
+      </div>
     </div>
 
-    <h3>चरण 2: मुख्य परीक्षा (Mains Exam)</h3>
-    <p>यह एक वर्णनात्मक (Descriptive/Written) परीक्षा है। इसमें कुल 9 पेपर होते हैं, जिनमें से 2 क्वालीफाइंग होते हैं और 7 पेपरों के अंक मेरिट में जुड़ते हैं।</p>
-    <table>
-        <tr>
-            <th>पेपर</th>
-            <th>विषय</th>
-            <th>अंक</th>
-            <th>समय</th>
-        </tr>
-        <tr>
-            <td>पेपर - A</td>
-            <td>अनिवार्य भारतीय भाषा (क्वालीफाइंग - 25% अंक)</td>
-            <td>300</td>
-            <td>3 घंटे</td>
-        </tr>
-        <tr>
-            <td>पेपर - B</td>
-            <td>अंग्रेजी भाषा (क्वालीफाइंग - 25% अंक)</td>
-            <td>300</td>
-            <td>3 घंटे</td>
-        </tr>
-        <tr>
-            <td>पेपर - I</td>
-            <td>निबंध (Essay)</td>
-            <td>250</td>
-            <td>3 घंटे</td>
-        </tr>
-        <tr>
-            <td>पेपर - II</td>
-            <td>सामान्य अध्ययन - I (इतिहास, भूगोल, भारतीय समाज)</td>
-            <td>250</td>
-            <td>3 घंटे</td>
-        </tr>
-        <tr>
-            <td>पेपर - III</td>
-            <td>सामान्य अध्ययन - II (राजव्यवस्था, शासन, अंतर्राष्ट्रीय संबंध)</td>
-            <td>250</td>
-            <td>3 घंटे</td>
-        </tr>
-        <tr>
-            <td>पेपर - IV</td>
-            <td>सामान्य अध्ययन - III (अर्थव्यवस्था, विज्ञान, पर्यावरण, आंतरिक सुरक्षा)</td>
-            <td>250</td>
-            <td>3 घंटे</td>
-        </tr>
-        <tr>
-            <td>पेपर - V</td>
-            <td>सामान्य अध्ययन - IV (नीतिशास्त्र, सत्यनिष्ठा और अभिरुचि - Ethics)</td>
-            <td>250</td>
-            <td>3 घंटे</td>
-        </tr>
-        <tr>
-            <td>पेपर - VI</td>
-            <td>वैकल्पिक विषय (Optional Subject) - पेपर 1</td>
-            <td>250</td>
-            <td>3 घंटे</td>
-        </tr>
-        <tr>
-            <td>पेपर - VII</td>
-            <td>वैकल्पिक विषय (Optional Subject) - पेपर 2</td>
-            <td>250</td>
-            <td>3 घंटे</td>
-        </tr>
-        <tr>
-            <th colspan="2">कुल मुख्य परीक्षा अंक (मेरिट के लिए)</th>
-            <th>1750</th>
-            <th>-</th>
-        </tr>
-    </table>
+    <!-- Year-by-Year Cards Grid -->
+    <div class="years-grid" id="yearsGrid"></div>
 
-    <h3>चरण 3: साक्षात्कार / व्यक्तित्व परीक्षण (Interview / Personality Test)</h3>
-    <ul>
-        <li><strong>अंक:</strong> 275 अंक</li>
-        <li><strong>अंतिम मेरिट:</strong> मुख्य परीक्षा (1750 अंक) + साक्षात्कार (275 अंक) = <strong>कुल 2025 अंक</strong> के आधार पर अंतिम चयन सूची तैयार की जाती है।</li>
-    </ul>
+  </div>
 
-</div>
+  <script>
+    // यहाँ हर वर्ष के लिए अपने Google Drive PDF लिंक पेस्ट करें
+    const pyqData = [
+      {
+        year: "2026",
+        era: "recent",
+        tag: "Latest",
+        accent: "accent-rose",
+        gsLink: "#ADD_2026_GS1_DRIVE_LINK",
+        csatLink: "#ADD_2026_CSAT_DRIVE_LINK"
+      },
+      {
+        year: "2025",
+        era: "recent",
+        tag: "Recent",
+        accent: "accent-cyan",
+        gsLink: "#ADD_2025_GS1_DRIVE_LINK",
+        csatLink: "#ADD_2025_CSAT_DRIVE_LINK"
+      },
+      {
+        year: "2024",
+        era: "recent",
+        tag: "Recent",
+        accent: "accent-purple",
+        gsLink: "#ADD_2024_GS1_DRIVE_LINK",
+        csatLink: "#ADD_2024_CSAT_DRIVE_LINK"
+      },
+      {
+        year: "2023",
+        era: "2019-2023",
+        tag: "2019–23 Set",
+        accent: "accent-emerald",
+        gsLink: "https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk",
+        csatLink: "#ADD_2023_CSAT_DRIVE_LINK"
+      },
+      {
+        year: "2022",
+        era: "2019-2023",
+        tag: "2019–23 Set",
+        accent: "accent-amber",
+        gsLink: "https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk",
+        csatLink: "#ADD_2022_CSAT_DRIVE_LINK"
+      },
+      {
+        year: "2021",
+        era: "2019-2023",
+        tag: "2019–23 Set",
+        accent: "accent-cyan",
+        gsLink: "https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk",
+        csatLink: "#ADD_2021_CSAT_DRIVE_LINK"
+      },
+      {
+        year: "2020",
+        era: "2019-2023",
+        tag: "2019–23 Set",
+        accent: "accent-purple",
+        gsLink: "https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk",
+        csatLink: "#ADD_2020_CSAT_DRIVE_LINK"
+      },
+      {
+        year: "2019",
+        era: "2019-2023",
+        tag: "2019–23 Set",
+        accent: "accent-emerald",
+        gsLink: "https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk",
+        csatLink: "#ADD_2019_CSAT_DRIVE_LINK"
+      },
+      {
+        year: "2018",
+        era: "2014-2018",
+        tag: "Archive",
+        accent: "accent-amber",
+        gsLink: "#ADD_2018_GS1_DRIVE_LINK",
+        csatLink: "#ADD_2018_CSAT_DRIVE_LINK"
+      },
+      {
+        year: "2017",
+        era: "2014-2018",
+        tag: "Archive",
+        accent: "accent-rose",
+        gsLink: "#ADD_2017_GS1_DRIVE_LINK",
+        csatLink: "#ADD_2017_CSAT_DRIVE_LINK"
+      },
+      {
+        year: "2016",
+        era: "2014-2018",
+        tag: "Archive",
+        accent: "accent-cyan",
+        gsLink: "#ADD_2016_GS1_DRIVE_LINK",
+        csatLink: "#ADD_2016_CSAT_DRIVE_LINK"
+      },
+      {
+        year: "2015",
+        era: "2014-2018",
+        tag: "Archive",
+        accent: "accent-purple",
+        gsLink: "#ADD_2015_GS1_DRIVE_LINK",
+        csatLink: "#ADD_2015_CSAT_DRIVE_LINK"
+      },
+      {
+        year: "2014",
+        era: "2014-2018",
+        tag: "Archive",
+        accent: "accent-emerald",
+        gsLink: "#ADD_2014_GS1_DRIVE_LINK",
+        csatLink: "#ADD_2014_CSAT_DRIVE_LINK"
+      }
+    ];
 
+    let currentFilter = 'all';
+
+    function renderCards() {
+      const grid = document.getElementById('yearsGrid');
+      const query = document.getElementById('yearSearch').value.trim();
+      grid.innerHTML = '';
+
+      const filtered = pyqData.filter(item => {
+        const matchesEra = currentFilter === 'all' || item.era === currentFilter;
+        const matchesSearch = item.year.includes(query);
+        return matchesEra && matchesSearch;
+      });
+
+      filtered.forEach(item => {
+        const isPlaceholderGS = item.gsLink.startsWith('#ADD_');
+        const isPlaceholderCSAT = item.csatLink.startsWith('#ADD_');
+
+        const card = document.createElement('div');
+        card.className = `year-card ${item.accent}`;
+        card.innerHTML = `
+          <div class="year-header">
+            <span class="year-num">📅 UPSC ${item.year}</span>
+            <span class="era-tag">${item.tag}</span>
+          </div>
+          <div class="paper-links">
+            <a class="paper-btn" href="${item.gsLink}" ${isPlaceholderGS ? 'onclick="alert(\'कृपया कोड में ' + item.year + ' GS-I का Google Drive लिंक जोड़ें।\'); return false;"' : 'target="_blank" rel="noopener noreferrer"'}>
+              <span>📘 GS Paper-I (${item.year})</span>
+              <span class="arrow">${isPlaceholderGS ? '+ Add Link' : 'Open PDF ↗'}</span>
+            </a>
+            <a class="paper-btn csat" href="${item.csatLink}" ${isPlaceholderCSAT ? 'onclick="alert(\'कृपया कोड में ' + item.year + ' CSAT का Google Drive लिंक जोड़ें।\'); return false;"' : 'target="_blank" rel="noopener noreferrer"'}>
+              <span>🧮 CSAT Paper-II (${item.year})</span>
+              <span class="arrow">${isPlaceholderCSAT ? '+ Add Link' : 'Open PDF ↗'}</span>
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function setFilter(era, btn) {
+      currentFilter = era;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCards();
+    }
+
+    function filterYears() {
+      renderCards();
+    }
+
+    renderCards();
+  </script>
 </body>
 </html>
