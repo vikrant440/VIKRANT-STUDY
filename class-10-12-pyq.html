@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crash Courses 2026-27</title>
+    <title>Study Portal 2026–27 | Courses, Books & PYQs (Hindi & English)</title>
     <style>
         * {
             box-sizing: border-box;
@@ -15,44 +15,78 @@
         body {
             background-color: #f4f7f6;
             color: #333;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            padding: 40px 20px;
+            line-height: 1.6;
+            padding: 35px 20px;
+        }
+
+        .wrapper {
+            max-width: 1120px;
+            margin: 0 auto;
         }
 
         header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 35px;
         }
 
         header h1 {
             font-size: 2.2rem;
             color: #1a237e;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
         header p {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             color: #555;
         }
 
-        .container {
+        /* Language Filter Tabs */
+        .lang-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .lang-btn {
+            padding: 10px 22px;
+            border-radius: 30px;
+            border: 2px solid #1a237e;
+            background: #ffffff;
+            color: #1a237e;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active,
+        .lang-btn:hover {
+            background: #1a237e;
+            color: #ffffff;
+        }
+
+        .section-title {
+            font-size: 1.55rem;
+            color: #222;
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #1a237e;
+        }
+
+        .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            max-width: 1000px;
-            width: 100%;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
         }
 
         .card {
             background: #ffffff;
             border-radius: 12px;
-            padding: 30px 25px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -60,123 +94,386 @@
         }
 
         .card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
         }
 
-        .card.arts {
-            border-top-color: #d84315;
-        }
-
-        .card.science {
-            border-top-color: #00695c;
-        }
+        .card.arts { border-top-color: #d84315; }
+        .card.science { border-top-color: #00695c; }
+        .card.cbse { border-top-color: #0277bd; }
+        .card.bseb { border-top-color: #c62828; }
 
         .badge {
             display: inline-block;
             background-color: #e8eaf6;
             color: #1a237e;
-            padding: 5px 12px;
+            padding: 4px 12px;
             border-radius: 20px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 600;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
-        .card.arts .badge {
-            background-color: #fbe9e7;
-            color: #d84315;
-        }
+        .card.arts .badge { background-color: #fbe9e7; color: #d84315; }
+        .card.science .badge { background-color: #e0f2f1; color: #00695c; }
+        .card.cbse .badge { background-color: #e1f5fe; color: #0277bd; }
+        .card.bseb .badge { background-color: #ffebee; color: #c62828; }
 
-        .card.science .badge {
-            background-color: #e0f2f1;
-            color: #00695c;
-        }
-
-        .card h2 {
-            font-size: 1.4rem;
-            margin-bottom: 15px;
-            color: #222;
+        .card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: #111;
         }
 
         .card p {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             color: #666;
-            margin-bottom: 25px;
-            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .btn {
+            flex: 1;
+            min-width: 120px;
             display: inline-block;
+            text-align: center;
             text-decoration: none;
             background-color: #1a237e;
             color: #ffffff;
-            padding: 12px 24px;
+            padding: 10px 14px;
             border-radius: 8px;
             font-weight: 600;
-            transition: background-color 0.2s ease;
+            font-size: 0.9rem;
+            transition: opacity 0.2s ease;
         }
 
-        .btn:hover {
-            background-color: #283593;
+        .btn:hover { opacity: 0.9; }
+        .card.arts .btn { background-color: #d84315; }
+        .card.science .btn { background-color: #00695c; }
+        .card.cbse .btn { background-color: #0277bd; }
+        .card.bseb .btn { background-color: #c62828; }
+        .btn.hindi-btn {
+            background-color: #ef6c00 !important;
         }
 
-        .card.arts .btn {
-            background-color: #d84315;
+        /* Year-by-Year PYQ Container */
+        .pyq-box {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+            margin-bottom: 25px;
+            border-left: 5px solid #0277bd;
         }
 
-        .card.arts .btn:hover {
-            background-color: #e64a19;
+        .pyq-box.bseb {
+            border-left-color: #c62828;
         }
 
-        .card.science .btn {
-            background-color: #00695c;
+        .pyq-box h3 {
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+            color: #0277bd;
         }
 
-        .card.science .btn:hover {
-            background-color: #00796b;
+        .pyq-box.bseb h3 {
+            color: #c62828;
+        }
+
+        .pyq-box p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 18px;
+        }
+
+        .year-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 14px;
+        }
+
+        .year-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px 14px;
+            background: #fafafa;
+        }
+
+        .year-card strong {
+            display: block;
+            font-size: 1rem;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .medium-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .medium-links a {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            padding: 6px 10px;
+            border-radius: 5px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .link-en {
+            background: #e3f2fd;
+            color: #0d47a1;
+            border: 1px solid #90caf9;
+        }
+
+        .link-en:hover {
+            background: #0d47a1;
+            color: #fff;
+        }
+
+        .link-hi {
+            background: #fff3e0;
+            color: #e65100;
+            border: 1px solid #ffcc80;
+        }
+
+        .link-hi:hover {
+            background: #e65100;
+            color: #fff;
+        }
+
+        .hidden {
+            display: none !important;
         }
     </style>
 </head>
 <body>
 
+<div class="wrapper">
     <header>
-        <h1>Target Board Crash Courses (2026-27)</h1>
-        <p>Select your batch below to access your study materials</p>
+        <h1>Student Study Hub (2026–27)</h1>
+        <p>Crash Courses, Textbooks & Year-by-Year PYQs (English & हिन्दी Medium)</p>
     </header>
 
-    <div class="container">
-        <!-- Class 10 Card -->
+    <!-- Medium Filter -->
+    <div class="lang-bar">
+        <button class="lang-btn active" onclick="filterMedium('all', this)">All Mediums (Both)</button>
+        <button class="lang-btn" onclick="filterMedium('en', this)">English Medium Only</button>
+        <button class="lang-btn" onclick="filterMedium('hi', this)">हिन्दी माध्यम (Hindi Medium Only)</button>
+    </div>
+
+    <!-- SECTION 1: CRASH COURSES -->
+    <h2 class="section-title">1. Crash Courses (2026–27)</h2>
+    <div class="grid">
         <div class="card">
             <div>
-                <span class="badge">Session 2026-27</span>
-                <h2>Class 10 Crash Course</h2>
+                <span class="badge">Session 2026–27</span>
+                <h3>Class 10 Crash Course</h3>
                 <p>Complete revision and exam preparation batch for Class 10 students.</p>
             </div>
-            <a href="https://gb-study-targetboard.ai.studio/?batch=6ac238e10317e558761302ae" target="_blank" rel="noopener noreferrer" class="btn">Join Batch</a>
+            <div class="btn-group">
+                <a href="https://gb-study-targetboard.ai.studio/?batch=6ac238e10317e558761302ae" target="_blank" rel="noopener noreferrer" class="btn">Join Batch</a>
+            </div>
         </div>
 
-        <!-- Class 12 Arts Card -->
         <div class="card arts">
             <div>
-                <span class="badge">Session 2026-27</span>
-                <h2>Class 12 Arts Crash Course</h2>
+                <span class="badge">Session 2026–27</span>
+                <h3>Class 12 Arts Crash Course</h3>
                 <p>Focused crash course covering all major subjects for Class 12 Arts.</p>
             </div>
-            <a href="https://gb-study-targetboard.ai.studio/?batch=6ac23d480317e55876174d5b" target="_blank" rel="noopener noreferrer" class="btn">Join Batch</a>
+            <div class="btn-group">
+                <a href="https://gb-study-targetboard.ai.studio/?batch=6ac23d480317e55876174d5b" target="_blank" rel="noopener noreferrer" class="btn">Join Batch</a>
+            </div>
         </div>
 
-        <!-- Class 12 Science Card -->
         <div class="card science">
             <div>
-                <span class="badge">Session 2026-27</span>
-                <h2>Class 12 Science Crash Course</h2>
+                <span class="badge">Session 2026–27</span>
+                <h3>Class 12 Science Crash Course</h3>
                 <p>Intensive board exam preparation batch for Class 12 Science students.</p>
             </div>
-            <a href="https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046" target="_blank" rel="noopener noreferrer" class="btn">Join Batch</a>
+            <div class="btn-group">
+                <a href="https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046" target="_blank" rel="noopener noreferrer" class="btn">Join Batch</a>
+            </div>
         </div>
     </div>
 
+    <!-- SECTION 2: TEXTBOOKS (HINDI & ENGLISH) -->
+    <h2 class="section-title">2. Textbooks — CBSE & Bihar Board (English & हिन्दी)</h2>
+    <div class="grid">
+        <!-- CBSE / NCERT Books -->
+        <div class="card cbse">
+            <div>
+                <span class="badge">CBSE / NCERT (Class 1–12)</span>
+                <h3>NCERT Textbooks (English & हिन्दी)</h3>
+                <p>Official NCERT books available in both English medium and Hindi medium (हिन्दी माध्यम).</p>
+            </div>
+            <div class="btn-group">
+                <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer" class="btn med-en">English Books</a>
+                <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer" class="btn hindi-btn med-hi">हिन्दी पुस्तकें</a>
+            </div>
+        </div>
+
+        <!-- Bihar Board BSTBPC Books -->
+        <div class="card bseb">
+            <div>
+                <span class="badge">Bihar Board (BSTBPC)</span>
+                <h3>Bihar Board Textbooks (Class 1–12)</h3>
+                <p>Official BSEB textbooks in Hindi medium and English medium from Bihar State Textbook Corp.</p>
+            </div>
+            <div class="btn-group">
+                <a href="https://bstbpc.bihar.gov.in/" target="_blank" rel="noopener noreferrer" class="btn med-en">English Medium</a>
+                <a href="https://bstbpc.bihar.gov.in/" target="_blank" rel="noopener noreferrer" class="btn hindi-btn med-hi">हिन्दी माध्यम</a>
+            </div>
+        </div>
+
+        <!-- SCERT Bihar Books -->
+        <div class="card bseb">
+            <div>
+                <span class="badge">SCERT Bihar e-Books</span>
+                <h3>SCERT Bihar Digital Books</h3>
+                <p>Bilingual textbooks, syllabus PDFs, and study resources for Bihar Board students.</p>
+            </div>
+            <div class="btn-group">
+                <a href="https://scert.bihar.gov.in/eresources" target="_blank" rel="noopener noreferrer" class="btn med-en">English PDFs</a>
+                <a href="https://scert.bihar.gov.in/eresources" target="_blank" rel="noopener noreferrer" class="btn hindi-btn med-hi">हिन्दी PDFs</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: YEAR-BY-YEAR PYQs (HINDI & ENGLISH) -->
+    <h2 class="section-title">3. Year-by-Year Previous Year Papers (English & हिन्दी)</h2>
+
+    <!-- CBSE PYQ -->
+    <div class="pyq-box">
+        <h3>CBSE Board PYQs — Class 10 & Class 12</h3>
+        <p>Download official CBSE question papers year-wise in English or Hindi medium:</p>
+        <div class="year-table">
+            <div class="year-card">
+                <strong>2026 Board Papers</strong>
+                <div class="medium-links">
+                    <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+                    <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+                </div>
+            </div>
+            <div class="year-card">
+                <strong>2025 Board Papers</strong>
+                <div class="medium-links">
+                    <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+                    <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+                </div>
+            </div>
+            <div class="year-card">
+                <strong>2024 Board Papers</strong>
+                <div class="medium-links">
+                    <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+                    <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+                </div>
+            </div>
+            <div class="year-card">
+                <strong>2023 Board Papers</strong>
+                <div class="medium-links">
+                    <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+                    <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+                </div>
+            </div>
+            <div class="year-card">
+                <strong>2022 Board Papers</strong>
+                <div class="medium-links">
+                    <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+                    <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+                </div>
+            </div>
+            <div class="year-card">
+                <strong>2021 & Older Papers</strong>
+                <div class="medium-links">
+                    <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+                    <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bihar Board PYQ -->
+    <div class="pyq-box bseb">
+        <h3>Bihar Board (BSEB) PYQs — Class 10 (Matric) & Class 12 (Inter)</h3>
+        <p>Download Bihar Board previous year & model question papers in English and Hindi medium:</p>
+        <div class="year-table">
+            <div class="year-card">
+                <strong>2026 BSEB Papers</strong>
+                <div class="medium-links">
+                    <a href="https://biharboardonline.com/modelpaperinter.html" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+                    <a href="https://biharboardonline.com/modelpapermatric.html" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+                </div>
+            </div>
+            <div class="year-card">
+                <strong>2025 BSEB Papers</strong>
+                <div class="medium-links">
+                    <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+                    <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+                </div>
+            </div>
+            <div class="year-card">
+                <strong>2024 BSEB Papers</strong>
+                <div class="medium-links">
+                    <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+                    <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+                </div>
+            </div>
+            <div class="year-card">
+                <strong>2023 BSEB Papers</strong>
+                <div class="medium-links">
+                    <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+                    <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+                </div>
+            </div>
+            <div class="year-card">
+                <strong>2022 BSEB Papers</strong>
+                <div class="medium-links">
+                    <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+                    <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+                </div>
+            </div>
+            <div class="year-card">
+                <strong>2021 & Older Papers</strong>
+                <div class="medium-links">
+                    <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+                    <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function filterMedium(medium, clickedBtn) {
+        // Update active button state
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+        clickedBtn.classList.add('active');
+
+        const enItems = document.querySelectorAll('.med-en');
+        const hiItems = document.querySelectorAll('.med-hi');
+
+        if (medium === 'all') {
+            enItems.forEach(el => el.classList.remove('hidden'));
+            hiItems.forEach(el => el.classList.remove('hidden'));
+        } else if (medium === 'en') {
+            enItems.forEach(el => el.classList.remove('hidden'));
+            hiItems.forEach(el => el.classList.add('hidden'));
+        } else if (medium === 'hi') {
+            enItems.forEach(el => el.classList.add('hidden'));
+            hiItems.forEach(el => el.classList.remove('hidden'));
+        }
+    }
+</script>
+
 </body>
 </html>
-
