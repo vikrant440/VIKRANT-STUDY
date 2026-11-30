@@ -1,42 +1,306 @@
-<!doctype html>
-<html dir="ltr" lang="en" class="loading"
-      webui-rounded-icons>
+<!DOCTYPE html>
+<html lang="hi">
 <head>
-  <meta charset="utf-8">
-  <meta name="color-scheme" content="light dark">
-  <base href="chrome://downloads">
-  <title>Download history</title>
-  <link rel="stylesheet" href="chrome://resources/css/md_colors.css">
-  <style>
-    html {
-      /* Remove 300ms delay for 'click' event, when using touch interface. */
-      touch-action: manipulation;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      html {
-        background: var(--md-background-color);
-      }
-    }
-
-    html:not(.loading),
-    body {
-      height: 100%;
-    }
-
-    body {
-      display: flex;
-      margin: 0;
-    }
-
-    html[webui-refresh-2026] {
-      background: var(--color-webui-page-background);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>हिंदी सामान्य ज्ञान पुस्तकालय | VIKRANT STUDY</title>
+<style>
+:root{
+ --navy:#16345c;
+ --orange:#ef9b24;
+ --bg:#f3f6fb;
+ --ink:#202938;
+ --card:#ffffff;
+ --border:#e0e7f0;
+ --muted:#64748b;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--ink);
+ font-family:Arial,"Noto Sans Devanagari",sans-serif;
+ line-height:1.5;
+}
+header{
+ background:linear-gradient(120deg,#102849,#24558a);
+ color:#fff;
+ padding:24px 16px;
+ text-align:center;
+}
+header h1{margin:0 0 8px;font-size:clamp(23px,4vw,34px)}
+header p{margin:0;color:#e5edf8}
+nav{
+ background:var(--orange);
+ padding:10px;
+ text-align:center;
+ position:sticky;
+ top:0;
+ z-index:5;
+ box-shadow:0 2px 8px rgba(0,0,0,0.08);
+}
+nav a{
+ color:#182b45;
+ text-decoration:none;
+ font-weight:bold;
+ margin:0 10px;
+ display:inline-block;
+ padding:5px 8px;
+ border-radius:6px;
+}
+nav a:hover{background:rgba(24,43,69,0.1)}
+main{max-width:1100px;margin:auto;padding:16px}
+.panel{
+ background:var(--card);
+ border-radius:12px;
+ padding:16px;
+ margin:14px 0;
+ box-shadow:0 3px 14px rgba(22,45,74,0.08);
+}
+h2{color:var(--navy);margin-top:4px}
+input,select,button{
+ font:inherit;
+ border-radius:8px;
+ padding:10px 12px;
+ border:1px solid #cbd5e1;
+}
+input[type=search]{width:100%;margin:8px 0 14px}
+button,.btn{
+ background:var(--navy);
+ color:#fff;
+ border:0;
+ cursor:pointer;
+ text-decoration:none;
+ display:inline-block;
+ font-weight:600;
+}
+button:hover,.btn:hover{background:#28598d}
+.btn-stop{background:#b91c1c}
+.btn-stop:hover{background:#991b1b}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:12px;
+}
+.topic{
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:14px;
+ background:var(--card);
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+}
+.topic h3{margin:0 0 8px;color:#173b67;font-size:17px}
+.topic p{font-size:14px;line-height:1.5;margin:0 0 12px;color:#334155}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.small{font-size:13px;color:var(--muted)}
+#pdfFrame{
+ width:100%;
+ height:75vh;
+ border:1px solid #cbd5e1;
+ border-radius:8px;
+ background:#f8fafc;
+}
+.reader-tools{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ align-items:center;
+ margin:10px 0;
+}
+footer{text-align:center;padding:24px;color:var(--muted)}
+.notice{
+ background:#fff7e8;
+ border-left:4px solid var(--orange);
+ padding:12px;
+ border-radius:6px;
+ line-height:1.5;
+}
+@media(max-width:600px){
+ nav a{margin:0 4px;font-size:14px}
+ main{padding:10px}
+ #pdfFrame{height:65vh}
+}
+</style>
 </head>
 <body>
-  <downloads-manager></downloads-manager>
-  <link rel="stylesheet" href="chrome://resources/css/text_defaults_md.css">
-  <script type="module" src="downloads.js"></script>
+<header>
+<h1>📚 हिंदी सामान्य ज्ञान पुस्तकालय</h1>
+<p>GK विषय • PDF रीडर • हिंदी ऑडियो</p>
+</header>
+<nav>
+<a href="#topics">सभी विषय</a>
+<a href="#reader">PDF पुस्तक</a>
+<a href="#audio">ऑडियो सहायता</a>
+</nav>
+<main>
+<section class="panel" id="topics">
+<h2>सभी प्रमुख GK विषय</h2>
+<p>किसी विषय को खोजें, उसका परिचय सुनें या उस विषय के हिंदी ऑडियो पाठ खोजें।</p>
+<input id="search" type="search" placeholder="विषय खोजें जैसे इतिहास, विज्ञान, भूगोल..." oninput="filterTopics()">
+<div class="grid" id="topicGrid"></div>
+</section>
+
+<section class="panel" id="reader">
+<h2>📖 अपनी Lucent GK PDF पढ़ें</h2>
+<div class="notice">अपनी वैध PDF फाइल चुनें। PDF आपके ब्राउज़र में ही खुलेगी; यह वेबसाइट PDF को किसी सर्वर पर अपलोड नहीं करती।</div>
+<div class="reader-tools">
+<input type="file" id="pdfFile" accept="application/pdf,.pdf">
+<button type="button" onclick="openPdfPage()">पेज खोलें</button>
+<input id="pageNo" type="number" min="1" value="1" style="width:90px" aria-label="पेज नंबर">
+<button type="button" onclick="changePage(-1)">पिछला पेज</button>
+<button type="button" onclick="changePage(1)">अगला पेज</button>
+</div>
+<p class="small" id="pdfStatus">पहले अपनी PDF चुनें।</p>
+<iframe id="pdfFrame" title="PDF पुस्तक रीडर"></iframe>
+</section>
+
+<section class="panel" id="audio">
+<h2>🔊 हिंदी ऑडियो सहायता</h2>
+<p>नीचे दिए गए बटन विषय का छोटा हिंदी परिचय बोलकर सुनाते हैं। आवाज़ आपके डिवाइस के हिंदी Text-to-Speech सपोर्ट पर निर्भर करेगी।</p>
+<div class="actions">
+<button type="button" onclick="speakText('हिंदी सामान्य ज्ञान की पढ़ाई में इतिहास, भूगोल, संविधान, अर्थव्यवस्था और विज्ञान जैसे विषय महत्वपूर्ण हैं। नियमित अभ्यास करें और प्रत्येक विषय के मुख्य तथ्यों को दोहराएं।')">सामान्य GK परिचय सुनें</button>
+<button type="button" class="btn-stop" onclick="stopSpeech()">ऑडियो बंद करें</button>
+</div>
+<p class="small">पूरा अध्याय सुनने के लिए संबंधित विषय के “ऑडियो खोजें” लिंक से हिंदी पाठ खोज सकते हैं। ये बाहरी खोज लिंक हैं, किसी विशेष रिकॉर्डिंग की गारंटी नहीं।</p>
+</section>
+
+<section class="panel">
+<h2>महत्वपूर्ण जानकारी</h2>
+<p class="small">यह एक स्वतंत्र अध्ययन रीडर है, आधिकारिक Lucent वेबसाइट नहीं। इसमें पुस्तक का पूरा कॉपीराइट-संरक्षित पाठ शामिल नहीं है। अपलोड की गई PDF को पढ़ने के लिए स्वयं फाइल चुनें।</p>
+</section>
+</main>
+<footer>हिंदी सामान्य ज्ञान अध्ययन • शुभकामनाएँ</footer>
+<script>
+"use strict";
+
+const topics = [
+["प्राचीन भारतीय इतिहास","सिंधु घाटी सभ्यता, वैदिक काल, महाजनपद, मौर्य और गुप्त काल का अध्ययन।"],
+["मध्यकालीन भारतीय इतिहास","दिल्ली सल्तनत, मुगल काल, भक्ति और सूफी आंदोलन।"],
+["आधुनिक भारतीय इतिहास","यूरोपीय आगमन, 1857 का विद्रोह, राष्ट्रीय आंदोलन और स्वतंत्रता।"],
+["विश्व इतिहास","प्रमुख सभ्यताएँ, क्रांतियाँ, युद्ध और ऐतिहासिक घटनाएँ।"],
+["भारत का भूगोल","भारत की स्थिति, पर्वत, नदियाँ, मैदान, जलवायु और मिट्टी।"],
+["विश्व भूगोल","महाद्वीप, महासागर, देश, अक्षांश-देशांतर और प्राकृतिक संसाधन।"],
+["भारतीय संविधान","संविधान निर्माण, प्रस्तावना, मौलिक अधिकार, कर्तव्य और संशोधन।"],
+["भारतीय राजव्यवस्था","राष्ट्रपति, संसद, प्रधानमंत्री, न्यायपालिका और संघीय व्यवस्था।"],
+["भारतीय अर्थव्यवस्था","राष्ट्रीय आय, बैंकिंग, बजट, मुद्रा, योजना और विकास।"],
+["भौतिक विज्ञान","गति, बल, ऊर्जा, प्रकाश, ध्वनि, विद्युत और चुंबकत्व।"],
+["रसायन विज्ञान","तत्व, यौगिक, परमाणु, अम्ल-क्षार, धातु और रासायनिक अभिक्रियाएँ।"],
+["जीव विज्ञान","कोशिका, मानव शरीर, पादप, प्राणी, आनुवंशिकी और रोगों का सामान्य ज्ञान।"],
+["कंप्यूटर","कंप्यूटर की मूल बातें, हार्डवेयर, सॉफ्टवेयर, इंटरनेट और साइबर सुरक्षा।"],
+["कला एवं संस्कृति","भारतीय नृत्य, संगीत, स्थापत्य, चित्रकला, मेले और त्योहार।"],
+["खेलकूद","प्रमुख खेल, नियम, प्रतियोगिताएँ, ट्रॉफियाँ और पुरस्कार।"],
+["पुरस्कार एवं सम्मान","राष्ट्रीय-अंतरराष्ट्रीय पुरस्कार, सम्मान और महत्वपूर्ण उपलब्धियाँ।"],
+["पुस्तकें एवं लेखक","प्रसिद्ध पुस्तकें, लेखक और साहित्यिक पुरस्कार।"],
+["महत्वपूर्ण दिवस","राष्ट्रीय और अंतरराष्ट्रीय दिवस तथा उनकी तिथियाँ।"],
+["विविध सामान्य ज्ञान","राष्ट्रीय प्रतीक, संगठन, मुख्यालय, खोजें और महत्वपूर्ण तथ्य।"]
+];
+
+const grid = document.getElementById("topicGrid");
+
+function renderTopics(list){
+ grid.innerHTML = "";
+ if (!list.length) {
+  const empty = document.createElement("p");
+  empty.className = "small";
+  empty.textContent = "कोई मेल खाता विषय नहीं मिला।";
+  grid.append(empty);
+  return;
+ }
+ list.forEach(([name, desc]) => {
+  const card = document.createElement("article");
+  card.className = "topic";
+
+  const content = document.createElement("div");
+  const h = document.createElement("h3");
+  h.textContent = name;
+  const p = document.createElement("p");
+  p.textContent = desc;
+  content.append(h, p);
+
+  const row = document.createElement("div");
+  row.className = "actions";
+
+  const play = document.createElement("button");
+  play.type = "button";
+  play.textContent = "🔊 परिचय सुनें";
+  play.onclick = () => speakText(name + "। " + desc);
+
+  const link = document.createElement("a");
+  link.className = "btn";
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(name + " हिंदी GK audio lecture");
+  link.textContent = "ऑडियो खोजें";
+
+  row.append(play, link);
+  card.append(content, row);
+  grid.append(card);
+ });
+}
+
+function filterTopics(){
+ const q = document.getElementById("search").value.trim().toLowerCase();
+ renderTopics(topics.filter(t => (t[0] + " " + t[1]).toLowerCase().includes(q)));
+}
+
+renderTopics(topics);
+
+let pdfUrl = null;
+let currentPage = 1;
+
+document.getElementById("pdfFile").addEventListener("change", e => {
+ const f = e.target.files && e.target.files[0];
+ if (!f) return;
+ const isPdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+ if (!isPdf) {
+  alert("कृपया PDF फाइल चुनें।");
+  return;
+ }
+ if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+ pdfUrl = URL.createObjectURL(f);
+ currentPage = 1;
+ document.getElementById("pageNo").value = 1;
+ document.getElementById("pdfFrame").src = pdfUrl + "#page=1";
+ document.getElementById("pdfStatus").textContent = "खुली हुई फाइल: " + f.name;
+});
+
+function openPdfPage(){
+ if (!pdfUrl) {
+  alert("पहले PDF चुनें।");
+  return;
+ }
+ currentPage = Math.max(1, Number(document.getElementById("pageNo").value) || 1);
+ document.getElementById("pageNo").value = currentPage;
+ document.getElementById("pdfFrame").src = pdfUrl + "#page=" + currentPage;
+}
+
+function changePage(delta){
+ if (!pdfUrl) {
+  alert("पहले PDF चुनें।");
+  return;
+ }
+ currentPage = Math.max(1, currentPage + delta);
+ document.getElementById("pageNo").value = currentPage;
+ openPdfPage();
+}
+
+function speakText(text){
+ if (!("speechSynthesis" in window)) {
+  alert("इस ब्राउज़र में हिंदी ऑडियो सुविधा उपलब्ध नहीं है।");
+  return;
+ }
+ speechSynthesis.cancel();
+ const u = new SpeechSynthesisUtterance(text);
+ u.lang = "hi-IN";
+ u.rate = 0.9;
+ speechSynthesis.speak(u);
+}
+
+function stopSpeech(){
+ if ("speechSynthesis" in window) speechSynthesis.cancel();
+}
+</script>
 </body>
 </html>
