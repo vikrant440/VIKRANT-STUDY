@@ -1,1 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crash Courses 2026-27</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: #1a237e;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-top: 5px solid #1a237e;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .card.arts {
+            border-top-color: #d84315;
+        }
+
+        .card.science {
+            border-top-color: #00695c;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #e8eaf6;
+            color: #1a237e;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .card.arts .badge {
+            background-color: #fbe9e7;
+            color: #d84315;
+        }
+
+        .card.science .badge {
+            background-color: #e0f2f1;
+            color: #00695c;
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            background-color: #1a237e;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: #283593;
+        }
+
+        .card.arts .btn {
+            background-color: #d84315;
+        }
+
+        .card.arts .btn:hover {
+            background-color: #e64a19;
+        }
+
+        .card.science .btn {
+            background-color: #00695c;
+        }
+
+        .card.science .btn:hover {
+            background-color: #00796b;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Target Board Crash Courses (2026-27)</h1>
+        <p>Select your batch below to access your study materials</p>
+    </header>
+
+    <div class="container">
+        <!-- Class 10 Card -->
+        <div class="card">
+            <div>
+                <span class="badge">Session 2026-27</span>
+                <h2>Class 10 Crash Course</h2>
+                <p>Complete revision and exam preparation batch for Class 10 students.</p>
+            </div>
+            <a href="https://gb-study-targetboard.ai.studio/?batch=6ac238e10317e558761302ae" target="_blank" rel="noopener noreferrer" class="btn">Join Batch</a>
+        </div>
+
+        <!-- Class 12 Arts Card -->
+        <div class="card arts">
+            <div>
+                <span class="badge">Session 2026-27</span>
+                <h2>Class 12 Arts Crash Course</h2>
+                <p>Focused crash course covering all major subjects for Class 12 Arts.</p>
+            </div>
+            <a href="https://gb-study-targetboard.ai.studio/?batch=6ac23d480317e55876174d5b" target="_blank" rel="noopener noreferrer" class="btn">Join Batch</a>
+        </div>
+
+        <!-- Class 12 Science Card -->
+        <div class="card science">
+            <div>
+                <span class="badge">Session 2026-27</span>
+                <h2>Class 12 Science Crash Course</h2>
+                <p>Intensive board exam preparation batch for Class 12 Science students.</p>
+            </div>
+            <a href="https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046" target="_blank" rel="noopener noreferrer" class="btn">Join Batch</a>
+        </div>
+    </div>
+
+</body>
+</html>
 
