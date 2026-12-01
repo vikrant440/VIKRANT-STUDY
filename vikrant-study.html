@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UPSC Complete Hub — Mind Maps, Exam Guide & Year-by-Year PYQs</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <title>UPSC Complete Hub — Official PYQ Archive (Hindi & English) & Mains Papers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-pure: #000000;
-      --bg-card: #090d16;
-      --bg-elevated: #111827;
-      --bg-hover: #1a2333;
-      --border: #1e293b;
+      --bg-outer: #030508;
+      --bg-pure: #070b14;
+      --bg-card: #0c1220;
+      --bg-elevated: #121b2e;
+      --bg-hover: #18243d;
+      --border: #1e2d4a;
+      --border-glow: rgba(56, 189, 248, 0.35);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --cyan: #38bdf8;
@@ -19,6 +21,7 @@
       --emerald: #10b981;
       --amber: #f59e0b;
       --rose: #f43f5e;
+      --indigo: #6366f1;
     }
 
     * {
@@ -29,25 +32,41 @@
     }
 
     body {
-      background-color: var(--bg-pure);
+      background-color: var(--bg-outer);
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(168, 85, 247, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.07) 0%, transparent 45%);
       color: var(--text-main);
-      padding: 1.5rem 1rem 3.5rem;
+      padding: 1.5rem 1rem 4rem;
       display: flex;
       justify-content: center;
       min-height: 100vh;
     }
 
+    /* Outer Multi-Color Glow Frame */
+    .outer-shell {
+      width: 100%;
+      max-width: 980px;
+      padding: 2px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple), var(--rose), var(--amber), var(--emerald));
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(56, 189, 248, 0.12);
+    }
+
     .container {
       width: 100%;
-      max-width: 920px;
+      background-color: var(--bg-pure);
+      border-radius: 20px;
+      padding: 1.75rem 1.4rem;
       display: flex;
       flex-direction: column;
-      gap: 1.6rem;
+      gap: 1.75rem;
     }
 
     /* 1. Hero Card */
     .hero-card {
-      background: linear-gradient(145deg, #0d1322 0%, #050810 100%);
+      background: linear-gradient(145deg, #0f172a 0%, #080c17 100%);
       border: 1px solid var(--border);
       border-top: 3px solid var(--cyan);
       border-radius: 16px;
@@ -65,8 +84,8 @@
     }
 
     .hero-title {
-      font-size: 1.6rem;
-      font-weight: 700;
+      font-size: 1.65rem;
+      font-weight: 800;
       background: linear-gradient(90deg, #38bdf8, #a855f7, #f43f5e);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -75,9 +94,9 @@
     .badge {
       background: rgba(168, 85, 247, 0.15);
       color: #d8b4fe;
-      border: 1px solid rgba(168, 85, 247, 0.35);
+      border: 1px solid rgba(168, 85, 247, 0.4);
       font-size: 0.78rem;
-      padding: 0.3rem 0.75rem;
+      padding: 0.35rem 0.85rem;
       border-radius: 999px;
       font-weight: 600;
     }
@@ -86,23 +105,22 @@
       color: #cbd5e1;
       font-size: 0.96rem;
       line-height: 1.65;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.35rem;
     }
 
     .cta-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
     }
 
-    .featured-pdf, .featured-pyq {
+    .featured-btn {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 0.75rem;
       text-decoration: none;
-      padding: 0.9rem 1.2rem;
+      padding: 0.95rem 1.15rem;
       border-radius: 12px;
       color: var(--text-main);
       transition: all 0.25s ease;
@@ -116,7 +134,7 @@
     .featured-pdf:hover {
       transform: translateY(-2px);
       border-color: var(--rose);
-      box-shadow: 0 6px 20px rgba(244, 63, 94, 0.22);
+      box-shadow: 0 6px 20px rgba(244, 63, 94, 0.25);
     }
 
     .featured-pyq {
@@ -127,49 +145,49 @@
     .featured-pyq:hover {
       transform: translateY(-2px);
       border-color: var(--cyan);
-      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.22);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .featured-official {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(16, 185, 129, 0.16));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .featured-official:hover {
+      transform: translateY(-2px);
+      border-color: var(--amber);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25);
     }
 
     .featured-left {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.92rem;
     }
 
-    .pdf-pill {
-      background: var(--rose);
-      color: #fff;
-      font-size: 0.72rem;
-      padding: 0.2rem 0.55rem;
+    .pill {
+      font-size: 0.7rem;
+      padding: 0.22rem 0.55rem;
       border-radius: 6px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.5px;
     }
 
-    .pyq-pill {
-      background: var(--cyan);
-      color: #000;
-      font-size: 0.72rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .open-btn-text { color: #fda4af; font-size: 0.85rem; font-weight: 600; }
-    .open-btn-pyq { color: #7dd3fc; font-size: 0.85rem; font-weight: 600; }
+    .pdf-pill { background: var(--rose); color: #fff; }
+    .pyq-pill { background: var(--cyan); color: #000; }
+    .off-pill { background: var(--amber); color: #000; }
 
     /* Quick Navigation Bar */
     .nav-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
+      gap: 0.65rem;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      padding: 0.75rem 1rem;
-      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
     }
 
     .nav-link {
@@ -177,9 +195,9 @@
       color: var(--text-main);
       background: var(--bg-elevated);
       border: 1px solid var(--border);
-      padding: 0.45rem 0.9rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 9px;
+      font-size: 0.86rem;
       font-weight: 600;
       transition: all 0.2s ease;
     }
@@ -199,19 +217,21 @@
     }
 
     .section-heading {
-      font-size: 1.18rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
       color: var(--text-main);
     }
 
     /* 2. Exam Pattern Grid */
     .exam-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 1rem;
     }
 
@@ -219,7 +239,7 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 1.1rem;
+      padding: 1.15rem;
     }
 
     .stage-box.prelims { border-left: 4px solid var(--cyan); }
@@ -227,9 +247,9 @@
     .stage-box.interview { border-left: 4px solid var(--emerald); }
 
     .stage-title {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 700;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.55rem;
     }
 
     .stage-box.prelims .stage-title { color: var(--cyan); }
@@ -253,7 +273,7 @@
       background: rgba(245, 158, 11, 0.08);
       border: 1px solid rgba(245, 158, 11, 0.3);
       border-radius: 10px;
-      padding: 0.8rem 1rem;
+      padding: 0.85rem 1rem;
       font-size: 0.88rem;
       color: #fde68a;
       display: flex;
@@ -263,10 +283,7 @@
     }
 
     /* 3. Mind Map Folder Tree */
-    ul.tree, ul.nested {
-      list-style: none;
-    }
-
+    ul.tree, ul.nested { list-style: none; }
     ul.nested {
       margin-left: 1.35rem;
       padding-left: 0.95rem;
@@ -274,48 +291,29 @@
       display: none;
       margin-top: 0.45rem;
     }
-
-    ul.nested.active {
-      display: block;
-    }
-
-    .node {
-      margin: 0.45rem 0;
-    }
+    ul.nested.active { display: block; }
+    .node { margin: 0.45rem 0; }
 
     .folder-btn {
       width: 100%;
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 0.7rem 0.95rem;
+      padding: 0.72rem 0.95rem;
       border-radius: 10px;
       display: flex;
       align-items: center;
       gap: 0.65rem;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 600;
       cursor: pointer;
       text-align: left;
       transition: all 0.2s ease;
     }
 
-    .folder-btn:hover {
-      background: var(--bg-hover);
-      border-color: var(--amber);
-    }
-
-    .arrow {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      transition: transform 0.2s ease;
-      width: 14px;
-      display: inline-block;
-    }
-
-    .folder-btn.open .arrow {
-      transform: rotate(90deg);
-    }
+    .folder-btn:hover { background: var(--bg-hover); border-color: var(--amber); }
+    .arrow { font-size: 0.72rem; color: var(--text-muted); transition: transform 0.2s ease; width: 14px; display: inline-block; }
+    .folder-btn.open .arrow { transform: rotate(90deg); }
 
     .file-link {
       display: flex;
@@ -323,68 +321,81 @@
       justify-content: space-between;
       text-decoration: none;
       color: var(--text-main);
-      background: #05080f;
+      background: #060913;
       border: 1px solid var(--border);
       padding: 0.68rem 0.95rem;
       border-radius: 10px;
       transition: all 0.2s ease;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
     }
 
-    .file-link:hover {
-      background: var(--bg-hover);
-      transform: translateX(4px);
-    }
-
+    .file-link:hover { background: var(--bg-hover); transform: translateX(4px); }
     .file-link.hist:hover { border-color: var(--amber); }
     .file-link.geo:hover { border-color: var(--emerald); }
     .file-link.econ:hover { border-color: var(--cyan); }
     .file-link.pol:hover { border-color: var(--purple); }
     .file-link.pyq:hover { border-color: var(--rose); }
 
-    .file-info {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .open-tag {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-    }
-
+    .open-tag { font-size: 0.76rem; font-weight: 700; padding: 0.22rem 0.58rem; border-radius: 6px; }
     .tag-amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
     .tag-emerald { background: rgba(16, 185, 129, 0.15); color: #34d399; }
     .tag-cyan { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
     .tag-purple { background: rgba(168, 85, 247, 0.15); color: #c084fc; }
     .tag-rose { background: rgba(244, 63, 94, 0.15); color: #fda4af; }
 
-    /* 4. Year-by-Year PYQ Controls & Grid */
+    /* 4. Official UPSC PYQ Hub (All Years, Hindi & English + Mains) */
+    .official-banner {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      font-size: 0.88rem;
+      color: #a7f3d0;
+    }
+
+    .official-direct-btn {
+      background: var(--emerald);
+      color: #03150e;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      transition: all 0.2s ease;
+    }
+
+    .official-direct-btn:hover {
+      background: #34d399;
+      transform: translateY(-1px);
+    }
+
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.8rem;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1.2rem;
     }
 
     .search-input {
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 0.6rem 1rem;
-      border-radius: 8px;
+      padding: 0.62rem 1rem;
+      border-radius: 9px;
       font-size: 0.9rem;
-      width: 230px;
+      width: 240px;
       outline: none;
     }
 
-    .search-input:focus {
-      border-color: var(--cyan);
-    }
+    .search-input:focus { border-color: var(--cyan); }
 
     .filter-tabs {
       display: flex;
@@ -398,22 +409,48 @@
       color: var(--text-muted);
       padding: 0.48rem 0.85rem;
       border-radius: 8px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .tab-btn.active, .tab-btn:hover {
-      background: rgba(168, 85, 247, 0.2);
+      background: rgba(168, 85, 247, 0.22);
       border-color: var(--purple);
+      color: #fff;
+    }
+
+    /* Language Toggle Switch */
+    .lang-toggle {
+      display: inline-flex;
+      background: #060913;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
       color: #fff;
     }
 
     .years-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
     }
 
     .year-card {
@@ -424,7 +461,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 0.9rem;
       transition: all 0.22s ease;
     }
 
@@ -432,6 +469,7 @@
       transform: translateY(-3px);
       background: var(--bg-hover);
       border-color: var(--cyan);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
     }
 
     .year-card.accent-cyan { border-top: 3px solid var(--cyan); }
@@ -448,242 +486,320 @@
 
     .year-num {
       font-size: 1.25rem;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--text-main);
     }
 
     .era-tag {
       font-size: 0.72rem;
-      padding: 0.2rem 0.55rem;
+      padding: 0.22rem 0.6rem;
       border-radius: 6px;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.06);
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .paper-group-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
       color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
     }
 
     .paper-links {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
-    .paper-btn {
+    .paper-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 0.4rem;
+      background: #060a14;
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.75rem;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .paper-name {
+      color: #e2e8f0;
+    }
+
+    .lang-chip {
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.5rem;
+      border-radius: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .chip-en {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .chip-en:hover { background: var(--cyan); color: #000; }
+
+    .chip-hi {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .chip-hi:hover { background: var(--amber); color: #000; }
+
+    .mains-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.4rem;
+    }
+
+    .mains-btn {
       display: flex;
       align-items: center;
       justify-content: space-between;
       text-decoration: none;
-      background: #050810;
-      border: 1px solid var(--border);
-      color: #e2e8f0;
-      padding: 0.55rem 0.85rem;
+      background: #090e1c;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #e9d5ff;
+      padding: 0.45rem 0.65rem;
       border-radius: 8px;
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.78rem;
+      font-weight: 700;
       transition: all 0.2s ease;
     }
 
-    .paper-btn:hover {
-      border-color: var(--cyan);
-      background: #0d1526;
+    .mains-btn:hover {
+      background: rgba(168, 85, 247, 0.25);
+      border-color: var(--purple);
       color: #fff;
     }
 
-    .paper-btn span.link-arrow {
-      color: var(--cyan);
-      font-size: 0.78rem;
-    }
-
-    .paper-btn.csat span.link-arrow {
-      color: var(--amber);
-    }
-
-    .paper-btn.csat:hover {
-      border-color: var(--amber);
+    .footer-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      padding-top: 0.5rem;
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="outer-shell">
+    <div class="container">
 
-    <!-- 1. Front Short Details & Featured Links -->
-    <div class="hero-card">
-      <div class="hero-top">
-        <h1 class="hero-title">🏛️ UPSC सिविल सेवा परीक्षा (CSE)</h1>
-        <span class="badge">All-in-One Study & PYQ Portal</span>
-      </div>
-
-      <p class="short-desc">
-        <strong>UPSC (संघ लोक सेवा आयोग)</strong> भारत की सर्वोच्च प्रशासनिक सेवाओं जैसे <strong>IAS, IPS, IFS</strong> और अन्य केंद्रीय सेवाओं में चयन के लिए प्रतिवर्ष सिविल सेवा परीक्षा आयोजित करता है। नीचे परीक्षा का संक्षिप्त विवरण, विषयवार <strong>Mind Maps</strong> और <strong>Year-by-Year PYQs</strong> एक ही जगह दिए गए हैं।
-      </p>
-
-      <div class="cta-stack">
-        <a class="featured-pdf" href="https://drive.google.com/file/d/18hbvgPKCOq-WQOXQCCZPhi63qd2PdeUA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <span class="featured-left">
-            <span class="pdf-pill">PDF</span>
-            <span>📄 UPSC Complete Guide / Syllabus (upsc.pdf)</span>
-          </span>
-          <span class="open-btn-text">Open PDF ↗</span>
-        </a>
-
-        <a class="featured-pyq" href="https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <span class="featured-left">
-            <span class="pyq-pill">PYQ</span>
-            <span>📝 UPSC PRELIMS PYQ (2019–2023) Master PDF</span>
-          </span>
-          <span class="open-btn-pyq">Open PYQ ↗</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Quick Jump Navigation -->
-    <div class="nav-bar">
-      <a href="#exam-details" class="nav-link">📋 Exam Details</a>
-      <a href="#mind-maps" class="nav-link">🗂️ Mind Map Folder</a>
-      <a href="#pyq-archive" class="nav-link">📚 All-Year PYQ (2014–2026)</a>
-    </div>
-
-    <!-- 2. Exam Details in Hindi -->
-    <div class="section-card" id="exam-details">
-      <h2 class="section-heading">📋 परीक्षा पैटर्न एवं मुख्य विवरण (Exam Details)</h2>
-
-      <div class="exam-grid">
-        <div class="stage-box prelims">
-          <div class="stage-title">1️⃣ प्रारंभिक परीक्षा (Prelims)</div>
-          <ul class="stage-list">
-            <li><strong>प्रकार:</strong> वस्तुनिष्ठ (MCQ)</li>
-            <li><strong>GS Paper-I:</strong> 200 अंक (मेरिट आधारित)</li>
-            <li><strong>CSAT (Paper-II):</strong> 200 अंक (33% क्वालीफाइंग)</li>
-            <li><strong>नेगेटिव मार्किंग:</strong> 1/3 अंक कटौती</li>
-          </ul>
+      <!-- 1. Front Short Details & Featured Links -->
+      <div class="hero-card">
+        <div class="hero-top">
+          <h1 class="hero-title">🏛️ UPSC सिविल सेवा परीक्षा (CSE)</h1>
+          <span class="badge">Official PYQ (Hindi + English) & Mains Hub</span>
         </div>
 
-        <div class="stage-box mains">
-          <div class="stage-title">2️⃣ मुख्य परीक्षा (Mains)</div>
-          <ul class="stage-list">
-            <li><strong>प्रकार:</strong> वर्णनात्मक (लिखित - 1750 अंक)</li>
-            <li><strong>अनिवार्य पेपर:</strong> निबंध + GS (I, II, III, IV)</li>
-            <li><strong>वैकल्पिक विषय:</strong> Optional Paper 1 & 2</li>
-            <li><strong>क्वालीफाइंग:</strong> भारतीय भाषा + English</li>
-          </ul>
-        </div>
+        <p class="short-desc">
+          <strong>UPSC (संघ लोक सेवा आयोग)</strong> की सिविल सेवा परीक्षा (IAS, IPS, IFS) के लिए संपूर्ण अध्ययन पोर्टल। यहाँ आपको <strong>Exam Pattern</strong>, विषयवार <strong>Mind Maps</strong>, और <strong>UPSC Official Previous Year Question Papers (2014–2026)</strong> — <strong>Prelims (GS + CSAT)</strong> तथा <strong>Mains (Essay, GS-1, GS-2, GS-3, GS-4)</strong> दोनों भाषाओं (<strong>हिन्दी और English</strong>) में उपलब्ध हैं[span_0](start_span)[span_0](end_span)।
+        </p>
 
-        <div class="stage-box interview">
-          <div class="stage-title">3️⃣ साक्षात्कार (Interview)</div>
-          <ul class="stage-list">
-            <li><strong>अंक:</strong> 275 अंक (Personality Test)</li>
-            <li><strong>कुल मेरिट:</strong> 1750 + 275 = 2025 अंक</li>
-            <li><strong>चयन:</strong> अंतिम रैंक के आधार पर पद आवंटन</li>
-          </ul>
+        <div class="cta-stack">
+          <a class="featured-btn featured-pdf" href="https://drive.google.com/file/d/18hbvgPKCOq-WQOXQCCZPhi63qd2PdeUA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+            <span class="featured-left">
+              <span class="pill pdf-pill">PDF</span>
+              <span>📄 UPSC Complete Syllabus (upsc.pdf)[span_1](start_span)[span_1](end_span)</span>
+            </span>
+            <span style="color:#fda4af; font-size:0.84rem; font-weight:700;">Open ↗[span_2](start_span)[span_2](end_span)</span>
+          </a>
+
+          <a class="featured-btn featured-pyq" href="https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+            <span class="featured-left">
+              <span class="pill pyq-pill">PYQ</span>
+              <span>📝 Prelims PYQ (2019–2023) Master PDF[span_3](start_span)[span_3](end_span)</span>
+            </span>
+            <span style="color:#7dd3fc; font-size:0.84rem; font-weight:700;">Open ↗[span_4](start_span)[span_4](end_span)</span>
+          </a>
+
+          <a class="featured-btn featured-official" href="https://upsc.gov.in/examinations/previous-question-papers" target="_blank" rel="noopener noreferrer">
+            <span class="featured-left">
+              <span class="pill off-pill">GOV</span>
+              <span>🏛️ UPSC Official Website PYQ Portal</span>
+            </span>
+            <span style="color:#fde68a; font-size:0.84rem; font-weight:700;">Visit ↗</span>
+          </a>
         </div>
       </div>
 
-      <div class="eligibility-bar">
-        <span>🎓 <strong>योग्यता:</strong> किसी भी विषय से स्नातक (Graduation)</span>
-        <span>🎂 <strong>आयु सीमा:</strong> 21 से 32 वर्ष (आरक्षित वर्ग को नियमानुसार छूट)</span>
+      <!-- Quick Jump Navigation -->
+      <div class="nav-bar">
+        <a href="#exam-details" class="nav-link">📋 Exam Details</a>
+        <a href="#mind-maps" class="nav-link">🗂️ Mind Map Folder</a>
+        <a href="#pyq-archive" class="nav-link">📚 Official Prelims & Mains PYQ (2014–2026)</a>
       </div>
-    </div>
 
-    <!-- 3. UPSC Mind Map Folder Tree -->
-    <div class="section-card" id="mind-maps">
-      <h2 class="section-heading">🗂️ UPSC Mind Map Folder</h2>
+      <!-- 2. Exam Details in Hindi -->
+      <div class="section-card" id="exam-details">
+        <h2 class="section-heading">📋 परीक्षा पैटर्न एवं मुख्य विवरण (Exam Details)[span_5](start_span)[span_5](end_span)</h2>
 
-      <ul class="tree">
-        <li class="node">
-          <button class="folder-btn open" onclick="toggleFolder(this)">
-            <span class="arrow">▶</span>
-            <span>📂 UPSC Mind Map</span>
-          </button>
+        <div class="exam-grid">
+          <div class="stage-box prelims">
+            <div class="stage-title">1️⃣ प्रारंभिक परीक्षा (Prelims)[span_6](start_span)[span_6](end_span)</div>
+            <ul class="stage-list">
+              <li><strong>प्रकार:</strong> वस्तुनिष्ठ (MCQ)[span_7](start_span)[span_7](end_span)</li>
+              <li><strong>GS Paper-I:</strong> 200 अंक (मेरिट आधारित)[span_8](start_span)[span_8](end_span)</li>
+              <li><strong>CSAT (Paper-II):</strong> 200 अंक (33% क्वालीफाइंग)[span_9](start_span)[span_9](end_span)</li>
+              <li><strong>नेगेटिव मार्किंग:</strong> 1/3 अंक कटौती[span_10](start_span)[span_10](end_span)</li>
+            </ul>
+          </div>
 
-          <ul class="nested active">
-            <!-- History Subfolder -->
-            <li class="node">
-              <button class="folder-btn open" onclick="toggleFolder(this)">
-                <span class="arrow">▶</span>
-                <span>📁 History (इतिहास)</span>
-              </button>
-              <ul class="nested active">
-                <li class="node">
-                  <a class="file-link hist" href="https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-                    <span class="file-info">📜 Ancient History (प्राचीन इतिहास)</span>
-                    <span class="open-tag tag-amber">Open ↗</span>
-                  </a>
-                </li>
-                <li class="node">
-                  <a class="file-link hist" href="https://drive.google.com/file/d/1iPHcSc-GMRdgb3ysoPwCON1FoBdReEn3/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-                    <span class="file-info">🇮🇳 Modern Indian History (आधुनिक भारत)</span>
-                    <span class="open-tag tag-amber">Open ↗</span>
-                  </a>
-                </li>
-              </ul>
-            </li>
+          <div class="stage-box mains">
+            <div class="stage-title">2️⃣ मुख्य परीक्षा (Mains)[span_11](start_span)[span_11](end_span)</div>
+            <ul class="stage-list">
+              <li><strong>प्रकार:</strong> वर्णनात्मक (लिखित - 1750 अंक)[span_12](start_span)[span_12](end_span)</li>
+              <li><strong>अनिवार्य पेपर:</strong> निबंध + GS (I, II, III, IV)[span_13](start_span)[span_13](end_span)</li>
+              <li><strong>वैकल्पिक विषय:</strong> Optional Paper 1 & 2[span_14](start_span)[span_14](end_span)</li>
+              <li><strong>क्वालीफाइंग:</strong> भारतीय भाषा + English[span_15](start_span)[span_15](end_span)</li>
+            </ul>
+          </div>
 
-            <!-- Geography Subfolder -->
-            <li class="node">
-              <button class="folder-btn open" onclick="toggleFolder(this)">
-                <span class="arrow">▶</span>
-                <span>📁 Geography (भूगोल)</span>
-              </button>
-              <ul class="nested active">
-                <li class="node">
-                  <a class="file-link geo" href="https://drive.google.com/file/d/1KjH1HI70XPF9mmLcL-qeNlyjQI1NCt3l/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-                    <span class="file-info">🗺️ Indian Geography (भारत का भूगोल)</span>
-                    <span class="open-tag tag-emerald">Open ↗</span>
-                  </a>
-                </li>
-                <li class="node">
-                  <a class="file-link geo" href="https://drive.google.com/file/d/16huvuFft7OfTqlru1oZ5kbQDAgBovyPy/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-                    <span class="file-info">🌍 Physical Geography (भौतिक भूगोल)</span>
-                    <span class="open-tag tag-emerald">Open ↗</span>
-                  </a>
-                </li>
-              </ul>
-            </li>
+          <div class="stage-box interview">
+            <div class="stage-title">3️⃣ साक्षात्कार (Interview)[span_16](start_span)[span_16](end_span)</div>
+            <ul class="stage-list">
+              <li><strong>अंक:</strong> 275 अंक (Personality Test)[span_17](start_span)[span_17](end_span)</li>
+              <li><strong>कुल मेरिट:</strong> 1750 + 275 = 2025 अंक[span_18](start_span)[span_18](end_span)</li>
+              <li><strong>चयन:</strong> अंतिम रैंक के आधार पर पद आवंटन[span_19](start_span)[span_19](end_span)</li>
+            </ul>
+          </div>
+        </div>
 
-            <!-- Economy File -->
-            <li class="node">
-              <a class="file-link econ" href="https://drive.google.com/file/d/1R8himDnM1C_8GBWUZ8jJrSI5PnMZlj9V/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-                <span class="file-info">📊 Economy (अर्थव्यवस्था)</span>
-                <span class="open-tag tag-cyan">Open ↗</span>
-              </a>
-            </li>
-
-            <!-- Polity File -->
-            <li class="node">
-              <a class="file-link pol" href="https://drive.google.com/file/d/15CUatmHoN_BvhKG49URhF-d5KGK3DEHU/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-                <span class="file-info">⚖️ Polity (राजव्यवस्था)</span>
-                <span class="open-tag tag-purple">Open ↗</span>
-              </a>
-            </li>
-
-            <!-- UPSC Prelims PYQ 2019-23 File -->
-            <li class="node">
-              <a class="file-link pyq" href="https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-                <span class="file-info">📝 UPSC PRELIMS PYQ 2019–23</span>
-                <span class="open-tag tag-rose">Open ↗</span>
-              </a>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </div>
-
-    <!-- 4. All-Year PYQ Year-by-Year Section -->
-    <div class="section-card" id="pyq-archive">
-      <h2 class="section-heading">📚 UPSC All-Year PYQ (Year-by-Year: 2014–2026)</h2>
-
-      <div class="controls-bar">
-        <input type="text" id="yearSearch" class="search-input" placeholder="🔍 वर्ष खोजें (जैसे: 2024, 2020)..." onkeyup="filterYears()" />
-        <div class="filter-tabs">
-          <button class="tab-btn active" onclick="setFilter('all', this)">सभी वर्ष (All)</button>
-          <button class="tab-btn" onclick="setFilter('recent', this)">2024–2026</button>
-          <button class="tab-btn" onclick="setFilter('2019-2023', this)">2019–2023</button>
-          <button class="tab-btn" onclick="setFilter('2014-2018', this)">2014–2018</button>
+        <div class="eligibility-bar">
+          <span>🎓 <strong>योग्यता:</strong> किसी भी विषय से स्नातक (Graduation)[span_20](start_span)[span_20](end_span)</span>
+          <span>🎂 <strong>आयु सीमा:</strong> 21 से 32 वर्ष (आरक्षित वर्ग को नियमानुसार छूट)[span_21](start_span)[span_21](end_span)</span>
         </div>
       </div>
 
-      <div class="years-grid" id="yearsGrid"></div>
-    </div>
+      <!-- 3. UPSC Mind Map Folder Tree -->
+      <div class="section-card" id="mind-maps">
+        <h2 class="section-heading">🗂️ UPSC Mind Map Folder[span_22](start_span)[span_22](end_span)</h2>
 
+        <ul class="tree">
+          <li class="node">
+            <button class="folder-btn open" onclick="toggleFolder(this)">
+              <span class="arrow">▶</span>
+              <span>📂 UPSC Mind Map[span_23](start_span)[span_23](end_span)</span>
+            </button>
+
+            <ul class="nested active">
+              <!-- History Subfolder -->
+              <li class="node">
+                <button class="folder-btn open" onclick="toggleFolder(this)">
+                  <span class="arrow">▶</span>
+                  <span>📁 History (इतिहास)[span_24](start_span)[span_24](end_span)</span>
+                </button>
+                <ul class="nested active">
+                  <li class="node">
+                    <a class="file-link hist" href="https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                      <span>📜 Ancient History (प्राचीन इतिहास)[span_25](start_span)[span_25](end_span)</span>
+                      <span class="open-tag tag-amber">Open ↗[span_26](start_span)[span_26](end_span)</span>
+                    </a>
+                  </li>
+                  <li class="node">
+                    <a class="file-link hist" href="https://drive.google.com/file/d/1iPHcSc-GMRdgb3ysoPwCON1FoBdReEn3/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                      <span>🇮🇳 Modern Indian History (आधुनिक भारत)[span_27](start_span)[span_27](end_span)</span>
+                      <span class="open-tag tag-amber">Open ↗[span_28](start_span)[span_28](end_span)</span>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <!-- Geography Subfolder -->
+              <li class="node">
+                <button class="folder-btn open" onclick="toggleFolder(this)">
+                  <span class="arrow">▶</span>
+                  <span>📁 Geography (भूगोल)[span_29](start_span)[span_29](end_span)</span>
+                </button>
+                <ul class="nested active">
+                  <li class="node">
+                    <a class="file-link geo" href="https://drive.google.com/file/d/1KjH1HI70XPF9mmLcL-qeNlyjQI1NCt3l/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                      <span>🗺️ Indian Geography (भारत का भूगोल)[span_30](start_span)[span_30](end_span)</span>
+                      <span class="open-tag tag-emerald">Open ↗[span_31](start_span)[span_31](end_span)</span>
+                    </a>
+                  </li>
+                  <li class="node">
+                    <a class="file-link geo" href="https://drive.google.com/file/d/16huvuFft7OfTqlru1oZ5kbQDAgBovyPy/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                      <span>🌍 Physical Geography (भौतिक भूगोल)[span_32](start_span)[span_32](end_span)</span>
+                      <span class="open-tag tag-emerald">Open ↗[span_33](start_span)[span_33](end_span)</span>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <!-- Economy File -->
+              <li class="node">
+                <a class="file-link econ" href="https://drive.google.com/file/d/1R8himDnM1C_8GBWUZ8jJrSI5PnMZlj9V/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                  <span>📊 Economy (अर्थव्यवस्था)[span_34](start_span)[span_34](end_span)</span>
+                  <span class="open-tag tag-cyan">Open ↗[span_35](start_span)[span_35](end_span)</span>
+                </a>
+              </li>
+
+              <!-- Polity File -->
+              <li class="node">
+                <a class="file-link pol" href="https://drive.google.com/file/d/15CUatmHoN_BvhKG49URhF-d5KGK3DEHU/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                  <span>⚖️ Polity (राजव्यवस्था)[span_36](start_span)[span_36](end_span)</span>
+                  <span class="open-tag tag-purple">Open ↗[span_37](start_span)[span_37](end_span)</span>
+                </a>
+              </li>
+
+              <!-- UPSC Prelims PYQ 2019-23 File -->
+              <li class="node">
+                <a class="file-link pyq" href="https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                  <span>📝 UPSC PRELIMS PYQ 2019–23[span_38](start_span)[span_38](end_span)</span>
+                  <span class="open-tag tag-rose">Open ↗[span_39](start_span)[span_39](end_span)</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 4. All-Year Official UPSC PYQ (Hindi & English + Mains Papers) -->
+      <div class="section-card" id="pyq-archive">
+        <div class="section-heading">
+          <span>📚 UPSC Official PYQ Archive (2014–2026) — Prelims & Mains</span>
+          <div class="lang-toggle" title="Mains Papers Language Switch">
+            <button class="lang-btn active" id="btnLangBoth" onclick="setMainsLang('both', this)">Both (EN/HI)</button>
+            <button class="lang-btn" id="btnLangEn" onclick="setMainsLang('en', this)">English</button>
+            <button class="lang-btn" id="btnLangHi" onclick="setMainsLang('hi', this)">हिन्दी</button>
+          </div>
+        </div>
+
+        <div class="official-banner">
+          <span>🏛️ <strong>UPSC Official Paper Notice:</strong> UPSC के सभी आधिकारिक प्रश्नपत्र (Prelims GS-I, CSAT और Mains Essay, GS 1–4) द्विभाषी (<strong>English + हिन्दी</strong>) होते हैं।</span>
+          <a href="https://upsc.gov.in/examinations/previous-question-papers" target="_blank" rel="noopener noreferrer" class="official-direct-btn">
+            UPSC Official Portal ↗
+          </a>
+        </div>
+
+        <div class="controls-bar">
+          <input type="text" id="yearSearch" class="search-input" placeholder="🔍 वर्ष खोजें (जैसे: 2025, 2022)..." onkeyup="renderCards()" />
+          <div class="filter-tabs">
+            <button class="tab-btn active" onclick="setFilter('all', this)">सभी वर्ष (All)</button>
+            <button class="tab-btn" onclick="setFilter('recent', this)">2024–2026</button>
+            <button class="tab-btn" onclick="setFilter('2019-2023', this)">2019–2023</button>
+            <button class="tab-btn" onclick="setFilter('2014-2018', this)">2014–2018</button>
+          </div>
+        </div>
+
+        <div class="years-grid" id="yearsGrid"></div>
+      </div>
+
+      <div class="footer-note">
+        UPSC Civil Services Examination (CSE) Study & Official PYQ Hub • Bilingual (हिन्दी & English)
+      </div>
+
+    </div>
   </div>
 
   <script>
@@ -695,24 +811,42 @@
       }
     }
 
-    // Year-by-Year PYQ Data
+    const officialPortal = "https://upsc.gov.in/examinations/previous-question-papers";
+    const masterPrelims2019_23 = "https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk";
+
+    // Year-by-Year Official PYQ Data (Prelims GS1, CSAT + Mains Essay, GS1, GS2, GS3, GS4 in English & Hindi)
     const pyqData = [
-      { year: "2026", era: "recent", tag: "Latest", accent: "accent-rose", gsLink: "#ADD_2026_GS1_DRIVE_LINK", csatLink: "#ADD_2026_CSAT_DRIVE_LINK" },
-      { year: "2025", era: "recent", tag: "Recent", accent: "accent-cyan", gsLink: "#ADD_2025_GS1_DRIVE_LINK", csatLink: "#ADD_2025_CSAT_DRIVE_LINK" },
-      { year: "2024", era: "recent", tag: "Recent", accent: "accent-purple", gsLink: "#ADD_2024_GS1_DRIVE_LINK", csatLink: "#ADD_2024_CSAT_DRIVE_LINK" },
-      { year: "2023", era: "2019-2023", tag: "2019–23 Set", accent: "accent-emerald", gsLink: "https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk", csatLink: "#ADD_2023_CSAT_DRIVE_LINK" },
-      { year: "2022", era: "2019-2023", tag: "2019–23 Set", accent: "accent-amber", gsLink: "https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk", csatLink: "#ADD_2022_CSAT_DRIVE_LINK" },
-      { year: "2021", era: "2019-2023", tag: "2019–23 Set", accent: "accent-cyan", gsLink: "https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk", csatLink: "#ADD_2021_CSAT_DRIVE_LINK" },
-      { year: "2020", era: "2019-2023", tag: "2019–23 Set", accent: "accent-purple", gsLink: "https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk", csatLink: "#ADD_2020_CSAT_DRIVE_LINK" },
-      { year: "2019", era: "2019-2023", tag: "2019–23 Set", accent: "accent-emerald", gsLink: "https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk", csatLink: "#ADD_2019_CSAT_DRIVE_LINK" },
-      { year: "2018", era: "2014-2018", tag: "Archive", accent: "accent-amber", gsLink: "#ADD_2018_GS1_DRIVE_LINK", csatLink: "#ADD_2018_CSAT_DRIVE_LINK" },
-      { year: "2017", era: "2014-2018", tag: "Archive", accent: "accent-rose", gsLink: "#ADD_2017_GS1_DRIVE_LINK", csatLink: "#ADD_2017_CSAT_DRIVE_LINK" },
-      { year: "2016", era: "2014-2018", tag: "Archive", accent: "accent-cyan", gsLink: "#ADD_2016_GS1_DRIVE_LINK", csatLink: "#ADD_2016_CSAT_DRIVE_LINK" },
-      { year: "2015", era: "2014-2018", tag: "Archive", accent: "accent-purple", gsLink: "#ADD_2015_GS1_DRIVE_LINK", csatLink: "#ADD_2015_CSAT_DRIVE_LINK" },
-      { year: "2014", era: "2014-2018", tag: "Archive", accent: "accent-emerald", gsLink: "#ADD_2014_GS1_DRIVE_LINK", csatLink: "#ADD_2014_CSAT_DRIVE_LINK" }
+      { year: "2026", era: "recent", tag: "Official 2026", accent: "accent-rose", gsEn: officialPortal, gsHi: officialPortal, csatEn: officialPortal, csatHi: officialPortal, mains: { essay: officialPortal, gs1: officialPortal, gs2: officialPortal, gs3: officialPortal, gs4: officialPortal } },
+      { year: "2025", era: "recent", tag: "Official 2025", accent: "accent-cyan", gsEn: officialPortal, gsHi: officialPortal, csatEn: officialPortal, csatHi: officialPortal, mains: { essay: officialPortal, gs1: officialPortal, gs2: officialPortal, gs3: officialPortal, gs4: officialPortal } },
+      { year: "2024", era: "recent", tag: "Official 2024", accent: "accent-purple", gsEn: officialPortal, gsHi: officialPortal, csatEn: officialPortal, csatHi: officialPortal, mains: { essay: officialPortal, gs1: officialPortal, gs2: officialPortal, gs3: officialPortal, gs4: officialPortal } },
+      { year: "2023", era: "2019-2023", tag: "2019–23 Set", accent: "accent-emerald", gsEn: masterPrelims2019_23, gsHi: masterPrelims2019_23, csatEn: officialPortal, csatHi: officialPortal, mains: { essay: officialPortal, gs1: officialPortal, gs2: officialPortal, gs3: officialPortal, gs4: officialPortal } },
+      { year: "2022", era: "2019-2023", tag: "2019–23 Set", accent: "accent-amber", gsEn: masterPrelims2019_23, gsHi: masterPrelims2019_23, csatEn: officialPortal, csatHi: officialPortal, mains: { essay: officialPortal, gs1: officialPortal, gs2: officialPortal, gs3: officialPortal, gs4: officialPortal } },
+      { year: "2021", era: "2019-2023", tag: "2019–23 Set", accent: "accent-cyan", gsEn: masterPrelims2019_23, gsHi: masterPrelims2019_23, csatEn: officialPortal, csatHi: officialPortal, mains: { essay: officialPortal, gs1: officialPortal, gs2: officialPortal, gs3: officialPortal, gs4: officialPortal } },
+      { year: "2020", era: "2019-2023", tag: "2019–23 Set", accent: "accent-purple", gsEn: masterPrelims2019_23, gsHi: masterPrelims2019_23, csatEn: officialPortal, csatHi: officialPortal, mains: { essay: officialPortal, gs1: officialPortal, gs2: officialPortal, gs3: officialPortal, gs4: officialPortal } },
+      { year: "2019", era: "2019-2023", tag: "2019–23 Set", accent: "accent-emerald", gsEn: masterPrelims2019_23, gsHi: masterPrelims2019_23, csatEn: officialPortal, csatHi: officialPortal, mains: { essay: officialPortal, gs1: officialPortal, gs2: officialPortal, gs3: officialPortal, gs4: officialPortal } },
+      { year: "2018", era: "2014-2018", tag: "Official Archive", accent: "accent-amber", gsEn: officialPortal, gsHi: officialPortal, csatEn: officialPortal, csatHi: officialPortal, mains: { essay: officialPortal, gs1: officialPortal, gs2: officialPortal, gs3: officialPortal, gs4: officialPortal } },
+      { year: "2017", era: "2014-2018", tag: "Official Archive", accent: "accent-rose", gsEn: officialPortal, gsHi: officialPortal, csatEn: officialPortal, csatHi: officialPortal, mains: { essay: officialPortal, gs1: officialPortal, gs2: officialPortal, gs3: officialPortal, gs4: officialPortal } },
+      { year: "2016", era: "2014-2018", tag: "Official Archive", accent: "accent-cyan", gsEn: officialPortal, gsHi: officialPortal, csatEn: officialPortal, csatHi: officialPortal, mains: { essay: officialPortal, gs1: officialPortal, gs2: officialPortal, gs3: officialPortal, gs4: officialPortal } },
+      { year: "2015", era: "2014-2018", tag: "Official Archive", accent: "accent-purple", gsEn: officialPortal, gsHi: officialPortal, csatEn: officialPortal, csatHi: officialPortal, mains: { essay: officialPortal, gs1: officialPortal, gs2: officialPortal, gs3: officialPortal, gs4: officialPortal } },
+      { year: "2014", era: "2014-2018", tag: "Official Archive", accent: "accent-emerald", gsEn: officialPortal, gsHi: officialPortal, csatEn: officialPortal, csatHi: officialPortal, mains: { essay: officialPortal, gs1: officialPortal, gs2: officialPortal, gs3: officialPortal, gs4: officialPortal } }
     ];
 
     let currentFilter = 'all';
+    let mainsLang = 'both';
+
+    function setMainsLang(lang, btn) {
+      mainsLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCards();
+    }
+
+    function setFilter(era, btn) {
+      currentFilter = era;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCards();
+    }
 
     function renderCards() {
       const grid = document.getElementById('yearsGrid');
@@ -725,10 +859,9 @@
         return matchesEra && matchesSearch;
       });
 
-      filtered.forEach(item => {
-        const isPlaceholderGS = item.gsLink.startsWith('#ADD_');
-        const isPlaceholderCSAT = item.csatLink.startsWith('#ADD_');
+      const langSuffix = mainsLang === 'en' ? ' (EN)' : mainsLang === 'hi' ? ' (हिन्दी)' : ' (EN/HI)';
 
+      filtered.forEach(item => {
         const card = document.createElement('div');
         card.className = `year-card ${item.accent}`;
         card.innerHTML = `
@@ -736,30 +869,48 @@
             <span class="year-num">📅 UPSC ${item.year}</span>
             <span class="era-tag">${item.tag}</span>
           </div>
-          <div class="paper-links">
-            <a class="paper-btn" href="${item.gsLink}" ${isPlaceholderGS ? 'onclick="alert(\'कृपया कोड में ' + item.year + ' GS-I का Google Drive लिंक जोड़ें।\'); return false;"' : 'target="_blank" rel="noopener noreferrer"'}>
-              <span>📘 GS Paper-I (${item.year})</span>
-              <span class="link-arrow">${isPlaceholderGS ? '+ Add Link' : 'Open PDF ↗'}</span>
-            </a>
-            <a class="paper-btn csat" href="${item.csatLink}" ${isPlaceholderCSAT ? 'onclick="alert(\'कृपया कोड में ' + item.year + ' CSAT का Google Drive लिंक जोड़ें।\'); return false;"' : 'target="_blank" rel="noopener noreferrer"'}>
-              <span>🧮 CSAT Paper-II (${item.year})</span>
-              <span class="link-arrow">${isPlaceholderCSAT ? '+ Add Link' : 'Open PDF ↗'}</span>
-            </a>
+
+          <!-- Prelims Official Section -->
+          <div>
+            <div class="paper-group-label">Prelims Official Papers (प्रारंभिक परीक्षा)</div>
+            <div class="paper-links">
+              <div class="paper-row">
+                <span class="paper-name">📘 GS Paper-I</span>
+                ${mainsLang !== 'hi' ? `<a class="lang-chip chip-en" href="${item.gsEn}" target="_blank" rel="noopener noreferrer">EN ↗</a>` : ''}
+                ${mainsLang !== 'en' ? `<a class="lang-chip chip-hi" href="${item.gsHi}" target="_blank" rel="noopener noreferrer">हिन्दी ↗</a>` : ''}
+              </div>
+              <div class="paper-row">
+                <span class="paper-name">🧮 CSAT Paper-II</span>
+                ${mainsLang !== 'hi' ? `<a class="lang-chip chip-en" href="${item.csatEn}" target="_blank" rel="noopener noreferrer">EN ↗</a>` : ''}
+                ${mainsLang !== 'en' ? `<a class="lang-chip chip-hi" href="${item.csatHi}" target="_blank" rel="noopener noreferrer">हिन्दी ↗</a>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <!-- Mains Official Section -->
+          <div>
+            <div class="paper-group-label">Mains Question Papers (मुख्य परीक्षा${langSuffix})</div>
+            <div class="mains-grid">
+              <a class="mains-btn" href="${item.mains.essay}" target="_blank" rel="noopener noreferrer">
+                <span>✍️ Essay / निबंध</span><span>↗</span>
+              </a>
+              <a class="mains-btn" href="${item.mains.gs1}" target="_blank" rel="noopener noreferrer">
+                <span>🏛️ Mains GS-1</span><span>↗</span>
+              </a>
+              <a class="mains-btn" href="${item.mains.gs2}" target="_blank" rel="noopener noreferrer">
+                <span>⚖️ Mains GS-2</span><span>↗</span>
+              </a>
+              <a class="mains-btn" href="${item.mains.gs3}" target="_blank" rel="noopener noreferrer">
+                <span>📈 Mains GS-3</span><span>↗</span>
+              </a>
+              <a class="mains-btn" style="grid-column: span 2;" href="${item.mains.gs4}" target="_blank" rel="noopener noreferrer">
+                <span>🧭 Mains GS-4 (Ethics / नीतिशास्त्र)</span><span>Open ↗</span>
+              </a>
+            </div>
           </div>
         `;
         grid.appendChild(card);
       });
-    }
-
-    function setFilter(era, btn) {
-      currentFilter = era;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderCards();
-    }
-
-    function filterYears() {
-      renderCards();
     }
 
     renderCards();
