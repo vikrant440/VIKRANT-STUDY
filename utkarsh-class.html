@@ -1,1 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPSC CSE Prelims PYQ (Bilingual - Hindi & English)</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border: #e2e8f0;
+            --correct-bg: #dcfce7;
+            --correct-border: #16a34a;
+            --wrong-bg: #fee2e2;
+            --wrong-border: #dc2626;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.6rem;
+            margin-bottom: 0.3rem;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .controls {
+            max-width: 900px;
+            margin: 1.5rem auto;
+            padding: 1rem;
+            background: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        select, button {
+            padding: 0.5rem 0.9rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            font-size: 0.95rem;
+            cursor: pointer;
+            background: white;
+        }
+
+        .lang-toggle button {
+            background: #e2e8f0;
+            border: none;
+            font-weight: 600;
+        }
+
+        .lang-toggle button.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto 3rem auto;
+            padding: 0 1rem;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+
+        .q-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge {
+            background: #e0e7ff;
+            color: var(--primary);
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .q-text-en {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            white-space: pre-line;
+        }
+
+        .q-text-hi {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #1e293b;
+            margin-bottom: 1rem;
+            padding-top: 0.5rem;
+            border-top: 1px dashed var(--border);
+            white-space: pre-line;
+        }
+
+        .options {
+            display: grid;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .option-btn {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #f8fafc;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .option-btn:hover {
+            background: #f1f5f9;
+            border-color: var(--primary-light);
+        }
+
+        .option-btn.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+            font-weight: 600;
+        }
+
+        .option-btn.wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong-border);
+        }
+
+        .explanation {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f1f5f9;
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        /* Language visibility classes */
+        body.mode-en .hi { display: none; }
+        body.mode-hi .en { display: none; }
+
+        @media print {
+            .controls { display: none; }
+            .explanation { display: block !important; }
+        }
+    </style>
+</head>
+<body class="mode-both">
+
+<header>
+    <h1>UPSC CSE Prelims PYQ Bank (Hindi & English)</h1>
+    <p>Year-by-Year Previous Year Questions with Explanations | विगत वर्षों के प्रश्न पत्र</p>
+</header>
+
+<div class="controls">
+    <div class="filter-group">
+        <select id="yearFilter" onchange="renderQuestions()">
+            <option value="all">All Years (सभी वर्ष)</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+        </select>
+
+        <select id="subjectFilter" onchange="renderQuestions()">
+            <option value="all">All Subjects (सभी विषय)</option>
+            <option value="Polity">Polity (राजव्यवस्था)</option>
+            <option value="History">History (इतिहास)</option>
+            <option value="Economy">Economy (अर्थव्यवस्था)</option>
+            <option value="Geography">Geography (भूगोल)</option>
+        </select>
+    </div>
+
+    <div class="lang-toggle">
+        <button id="btn-both" class="active" onclick="setLang('both')">Both (दोनों)</button>
+        <button id="btn-en" onclick="setLang('en')">English</button>
+        <button id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
+    </div>
+</div>
+
+<div class="container" id="questionsContainer">
+    <!-- Questions will be injected here via JavaScript -->
+</div>
+
+<script>
+    // Sample Year-by-Year UPSC PYQ Database (Add more objects to expand)
+    const pyqData = [
+        {
+            year: "2024",
+            subject: "Polity",
+            q_en: "How many Delimitation Commissions have been constituted by the Government of India till December 2023?",
+            q_hi: "भारत सरकार द्वारा दिसंबर 2023 तक कितने परिसीमन आयोग (Delimitation Commissions) गठित किए गए हैं?",
+            options: [
+                { en: "(a) One", hi: "(a) एक" },
+                { en: "(b) Two", hi: "(b) दो" },
+                { en: "(c) Three", hi: "(c) तीन" },
+                { en: "(d) Four", hi: "(d) चार" }
+            ],
+            answer: 3, // Index 3 -> (d) Four
+            exp_en: "Correct Answer: (d) Four. Delimitation Commissions have been set up four times in India: 1952, 1963, 1973, and 2002 under the Delimitation Commission Acts of 1952, 1962, 1972, and 2002.",
+            exp_hi: "सही उत्तर: (d) चार। भारत में अब तक चार बार परिसीमन आयोगों का गठन किया गया है: 1952, 1963, 1973 और 2002 में।"
+        },
+        {
+            year: "2024",
+            subject: "History",
+            q_en: "Who of the following rulers of medieval India gave permission to the Portuguese to build a fort at Bhatkal?",
+            q_hi: "मध्यकालीन भारत के निम्नलिखित शासकों में से किसने पुर्तगालियों को भटकल में एक किला बनाने की अनुमति दी थी?",
+            options: [
+                { en: "(a) Krishnadevaraya", hi: "(a) कृष्णदेवराय" },
+                { en: "(b) Narasimha Saluva", hi: "(b) नरसिंह सालुव" },
+                { en: "(c) Muhammad Shah III", hi: "(c) मुहम्मद शाह तृतीय" },
+                { en: "(d) Yusuf Adil Shah", hi: "(d) यूसुफ आदिल शाह" }
+            ],
+            answer: 0, // Index 0 -> (a) Krishnadevaraya
+            exp_en: "Correct Answer: (a) Krishnadevaraya. In 1510, Krishnadevaraya of the Vijayanagara Empire permitted the Portuguese governor Alfonso de Albuquerque to construct a fort at Bhatkal.",
+            exp_hi: "सही उत्तर: (a) कृष्णदेवराय। विजयनगर साम्राज्य के शासक कृष्णदेवराय ने 1510 में पुर्तगाली गवर्नर अल्फांसो डी अल्बुकर्क को भटकल में किला बनाने की अनुमति दी थी।"
+        },
+        {
+            year: "2023",
+            subject: "Geography",
+            q_en: "Consider the following statements:\n1. Jhelum River passes through Wular Lake.\n2. Krishna River directly feeds Kolleru Lake.\n3. Meandering of Gandak River formed Kanwar Lake.\nHow many of the statements given above are correct?",
+            q_hi: "निम्नलिखित कथनों पर विचार कीजिए:\n1. झेलम नदी वुलर झील से होकर गुजरती है।\n2. कृष्णा नदी सीधे कोलेरू झील का भरण करती है।\n3. गंडक नदी के विसर्पण से काँवर झील निर्मित हुई है।\nउपर्युक्त में से कितने कथन सही हैं?",
+            options: [
+                { en: "(a) Only one", hi: "(a) केवल एक" },
+                { en: "(b) Only two", hi: "(b) केवल दो" },
+                { en: "(c) All three", hi: "(c) सभी तीन" },
+                { en: "(d) None", hi: "(d) कोई भी नहीं" }
+            ],
+            answer: 1, // Index 1 -> (b) Only two
+            exp_en: "Correct Answer: (b) Only two. Statement 1 is correct (Jhelum flows through Wular Lake). Statement 2 is incorrect (Kolleru lies between Krishna and Godavari deltas, fed by Budameru and Tammileru). Statement 3 is correct (Kanwar Lake in Begusarai, Bihar is an oxbow lake formed by Burhi Gandak).",
+            exp_hi: "सही उत्तर: (b) केवल दो। कथन 1 सही है (झेलम वुलर झील से होकर बहती है)। कथन 2 गलत है (कोलेरू झील कृष्णा और गोदावरी डेल्टा के बीच स्थित है)। कथन 3 सही है (बिहार के बेगूसराय में काँवर झील बूढ़ी गंडक नदी के विसर्पण से बनी एक गोखुर झील है)।"
+        },
+        {
+            year: "2022",
+            subject: "Economy",
+            q_en: "In India, which one of the following is responsible for maintaining price stability by controlling inflation?",
+            q_hi: "भारत में, निम्नलिखित में से कौन मुद्रास्फीति को नियंत्रित कर कीमत स्थिरता बनाए रखने के लिए उत्तरदायी है?",
+            options: [
+                { en: "(a) Department of Consumer Affairs", hi: "(a) उपभोक्ता मामले विभाग" },
+                { en: "(b) Expenditure Management Commission", hi: "(b) व्यय प्रबंधन आयोग" },
+                { en: "(c) Financial Stability and Development Council", hi: "(c) वित्तीय स्थिरता और विकास परिषद" },
+                { en: "(d) Reserve Bank of India", hi: "(d) भारतीय रिज़र्व बैंक" }
+            ],
+            answer: 3, // Index 3 -> (d) Reserve Bank of India
+            exp_en: "Correct Answer: (d) Reserve Bank of India. Under the amended RBI Act, 1934, the primary objective of monetary policy is to maintain price stability while keeping in mind the objective of growth.",
+            exp_hi: "सही उत्तर: (d) भारतीय रिज़र्व बैंक। संशोधित आरबीआई अधिनियम, 1934 के तहत, मौद्रिक नीति का प्राथमिक उद्देश्य विकास के उद्देश्य को ध्यान में रखते हुए मूल्य स्थिरता बनाए रखना है।"
+        }
+    ];
+
+    function setLang(lang) {
+        document.body.className = 'mode-' + lang;
+        document.querySelectorAll('.lang-toggle button').forEach(btn => btn.classList.remove('active'));
+        document.getElementById('btn-' + lang).classList.add('active');
+    }
+
+    function renderQuestions() {
+        const yearVal = document.getElementById('yearFilter').value;
+        const subjectVal = document.getElementById('subjectFilter').value;
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = '';
+
+        const filtered = pyqData.filter(item => {
+            const matchYear = (yearVal === 'all' || item.year === yearVal);
+            const matchSub = (subjectVal === 'all' || item.subject === subjectVal);
+            return matchYear && matchSub;
+        });
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<p style="text-align:center; padding:2rem;">No questions found for this filter. / इस फ़िल्टर के लिए कोई प्रश्न नहीं मिला।</p>';
+            return;
+        }
+
+        filtered.forEach((q, qIndex) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+
+            let optionsHTML = '';
+            q.options.forEach((opt, optIndex) => {
+                optionsHTML += `
+                    <button class="option-btn" onclick="checkAnswer(this, ${qIndex}, ${optIndex}, ${q.answer})">
+                        <span class="en">${opt.en}</span>
+                        <span class="hi">${opt.hi}</span>
+                    </button>
+                `;
+            });
+
+            card.innerHTML = `
+                <div class="q-meta">
+                    <span class="badge">UPSC CSE ${q.year}</span>
+                    <span class="badge">${q.subject}</span>
+                </div>
+                <div class="q-text-en en">Q${qIndex + 1}. ${q.q_en}</div>
+                <div class="q-text-hi hi">प्र.${qIndex + 1}. ${q.q_hi}</div>
+                <div class="options" id="opts-${qIndex}">
+                    ${optionsHTML}
+                </div>
+                <div class="explanation" id="exp-${qIndex}">
+                    <p class="en"><strong>Explanation:</strong> ${q.exp_en}</p>
+                    <p class="hi" style="margin-top:0.5rem;"><strong>व्याख्या:</strong> ${q.exp_hi}</p>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function checkAnswer(btn, qIndex, selectedIndex, correctIndex) {
+        const parent = document.getElementById(`opts-${qIndex}`);
+        const buttons = parent.querySelectorAll('.option-btn');
+        
+        buttons.forEach((b, idx) => {
+            b.disabled = true;
+            if (idx === correctIndex) {
+                b.classList.add('correct');
+            } else if (idx === selectedIndex) {
+                b.classList.add('wrong');
+            }
+        });
+
+        document.getElementById(`exp-${qIndex}`).classList.add('show');
+    }
+
+    // Initial render
+    renderQuestions();
+</script>
+
+</body>
+</html>
 
