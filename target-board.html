@@ -1,182 +1,1060 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Crash Courses 2026-27</title>
+    <title>Target Board Batches 1 to 29</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@600;700&display=swap" rel="stylesheet">
     <style>
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
         }
 
         body {
-            background-color: #f4f7f6;
-            color: #333;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            padding: 40px 20px;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        header h1 {
-            font-size: 2.2rem;
-            color: #1a237e;
-            margin-bottom: 10px;
-        }
-
-        header p {
-            font-size: 1.1rem;
-            color: #555;
+            background-color: #0b111a;
+            color: #ffffff;
+            padding: 20px;
         }
 
         .container {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            max-width: 1000px;
-            width: 100%;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
         }
 
         .card {
-            background: #ffffff;
+            background-color: #131b26;
+            border: 1px solid #232f42;
             border-radius: 12px;
-            padding: 30px 25px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            padding: 16px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            border-top: 5px solid #1a237e;
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
         .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            transform: translateY(-4px);
+            border-color: #2ecc71;
         }
 
-        .card.arts {
-            border-top-color: #d84315;
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
         }
 
-        .card.science {
-            border-top-color: #00695c;
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.4;
+            color: #f1f5f9;
         }
 
-        .badge {
-            display: inline-block;
-            background-color: #e8eaf6;
-            color: #1a237e;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
+        .badge-new {
+            background-color: #facc15;
+            color: #0f172a;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .banner-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 14px;
+            background-color: #1e293b;
+        }
+
+        .banner-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .lang-badge {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background-color: #22c55e;
+            color: #ffffff;
+            font-size: 11px;
             font-weight: 600;
-            margin-bottom: 15px;
+            padding: 2px 8px;
+            border-radius: 4px;
         }
 
-        .card.arts .badge {
-            background-color: #fbe9e7;
-            color: #d84315;
+        .info-list {
+            list-style: none;
+            margin-bottom: 14px;
+            font-size: 13px;
+            color: #94a3b8;
         }
 
-        .card.science .badge {
-            background-color: #e0f2f1;
-            color: #00695c;
+        .info-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
         }
 
-        .card h2 {
-            font-size: 1.4rem;
-            margin-bottom: 15px;
-            color: #222;
+        .info-list li i {
+            color: #64748b;
+            width: 16px;
+            text-align: center;
         }
 
-        .card p {
-            font-size: 0.95rem;
-            color: #666;
-            margin-bottom: 25px;
-            line-height: 1.5;
+        .info-list li strong {
+            color: #e2e8f0;
+            font-weight: 600;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            padding-top: 10px;
+            border-top: 1px solid #1e293b;
+        }
+
+        .price-free {
+            color: #22c55e;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .price-old {
+            color: #64748b;
+            text-decoration: line-through;
+            font-size: 13px;
+        }
+
+        .badge-free {
+            background-color: #16a34a;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-left: auto;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
         }
 
         .btn {
-            display: inline-block;
-            text-decoration: none;
-            background-color: #1a237e;
-            color: #ffffff;
-            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 12px;
             border-radius: 8px;
+            font-size: 14px;
             font-weight: 600;
-            transition: background-color 0.2s ease;
+            text-decoration: none;
+            transition: opacity 0.2s ease, background-color 0.2s ease;
         }
 
-        .btn:hover {
-            background-color: #283593;
+        .btn-study {
+            background-color: #1e293b;
+            color: #f8fafc;
+            border: 1px solid #334155;
         }
 
-        .card.arts .btn {
-            background-color: #d84315;
+        .btn-study:hover {
+            background-color: #334155;
         }
 
-        .card.arts .btn:hover {
-            background-color: #e64a19;
+        .btn-enroll {
+            background-color: #22c55e;
+            color: #ffffff;
         }
 
-        .card.science .btn {
-            background-color: #00695c;
+        .btn-enroll:hover {
+            background-color: #16a34a;
         }
 
-        .card.science .btn:hover {
-            background-color: #00796b;
+        .btn-unenroll {
+            background-color: #7f1d1d;
+            color: #fecaca;
+            border: 1px solid #991b1b;
+        }
+
+        .btn-unenroll:hover {
+            background-color: #991b1b;
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>Target Board Crash Courses (2026-27)</h1>
-        <p>Select your batch below to access your study materials</p>
-    </header>
+<div class="container">
+    <div class="grid">
 
-    <div class="container">
-        <!-- Class 10 Card -->
+        <!-- 1 -->
         <div class="card">
             <div>
-                <span class="badge">Session 2026-27</span>
-                <h2>Class 10 Crash Course</h2>
-                <p>Complete revision and exam preparation batch for Class 10 students.</p>
+                <div class="card-header">
+                    <h3 class="card-title">1. वरदान बैच - 12th Science Batch 2026-27[span_0](start_span)[span_0](end_span)</h3>
+                    <span class="badge-new">New[span_1](start_span)[span_1](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=1.+Vardaan+12th+Science+2027" alt="12th Science Batch">
+                    <span class="lang-badge">Hindi[span_2](start_span)[span_2](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 12th Board Exam Students[span_3](start_span)[span_3](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_4](start_span)[span_4](end_span)</li>
+                </ul>
             </div>
-            <a href="https://gb-study-targetboard.ai.studio/?batch=6ac238e10317e558761302ae" target="_blank" rel="noopener noreferrer" class="btn">Join Batch</a>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_5](start_span)[span_5](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_6](start_span)[span_6](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_7](start_span)[span_7](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=696f785373cd1e3b3306170c" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=696f785373cd1e3b3306170c" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
         </div>
 
-        <!-- Class 12 Arts Card -->
-        <div class="card arts">
+        <!-- 2 -->
+        <div class="card">
             <div>
-                <span class="badge">Session 2026-27</span>
-                <h2>Class 12 Arts Crash Course</h2>
-                <p>Focused crash course covering all major subjects for Class 12 Arts.</p>
+                <div class="card-header">
+                    <h3 class="card-title">2. टॉपर बैच - Class 10th Bihar Board 2027[span_8](start_span)[span_8](end_span)</h3>
+                    <span class="badge-new">New[span_9](start_span)[span_9](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=2.+Topper+Batch+Class+10th+2027" alt="10th Topper Batch">
+                    <span class="lang-badge">Hindi[span_10](start_span)[span_10](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 10th Board Exam Students[span_11](start_span)[span_11](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_12](start_span)[span_12](end_span)</li>
+                </ul>
             </div>
-            <a href="https://gb-study-targetboard.ai.studio/?batch=6ac23d480317e55876174d5b" target="_blank" rel="noopener noreferrer" class="btn">Join Batch</a>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_13](start_span)[span_13](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_14](start_span)[span_14](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_15](start_span)[span_15](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=697a0890f708feadceaf8e29" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=697a0890f708feadceaf8e29" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
         </div>
 
-        <!-- Class 12 Science Card -->
-        <div class="card science">
+        <!-- 3 -->
+        <div class="card">
             <div>
-                <span class="badge">Session 2026-27</span>
-                <h2>Class 12 Science Crash Course</h2>
-                <p>Intensive board exam preparation batch for Class 12 Science students.</p>
+                <div class="card-header">
+                    <h3 class="card-title">3. सफलता बैच - 11th Science Batch 2026-27[span_16](start_span)[span_16](end_span)</h3>
+                    <span class="badge-new">New[span_17](start_span)[span_17](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=3.+Safalta+11th+Science+2026-27" alt="11th Science Batch">
+                    <span class="lang-badge">Hindi[span_18](start_span)[span_18](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 11th Foundation Students[span_19](start_span)[span_19](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_20](start_span)[span_20](end_span)</li>
+                </ul>
             </div>
-            <a href="https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046" target="_blank" rel="noopener noreferrer" class="btn">Join Batch</a>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_21](start_span)[span_21](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_22](start_span)[span_22](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_23](start_span)[span_23](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69d254f9d39eaab65a925dc1" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69d254f9d39eaab65a925dc1" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
         </div>
+
+        <!-- 4 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">4. वरदान बैच - 12th Arts Batch 2026-27[span_24](start_span)[span_24](end_span)</h3>
+                    <span class="badge-new">New[span_25](start_span)[span_25](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=4.+Vardaan+12th+Arts+2026-27" alt="12th Arts Batch">
+                    <span class="lang-badge">Hindi[span_26](start_span)[span_26](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 12th Board Exam Students[span_27](start_span)[span_27](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_28](start_span)[span_28](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_29](start_span)[span_29](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_30](start_span)[span_30](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_31](start_span)[span_31](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=696f7abc73cd1e3b3315f095" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=696f7abc73cd1e3b3315f095" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">5. सार्थक बैच - Polytechnic Batch 2026[span_32](start_span)[span_32](end_span)</h3>
+                    <span class="badge-new">New[span_33](start_span)[span_33](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=5.+Sarthak+Polytechnic+2026" alt="Polytechnic Batch">
+                    <span class="lang-badge">Hindi[span_34](start_span)[span_34](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Polytechnic Entrance Students[span_35](start_span)[span_35](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_36](start_span)[span_36](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_37](start_span)[span_37](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_38](start_span)[span_38](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_39](start_span)[span_39](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=699ee30a545ca6af28270d88" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=699ee30a545ca6af28270d88" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">6. उड़ान बैच - Class 9th Full Course 2026-27[span_40](start_span)[span_40](end_span)</h3>
+                    <span class="badge-new">New[span_41](start_span)[span_41](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=6.+Udaan+Class+9th+2026-27" alt="Class 9th Batch">
+                    <span class="lang-badge">Hindi[span_42](start_span)[span_42](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 9th Foundation Students[span_43](start_span)[span_43](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_44](start_span)[span_44](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_45](start_span)[span_45](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_46](start_span)[span_46](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_47](start_span)[span_47](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=697a073adf7e6d81153bd909" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=697a073adf7e6d81153bd909" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">7. सफलता बैच - 11th Arts Batch 2026-27[span_48](start_span)[span_48](end_span)</h3>
+                    <span class="badge-new">New[span_49](start_span)[span_49](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=7.+Safalta+11th+Arts+2026-27" alt="11th Arts Batch">
+                    <span class="lang-badge">Hindi[span_50](start_span)[span_50](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 11th Foundation Students[span_51](start_span)[span_51](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_52](start_span)[span_52](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_53](start_span)[span_53](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_54](start_span)[span_54](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_55](start_span)[span_55](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69d2558bb197cb3b2106bdc8" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69d2558bb197cb3b2106bdc8" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">8. लक्ष्य बैच - CUET BATCH 2026 FOR ALL BOARD[span_56](start_span)[span_56](end_span)</h3>
+                    <span class="badge-new">New[span_57](start_span)[span_57](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=8.+Lakshya+CUET+2026" alt="CUET Batch 2026">
+                    <span class="lang-badge">Hindi[span_58](start_span)[span_58](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For CUET 2026 All Board Aspirants[span_59](start_span)[span_59](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_60](start_span)[span_60](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_61](start_span)[span_61](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_62](start_span)[span_62](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_63](start_span)[span_63](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=697cc0a6c7a835952ed60208" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=697cc0a6c7a835952ed60208" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">9. Vardaan Batch - 12th Science English Medium 2026-27[span_64](start_span)[span_64](end_span)</h3>
+                    <span class="badge-new">New[span_65](start_span)[span_65](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=9.+Vardaan+12th+Science+English" alt="12th Science English Medium">
+                    <span class="lang-badge">English[span_66](start_span)[span_66](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class English Medium Students[span_67](start_span)[span_67](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_68](start_span)[span_68](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_69](start_span)[span_69](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_70](start_span)[span_70](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_71](start_span)[span_71](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69948967257aa65f3cebce73" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69948967257aa65f3cebce73" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">10. CLASS 10TH CRASH COURSE FOR 2026-27 Exam[span_72](start_span)[span_72](end_span)</h3>
+                    <span class="badge-new">New[span_73](start_span)[span_73](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=10.+Class+10th+Crash+Course+2027" alt="Class 10th Crash Course">
+                    <span class="lang-badge">Hindi[span_74](start_span)[span_74](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 10th Board Exam Students[span_75](start_span)[span_75](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_76](start_span)[span_76](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_77](start_span)[span_77](end_span)</span>
+                    <span class="price-old">₹ 1,999[span_78](start_span)[span_78](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_79](start_span)[span_79](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=6ac238e10317e558761302ae" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=6ac238e10317e558761302ae" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">11. 12th Science Crash Course For 2026-27 Exam[span_80](start_span)[span_80](end_span)</h3>
+                    <span class="badge-new">New[span_81](start_span)[span_81](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=11.+12th+Science+Crash+Course+2027" alt="12th Science Crash Course">
+                    <span class="lang-badge">Hindi[span_82](start_span)[span_82](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 12th Board Exam Students</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong></li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE</span>
+                    <span class="price-old">₹ 1,999</span>
+                    <span class="badge-free">100% Free For Students</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">12. सफलता बैच - 11th Science Batch English Medium 2026-27[span_83](start_span)[span_83](end_span)</h3>
+                    <span class="badge-new">New[span_84](start_span)[span_84](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=12.+Safalta+11th+Science+English" alt="11th Science English Medium">
+                    <span class="lang-badge">English[span_85](start_span)[span_85](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 11th English Medium Students</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong></li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE</span>
+                    <span class="price-old">₹ 4,999</span>
+                    <span class="badge-free">100% Free For Students</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69d254066641ce574c8171e3" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69d254066641ce574c8171e3" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 13 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">13. वरदान बैच - 12th Up Board Batch 2026-27[span_86](start_span)[span_86](end_span)</h3>
+                    <span class="badge-new">New[span_87](start_span)[span_87](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=13.+Vardaan+12th+UP+Board+2026-27" alt="12th UP Board Batch">
+                    <span class="lang-badge">Hindi[span_88](start_span)[span_88](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For UP Board Students (Hindi Medium)[span_89](start_span)[span_89](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_90](start_span)[span_90](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_91](start_span)[span_91](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_92](start_span)[span_92](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_93](start_span)[span_93](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69b6a989050250fc29633466" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69b6a989050250fc29633466" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 14 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">14. 12th Arts Crash Course For 2026-27 Exam[span_94](start_span)[span_94](end_span)</h3>
+                    <span class="badge-new">New[span_95](start_span)[span_95](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=14.+12th+Arts+Crash+Course+2027" alt="12th Arts Crash Course">
+                    <span class="lang-badge">Hindi[span_96](start_span)[span_96](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 12th Board Exam Students[span_97](start_span)[span_97](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_98](start_span)[span_98](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_99](start_span)[span_99](end_span)</span>
+                    <span class="price-old">₹ 1,999[span_100](start_span)[span_100](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_101](start_span)[span_101](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=6ac23d480317e55876174d5b" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=6ac23d480317e55876174d5b" target="_blank" class="btn btn-unenroll"><i class="fa-solid fa-xmark"></i> Unenroll</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 15 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">15. 10th Crash Course For 2026 Exam[span_102](start_span)[span_102](end_span)</h3>
+                    <span class="badge-new">New[span_103](start_span)[span_103](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=15.+10th+Crash+Course+2026" alt="10th Crash Course For 2026 Exam">
+                    <span class="lang-badge">Hindi[span_104](start_span)[span_104](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 10th Board Exam Students[span_105](start_span)[span_105](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_106](start_span)[span_106](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_107](start_span)[span_107](end_span)</span>
+                    <span class="price-old">₹ 1,999[span_108](start_span)[span_108](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_109](start_span)[span_109](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695f6a7164de4499a93dbc34" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695f6a7164de4499a93dbc34" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 16 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">16. सफलता बैच - 11th Batch Up Board 2027[span_110](start_span)[span_110](end_span)</h3>
+                    <span class="badge-new">New[span_111](start_span)[span_111](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=16.+Safalta+11th+UP+Board+2027" alt="11th Batch Up Board 2027">
+                    <span class="lang-badge">Hindi[span_112](start_span)[span_112](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For UP Board Students (Hindi Medium)[span_113](start_span)[span_113](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_114](start_span)[span_114](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_115](start_span)[span_115](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_116](start_span)[span_116](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_117](start_span)[span_117](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69e3af663bf8ae9d98041a55" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69e3af663bf8ae9d98041a55" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 17 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">17. TOPPER 3.0 Batch - 10th Exam 2026 ( All Subject )[span_118](start_span)[span_118](end_span)</h3>
+                    <span class="badge-new">New[span_119](start_span)[span_119](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=17.+TOPPER+3.0+Batch+10th+2026" alt="TOPPER 3.0 Batch 10th Exam 2026">
+                    <span class="lang-badge">Hindi[span_120](start_span)[span_120](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 10th Board Exam Students[span_121](start_span)[span_121](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_122](start_span)[span_122](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_123](start_span)[span_123](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_124](start_span)[span_124](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_125](start_span)[span_125](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695f713464de4499a93dcbd4" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695f713464de4499a93dcbd4" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 18 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">18. Safalta Batch - 11th & 12th Science Batch 2025-27[span_126](start_span)[span_126](end_span)</h3>
+                    <span class="badge-new">New[span_127](start_span)[span_127](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=18.+Safalta+11th+and+12th+Science+2025-27" alt="Safalta Batch 11th & 12th Science 2025-27">
+                    <span class="lang-badge">Hindi[span_128](start_span)[span_128](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 11th & 12th Science Students[span_129](start_span)[span_129](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2025-27</strong>[span_130](start_span)[span_130](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_131](start_span)[span_131](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_132](start_span)[span_132](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_133](start_span)[span_133](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695f75cc64de4499a93dd043" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695f75cc64de4499a93dd043" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 19 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">19. 12th Science English Medium Crash Course 2026-27[span_134](start_span)[span_134](end_span)</h3>
+                    <span class="badge-new">New[span_135](start_span)[span_135](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=19.+12th+Science+English+Crash+Course" alt="12th Science English Medium Crash Course">
+                    <span class="lang-badge">English[span_136](start_span)[span_136](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class English Medium Students[span_137](start_span)[span_137](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_138](start_span)[span_138](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_139](start_span)[span_139](end_span)</span>
+                    <span class="price-old">₹ 1,999[span_140](start_span)[span_140](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_141](start_span)[span_141](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695f6ff064de4499a93dcab5" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695f6ff064de4499a93dcab5" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 20 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">20. Uddan Batch - 9th Class 2025-26[span_142](start_span)[span_142](end_span)</h3>
+                    <span class="badge-new">New[span_143](start_span)[span_143](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=20.+Uddan+Batch+9th+Class+2025-26" alt="Uddan Batch - 9th Class 2025-26">
+                    <span class="lang-badge">Hindi[span_144](start_span)[span_144](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 9th Foundation Students[span_145](start_span)[span_145](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_146](start_span)[span_146](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_147](start_span)[span_147](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_148](start_span)[span_148](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_149](start_span)[span_149](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695e8a9f64de4499a93ca2fc" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695e8a9f64de4499a93ca2fc" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 21 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">21. Class 12th Arts Crash Course[span_150](start_span)[span_150](end_span)</h3>
+                    <span class="badge-new">New[span_151](start_span)[span_151](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=21.+Class+12th+Arts+Crash+Course" alt="Class 12th Arts Crash Course">
+                    <span class="lang-badge">Hindi[span_152](start_span)[span_152](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 12th Board Exam Students[span_153](start_span)[span_153](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_154](start_span)[span_154](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_155](start_span)[span_155](end_span)</span>
+                    <span class="price-old">₹ 1,999[span_156](start_span)[span_156](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_157](start_span)[span_157](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695f708964de4499a93dcb83" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695f708964de4499a93dcb83" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 22 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">22. Vardaan Batch - 12th Arts Batch 2025-26 ( All... )[span_158](start_span)[span_158](end_span)</h3>
+                    <span class="badge-new">New[span_159](start_span)[span_159](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=22.+Vardaan+12th+Arts+2025-26" alt="Vardaan Batch - 12th Arts Batch 2025-26">
+                    <span class="lang-badge">Hindi[span_160](start_span)[span_160](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 12th Board Exam Students[span_161](start_span)[span_161](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_162](start_span)[span_162](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_163](start_span)[span_163](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_164](start_span)[span_164](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_165](start_span)[span_165](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695f776964de4499a93dd154" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695f776964de4499a93dd154" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 23 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">23. Safalta Batch - 11th & 12th Arts Batch 2025-27[span_166](start_span)[span_166](end_span)</h3>
+                    <span class="badge-new">New[span_167](start_span)[span_167](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=23.+Safalta+11th+and+12th+Arts+2025-27" alt="Safalta Batch - 11th & 12th Arts Batch 2025-27">
+                    <span class="lang-badge">Hindi[span_168](start_span)[span_168](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 11th & 12th Arts Students[span_169](start_span)[span_169](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_170](start_span)[span_170](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_171](start_span)[span_171](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_172](start_span)[span_172](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_173](start_span)[span_173](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695f78b564de4499a93dd1ef" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695f78b564de4499a93dd1ef" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 24 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">24. Uday Batch - CLASS 12TH ENGLISH MEDIUM (... )[span_174](start_span)[span_174](end_span)</h3>
+                    <span class="badge-new">New[span_175](start_span)[span_175](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=24.+Uday+Batch+Class+12th+English" alt="Uday Batch - CLASS 12TH ENGLISH MEDIUM">
+                    <span class="lang-badge">English[span_176](start_span)[span_176](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For Class 12th English Medium Students[span_177](start_span)[span_177](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_178](start_span)[span_178](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_179](start_span)[span_179](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_180](start_span)[span_180](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_181](start_span)[span_181](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695f7a0d64de4499a93dd2a9" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=695f7a0d64de4499a93dd2a9" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 25 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">25. CLASS 12TH UP BOARD ALL SUBJECT CRASH...[span_182](start_span)[span_182](end_span)</h3>
+                    <span class="badge-new">New[span_183](start_span)[span_183](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=25.+Class+12th+UP+Board+Crash+Course" alt="CLASS 12TH UP BOARD ALL SUBJECT CRASH COURSE">
+                    <span class="lang-badge">Hindi[span_184](start_span)[span_184](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For UP Board Students (Hindi Medium)[span_185](start_span)[span_185](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_186](start_span)[span_186](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_187](start_span)[span_187](end_span)</span>
+                    <span class="price-old">₹ 1,999[span_188](start_span)[span_188](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_189](start_span)[span_189](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69639cf8eefd2beed5d51b76" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69639cf8eefd2beed5d51b76" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 26 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">26. टॉपर बैच - Class 10th Up Board 2026-27[span_190](start_span)[span_190](end_span)</h3>
+                    <span class="badge-new">New[span_191](start_span)[span_191](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=26.+Topper+Batch+Class+10th+UP+2026-27" alt="टॉपर बैच - Class 10th Up Board 2026-27">
+                    <span class="lang-badge">Hindi[span_192](start_span)[span_192](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For UP Board Students (Hindi Medium)[span_193](start_span)[span_193](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_194](start_span)[span_194](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_195](start_span)[span_195](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_196](start_span)[span_196](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_197](start_span)[span_197](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69d886ee01265eed182f0a3f" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69d886ee01265eed182f0a3f" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 27 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">27. उड़ान बैच - 2027 9th Class Up Board[span_198](start_span)[span_198](end_span)</h3>
+                    <span class="badge-new">New[span_199](start_span)[span_199](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=27.+Udaan+Batch+2027+9th+UP+Board" alt="उड़ान बैच - 2027 9th Class Up Board">
+                    <span class="lang-badge">Hindi[span_200](start_span)[span_200](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For UP Board Students (Hindi Medium)[span_201](start_span)[span_201](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_202](start_span)[span_202](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_203](start_span)[span_203](end_span)</span>
+                    <span class="price-old">₹ 4,999[span_204](start_span)[span_204](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_205](start_span)[span_205](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69c21bdcc2d0768e443f15e7" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=69c21bdcc2d0768e443f15e7" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 28 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">28. BRAHAMASTRA - 12TH CRASH COURSE UP...[span_206](start_span)[span_206](end_span)</h3>
+                    <span class="badge-new">New[span_207](start_span)[span_207](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=28.+Brahamastra+12th+Crash+Course+UP" alt="BRAHAMASTRA - 12TH CRASH COURSE UP">
+                    <span class="lang-badge">Hindi[span_208](start_span)[span_208](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For UP Board Students (Hindi Medium)[span_209](start_span)[span_209](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_210](start_span)[span_210](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_211](start_span)[span_211](end_span)</span>
+                    <span class="price-old">₹ 1,999[span_212](start_span)[span_212](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_213](start_span)[span_213](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=6af4506ace620bc0746b980b" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=6af4506ace620bc0746b980b" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 29 -->
+        <div class="card">
+            <div>
+                <div class="card-header">
+                    <h3 class="card-title">29. 10th Up Board Crash Course For 2027 Exam[span_214](start_span)[span_214](end_span)</h3>
+                    <span class="badge-new">New[span_215](start_span)[span_215](end_span)</span>
+                </div>
+                <div class="banner-wrapper">
+                    <img src="https://placehold.co/600x340/1e293b/facc15?text=29.+10th+UP+Board+Crash+Course+2027" alt="10th Up Board Crash Course For 2027 Exam">
+                    <span class="lang-badge">Hindi[span_216](start_span)[span_216](end_span)</span>
+                </div>
+                <ul class="info-list">
+                    <li><i class="fa-solid fa-user-graduate"></i> For UP Board Students (Hindi Medium)[span_217](start_span)[span_217](end_span)</li>
+                    <li><i class="fa-regular fa-calendar"></i> Valid till <strong>Session 2026-27</strong>[span_218](start_span)[span_218](end_span)</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price-row">
+                    <span class="price-free">₹ FREE[span_219](start_span)[span_219](end_span)</span>
+                    <span class="price-old">₹ 1,999[span_220](start_span)[span_220](end_span)</span>
+                    <span class="badge-free">100% Free For Students[span_221](start_span)[span_221](end_span)</span>
+                </div>
+                <div class="btn-group">
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=6addfd3d3dc025a56353527f" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
+                    <a href="https://gb-study-targetboard.ai.studio/?batch=6addfd3d3dc025a56353527f" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>
+                </div>
+            </div>
+        </div>
+
     </div>
+</div>
 
 </body>
 </html>
