@@ -1,157 +1,615 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KGS All Batch Portal</title>
-
+<title>KGS All Batch File Folder</title>
 <style>
-body {
+  :root {
+    --primary: #1a237e;
+    --secondary: #e53935;
+    --bg: #f0f2f5;
+    --card-bg: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+  }
+
+  * {
+    box-sizing: border-box;
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f1f4f9;
-}
-header {
-    background: #173d75;
-    color: white;
-    text-align: center;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    padding-bottom: 50px;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--primary), #283593);
+    color: #fff;
     padding: 20px;
-}
-.container {
-    max-width: 1000px;
-    margin: auto;
-    padding: 15px;
-}
-h2 {
-    color: #173d75;
-}
-.exam {
-    background: white;
-    padding: 15px;
-    margin-bottom: 15px;
-    border-radius: 10px;
-}
-.batch-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+    letter-spacing: 0.5px;
+  }
+
+  header p {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    margin-top: 4px;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 15px;
+  }
+
+  /* Controls & Add Form */
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
     gap: 10px;
-}
-.batch {
-    background: #edf3ff;
-    padding: 13px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  .tab-btn.fav-tab.active {
+    background: var(--secondary);
+    border-color: var(--secondary);
+  }
+
+  .btn-add {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 9px 16px;
     border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-add:hover {
+    background: #059669;
+  }
+
+  .search-box {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    outline: none;
+  }
+
+  .search-box:focus {
+    border-color: var(--primary);
+  }
+
+  /* Folder Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-top: 4px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .badge {
+    background: #e8eaf6;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+  }
+
+  /* Heart (Dil) Favorite Button */
+  .heart-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease;
+  }
+
+  .heart-btn:active {
+    transform: scale(1.3);
+  }
+
+  .heart-icon {
+    width: 26px;
+    height: 26px;
+    fill: #e5e7eb;
+    stroke: #9ca3af;
+    stroke-width: 1.5;
+    transition: all 0.2s;
+  }
+
+  .heart-btn.liked .heart-icon {
+    fill: #e53935;
+    stroke: #e53935;
+  }
+
+  .card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+    color: #111827;
+  }
+
+  .card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+
+  .card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .action-link {
     text-decoration: none;
-    color: #173d75;
-    font-weight: bold;
-}
-.batch:hover {
-    background: #d6e5ff;
-}
+    text-align: center;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: opacity 0.2s;
+  }
+
+  .action-link:hover {
+    opacity: 0.9;
+  }
+
+  .btn-direct {
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .btn-pdf {
+    background: #fef2f2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+  }
+
+  .btn-delete {
+    grid-column: span 2;
+    background: none;
+    border: none;
+    color: #9ca3af;
+    font-size: 0.78rem;
+    cursor: pointer;
+    margin-top: 6px;
+    text-align: right;
+  }
+
+  .btn-delete:hover {
+    color: #dc2626;
+  }
+
+  /* Modal for Adding New Batch */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    z-index: 100;
+  }
+
+  .modal.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #fff;
+    padding: 22px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .modal-box h2 {
+    margin-bottom: 15px;
+    font-size: 1.25rem;
+  }
+
+  .form-group {
+    margin-bottom: 12px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.9rem;
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .btn-cancel {
+    background: #e5e7eb;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .btn-save {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .empty-msg {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: var(--muted);
+    background: #fff;
+    border-radius: 12px;
+  }
 </style>
 </head>
-
 <body>
 
 <header>
-    <h1>📚 KGS All Batch Portal</h1>
-    <p>सभी Exams और सभी Batches एक जगह</p>
+  <h1>📁 KGS All Batch File Folder</h1>
+  <p>UPSC • BPSC • Board • NCERT • Khan Sir All Subject • Railway • Other</p>
 </header>
 
-<div class="container" id="portal"></div>
+<div class="container">
+  <div class="top-bar">
+    <div class="tabs" id="categoryTabs">
+      <button class="tab-btn active" data-cat="ALL">All Folders</button>
+      <button class="tab-btn fav-tab" data-cat="FAV">❤️ Favorite (<span id="favCount">0</span>)</button>
+      <button class="tab-btn" data-cat="UPSC">UPSC</button>
+      <button class="tab-btn" data-cat="BPSC">BPSC</button>
+      <button class="tab-btn" data-cat="Board">Board</button>
+      <button class="tab-btn" data-cat="NCERT">NCERT</button>
+      <button class="tab-btn" data-cat="Khan Sir All Subject">Khan Sir All Subject</button>
+      <button class="tab-btn" data-cat="Railway">Railway</button>
+      <button class="tab-btn" data-cat="Other">Other</button>
+    </div>
+
+    <button class="btn-add" onclick="openModal()">+ Add Batch / Link / PDF</button>
+  </div>
+
+  <input type="text" id="searchInput" class="search-box" placeholder="Search batch name, subject, or folder..." onkeyup="renderFolders()">
+
+  <div class="grid" id="folderGrid"></div>
+</div>
+
+<!-- Add Batch Modal -->
+<div class="modal" id="addModal">
+  <div class="modal-box">
+    <h2>Add New Batch Folder</h2>
+    <div class="form-group">
+      <label>Folder Category</label>
+      <select id="bCat">
+        <option value="UPSC">UPSC</option>
+        <option value="BPSC">BPSC</option>
+        <option value="Board">Board</option>
+        <option value="NCERT">NCERT</option>
+        <option value="Khan Sir All Subject">Khan Sir All Subject</option>
+        <option value="Railway">Railway</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Batch Name</label>
+      <input type="text" id="bTitle" placeholder="e.g., UPSC GS Foundation 2026">
+    </div>
+    <div class="form-group">
+      <label>Description / Subjects</label>
+      <input type="text" id="bDesc" placeholder="e.g., History, Polity, Geography, Economy">
+    </div>
+    <div class="form-group">
+      <label>Direct Batch Link (URL)</label>
+      <input type="url" id="bDirect" placeholder="https://...">
+    </div>
+    <div class="form-group">
+      <label>PDF Notes Link (URL)</label>
+      <input type="url" id="bPdf" placeholder="https://... (PDF link)">
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveBatch()">Save Folder</button>
+    </div>
+  </div>
+</div>
 
 <script>
+  const defaultBatches = [
+    {
+      id: 1,
+      category: "UPSC",
+      title: "UPSC CSE Foundation Batch",
+      desc: "Prelims + Mains Complete GS, CSAT & Answer Writing",
+      directLink: "https://khanglobalstudies.com",
+      pdfLink: "https://khanglobalstudies.com",
+      fav: true
+    },
+    {
+      id: 2,
+      category: "BPSC",
+      title: "71st / 72nd BPSC Foundation",
+      desc: "Bihar Special, Prelims + Mains Complete Notes & Classes",
+      directLink: "https://khanglobalstudies.com",
+      pdfLink: "https://khanglobalstudies.com",
+      fav: false
+    },
+    {
+      id: 3,
+      category: "Board",
+      title: "Class 10th & 12th Board Exam",
+      desc: "Bihar Board & CBSE All Subjects Crash Course & Notes",
+      directLink: "https://khanglobalstudies.com",
+      pdfLink: "https://khanglobalstudies.com",
+      fav: false
+    },
+    {
+      id: 4,
+      category: "NCERT",
+      title: "NCERT Foundation (Class 6th - 12th)",
+      desc: "History, Geography, Polity, Science & Economy NCERT",
+      directLink: "https://khanglobalstudies.com",
+      pdfLink: "https://khanglobalstudies.com",
+      fav: false
+    },
+    {
+      id: 5,
+      category: "Khan Sir All Subject",
+      title: "Khan Sir GS Special All Subject",
+      desc: "Map, History, Polity, Geography, Economics, Biology, Physics, Chemistry",
+      directLink: "https://khanglobalstudies.com",
+      pdfLink: "https://khanglobalstudies.com",
+      fav: true
+    },
+    {
+      id: 6,
+      category: "Railway",
+      title: "Railway ALP / Technician / NTPC / Group D",
+      desc: "CBT 1 & CBT 2 Math, Reasoning, General Science & GK",
+      directLink: "https://khanglobalstudies.com",
+      pdfLink: "https://khanglobalstudies.com",
+      fav: false
+    },
+    {
+      id: 7,
+      category: "Other",
+      title: "SSC / Bihar Police / Daroga / Defence",
+      desc: "All One-Day Competitive Exams Batch & Practice PDFs",
+      directLink: "https://khanglobalstudies.com",
+      pdfLink: "https://khanglobalstudies.com",
+      fav: false
+    }
+  ];
 
-const courses = {
-    "UPSC": [
-        "Foundation Batch",
-        "NCERT Batch",
-        "Prelims Batch",
-        "Mains Batch",
-        "Optional Batch",
-        "Interview Batch"
-    ],
+  let batches = JSON.parse(localStorage.getItem('kgs_batches_v1')) || defaultBatches;
+  let currentCategory = 'ALL';
 
-    "BPSC": [
-        "71st BPSC Batch",
-        "70th BPSC Batch",
-        "Foundation Batch",
-        "Prelims Batch",
-        "Mains Batch"
-    ],
+  function saveToStorage() {
+    localStorage.setItem('kgs_batches_v1', JSON.stringify(batches));
+  }
 
-    "SSC": [
-        "CGL Batch",
-        "CHSL Batch",
-        "MTS Batch",
-        "GD Batch"
-    ],
+  // Category Tab Click
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCategory = btn.getAttribute('data-cat');
+      renderFolders();
+    });
+  });
 
-    "SBI Banking": [
-        "SBI PO Batch",
-        "SBI Clerk Batch",
-        "IBPS PO Batch",
-        "IBPS Clerk Batch"
-    ],
+  // Toggle Heart (Dil) Favorite
+  function toggleFav(id) {
+    batches = batches.map(item => {
+      if (item.id === id) {
+        return { ...item, fav: !item.fav };
+      }
+      return item;
+    });
+    saveToStorage();
+    renderFolders();
+  }
 
-    "Railway": [
-        "NTPC Batch",
-        "Group D Batch",
-        "ALP Batch"
-    ],
+  // Delete Custom Batch
+  function deleteBatch(id) {
+    if (confirm("Delete this batch folder?")) {
+      batches = batches.filter(b => b.id !== id);
+      saveToStorage();
+      renderFolders();
+    }
+  }
 
-    "Board": [
-        "Class 10 Batch",
-        "Class 12 Batch"
-    ],
+  // Render Cards
+  function renderFolders() {
+    const grid = document.getElementById('folderGrid');
+    const search = document.getElementById('searchInput').value.toLowerCase();
 
-    "Khan Sir": [
-        "GS Batch",
-        "History Batch",
-        "Geography Batch"
-    ],
+    // Update Favorite Counter
+    const favTotal = batches.filter(b => b.fav).length;
+    document.getElementById('favCount').textContent = favTotal;
 
-    "NCERT": [
-        "Class 6-8",
-        "Class 9-10",
-        "Class 11-12"
-    ],
+    const filtered = batches.filter(b => {
+      const matchCat =
+        currentCategory === 'ALL' ? true :
+        currentCategory === 'FAV' ? b.fav :
+        b.category === currentCategory;
 
-    "Other Comparison": [
-        "State Exams",
-        "Teaching Exams",
-        "Other Exams"
-    ]
-};
+      const matchSearch =
+        b.title.toLowerCase().includes(search) ||
+        b.desc.toLowerCase().includes(search) ||
+        b.category.toLowerCase().includes(search);
 
-const portal = document.getElementById("portal");
-
-for (const exam in courses) {
-
-    const section = document.createElement("div");
-    section.className = "exam";
-
-    const heading = document.createElement("h2");
-    heading.textContent = "📁 " + exam;
-
-    const grid = document.createElement("div");
-    grid.className = "batch-grid";
-
-    courses[exam].forEach(batch => {
-
-        const link = document.createElement("a");
-        link.className = "batch";
-        link.href = "#";
-        link.textContent = "📂 " + batch;
-
-        grid.appendChild(link);
-
+      return matchCat && matchSearch;
     });
 
-    section.appendChild(heading);
-    section.appendChild(grid);
-    portal.appendChild(section);
-}
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="empty-msg">No batch folders found here. Click <b>"+ Add Batch / Link / PDF"</b> to add one!</div>`;
+      return;
+    }
 
+    grid.innerHTML = filtered.map(b => `
+      <div class="card">
+        <div>
+          <div class="card-header">
+            <span class="badge">📁 ${b.category}</span>
+            <button class="heart-btn ${b.fav ? 'liked' : ''}" onclick="toggleFav(${b.id})" title="Favorite (Dil)">
+              <svg class="heart-icon" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </button>
+          </div>
+          <h3>${b.title}</h3>
+          <p>${b.desc}</p>
+        </div>
+
+        <div class="card-actions">
+          <a href="${b.directLink || '#'}" target="_blank" class="action-link btn-direct">▶ Direct Batch</a>
+          <a href="${b.pdfLink || '#'}" target="_blank" class="action-link btn-pdf">📄 PDF Notes</a>
+          <button class="btn-delete" onclick="deleteBatch(${b.id})">Remove</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Modal Controls
+  function openModal() {
+    document.getElementById('addModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('addModal').classList.remove('open');
+  }
+
+  function saveBatch() {
+    const category = document.getElementById('bCat').value;
+    const title = document.getElementById('bTitle').value.trim();
+    const desc = document.getElementById('bDesc').value.trim();
+    const directLink = document.getElementById('bDirect').value.trim() || '#';
+    const pdfLink = document.getElementById('bPdf').value.trim() || '#';
+
+    if (!title) {
+      alert("Please enter a Batch Name.");
+      return;
+    }
+
+    const newBatch = {
+      id: Date.now(),
+      category,
+      title,
+      desc: desc || "All Classes & Study Material",
+      directLink,
+      pdfLink,
+      fav: false
+    };
+
+    batches.unshift(newBatch);
+    saveToStorage();
+    renderFolders();
+
+    // Clear & Close
+    document.getElementById('bTitle').value = '';
+    document.getElementById('bDesc').value = '';
+    document.getElementById('bDirect').value = '';
+    document.getElementById('bPdf').value = '';
+    closeModal();
+  }
+
+  // Initial Load
+  renderFolders();
 </script>
 
 </body>
