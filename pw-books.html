@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Book & PDF Library</title>
+<title>Folder, Book & PDF Library</title>
 <style>
   :root {
     --bg: #070a10;
@@ -31,7 +31,7 @@
   }
 
   .app {
-    max-width: 1060px;
+    max-width: 1080px;
     margin: 0 auto;
   }
 
@@ -55,7 +55,7 @@
     align-items: center;
   }
 
-  input, textarea {
+  input, select {
     background: var(--panel-2);
     border: 1px solid var(--border);
     color: var(--text);
@@ -64,7 +64,7 @@
     font-size: 0.88rem;
   }
 
-  input:focus, textarea:focus {
+  input:focus, select:focus {
     outline: none;
     border-color: var(--accent);
   }
@@ -134,6 +134,51 @@
     color: #111827;
   }
 
+  .folder-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .folder-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .folder-chip.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .chip-del {
+    background: none;
+    border: none;
+    padding: 0 2px;
+    font-size: 0.78rem;
+    color: inherit;
+    opacity: 0.75;
+    display: none;
+  }
+
+  .chip-del:hover {
+    opacity: 1;
+    color: #fca5a5;
+  }
+
+  body.is-admin .chip-del {
+    display: inline;
+  }
+
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -156,6 +201,18 @@
     justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
+  }
+
+  .folder-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #c4b5fd;
+    background: rgba(124, 58, 237, 0.16);
+    border: 1px solid rgba(124, 58, 237, 0.35);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 6px;
   }
 
   .book-title {
@@ -306,7 +363,8 @@
 
   .field input[type="text"],
   .field input[type="url"],
-  .field input[type="password"] {
+  .field input[type="password"],
+  .field select {
     width: 100%;
   }
 
@@ -329,12 +387,14 @@
     </div>
 
     <div class="admin-actions">
+      <button class="btn-ok admin-only" onclick="openFolderModal()">+ New Folder</button>
       <button class="btn-ok admin-only" onclick="openBookModal()">+ Add Book</button>
       <button class="admin-only" onclick="openPassModal()">Change Password</button>
       <button class="btn-admin" id="adminBtn" onclick="toggleAdmin()">Admin Login</button>
     </div>
   </div>
 
+  <div class="folder-strip" id="folderStrip"></div>
   <div class="grid" id="grid"></div>
 </div>
 
@@ -376,11 +436,31 @@
   </div>
 </div>
 
+<!-- Add Folder Modal -->
+<div class="modal" id="folderModal">
+  <div class="modal-box">
+    <h3>Make Folder</h3>
+    <div class="field">
+      <label>Folder Name *</label>
+      <input type="text" id="folderNameInput" placeholder="Enter folder name" onkeydown="if(event.key==='Enter') saveFolder()">
+    </div>
+    <div class="modal-foot">
+      <button onclick="closeModal('folderModal')">Cancel</button>
+      <button class="btn-ok" onclick="saveFolder()">Create</button>
+    </div>
+  </div>
+</div>
+
 <!-- Add / Edit Book Modal -->
 <div class="modal" id="bookModal">
   <div class="modal-box">
     <h3 id="bookModalTitle">Add Book</h3>
     <input type="hidden" id="editBookId">
+
+    <div class="field">
+      <label>Folder</label>
+      <select id="bookFolderSelect"></select>
+    </div>
 
     <div class="field">
       <label>Book Name *</label>
@@ -407,19 +487,26 @@
 
 <script>
   const DEFAULT_PASS = "1234";
-  const PASS_KEY = "book_lib_admin_pass_v1";
-  const DB_NAME = "book_library_db_v1";
+  const PASS_KEY = "folder_book_lib_pass_v1";
+  const FOLDERS_KEY = "folder_book_lib_folders_v1";
+  const DB_NAME = "folder_book_library_db_v1";
   const STORE_NAME = "books_store";
 
   function getAdminPass() {
     return localStorage.getItem(PASS_KEY) || DEFAULT_PASS;
   }
 
+  let folders = JSON.parse(localStorage.getItem(FOLDERS_KEY)) || ["General"];
   let db = null;
   let books = [];
-  let isAdmin = sessionStorage.getItem("book_lib_admin") === "1";
+  let isAdmin = sessionStorage.getItem("folder_book_lib_admin") === "1";
   let mode = "ALL";
+  let selectedFolder = "ALL";
   let activePdfUrl = null;
+
+  function saveFolders() {
+    localStorage.setItem(FOLDERS_KEY, JSON.stringify(folders));
+  }
 
   function openDB() {
     return new Promise((resolve, reject) => {
@@ -487,7 +574,7 @@
   function toggleAdmin() {
     if (isAdmin) {
       isAdmin = false;
-      sessionStorage.removeItem("book_lib_admin");
+      sessionStorage.removeItem("folder_book_lib_admin");
       syncAdminUI();
     } else {
       document.getElementById("loginPassInput").value = "";
@@ -499,7 +586,7 @@
   function checkLogin() {
     if (document.getElementById("loginPassInput").value === getAdminPass()) {
       isAdmin = true;
-      sessionStorage.setItem("book_lib_admin", "1");
+      sessionStorage.setItem("folder_book_lib_admin", "1");
       closeModal("loginModal");
       syncAdminUI();
     } else {
@@ -532,6 +619,79 @@
 
   function closeModal(id) {
     document.getElementById(id).classList.remove("open");
+  }
+
+  function openFolderModal() {
+    if (!isAdmin) return;
+    document.getElementById("folderNameInput").value = "";
+    document.getElementById("folderModal").classList.add("open");
+    setTimeout(() => document.getElementById("folderNameInput").focus(), 40);
+  }
+
+  function saveFolder() {
+    if (!isAdmin) return;
+    const name = document.getElementById("folderNameInput").value.trim();
+    if (!name) return alert("Enter folder name");
+    if (!folders.includes(name)) {
+      folders.push(name);
+      saveFolders();
+    }
+    selectedFolder = name;
+    closeModal("folderModal");
+    renderFolders();
+    render();
+  }
+
+  async function deleteFolder(name, ev) {
+    ev.stopPropagation();
+    if (!isAdmin) return;
+    if (!confirm(`Delete folder "${name}"? Books inside will move to "General".`)) return;
+    folders = folders.filter(f => f !== name);
+    if (!folders.includes("General")) folders.unshift("General");
+    saveFolders();
+
+    for (const b of books) {
+      if (b.folder === name) {
+        b.folder = "General";
+        await putBookToDB(b);
+      }
+    }
+    if (selectedFolder === name) selectedFolder = "ALL";
+    renderFolders();
+    render();
+  }
+
+  function selectFolder(name) {
+    selectedFolder = name;
+    renderFolders();
+    render();
+  }
+
+  function renderFolders() {
+    const strip = document.getElementById("folderStrip");
+    const allChip = `
+      <div class="folder-chip ${selectedFolder === "ALL" ? "active" : ""}" onclick="selectFolder('ALL')">
+        📁 All Folders
+      </div>
+    `;
+    const folderChips = folders.map(f => `
+      <div class="folder-chip ${selectedFolder === f ? "active" : ""}" onclick="selectFolder('${esc(f)}')">
+        <span>📁 ${esc(f)}</span>
+        ${f !== "General" ? `<button class="chip-del" title="Delete folder" onclick="deleteFolder('${esc(f)}', event)">✕</button>` : ""}
+      </div>
+    `).join("");
+    strip.innerHTML = allChip + folderChips;
+  }
+
+  function populateFolderSelect(chosen) {
+    if (!folders.includes("General")) {
+      folders.unshift("General");
+      saveFolders();
+    }
+    const sel = document.getElementById("bookFolderSelect");
+    sel.innerHTML = folders.map(f =>
+      `<option value="${esc(f)}" ${f === chosen ? "selected" : ""}>${esc(f)}</option>`
+    ).join("");
   }
 
   function setMode(nextMode) {
@@ -577,8 +737,9 @@
 
     const filtered = books.filter(b => {
       const matchFav = mode === "FAV" ? Boolean(b.fav) : true;
-      const matchSearch = !q || (b.name || "").toLowerCase().includes(q);
-      return matchFav && matchSearch;
+      const matchFolder = selectedFolder === "ALL" ? true : (b.folder || "General") === selectedFolder;
+      const matchSearch = !q || (b.name || "").toLowerCase().includes(q) || (b.folder || "").toLowerCase().includes(q);
+      return matchFav && matchFolder && matchSearch;
     });
 
     if (!filtered.length) {
@@ -589,12 +750,16 @@
     grid.innerHTML = filtered.map(b => {
       const hasLink = Boolean(b.link && b.link.trim());
       const hasPdf = Boolean(b.pdfBlob);
+      const folderName = b.folder || "General";
 
       return `
         <div class="card">
           <div>
             <div class="card-top">
-              <div class="book-title">${esc(b.name)}</div>
+              <div>
+                <span class="folder-badge">📁 ${esc(folderName)}</span>
+                <div class="book-title">${esc(b.name)}</div>
+              </div>
               <button class="heart-btn ${b.fav ? "liked" : ""}" onclick="toggleFav(${b.id})" title="Favorite">
                 <svg class="heart-svg" viewBox="0 0 24 24">
                   <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -632,6 +797,7 @@
     if (!isAdmin) return;
     document.getElementById("bookModalTitle").textContent = "Add Book";
     document.getElementById("editBookId").value = "";
+    populateFolderSelect(selectedFolder !== "ALL" ? selectedFolder : "General");
     document.getElementById("bookNameInput").value = "";
     document.getElementById("bookLinkInput").value = "";
     document.getElementById("bookPdfInput").value = "";
@@ -645,6 +811,7 @@
     if (!book) return;
     document.getElementById("bookModalTitle").textContent = "Edit Book";
     document.getElementById("editBookId").value = book.id;
+    populateFolderSelect(book.folder || "General");
     document.getElementById("bookNameInput").value = book.name || "";
     document.getElementById("bookLinkInput").value = book.link || "";
     document.getElementById("bookPdfInput").value = "";
@@ -657,6 +824,7 @@
   async function saveBook() {
     if (!isAdmin) return;
     const editId = document.getElementById("editBookId").value;
+    const folder = document.getElementById("bookFolderSelect").value || "General";
     const name = document.getElementById("bookNameInput").value.trim();
     const link = document.getElementById("bookLinkInput").value.trim();
     const fileInput = document.getElementById("bookPdfInput");
@@ -669,6 +837,7 @@
       if (!existing) return;
       const updated = {
         ...existing,
+        folder,
         name,
         link,
         pdfBlob: file ? file : existing.pdfBlob,
@@ -678,6 +847,7 @@
     } else {
       const newBook = {
         id: Date.now(),
+        folder,
         name,
         link,
         pdfBlob: file || null,
@@ -694,6 +864,7 @@
 
   (async function init() {
     syncAdminUI();
+    renderFolders();
     await openDB();
     await loadBooksFromDB();
     render();
@@ -702,4 +873,3 @@
 
 </body>
 </html>
-
