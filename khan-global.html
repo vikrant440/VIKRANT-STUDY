@@ -79,22 +79,28 @@
 
   .admin-bar {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     align-items: center;
+  }
+
+  .btn-add,
+  .btn-change-pass {
+    display: none;
   }
 
   .btn-add {
     background: var(--ok);
     border-color: var(--ok);
     color: #fff;
-    display: none;
   }
 
   .btn-add:hover {
     background: #059669;
   }
 
-  body.is-admin .btn-add {
+  body.is-admin .btn-add,
+  body.is-admin .btn-change-pass {
     display: inline-block;
   }
 
@@ -128,12 +134,14 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
   }
 
-  .tag {
-    font-size: 0.78rem;
-    color: var(--muted);
-    font-weight: 600;
+  .batch-name {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text);
+    word-break: break-word;
   }
 
   .heart-btn {
@@ -143,6 +151,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
   }
 
   .heart-btn:hover {
@@ -334,6 +343,7 @@
 
     <div class="admin-bar">
       <button class="btn-add" onclick="openBatchModal()">+ Add Batch</button>
+      <button class="btn-change-pass" onclick="openPassModal()">Change Password</button>
       <button class="btn-admin" id="adminBtn" onclick="toggleAdmin()">Admin Login</button>
     </div>
   </div>
@@ -341,13 +351,13 @@
   <div class="grid" id="grid"></div>
 </div>
 
-<!-- Admin PIN Modal -->
+<!-- Admin Password Login Modal -->
 <div class="modal" id="pinModal">
   <div class="modal-box">
-    <h3>Admin PIN</h3>
+    <h3>Admin Login</h3>
     <div class="field">
-      <label>PIN (Default: 1234)</label>
-      <input type="password" id="pinInput" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') checkPin()">
+      <label>Password (Default: 1234)</label>
+      <input type="password" id="pinInput" placeholder="Enter password" onkeydown="if(event.key==='Enter') checkPin()">
     </div>
     <div class="modal-foot">
       <button onclick="closePinModal()">Cancel</button>
@@ -356,11 +366,39 @@
   </div>
 </div>
 
-<!-- Add / Edit Batch Modal (Multiple Videos & PDFs, No Batch Name) -->
+<!-- Change Admin Password Modal -->
+<div class="modal" id="passModal">
+  <div class="modal-box">
+    <h3>Change Admin Password</h3>
+    <div class="field">
+      <label>Current Password</label>
+      <input type="password" id="curPassInput" placeholder="Current password">
+    </div>
+    <div class="field">
+      <label>New Password</label>
+      <input type="password" id="newPassInput" placeholder="New password">
+    </div>
+    <div class="field">
+      <label>Confirm New Password</label>
+      <input type="password" id="confirmPassInput" placeholder="Confirm new password" onkeydown="if(event.key==='Enter') updatePassword()">
+    </div>
+    <div class="modal-foot">
+      <button onclick="closePassModal()">Cancel</button>
+      <button class="btn-save" onclick="updatePassword()">Update</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Batch Modal -->
 <div class="modal" id="batchModal">
   <div class="modal-box">
     <h3 id="modalTitle">Add Batch</h3>
     <input type="hidden" id="editId">
+
+    <div class="field">
+      <label>Batch Name</label>
+      <input type="text" id="batchNameInput" placeholder="Enter batch name">
+    </div>
 
     <div class="field">
       <label>Videos (Multiple allowed)</label>
@@ -382,12 +420,18 @@
 </div>
 
 <script>
-  const ADMIN_PIN = "1234";
-  const STORAGE_KEY = "dark_batches_multi_v1";
+  const DEFAULT_PASS = "1234";
+  const PASS_KEY = "dark_batch_admin_pass_v1";
+  const STORAGE_KEY = "dark_batches_with_name_v1";
+
+  function getAdminPass() {
+    return localStorage.getItem(PASS_KEY) || DEFAULT_PASS;
+  }
 
   let batches = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
     {
       id: 1,
+      name: "Batch 1",
       fav: true,
       videos: [{ label: "Video 1", url: "https://example.com" }],
       pdfs: [{ label: "PDF 1", url: "https://example.com" }]
@@ -423,14 +467,51 @@
   }
 
   function checkPin() {
-    if (document.getElementById("pinInput").value.trim() === ADMIN_PIN) {
+    if (document.getElementById("pinInput").value === getAdminPass()) {
       isAdmin = true;
       sessionStorage.setItem("dark_batch_admin", "1");
       closePinModal();
       syncAdminState();
     } else {
-      alert("Wrong PIN");
+      alert("Wrong password");
     }
+  }
+
+  function openPassModal() {
+    if (!isAdmin) return;
+    document.getElementById("curPassInput").value = "";
+    document.getElementById("newPassInput").value = "";
+    document.getElementById("confirmPassInput").value = "";
+    document.getElementById("passModal").classList.add("open");
+    setTimeout(() => document.getElementById("curPassInput").focus(), 40);
+  }
+
+  function closePassModal() {
+    document.getElementById("passModal").classList.remove("open");
+  }
+
+  function updatePassword() {
+    if (!isAdmin) return;
+    const curPass = document.getElementById("curPassInput").value;
+    const newPass = document.getElementById("newPassInput").value;
+    const confirmPass = document.getElementById("confirmPassInput").value;
+
+    if (curPass !== getAdminPass()) {
+      alert("Current password is wrong");
+      return;
+    }
+    if (!newPass.trim()) {
+      alert("Enter a new password");
+      return;
+    }
+    if (newPass !== confirmPass) {
+      alert("New passwords do not match");
+      return;
+    }
+
+    localStorage.setItem(PASS_KEY, newPass);
+    closePassModal();
+    alert("Admin password updated");
   }
 
   function setMode(nextMode, el) {
@@ -477,11 +558,12 @@
     grid.innerHTML = list.map((b, idx) => {
       const vids = (b.videos || []).filter(v => v.url);
       const pdfs = (b.pdfs || []).filter(p => p.url);
+      const titleText = (b.name && b.name.trim()) ? b.name.trim() : `Batch ${idx + 1}`;
 
       return `
         <div class="card">
           <div class="card-top">
-            <span class="tag">#${idx + 1}</span>
+            <span class="batch-name">${esc(titleText)}</span>
             <button class="heart-btn ${b.fav ? "liked" : ""}" onclick="toggleFav(${b.id})" title="Favorite">
               <svg class="heart-svg" viewBox="0 0 24 24">
                 <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -539,6 +621,7 @@
     if (!isAdmin) return;
     document.getElementById("modalTitle").textContent = "Add Batch";
     document.getElementById("editId").value = "";
+    document.getElementById("batchNameInput").value = "";
     document.getElementById("videoRows").innerHTML = "";
     document.getElementById("pdfRows").innerHTML = "";
     addLinkRow("videoRows", "Video");
@@ -553,6 +636,7 @@
 
     document.getElementById("modalTitle").textContent = "Edit Batch";
     document.getElementById("editId").value = batch.id;
+    document.getElementById("batchNameInput").value = batch.name || "";
     document.getElementById("videoRows").innerHTML = "";
     document.getElementById("pdfRows").innerHTML = "";
 
@@ -581,19 +665,21 @@
   function saveBatch() {
     if (!isAdmin) return;
     const editId = document.getElementById("editId").value;
+    const name = document.getElementById("batchNameInput").value.trim();
     const videos = collectRows("videoRows", "Video");
     const pdfs = collectRows("pdfRows", "PDF");
 
-    if (!videos.length && !pdfs.length) {
-      alert("Add at least one Video or PDF URL");
+    if (!name) {
+      alert("Enter Batch Name");
       return;
     }
 
     if (editId) {
-      batches = batches.map(b => b.id === Number(editId) ? { ...b, videos, pdfs } : b);
+      batches = batches.map(b => b.id === Number(editId) ? { ...b, name, videos, pdfs } : b);
     } else {
       batches.unshift({
         id: Date.now(),
+        name,
         fav: false,
         videos,
         pdfs
