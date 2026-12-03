@@ -1,1 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book & PDF Library</title>
+<style>
+  :root {
+    --bg: #070a10;
+    --panel: #0e131d;
+    --panel-2: #151c2a;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+    --border: #232c3d;
+    --accent: #7c3aed;
+    --heart: #ef4444;
+    --ok: #10b981;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    padding: 16px;
+  }
+
+  .app {
+    max-width: 1060px;
+    margin: 0 auto;
+  }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  input, textarea {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 0.88rem;
+  }
+
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  button:hover {
+    filter: brightness(1.12);
+  }
+
+  button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  button.fav-tab.active {
+    background: var(--heart);
+    border-color: var(--heart);
+  }
+
+  .btn-ok {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+  }
+
+  .btn-del {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
+  }
+
+  .admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .admin-only {
+    display: none;
+  }
+
+  body.is-admin .admin-only {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-admin {
+    background: #1f2937;
+  }
+
+  body.is-admin .btn-admin {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #111827;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .book-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    word-break: break-word;
+  }
+
+  .heart-btn {
+    background: none;
+    border: none;
+    padding: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .heart-svg {
+    width: 24px;
+    height: 24px;
+    fill: transparent;
+    stroke: #9ca3af;
+    stroke-width: 2;
+    transition: 0.15s;
+  }
+
+  .heart-btn.liked .heart-svg {
+    fill: var(--heart);
+    stroke: var(--heart);
+  }
+
+  .res-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .res-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 0.84rem;
+  }
+
+  .res-link {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .res-link:hover {
+    color: #c4b5fd;
+  }
+
+  .open-pill {
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 4px 9px;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .muted-note {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .card-foot {
+    display: none;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  body.is-admin .card-foot {
+    display: flex;
+  }
+
+  .mini-btn {
+    padding: 5px 9px;
+    font-size: 0.76rem;
+  }
+
+  .empty-box {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 36px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 60;
+  }
+
+  .modal.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 18px;
+  }
+
+  .modal-box h3 {
+    margin-bottom: 12px;
+    font-size: 1.02rem;
+  }
+
+  .field {
+    margin-bottom: 12px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  .field input[type="text"],
+  .field input[type="url"],
+  .field input[type="password"] {
+    width: 100%;
+  }
+
+  .modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="topbar">
+    <div class="filters">
+      <button class="active" id="tabAll" onclick="setMode('ALL')">All Books</button>
+      <button class="fav-tab" id="tabFav" onclick="setMode('FAV')">♥ Favorite (<span id="favCount">0</span>)</button>
+      <input type="text" id="searchInput" placeholder="Search book..." oninput="render()">
+    </div>
+
+    <div class="admin-actions">
+      <button class="btn-ok admin-only" onclick="openBookModal()">+ Add Book</button>
+      <button class="admin-only" onclick="openPassModal()">Change Password</button>
+      <button class="btn-admin" id="adminBtn" onclick="toggleAdmin()">Admin Login</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <h3>Admin Login</h3>
+    <div class="field">
+      <label>Password (Default: 1234)</label>
+      <input type="password" id="loginPassInput" placeholder="Enter password" onkeydown="if(event.key==='Enter') checkLogin()">
+    </div>
+    <div class="modal-foot">
+      <button onclick="closeModal('loginModal')">Cancel</button>
+      <button class="btn-ok" onclick="checkLogin()">Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- Change Admin Password Modal -->
+<div class="modal" id="passModal">
+  <div class="modal-box">
+    <h3>Change Admin Password</h3>
+    <div class="field">
+      <label>Current Password</label>
+      <input type="password" id="oldPassInput">
+    </div>
+    <div class="field">
+      <label>New Password</label>
+      <input type="password" id="newPassInput">
+    </div>
+    <div class="field">
+      <label>Confirm New Password</label>
+      <input type="password" id="confPassInput" onkeydown="if(event.key==='Enter') updatePassword()">
+    </div>
+    <div class="modal-foot">
+      <button onclick="closeModal('passModal')">Cancel</button>
+      <button class="btn-ok" onclick="updatePassword()">Update</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Book Modal -->
+<div class="modal" id="bookModal">
+  <div class="modal-box">
+    <h3 id="bookModalTitle">Add Book</h3>
+    <input type="hidden" id="editBookId">
+
+    <div class="field">
+      <label>Book Name *</label>
+      <input type="text" id="bookNameInput" placeholder="Enter book name">
+    </div>
+
+    <div class="field">
+      <label>Link (Optional URL)</label>
+      <input type="url" id="bookLinkInput" placeholder="https://...">
+    </div>
+
+    <div class="field">
+      <label>Upload PDF File (Optional)</label>
+      <input type="file" id="bookPdfInput" accept="application/pdf,.pdf">
+      <div class="muted-note" id="existingPdfHint" style="margin-top:5px;"></div>
+    </div>
+
+    <div class="modal-foot">
+      <button onclick="closeModal('bookModal')">Cancel</button>
+      <button class="btn-ok" onclick="saveBook()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const DEFAULT_PASS = "1234";
+  const PASS_KEY = "book_lib_admin_pass_v1";
+  const DB_NAME = "book_library_db_v1";
+  const STORE_NAME = "books_store";
+
+  function getAdminPass() {
+    return localStorage.getItem(PASS_KEY) || DEFAULT_PASS;
+  }
+
+  let db = null;
+  let books = [];
+  let isAdmin = sessionStorage.getItem("book_lib_admin") === "1";
+  let mode = "ALL";
+  let activePdfUrl = null;
+
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = (e) => {
+        const database = e.target.result;
+        if (!database.objectStoreNames.contains(STORE_NAME)) {
+          database.createObjectStore(STORE_NAME, { keyPath: "id" });
+        }
+      };
+      req.onsuccess = (e) => {
+        db = e.target.result;
+        resolve(db);
+      };
+      req.onerror = (e) => reject(e.target.error);
+    });
+  }
+
+  function loadBooksFromDB() {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, "readonly");
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.getAll();
+      req.onsuccess = () => {
+        books = (req.result || []).sort((a, b) => b.id - a.id);
+        resolve(books);
+      };
+      req.onerror = (e) => reject(e.target.error);
+    });
+  }
+
+  function putBookToDB(book) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.put(book);
+      req.onsuccess = () => resolve();
+      req.onerror = (e) => reject(e.target.error);
+    });
+  }
+
+  function deleteBookFromDB(id) {
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, "readwrite");
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.delete(id);
+      req.onsuccess = () => resolve();
+      req.onerror = (e) => reject(e.target.error);
+    });
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function syncAdminUI() {
+    document.body.classList.toggle("is-admin", isAdmin);
+    document.getElementById("adminBtn").textContent = isAdmin ? "Admin Logout" : "Admin Login";
+  }
+
+  function toggleAdmin() {
+    if (isAdmin) {
+      isAdmin = false;
+      sessionStorage.removeItem("book_lib_admin");
+      syncAdminUI();
+    } else {
+      document.getElementById("loginPassInput").value = "";
+      document.getElementById("loginModal").classList.add("open");
+      setTimeout(() => document.getElementById("loginPassInput").focus(), 40);
+    }
+  }
+
+  function checkLogin() {
+    if (document.getElementById("loginPassInput").value === getAdminPass()) {
+      isAdmin = true;
+      sessionStorage.setItem("book_lib_admin", "1");
+      closeModal("loginModal");
+      syncAdminUI();
+    } else {
+      alert("Wrong password");
+    }
+  }
+
+  function openPassModal() {
+    if (!isAdmin) return;
+    document.getElementById("oldPassInput").value = "";
+    document.getElementById("newPassInput").value = "";
+    document.getElementById("confPassInput").value = "";
+    document.getElementById("passModal").classList.add("open");
+  }
+
+  function updatePassword() {
+    if (!isAdmin) return;
+    const oldP = document.getElementById("oldPassInput").value;
+    const newP = document.getElementById("newPassInput").value;
+    const confP = document.getElementById("confPassInput").value;
+
+    if (oldP !== getAdminPass()) return alert("Current password is wrong");
+    if (!newP.trim()) return alert("Enter a new password");
+    if (newP !== confP) return alert("New passwords do not match");
+
+    localStorage.setItem(PASS_KEY, newP);
+    closeModal("passModal");
+    alert("Admin password updated");
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+  }
+
+  function setMode(nextMode) {
+    mode = nextMode;
+    document.getElementById("tabAll").classList.toggle("active", nextMode === "ALL");
+    document.getElementById("tabFav").classList.toggle("active", nextMode === "FAV");
+    render();
+  }
+
+  async function toggleFav(id) {
+    const target = books.find(b => b.id === id);
+    if (!target) return;
+    target.fav = !target.fav;
+    await putBookToDB(target);
+    render();
+  }
+
+  async function removeBook(id) {
+    if (!isAdmin) return;
+    if (!confirm("Remove this book?")) return;
+    await deleteBookFromDB(id);
+    books = books.filter(b => b.id !== id);
+    render();
+  }
+
+  function openPdfBlob(id) {
+    const book = books.find(b => b.id === id);
+    if (!book || !book.pdfBlob) return;
+    if (activePdfUrl) URL.revokeObjectURL(activePdfUrl);
+    activePdfUrl = URL.createObjectURL(book.pdfBlob);
+    window.open(activePdfUrl, "_blank", "noopener");
+  }
+
+  function render() {
+    if (activePdfUrl) {
+      URL.revokeObjectURL(activePdfUrl);
+      activePdfUrl = null;
+    }
+
+    const grid = document.getElementById("grid");
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    document.getElementById("favCount").textContent = books.filter(b => b.fav).length;
+
+    const filtered = books.filter(b => {
+      const matchFav = mode === "FAV" ? Boolean(b.fav) : true;
+      const matchSearch = !q || (b.name || "").toLowerCase().includes(q);
+      return matchFav && matchSearch;
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="empty-box">No books found</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(b => {
+      const hasLink = Boolean(b.link && b.link.trim());
+      const hasPdf = Boolean(b.pdfBlob);
+
+      return `
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <div class="book-title">${esc(b.name)}</div>
+              <button class="heart-btn ${b.fav ? "liked" : ""}" onclick="toggleFav(${b.id})" title="Favorite">
+                <svg class="heart-svg" viewBox="0 0 24 24">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="res-list">
+            ${hasLink ? `
+              <div class="res-item">
+                <span class="res-link">🔗 ${esc(b.link)}</span>
+                <a class="open-pill" href="${esc(b.link)}" target="_blank" rel="noopener">Open</a>
+              </div>
+            ` : ""}
+            ${hasPdf ? `
+              <div class="res-item">
+                <span class="res-link">📄 ${esc(b.pdfName || "Book.pdf")}</span>
+                <button class="open-pill" style="border:none" onclick="openPdfBlob(${b.id})">PDF</button>
+              </div>
+            ` : ""}
+            ${!hasLink && !hasPdf ? `<div class="muted-note">No link or PDF attached</div>` : ""}
+          </div>
+
+          <div class="card-foot">
+            <button class="mini-btn" onclick="openEditBook(${b.id})">Edit</button>
+            <button class="mini-btn btn-del" onclick="removeBook(${b.id})">Remove</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function openBookModal() {
+    if (!isAdmin) return;
+    document.getElementById("bookModalTitle").textContent = "Add Book";
+    document.getElementById("editBookId").value = "";
+    document.getElementById("bookNameInput").value = "";
+    document.getElementById("bookLinkInput").value = "";
+    document.getElementById("bookPdfInput").value = "";
+    document.getElementById("existingPdfHint").textContent = "";
+    document.getElementById("bookModal").classList.add("open");
+  }
+
+  function openEditBook(id) {
+    if (!isAdmin) return;
+    const book = books.find(b => b.id === id);
+    if (!book) return;
+    document.getElementById("bookModalTitle").textContent = "Edit Book";
+    document.getElementById("editBookId").value = book.id;
+    document.getElementById("bookNameInput").value = book.name || "";
+    document.getElementById("bookLinkInput").value = book.link || "";
+    document.getElementById("bookPdfInput").value = "";
+    document.getElementById("existingPdfHint").textContent = book.pdfBlob
+      ? `Current PDF: ${book.pdfName || "Book.pdf"} (choose a new file to replace)`
+      : "";
+    document.getElementById("bookModal").classList.add("open");
+  }
+
+  async function saveBook() {
+    if (!isAdmin) return;
+    const editId = document.getElementById("editBookId").value;
+    const name = document.getElementById("bookNameInput").value.trim();
+    const link = document.getElementById("bookLinkInput").value.trim();
+    const fileInput = document.getElementById("bookPdfInput");
+    const file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+
+    if (!name) return alert("Please enter Book Name");
+
+    if (editId) {
+      const existing = books.find(b => b.id === Number(editId));
+      if (!existing) return;
+      const updated = {
+        ...existing,
+        name,
+        link,
+        pdfBlob: file ? file : existing.pdfBlob,
+        pdfName: file ? file.name : existing.pdfName
+      };
+      await putBookToDB(updated);
+    } else {
+      const newBook = {
+        id: Date.now(),
+        name,
+        link,
+        pdfBlob: file || null,
+        pdfName: file ? file.name : "",
+        fav: false
+      };
+      await putBookToDB(newBook);
+    }
+
+    await loadBooksFromDB();
+    closeModal("bookModal");
+    render();
+  }
+
+  (async function init() {
+    syncAdminUI();
+    await openDB();
+    await loadBooksFromDB();
+    render();
+  })();
+</script>
+
+</body>
+</html>
 
