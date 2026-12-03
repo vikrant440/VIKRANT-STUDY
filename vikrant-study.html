@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SSC CHSL & UPSC PYQ MCQ Test + VK फ़ोल्डर (Hindi)</title>
+  <title>SSC CHSL Year-by-Year PYQ MCQ Test (Hindi)</title>
   <style>
     * {
       box-sizing: border-box;
@@ -20,7 +20,7 @@
     }
     .container {
       background: #131a2a;
-      max-width: 840px;
+      max-width: 820px;
       width: 100%;
       border-radius: 14px;
       border: 1px solid #1e293b;
@@ -42,81 +42,6 @@
       font-size: 21px;
       color: #38bdf8;
     }
-
-    /* VK Folder Section */
-    .vk-folder-box {
-      background: #0f172a;
-      border: 1px solid #26334d;
-      border-radius: 12px;
-      margin-bottom: 20px;
-      overflow: hidden;
-    }
-    .vk-folder-header {
-      width: 100%;
-      background: #182236;
-      border: none;
-      color: #f8fafc;
-      padding: 13px 16px;
-      font-size: 16px;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      text-align: left;
-    }
-    .vk-folder-header:hover {
-      background: #1e293b;
-    }
-    .vk-folder-content {
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      border-top: 1px solid #1e293b;
-    }
-    .vk-folder-content.collapsed {
-      display: none;
-    }
-    .pyq-link-card {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      text-decoration: none;
-      background: #131a2a;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 11px 14px;
-      color: #e2e8f0;
-      transition: all 0.2s;
-    }
-    .pyq-link-card:hover {
-      border-color: #38bdf8;
-      background: #182236;
-    }
-    .pyq-link-title {
-      font-size: 14.5px;
-      font-weight: 600;
-    }
-    .pyq-badge-upsc {
-      background: #1e3a8a;
-      color: #93c5fd;
-      padding: 3px 10px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .pyq-badge-chsl {
-      background: #064e3b;
-      color: #6ee7b7;
-      padding: 3px 10px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
     .year-tabs {
       display: flex;
       gap: 8px;
@@ -146,8 +71,6 @@
     .stats-bar {
       display: flex;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
       background: #0f172a;
       padding: 10px 16px;
       border-radius: 8px;
@@ -165,8 +88,6 @@
     .q-header {
       display: flex;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
       font-size: 12px;
       color: #94a3b8;
       margin-bottom: 8px;
@@ -258,24 +179,6 @@
       <button class="reset-btn" onclick="resetCurrentYear()">Reset Test</button>
     </div>
 
-    <!-- VK फ़ोल्डर (UPSC PYQ और SSC CHSL PYQ लिंक्स) -->
-    <div class="vk-folder-box">
-      <button class="vk-folder-header" id="vk-folder-btn" onclick="toggleVkFolder()">
-        <span>📁 VK फ़ोल्डर (UPSC PYQ &amp; SSC CHSL PYQ संसाधन)</span>
-        <span id="vk-toggle-icon">▼</span>
-      </button>
-      <div class="vk-folder-content" id="vk-folder-content">
-        <a class="pyq-link-card" href="https://upscfactory.in/resources/upsc-previous-year-papers/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">
-          <span class="pyq-link-title">🏛️ UPSC PYQ — पिछले वर्षों के प्रश्नपत्र (UPSC Factory)</span>
-          <span class="pyq-badge-upsc">UPSC PYQ खोलें ↗</span>
-        </a>
-        <a class="pyq-link-card" href="https://www.adda247.com/jobs/ssc-chsl-previous-year-question-paper/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">
-          <span class="pyq-link-title">🎯 SSC CHSL PYQ — पिछले वर्षों के प्रश्नपत्र (Adda247)</span>
-          <span class="pyq-badge-chsl">SSC CHSL PYQ खोलें ↗</span>
-        </a>
-      </div>
-    </div>
-
     <!-- Year Filter Buttons -->
     <div class="year-tabs" id="year-tabs">
       <button class="year-btn active" onclick="filterYear('ALL', this)">सभी वर्ष (All)</button>
@@ -297,13 +200,6 @@
   </div>
 
   <script>
-    function toggleVkFolder() {
-      const content = document.getElementById("vk-folder-content");
-      const icon = document.getElementById("vk-toggle-icon");
-      content.classList.toggle("collapsed");
-      icon.innerText = content.classList.contains("collapsed") ? "▶" : "▼";
-    }
-
     // SSC CHSL Year-by-Year PYQ Database (Aap ismein aur questions add kar sakte hain)
     const pyqDatabase = [
       {
@@ -431,6 +327,7 @@
 
     function checkAnswer(item, chosenIdx, optsContainer) {
       const buttons = optsContainer.querySelectorAll(".opt-btn");
+      // Agar pehle hi attempt ho chuka hai to dobara click na ho
       if (buttons[0].disabled) return;
 
       buttons.forEach((btn, idx) => {
