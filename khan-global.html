@@ -1,20 +1,158 @@
-KGS/
-│
-├── index.html
-│
-├── UPSC/
-│   └── index.html
-├── BPSC/
-│   └── index.html
-├── SBI/
-│   └── index.html
-├── Board/
-│   └── index.html
-├── Railway/
-│   └── index.html
-├── Khan-Sir/
-│   └── index.html
-├── NCERT/
-│   └── index.html
-└── Other-Comparison/
-    └── index.html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KGS All Batch Portal</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f4f9;
+}
+header {
+    background: #173d75;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 15px;
+}
+h2 {
+    color: #173d75;
+}
+.exam {
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
+.batch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+    gap: 10px;
+}
+.batch {
+    background: #edf3ff;
+    padding: 13px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #173d75;
+    font-weight: bold;
+}
+.batch:hover {
+    background: #d6e5ff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 KGS All Batch Portal</h1>
+    <p>सभी Exams और सभी Batches एक जगह</p>
+</header>
+
+<div class="container" id="portal"></div>
+
+<script>
+
+const courses = {
+    "UPSC": [
+        "Foundation Batch",
+        "NCERT Batch",
+        "Prelims Batch",
+        "Mains Batch",
+        "Optional Batch",
+        "Interview Batch"
+    ],
+
+    "BPSC": [
+        "71st BPSC Batch",
+        "70th BPSC Batch",
+        "Foundation Batch",
+        "Prelims Batch",
+        "Mains Batch"
+    ],
+
+    "SSC": [
+        "CGL Batch",
+        "CHSL Batch",
+        "MTS Batch",
+        "GD Batch"
+    ],
+
+    "SBI Banking": [
+        "SBI PO Batch",
+        "SBI Clerk Batch",
+        "IBPS PO Batch",
+        "IBPS Clerk Batch"
+    ],
+
+    "Railway": [
+        "NTPC Batch",
+        "Group D Batch",
+        "ALP Batch"
+    ],
+
+    "Board": [
+        "Class 10 Batch",
+        "Class 12 Batch"
+    ],
+
+    "Khan Sir": [
+        "GS Batch",
+        "History Batch",
+        "Geography Batch"
+    ],
+
+    "NCERT": [
+        "Class 6-8",
+        "Class 9-10",
+        "Class 11-12"
+    ],
+
+    "Other Comparison": [
+        "State Exams",
+        "Teaching Exams",
+        "Other Exams"
+    ]
+};
+
+const portal = document.getElementById("portal");
+
+for (const exam in courses) {
+
+    const section = document.createElement("div");
+    section.className = "exam";
+
+    const heading = document.createElement("h2");
+    heading.textContent = "📁 " + exam;
+
+    const grid = document.createElement("div");
+    grid.className = "batch-grid";
+
+    courses[exam].forEach(batch => {
+
+        const link = document.createElement("a");
+        link.className = "batch";
+        link.href = "#";
+        link.textContent = "📂 " + batch;
+
+        grid.appendChild(link);
+
+    });
+
+    section.appendChild(heading);
+    section.appendChild(grid);
+    portal.appendChild(section);
+}
+
+</script>
+
+</body>
+</html>
