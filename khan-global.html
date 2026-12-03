@@ -66,7 +66,7 @@
   }
 
   select {
-    min-width: 190px;
+    min-width: 170px;
     font-weight: 600;
   }
 
@@ -244,6 +244,18 @@
     padding: 14px;
   }
 
+  .subject-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #c4b5fd;
+    background: rgba(124, 58, 237, 0.18);
+    border: 1px solid rgba(124, 58, 237, 0.4);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
   .lecture-title {
     font-size: 1.15rem;
     font-weight: 700;
@@ -285,10 +297,23 @@
     border-radius: 8px;
   }
 
+  .pdf-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .pdf-sub {
+    font-size: 0.73rem;
+    color: var(--muted);
+  }
+
   .pdf-actions {
     display: flex;
     align-items: center;
     gap: 6px;
+    flex-shrink: 0;
   }
 
   .pdf-open {
@@ -408,7 +433,7 @@
     border: 1px solid var(--border);
     border-radius: 10px;
     width: 100%;
-    max-width: 560px;
+    max-width: 600px;
     max-height: 90vh;
     overflow-y: auto;
     padding: 18px;
@@ -434,11 +459,17 @@
     width: 100%;
   }
 
-  .dyn-row {
+  .dyn-row-3 {
     display: grid;
-    grid-template-columns: 1fr 1.5fr auto;
+    grid-template-columns: 0.9fr 1.1fr 1.3fr auto;
     gap: 6px;
     margin-bottom: 6px;
+  }
+
+  @media (max-width: 600px) {
+    .dyn-row-3 {
+      grid-template-columns: 1fr;
+    }
   }
 
   .modal-foot {
@@ -455,6 +486,9 @@
   <div class="topbar">
     <div class="batch-bar">
       <select id="batchSelect" onchange="onBatchChange()"></select>
+      <select id="subjectFilter" onchange="onSubjectFilterChange()">
+        <option value="ALL">सभी विषय (All Subjects)</option>
+      </select>
       <button class="heart-btn" id="favBtn" onclick="toggleFav()" title="पसंदीदा बैच">
         <svg class="heart-svg" viewBox="0 0 24 24">
           <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
@@ -490,6 +524,7 @@
         </div>
 
         <div class="meta-box">
+          <div class="subject-tag" id="vidSubject">विषय: सामान्य</div>
           <div class="lecture-title" id="vidTitle">वीडियो चुनें</div>
           <div class="lecture-date" id="vidDate">प्रकाशित: —</div>
         </div>
@@ -557,7 +592,7 @@
     <h3>नया बैच जोड़ें</h3>
     <div class="field">
       <label>बैच का नाम</label>
-      <input type="text" id="newBatchName" placeholder="उदा. इंडियन मैप बैच">
+      <input type="text" id="newBatchName" placeholder="उदा. भूगोल और मानचित्र बैच">
     </div>
     <div class="modal-foot">
       <button onclick="closeModal('newBatchModal')">रद्द करें</button>
@@ -566,21 +601,27 @@
   </div>
 </div>
 
-<!-- बैच में मल्टीपल वीडियो और मल्टीपल PDF जोड़ने का मोडल -->
+<!-- बैच में सब्जेक्ट, फ़ाइल नाम, मल्टीपल वीडियो और मल्टीपल PDF जोड़ने का मोडल -->
 <div class="modal" id="mediaModal">
   <div class="modal-box">
-    <h3>बैच में वीडियो और PDF जोड़ें (एक साथ कई)</h3>
+    <h3>बैच में विषय, फ़ाइल नाम, वीडियो और PDF जोड़ें</h3>
 
     <div class="field">
-      <label>वीडियो (एक या अधिक जोड़ें)</label>
+      <label>विषय (Subject)</label>
+      <input type="text" id="inSubject" placeholder="उदा. भूगोल / इतिहास / विज्ञान" list="subjectSuggestions">
+      <datalist id="subjectSuggestions"></datalist>
+    </div>
+
+    <div class="field">
+      <label>वीडियो (विषय के साथ कई वीडियो जोड़ें — कॉलम: विषय, वीडियो/फ़ाइल नाम, लिंक)</label>
       <div id="videoRows"></div>
       <button type="button" onclick="addVideoRow()">+ एक और वीडियो जोड़ें</button>
     </div>
 
     <div class="field">
-      <label>PDF (एक या अधिक जोड़ें)</label>
+      <label>PDF फ़ाइलें (विषय व फ़ाइल नाम के साथ कई PDF जोड़ें)</label>
       <div id="pdfRows"></div>
-      <button type="button" onclick="addPdfRow()">+ एक और PDF जोड़ें</button>
+      <button type="button" onclick="addPdfRow()">+ एक और PDF फ़ाइल जोड़ें</button>
     </div>
 
     <div class="modal-foot">
@@ -592,8 +633,8 @@
 
 <script>
   const DEFAULT_PASS = "1234";
-  const PASS_KEY = "batch_multi_media_pass_v1";
-  const DATA_KEY = "batch_multi_media_data_v1";
+  const PASS_KEY = "batch_subj_file_pass_v1";
+  const DATA_KEY = "batch_subj_file_data_v1";
 
   function getPass() {
     return localStorage.getItem(PASS_KEY) || DEFAULT_PASS;
@@ -602,26 +643,28 @@
   let data = JSON.parse(localStorage.getItem(DATA_KEY)) || [
     {
       id: 1,
-      name: "Indian Map Batch",
+      name: "भूगोल और मानचित्र बैच",
       fav: true,
       videos: [
         {
           id: 11,
-          title: "Lecture - 04 || Indian Map by Khan Sir",
+          subject: "भूगोल",
+          title: "Lecture - 04 || Indian Map",
           date: "1 Dec 2026",
           url: "",
           note: ""
         }
       ],
       pdfs: [
-        { id: 21, name: "Indian Atlas", url: "https://example.com/atlas.pdf" }
+        { id: 21, subject: "भूगोल", name: "Indian_Atlas_Notes.pdf", url: "https://example.com/atlas.pdf" }
       ]
     }
   ];
 
-  let isAdmin = sessionStorage.getItem("batch_multi_media_admin") === "1";
+  let isAdmin = sessionStorage.getItem("batch_subj_file_admin") === "1";
   let currentBatchId = data[0]?.id || null;
   let currentVidId = data[0]?.videos?.[0]?.id || null;
+  let currentSubjectFilter = "ALL";
   let currentSource = "mp4";
   let currentSubTab = "pdf";
   let onlyFav = false;
@@ -647,7 +690,7 @@
   function toggleAdmin() {
     if (isAdmin) {
       isAdmin = false;
-      sessionStorage.removeItem("batch_multi_media_admin");
+      sessionStorage.removeItem("batch_subj_file_admin");
       syncAdmin();
     } else {
       document.getElementById("loginPassInput").value = "";
@@ -658,7 +701,7 @@
   function checkLogin() {
     if (document.getElementById("loginPassInput").value === getPass()) {
       isAdmin = true;
-      sessionStorage.setItem("batch_multi_media_admin", "1");
+      sessionStorage.setItem("batch_subj_file_admin", "1");
       closeModal("loginModal");
       syncAdmin();
     } else {
@@ -705,6 +748,7 @@
     data.push(b);
     currentBatchId = b.id;
     currentVidId = null;
+    currentSubjectFilter = "ALL";
     saveData();
     closeModal("newBatchModal");
     renderAll();
@@ -718,6 +762,7 @@
     data = data.filter(item => item.id !== b.id);
     currentBatchId = data[0]?.id || null;
     currentVidId = data[0]?.videos?.[0]?.id || null;
+    currentSubjectFilter = "ALL";
     saveData();
     renderAll();
   }
@@ -726,17 +771,50 @@
     return data.find(b => b.id === currentBatchId) || data[0] || null;
   }
 
+  function getBatchSubjects(b) {
+    if (!b) return [];
+    const set = new Set();
+    (b.videos || []).forEach(v => { if (v.subject) set.add(v.subject.trim()); });
+    (b.pdfs || []).forEach(p => { if (p.subject) set.add(p.subject.trim()); });
+    return Array.from(set);
+  }
+
+  function getFilteredVideos(b) {
+    const vids = b?.videos || [];
+    if (currentSubjectFilter === "ALL") return vids;
+    return vids.filter(v => (v.subject || "सामान्य") === currentSubjectFilter);
+  }
+
+  function getFilteredPdfs(b) {
+    const pdfs = b?.pdfs || [];
+    if (currentSubjectFilter === "ALL") return pdfs;
+    return pdfs.filter(p => (p.subject || "सामान्य") === currentSubjectFilter);
+  }
+
   function getCurrentVideo() {
     const b = getCurrentBatch();
-    if (!b || !b.videos.length) return null;
-    return b.videos.find(v => v.id === currentVidId) || b.videos[0];
+    const vids = getFilteredVideos(b);
+    if (!vids.length) return null;
+    return vids.find(v => v.id === currentVidId) || vids[0];
   }
 
   function onBatchChange() {
     currentBatchId = Number(document.getElementById("batchSelect").value);
+    currentSubjectFilter = "ALL";
     const b = getCurrentBatch();
     currentVidId = b?.videos?.[0]?.id || null;
     renderAll();
+  }
+
+  function onSubjectFilterChange() {
+    currentSubjectFilter = document.getElementById("subjectFilter").value;
+    const b = getCurrentBatch();
+    const vids = getFilteredVideos(b);
+    currentVidId = vids[0]?.id || null;
+    renderMeta();
+    renderPlayer();
+    renderSubPanel();
+    renderPlaylist();
   }
 
   function toggleFav() {
@@ -751,6 +829,13 @@
     onlyFav = !onlyFav;
     document.getElementById("favFilterBtn").style.borderColor = onlyFav ? "var(--heart)" : "";
     renderBatchDropdown();
+    renderSubjectDropdown();
+    const b = getCurrentBatch();
+    currentVidId = getFilteredVideos(b)[0]?.id || null;
+    renderMeta();
+    renderPlayer();
+    renderSubPanel();
+    renderPlaylist();
   }
 
   function renderBatchDropdown() {
@@ -776,6 +861,22 @@
     document.getElementById("favBtn").classList.toggle("liked", Boolean(getCurrentBatch()?.fav));
   }
 
+  function renderSubjectDropdown() {
+    const b = getCurrentBatch();
+    const subjects = getBatchSubjects(b);
+    const sel = document.getElementById("subjectFilter");
+    const dl = document.getElementById("subjectSuggestions");
+
+    if (!subjects.includes(currentSubjectFilter)) {
+      currentSubjectFilter = "ALL";
+    }
+
+    sel.innerHTML = `<option value="ALL">सभी विषय (All Subjects)</option>` +
+      subjects.map(s => `<option value="${esc(s)}" ${s === currentSubjectFilter ? "selected" : ""}>${esc(s)}</option>`).join("");
+
+    dl.innerHTML = subjects.map(s => `<option value="${esc(s)}"></option>`).join("");
+  }
+
   function setSource(src) {
     currentSource = src;
     ["mp4", "yt", "hls"].forEach(s => {
@@ -795,7 +896,7 @@
     const dlBtn = document.getElementById("downloadBtn");
 
     if (!vid || !vid.url) {
-      frame.innerHTML = `<div class="player-placeholder">${vid ? "वीडियो लिंक नहीं है" : "इस बैच में कोई वीडियो नहीं है"}</div>`;
+      frame.innerHTML = `<div class="player-placeholder">${vid ? "वीडियो लिंक नहीं है" : "इस विषय/बैच में कोई वीडियो नहीं है"}</div>`;
       dlBtn.href = "#";
       return;
     }
@@ -822,7 +923,7 @@
   function renderSubPanel() {
     const b = getCurrentBatch();
     const panel = document.getElementById("subPanel");
-    const pdfs = b?.pdfs || [];
+    const pdfs = getFilteredPdfs(b);
     document.getElementById("pdfCount").textContent = pdfs.length;
 
     if (!b) {
@@ -832,14 +933,17 @@
 
     if (currentSubTab === "pdf") {
       if (!pdfs.length) {
-        panel.innerHTML = `<div class="lecture-date">इस बैच में कोई PDF नहीं है</div>`;
+        panel.innerHTML = `<div class="lecture-date">कोई PDF फ़ाइल उपलब्ध नहीं है</div>`;
         return;
       }
       panel.innerHTML = pdfs.map(p => `
         <div class="pdf-card">
-          <span>📄 ${esc(p.name || "Study PDF")}</span>
+          <div class="pdf-meta">
+            <span>📄 ${esc(p.name || "Study_File.pdf")}</span>
+            <span class="pdf-sub">विषय: ${esc(p.subject || "सामान्य")}</span>
+          </div>
           <div class="pdf-actions">
-            <a class="pdf-open" href="${esc(p.url)}" target="_blank" rel="noopener">PDF खोलें</a>
+            <a class="pdf-open" href="${esc(p.url)}" target="_blank" rel="noopener">फ़ाइल खोलें</a>
             ${isAdmin ? `<button class="btn-del mini-del" onclick="deletePdf(${p.id})">हटाएं</button>` : ""}
           </div>
         </div>
@@ -863,9 +967,10 @@
     if (!isAdmin) return;
     const b = getCurrentBatch();
     if (!b) return;
-    if (!confirm("क्या आप यह PDF हटाना चाहते हैं?")) return;
+    if (!confirm("क्या आप यह PDF फ़ाइल हटाना चाहते हैं?")) return;
     b.pdfs = b.pdfs.filter(p => p.id !== pdfId);
     saveData();
+    renderSubjectDropdown();
     renderSubPanel();
   }
 
@@ -876,9 +981,10 @@
     if (!confirm("क्या आप यह वीडियो हटाना चाहते हैं?")) return;
     b.videos = b.videos.filter(v => v.id !== vidId);
     if (currentVidId === vidId) {
-      currentVidId = b.videos[0]?.id || null;
+      currentVidId = getFilteredVideos(b)[0]?.id || null;
     }
     saveData();
+    renderSubjectDropdown();
     renderMeta();
     renderPlayer();
     renderPlaylist();
@@ -888,7 +994,7 @@
   function renderPlaylist() {
     const b = getCurrentBatch();
     const listEl = document.getElementById("playlist");
-    const vids = b?.videos || [];
+    const vids = getFilteredVideos(b);
     document.getElementById("vidCountText").textContent = `${vids.length} वीडियो`;
 
     if (!vids.length) {
@@ -904,7 +1010,7 @@
           <div class="lec-num">${i + 1}</div>
           <div class="lec-info">
             <div class="lec-name">${esc(v.title)}</div>
-            <div class="lec-sub">${esc(v.date || "")}</div>
+            <div class="lec-sub">${esc(v.subject || "सामान्य")} • ${esc(v.date || "")}</div>
           </div>
           ${isAdmin ? `<button class="btn-del mini-del" onclick="event.stopPropagation(); deleteVideo(${v.id})">हटाएं</button>` : ""}
         </div>
@@ -922,15 +1028,18 @@
 
   function renderMeta() {
     const vid = getCurrentVideo();
+    document.getElementById("vidSubject").textContent = vid ? `विषय: ${vid.subject || "सामान्य"}` : "विषय: —";
     document.getElementById("vidTitle").textContent = vid ? vid.title : "वीडियो चुनें";
     document.getElementById("vidDate").textContent = vid && vid.date ? `प्रकाशित: ${vid.date}` : "प्रकाशित: —";
   }
 
   function addVideoRow() {
+    const defSubj = document.getElementById("inSubject").value.trim();
     const div = document.createElement("div");
-    div.className = "dyn-row";
+    div.className = "dyn-row-3";
     div.innerHTML = `
-      <input type="text" class="v-title" placeholder="वीडियो नाम">
+      <input type="text" class="v-subj" placeholder="विषय" value="${esc(defSubj)}">
+      <input type="text" class="v-title" placeholder="वीडियो / फ़ाइल नाम">
       <input type="url" class="v-url" placeholder="https://... वीडियो लिंक">
       <button type="button" onclick="this.parentElement.remove()">✕</button>
     `;
@@ -938,10 +1047,12 @@
   }
 
   function addPdfRow() {
+    const defSubj = document.getElementById("inSubject").value.trim();
     const div = document.createElement("div");
-    div.className = "dyn-row";
+    div.className = "dyn-row-3";
     div.innerHTML = `
-      <input type="text" class="p-name" placeholder="PDF नाम">
+      <input type="text" class="p-subj" placeholder="विषय" value="${esc(defSubj)}">
+      <input type="text" class="p-name" placeholder="फ़ाइल नाम (उदा. Notes.pdf)">
       <input type="url" class="p-url" placeholder="https://... PDF लिंक">
       <button type="button" onclick="this.parentElement.remove()">✕</button>
     `;
@@ -951,6 +1062,7 @@
   function openBatchMediaModal() {
     if (!isAdmin) return;
     if (!getCurrentBatch()) return alert("पहले एक बैच चुनें या बनाएं");
+    document.getElementById("inSubject").value = currentSubjectFilter !== "ALL" ? currentSubjectFilter : "";
     document.getElementById("videoRows").innerHTML = "";
     document.getElementById("pdfRows").innerHTML = "";
     addVideoRow();
@@ -963,33 +1075,38 @@
     const b = getCurrentBatch();
     if (!b) return;
 
+    const batchSubj = document.getElementById("inSubject").value.trim() || "सामान्य";
     const today = new Date().toLocaleDateString("hi-IN", { day: "numeric", month: "short", year: "numeric" });
     let addedAny = false;
 
-    document.querySelectorAll("#videoRows .dyn-row").forEach((row, idx) => {
+    document.querySelectorAll("#videoRows .dyn-row-3").forEach((row, idx) => {
+      const subj = row.querySelector(".v-subj").value.trim() || batchSubj;
       const title = row.querySelector(".v-title").value.trim();
       const url = row.querySelector(".v-url").value.trim();
       if (url) {
         const newVid = {
           id: Date.now() + idx + Math.floor(Math.random() * 100),
-          title: title || `वीडियो ${b.videos.length + 1}`,
+          subject: subj,
+          title: title || `वीडियो_${b.videos.length + 1}`,
           date: today,
           url,
           note: ""
         };
         b.videos.push(newVid);
-        if (!currentVidId) currentVidId = newVid.id;
+        currentVidId = newVid.id;
         addedAny = true;
       }
     });
 
-    document.querySelectorAll("#pdfRows .dyn-row").forEach((row, idx) => {
+    document.querySelectorAll("#pdfRows .dyn-row-3").forEach((row, idx) => {
+      const subj = row.querySelector(".p-subj").value.trim() || batchSubj;
       const name = row.querySelector(".p-name").value.trim();
       const url = row.querySelector(".p-url").value.trim();
       if (url) {
         b.pdfs.push({
           id: Date.now() + 500 + idx + Math.floor(Math.random() * 100),
-          name: name || `PDF ${b.pdfs.length + 1}`,
+          subject: subj,
+          name: name || `File_${b.pdfs.length + 1}.pdf`,
           url
         });
         addedAny = true;
@@ -1007,6 +1124,7 @@
 
   function renderAll() {
     renderBatchDropdown();
+    renderSubjectDropdown();
     renderMeta();
     renderPlayer();
     renderSubPanel();
