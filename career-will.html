@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Batch Manager</title>
+<title>बैच प्लेयर और मैनेजर</title>
 <style>
   :root {
-    --bg: #0b0f17;
-    --surface: #131a26;
-    --surface-2: #1b2434;
-    --text: #e5e7eb;
+    --bg: #070a10;
+    --panel: #0e131d;
+    --panel-2: #151c2a;
+    --text: #f3f4f6;
     --muted: #9ca3af;
-    --border: #263145;
-    --accent: #3b82f6;
+    --border: #232c3d;
+    --accent: #7c3aed;
     --heart: #ef4444;
     --ok: #10b981;
   }
@@ -21,17 +21,17 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
 
   body {
     background: var(--bg);
     color: var(--text);
-    padding: 20px;
+    padding: 14px;
   }
 
-  .wrap {
-    max-width: 920px;
+  .app {
+    max-width: 1120px;
     margin: 0 auto;
   }
 
@@ -41,71 +41,108 @@
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    margin-bottom: 18px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
   }
 
-  .filters {
+  .batch-bar {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
+    flex: 1;
+  }
+
+  select, input {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 0.88rem;
+  }
+
+  select {
+    min-width: 170px;
+    font-weight: 600;
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
   }
 
   button {
     cursor: pointer;
     border: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--panel-2);
     color: var(--text);
-    padding: 8px 13px;
-    border-radius: 8px;
-    font-size: 0.88rem;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 0.85rem;
     font-weight: 600;
   }
 
   button:hover {
-    background: var(--surface-2);
+    filter: brightness(1.12);
   }
 
-  button.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
+  .btn-del {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: rgba(239, 68, 68, 0.4);
+    color: #fca5a5;
   }
 
-  button.fav-filter.active {
-    background: var(--heart);
-    border-color: var(--heart);
+  .heart-btn {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    padding: 6px 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  .admin-bar {
+  .heart-svg {
+    width: 20px;
+    height: 20px;
+    fill: transparent;
+    stroke: #9ca3af;
+    stroke-width: 2;
+  }
+
+  .heart-btn.liked .heart-svg {
+    fill: var(--heart);
+    stroke: var(--heart);
+  }
+
+  .admin-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     align-items: center;
   }
 
-  .btn-add,
-  .btn-change-pass {
+  .admin-only {
     display: none;
   }
 
-  .btn-add {
+  body.is-admin .admin-only {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-ok {
     background: var(--ok);
     border-color: var(--ok);
     color: #fff;
   }
 
-  .btn-add:hover {
-    background: #059669;
-  }
-
-  body.is-admin .btn-add,
-  body.is-admin .btn-change-pass {
-    display: inline-block;
-  }
-
   .btn-admin {
-    background: var(--surface-2);
+    background: #1f2937;
   }
 
   body.is-admin .btn-admin {
@@ -114,128 +151,266 @@
     color: #111827;
   }
 
-  .grid {
+  .layout {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    grid-template-columns: 1.35fr 0.9fr;
     gap: 14px;
+    align-items: start;
   }
 
-  .card {
-    background: var(--surface);
+  @media (max-width: 860px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .box {
+    background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    overflow: hidden;
+    margin-bottom: 14px;
   }
 
-  .card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .batch-name {
-    font-size: 0.98rem;
-    font-weight: 700;
-    color: var(--text);
-    word-break: break-word;
-  }
-
-  .heart-btn {
-    background: none;
-    border: none;
-    padding: 2px;
+  .player-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
+    position: relative;
   }
 
-  .heart-btn:hover {
-    background: none;
+  .player-frame video,
+  .player-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
   }
 
-  .heart-svg {
-    width: 24px;
-    height: 24px;
-    fill: transparent;
-    stroke: #6b7280;
-    stroke-width: 2;
-    transition: 0.15s;
-  }
-
-  .heart-btn.liked .heart-svg {
-    fill: var(--heart);
-    stroke: var(--heart);
-  }
-
-  .list-title {
-    font-size: 0.78rem;
+  .player-placeholder {
     color: var(--muted);
-    margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
+    font-size: 0.9rem;
+    padding: 20px;
+    text-align: center;
   }
 
-  .link-list {
+  .source-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--panel-2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.82rem;
+  }
+
+  .source-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .pill {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    border-radius: 6px;
+  }
+
+  .pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .btn-dl {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+    text-decoration: none;
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    display: inline-block;
+  }
+
+  .meta-box {
+    padding: 14px;
+  }
+
+  .subject-tag {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: #c4b5fd;
+    background: rgba(124, 58, 237, 0.18);
+    border: 1px solid rgba(124, 58, 237, 0.4);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .lecture-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .lecture-date {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .sub-tabs {
+    display: flex;
+    gap: 8px;
+    padding: 0 14px 12px;
+  }
+
+  .sub-tab.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .pdf-panel {
+    padding: 0 14px 14px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
   }
 
-  .item-link {
+  .pdf-card {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    text-decoration: none;
-    background: var(--surface-2);
+    gap: 10px;
+    background: var(--panel-2);
     border: 1px solid var(--border);
-    color: var(--text);
-    padding: 7px 10px;
-    border-radius: 6px;
-    font-size: 0.85rem;
+    padding: 10px 12px;
+    border-radius: 8px;
   }
 
-  .item-link:hover {
-    border-color: var(--accent);
+  .pdf-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
   }
 
-  .item-link.pdf {
-    border-left: 3px solid #f87171;
-  }
-
-  .item-link.vid {
-    border-left: 3px solid #60a5fa;
-  }
-
-  .empty-note {
-    font-size: 0.82rem;
+  .pdf-sub {
+    font-size: 0.73rem;
     color: var(--muted);
   }
 
-  .card-admin {
-    display: none;
-    justify-content: flex-end;
-    gap: 8px;
-    padding-top: 8px;
-    border-top: 1px solid var(--border);
-  }
-
-  body.is-admin .card-admin {
+  .pdf-actions {
     display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
   }
 
-  .mini-btn {
-    padding: 4px 8px;
+  .pdf-open {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .mini-del {
+    padding: 5px 8px;
     font-size: 0.75rem;
   }
 
-  .mini-btn.del:hover {
-    border-color: var(--heart);
-    color: #fca5a5;
+  .playlist-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .lecture-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .lec-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .lec-row:last-child {
+    border-bottom: none;
+  }
+
+  .lec-row:hover {
+    background: var(--panel-2);
+  }
+
+  .lec-row.active {
+    background: rgba(16, 185, 129, 0.14);
+    border-left: 3px solid var(--ok);
+  }
+
+  .lec-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .lec-row.active .lec-num {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+  }
+
+  .lec-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .lec-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lec-sub {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 2px;
   }
 
   .modal {
@@ -245,8 +420,8 @@
     background: rgba(0, 0, 0, 0.75);
     align-items: center;
     justify-content: center;
-    padding: 15px;
-    z-index: 50;
+    padding: 14px;
+    z-index: 60;
   }
 
   .modal.open {
@@ -254,11 +429,11 @@
   }
 
   .modal-box {
-    background: var(--surface);
+    background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 10px;
     width: 100%;
-    max-width: 460px;
+    max-width: 600px;
     max-height: 90vh;
     overflow-y: auto;
     padding: 18px;
@@ -266,7 +441,7 @@
 
   .modal-box h3 {
     margin-bottom: 12px;
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
 
   .field {
@@ -280,32 +455,21 @@
     margin-bottom: 5px;
   }
 
-  input {
+  .field input {
     width: 100%;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    color: var(--text);
-    padding: 8px 10px;
-    border-radius: 6px;
-    font-size: 0.86rem;
   }
 
-  input:focus {
-    outline: none;
-    border-color: var(--accent);
-  }
-
-  .dyn-row {
+  .dyn-row-3 {
     display: grid;
-    grid-template-columns: 1fr 1.4fr auto;
+    grid-template-columns: 0.9fr 1.1fr 1.3fr auto;
     gap: 6px;
     margin-bottom: 6px;
   }
 
-  .btn-row-add {
-    padding: 5px 10px;
-    font-size: 0.78rem;
-    margin-top: 4px;
+  @media (max-width: 600px) {
+    .dyn-row-3 {
+      grid-template-columns: 1fr;
+    }
   }
 
   .modal-foot {
@@ -314,387 +478,662 @@
     gap: 8px;
     margin-top: 14px;
   }
-
-  .btn-save {
-    background: var(--ok);
-    border-color: var(--ok);
-    color: #fff;
-  }
-
-  .empty-grid {
-    grid-column: 1 / -1;
-    text-align: center;
-    padding: 36px;
-    color: var(--muted);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-  }
 </style>
 </head>
 <body>
 
-<div class="wrap">
+<div class="app">
   <div class="topbar">
-    <div class="filters">
-      <button class="active" data-mode="ALL" onclick="setMode('ALL', this)">All</button>
-      <button class="fav-filter" data-mode="FAV" onclick="setMode('FAV', this)">♥ Favorite (<span id="favCount">0</span>)</button>
+    <div class="batch-bar">
+      <select id="batchSelect" onchange="onBatchChange()"></select>
+      <select id="subjectFilter" onchange="onSubjectFilterChange()">
+        <option value="ALL">सभी विषय (All Subjects)</option>
+      </select>
+      <button class="heart-btn" id="favBtn" onclick="toggleFav()" title="पसंदीदा बैच">
+        <svg class="heart-svg" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </button>
+      <button onclick="filterFavOnly()" id="favFilterBtn">♥ पसंदीदा (<span id="favCount">0</span>)</button>
     </div>
 
-    <div class="admin-bar">
-      <button class="btn-add" onclick="openBatchModal()">+ Add Batch</button>
-      <button class="btn-change-pass" onclick="openPassModal()">Change Password</button>
-      <button class="btn-admin" id="adminBtn" onclick="toggleAdmin()">Admin Login</button>
+    <div class="admin-actions">
+      <button class="btn-ok admin-only" onclick="openNewBatchModal()">+ नया बैच</button>
+      <button class="btn-del admin-only" onclick="deleteCurrentBatch()">बैच हटाएं</button>
+      <button class="btn-ok admin-only" onclick="openBatchMediaModal()">+ वीडियो / PDF जोड़ें</button>
+      <button class="admin-only" onclick="openPassModal()">पासवर्ड बदलें</button>
+      <button class="btn-admin" id="adminBtn" onclick="toggleAdmin()">एडमिन लॉगिन</button>
     </div>
   </div>
 
-  <div class="grid" id="grid"></div>
+  <div class="layout">
+    <div>
+      <div class="box">
+        <div class="player-frame" id="playerFrame">
+          <div class="player-placeholder">कोई वीडियो चुनें</div>
+        </div>
+
+        <div class="source-bar">
+          <div class="source-pills">
+            <span style="color:var(--muted)">स्ट्रीम सोर्स:</span>
+            <button class="pill active" id="srcMp4" onclick="setSource('mp4')">MP4 / स्ट्रीम</button>
+            <button class="pill" id="srcYt" onclick="setSource('yt')">YouTube एम्बेड</button>
+            <button class="pill" id="srcHls" onclick="setSource('hls')">HLS स्ट्रीम</button>
+          </div>
+          <a class="btn-dl" id="downloadBtn" href="#" target="_blank" rel="noopener" download>↓ डाउनलोड MP4</a>
+        </div>
+
+        <div class="meta-box">
+          <div class="subject-tag" id="vidSubject">विषय: सामान्य</div>
+          <div class="lecture-title" id="vidTitle">वीडियो चुनें</div>
+          <div class="lecture-date" id="vidDate">प्रकाशित: —</div>
+        </div>
+
+        <div class="sub-tabs">
+          <button class="sub-tab active" id="tabPdf" onclick="setSubTab('pdf')">स्टडी PDFs (<span id="pdfCount">0</span>)</button>
+          <button class="sub-tab" id="tabNote" onclick="setSubTab('note')">मेरे नोट्स</button>
+        </div>
+
+        <div class="pdf-panel" id="subPanel"></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="playlist-head">
+        <span>बैच वीडियो प्लेलिस्ट</span>
+        <span id="vidCountText">0 वीडियो</span>
+      </div>
+      <div class="lecture-list" id="playlist"></div>
+    </div>
+  </div>
 </div>
 
-<!-- Admin Password Login Modal -->
-<div class="modal" id="pinModal">
+<!-- एडमिन लॉगिन मोडल -->
+<div class="modal" id="loginModal">
   <div class="modal-box">
-    <h3>Admin Login</h3>
+    <h3>एडमिन लॉगिन</h3>
     <div class="field">
-      <label>Password (Default: 1234)</label>
-      <input type="password" id="pinInput" placeholder="Enter password" onkeydown="if(event.key==='Enter') checkPin()">
+      <label>पासवर्ड (डिफ़ॉल्ट: 1234)</label>
+      <input type="password" id="loginPassInput" placeholder="पासवर्ड डालें" onkeydown="if(event.key==='Enter') checkLogin()">
     </div>
     <div class="modal-foot">
-      <button onclick="closePinModal()">Cancel</button>
-      <button class="btn-save" onclick="checkPin()">Unlock</button>
+      <button onclick="closeModal('loginModal')">रद्द करें</button>
+      <button class="btn-ok" onclick="checkLogin()">लॉगिन</button>
     </div>
   </div>
 </div>
 
-<!-- Change Admin Password Modal -->
+<!-- पासवर्ड बदलने का मोडल -->
 <div class="modal" id="passModal">
   <div class="modal-box">
-    <h3>Change Admin Password</h3>
+    <h3>एडमिन पासवर्ड बदलें</h3>
     <div class="field">
-      <label>Current Password</label>
-      <input type="password" id="curPassInput" placeholder="Current password">
+      <label>मौजूदा पासवर्ड</label>
+      <input type="password" id="oldPassInput">
     </div>
     <div class="field">
-      <label>New Password</label>
-      <input type="password" id="newPassInput" placeholder="New password">
+      <label>नया पासवर्ड</label>
+      <input type="password" id="newPassInput">
     </div>
     <div class="field">
-      <label>Confirm New Password</label>
-      <input type="password" id="confirmPassInput" placeholder="Confirm new password" onkeydown="if(event.key==='Enter') updatePassword()">
+      <label>नया पासवर्ड दोबारा डालें</label>
+      <input type="password" id="confPassInput">
     </div>
     <div class="modal-foot">
-      <button onclick="closePassModal()">Cancel</button>
-      <button class="btn-save" onclick="updatePassword()">Update</button>
+      <button onclick="closeModal('passModal')">रद्द करें</button>
+      <button class="btn-ok" onclick="changePassword()">अपडेट करें</button>
     </div>
   </div>
 </div>
 
-<!-- Add / Edit Batch Modal -->
-<div class="modal" id="batchModal">
+<!-- नया बैच जोड़ने का मोडल -->
+<div class="modal" id="newBatchModal">
   <div class="modal-box">
-    <h3 id="modalTitle">Add Batch</h3>
-    <input type="hidden" id="editId">
+    <h3>नया बैच जोड़ें</h3>
+    <div class="field">
+      <label>बैच का नाम</label>
+      <input type="text" id="newBatchName" placeholder="उदा. भूगोल और मानचित्र बैच">
+    </div>
+    <div class="modal-foot">
+      <button onclick="closeModal('newBatchModal')">रद्द करें</button>
+      <button class="btn-ok" onclick="addBatch()">बैच बनाएं</button>
+    </div>
+  </div>
+</div>
+
+<!-- बैच में सब्जेक्ट, फ़ाइल नाम, मल्टीपल वीडियो और मल्टीपल PDF जोड़ने का मोडल -->
+<div class="modal" id="mediaModal">
+  <div class="modal-box">
+    <h3>बैच में विषय, फ़ाइल नाम, वीडियो और PDF जोड़ें</h3>
 
     <div class="field">
-      <label>Batch Name</label>
-      <input type="text" id="batchNameInput" placeholder="Enter batch name">
+      <label>विषय (Subject)</label>
+      <input type="text" id="inSubject" placeholder="उदा. भूगोल / इतिहास / विज्ञान" list="subjectSuggestions">
+      <datalist id="subjectSuggestions"></datalist>
     </div>
 
     <div class="field">
-      <label>Videos (Multiple allowed)</label>
+      <label>वीडियो (विषय के साथ कई वीडियो जोड़ें — कॉलम: विषय, वीडियो/फ़ाइल नाम, लिंक)</label>
       <div id="videoRows"></div>
-      <button type="button" class="btn-row-add" onclick="addLinkRow('videoRows', 'Video')">+ Video</button>
+      <button type="button" onclick="addVideoRow()">+ एक और वीडियो जोड़ें</button>
     </div>
 
     <div class="field">
-      <label>PDFs (Multiple allowed)</label>
+      <label>PDF फ़ाइलें (विषय व फ़ाइल नाम के साथ कई PDF जोड़ें)</label>
       <div id="pdfRows"></div>
-      <button type="button" class="btn-row-add" onclick="addLinkRow('pdfRows', 'PDF')">+ PDF</button>
+      <button type="button" onclick="addPdfRow()">+ एक और PDF फ़ाइल जोड़ें</button>
     </div>
 
     <div class="modal-foot">
-      <button onclick="closeBatchModal()">Cancel</button>
-      <button class="btn-save" onclick="saveBatch()">Save</button>
+      <button onclick="closeModal('mediaModal')">रद्द करें</button>
+      <button class="btn-ok" onclick="saveBatchMedia()">बैच में जोड़ें</button>
     </div>
   </div>
 </div>
 
 <script>
   const DEFAULT_PASS = "1234";
-  const PASS_KEY = "dark_batch_admin_pass_v1";
-  const STORAGE_KEY = "dark_batches_with_name_v1";
+  const PASS_KEY = "batch_subj_file_pass_v1";
+  const DATA_KEY = "batch_subj_file_data_v1";
 
-  function getAdminPass() {
+  function getPass() {
     return localStorage.getItem(PASS_KEY) || DEFAULT_PASS;
   }
 
-  let batches = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+  let data = JSON.parse(localStorage.getItem(DATA_KEY)) || [
     {
       id: 1,
-      name: "Batch 1",
+      name: "भूगोल और मानचित्र बैच",
       fav: true,
-      videos: [{ label: "Video 1", url: "https://example.com" }],
-      pdfs: [{ label: "PDF 1", url: "https://example.com" }]
+      videos: [
+        {
+          id: 11,
+          subject: "भूगोल",
+          title: "Lecture - 04 || Indian Map",
+          date: "1 Dec 2026",
+          url: "",
+          note: ""
+        }
+      ],
+      pdfs: [
+        { id: 21, subject: "भूगोल", name: "Indian_Atlas_Notes.pdf", url: "https://example.com/atlas.pdf" }
+      ]
     }
   ];
 
-  let isAdmin = sessionStorage.getItem("dark_batch_admin") === "1";
-  let mode = "ALL";
+  let isAdmin = sessionStorage.getItem("batch_subj_file_admin") === "1";
+  let currentBatchId = data[0]?.id || null;
+  let currentVidId = data[0]?.videos?.[0]?.id || null;
+  let currentSubjectFilter = "ALL";
+  let currentSource = "mp4";
+  let currentSubTab = "pdf";
+  let onlyFav = false;
 
-  function persist() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(batches));
+  function saveData() {
+    localStorage.setItem(DATA_KEY, JSON.stringify(data));
   }
 
-  function syncAdminState() {
-    document.body.classList.toggle("is-admin", isAdmin);
-    document.getElementById("adminBtn").textContent = isAdmin ? "Admin Logout" : "Admin Login";
-  }
-
-  function toggleAdmin() {
-    if (isAdmin) {
-      isAdmin = false;
-      sessionStorage.removeItem("dark_batch_admin");
-      syncAdminState();
-    } else {
-      document.getElementById("pinInput").value = "";
-      document.getElementById("pinModal").classList.add("open");
-      setTimeout(() => document.getElementById("pinInput").focus(), 40);
-    }
-  }
-
-  function closePinModal() {
-    document.getElementById("pinModal").classList.remove("open");
-  }
-
-  function checkPin() {
-    if (document.getElementById("pinInput").value === getAdminPass()) {
-      isAdmin = true;
-      sessionStorage.setItem("dark_batch_admin", "1");
-      closePinModal();
-      syncAdminState();
-    } else {
-      alert("Wrong password");
-    }
-  }
-
-  function openPassModal() {
-    if (!isAdmin) return;
-    document.getElementById("curPassInput").value = "";
-    document.getElementById("newPassInput").value = "";
-    document.getElementById("confirmPassInput").value = "";
-    document.getElementById("passModal").classList.add("open");
-    setTimeout(() => document.getElementById("curPassInput").focus(), 40);
-  }
-
-  function closePassModal() {
-    document.getElementById("passModal").classList.remove("open");
-  }
-
-  function updatePassword() {
-    if (!isAdmin) return;
-    const curPass = document.getElementById("curPassInput").value;
-    const newPass = document.getElementById("newPassInput").value;
-    const confirmPass = document.getElementById("confirmPassInput").value;
-
-    if (curPass !== getAdminPass()) {
-      alert("Current password is wrong");
-      return;
-    }
-    if (!newPass.trim()) {
-      alert("Enter a new password");
-      return;
-    }
-    if (newPass !== confirmPass) {
-      alert("New passwords do not match");
-      return;
-    }
-
-    localStorage.setItem(PASS_KEY, newPass);
-    closePassModal();
-    alert("Admin password updated");
-  }
-
-  function setMode(nextMode, el) {
-    mode = nextMode;
-    document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
-    el.classList.add("active");
-    render();
-  }
-
-  function toggleFav(id) {
-    batches = batches.map(b => b.id === id ? { ...b, fav: !b.fav } : b);
-    persist();
-    render();
-  }
-
-  function deleteBatch(id) {
-    if (!isAdmin) return;
-    if (confirm("Delete batch?")) {
-      batches = batches.filter(b => b.id !== id);
-      persist();
-      render();
-    }
-  }
-
-  function esc(str) {
-    return String(str || "")
+  function esc(s) {
+    return String(s || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
 
-  function render() {
-    const grid = document.getElementById("grid");
-    document.getElementById("favCount").textContent = batches.filter(b => b.fav).length;
+  function syncAdmin() {
+    document.body.classList.toggle("is-admin", isAdmin);
+    document.getElementById("adminBtn").textContent = isAdmin ? "एडमिन लॉगआउट" : "एडमिन लॉगिन";
+    renderSubPanel();
+  }
 
-    const list = mode === "FAV" ? batches.filter(b => b.fav) : batches;
+  function toggleAdmin() {
+    if (isAdmin) {
+      isAdmin = false;
+      sessionStorage.removeItem("batch_subj_file_admin");
+      syncAdmin();
+    } else {
+      document.getElementById("loginPassInput").value = "";
+      document.getElementById("loginModal").classList.add("open");
+    }
+  }
+
+  function checkLogin() {
+    if (document.getElementById("loginPassInput").value === getPass()) {
+      isAdmin = true;
+      sessionStorage.setItem("batch_subj_file_admin", "1");
+      closeModal("loginModal");
+      syncAdmin();
+    } else {
+      alert("गलत पासवर्ड!");
+    }
+  }
+
+  function openPassModal() {
+    if (!isAdmin) return;
+    document.getElementById("oldPassInput").value = "";
+    document.getElementById("newPassInput").value = "";
+    document.getElementById("confPassInput").value = "";
+    document.getElementById("passModal").classList.add("open");
+  }
+
+  function changePassword() {
+    if (!isAdmin) return;
+    const oldP = document.getElementById("oldPassInput").value;
+    const newP = document.getElementById("newPassInput").value;
+    const confP = document.getElementById("confPassInput").value;
+    if (oldP !== getPass()) return alert("मौजूदा पासवर्ड गलत है");
+    if (!newP.trim()) return alert("नया पासवर्ड डालें");
+    if (newP !== confP) return alert("दोनों नए पासवर्ड मेल नहीं खाते");
+    localStorage.setItem(PASS_KEY, newP);
+    closeModal("passModal");
+    alert("पासवर्ड बदल गया");
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+  }
+
+  function openNewBatchModal() {
+    if (!isAdmin) return;
+    document.getElementById("newBatchName").value = "";
+    document.getElementById("newBatchModal").classList.add("open");
+  }
+
+  function addBatch() {
+    if (!isAdmin) return;
+    const name = document.getElementById("newBatchName").value.trim();
+    if (!name) return alert("बैच का नाम लिखें");
+    const b = { id: Date.now(), name, fav: false, videos: [], pdfs: [] };
+    data.push(b);
+    currentBatchId = b.id;
+    currentVidId = null;
+    currentSubjectFilter = "ALL";
+    saveData();
+    closeModal("newBatchModal");
+    renderAll();
+  }
+
+  function deleteCurrentBatch() {
+    if (!isAdmin) return;
+    const b = getCurrentBatch();
+    if (!b) return;
+    if (!confirm(`क्या आप "${b.name}" बैच को हटाना चाहते हैं?`)) return;
+    data = data.filter(item => item.id !== b.id);
+    currentBatchId = data[0]?.id || null;
+    currentVidId = data[0]?.videos?.[0]?.id || null;
+    currentSubjectFilter = "ALL";
+    saveData();
+    renderAll();
+  }
+
+  function getCurrentBatch() {
+    return data.find(b => b.id === currentBatchId) || data[0] || null;
+  }
+
+  function getBatchSubjects(b) {
+    if (!b) return [];
+    const set = new Set();
+    (b.videos || []).forEach(v => { if (v.subject) set.add(v.subject.trim()); });
+    (b.pdfs || []).forEach(p => { if (p.subject) set.add(p.subject.trim()); });
+    return Array.from(set);
+  }
+
+  function getFilteredVideos(b) {
+    const vids = b?.videos || [];
+    if (currentSubjectFilter === "ALL") return vids;
+    return vids.filter(v => (v.subject || "सामान्य") === currentSubjectFilter);
+  }
+
+  function getFilteredPdfs(b) {
+    const pdfs = b?.pdfs || [];
+    if (currentSubjectFilter === "ALL") return pdfs;
+    return pdfs.filter(p => (p.subject || "सामान्य") === currentSubjectFilter);
+  }
+
+  function getCurrentVideo() {
+    const b = getCurrentBatch();
+    const vids = getFilteredVideos(b);
+    if (!vids.length) return null;
+    return vids.find(v => v.id === currentVidId) || vids[0];
+  }
+
+  function onBatchChange() {
+    currentBatchId = Number(document.getElementById("batchSelect").value);
+    currentSubjectFilter = "ALL";
+    const b = getCurrentBatch();
+    currentVidId = b?.videos?.[0]?.id || null;
+    renderAll();
+  }
+
+  function onSubjectFilterChange() {
+    currentSubjectFilter = document.getElementById("subjectFilter").value;
+    const b = getCurrentBatch();
+    const vids = getFilteredVideos(b);
+    currentVidId = vids[0]?.id || null;
+    renderMeta();
+    renderPlayer();
+    renderSubPanel();
+    renderPlaylist();
+  }
+
+  function toggleFav() {
+    const b = getCurrentBatch();
+    if (!b) return;
+    b.fav = !b.fav;
+    saveData();
+    renderAll();
+  }
+
+  function filterFavOnly() {
+    onlyFav = !onlyFav;
+    document.getElementById("favFilterBtn").style.borderColor = onlyFav ? "var(--heart)" : "";
+    renderBatchDropdown();
+    renderSubjectDropdown();
+    const b = getCurrentBatch();
+    currentVidId = getFilteredVideos(b)[0]?.id || null;
+    renderMeta();
+    renderPlayer();
+    renderSubPanel();
+    renderPlaylist();
+  }
+
+  function renderBatchDropdown() {
+    const favs = data.filter(b => b.fav);
+    document.getElementById("favCount").textContent = favs.length;
+
+    const list = onlyFav ? favs : data;
+    const sel = document.getElementById("batchSelect");
 
     if (!list.length) {
-      grid.innerHTML = `<div class="empty-grid">No batches</div>`;
+      sel.innerHTML = `<option value="">कोई बैच नहीं</option>`;
       return;
     }
 
-    grid.innerHTML = list.map((b, idx) => {
-      const vids = (b.videos || []).filter(v => v.url);
-      const pdfs = (b.pdfs || []).filter(p => p.url);
-      const titleText = (b.name && b.name.trim()) ? b.name.trim() : `Batch ${idx + 1}`;
+    if (!list.some(b => b.id === currentBatchId)) {
+      currentBatchId = list[0].id;
+    }
 
+    sel.innerHTML = list.map(b =>
+      `<option value="${b.id}" ${b.id === currentBatchId ? "selected" : ""}>${esc(b.name)}</option>`
+    ).join("");
+
+    document.getElementById("favBtn").classList.toggle("liked", Boolean(getCurrentBatch()?.fav));
+  }
+
+  function renderSubjectDropdown() {
+    const b = getCurrentBatch();
+    const subjects = getBatchSubjects(b);
+    const sel = document.getElementById("subjectFilter");
+    const dl = document.getElementById("subjectSuggestions");
+
+    if (!subjects.includes(currentSubjectFilter)) {
+      currentSubjectFilter = "ALL";
+    }
+
+    sel.innerHTML = `<option value="ALL">सभी विषय (All Subjects)</option>` +
+      subjects.map(s => `<option value="${esc(s)}" ${s === currentSubjectFilter ? "selected" : ""}>${esc(s)}</option>`).join("");
+
+    dl.innerHTML = subjects.map(s => `<option value="${esc(s)}"></option>`).join("");
+  }
+
+  function setSource(src) {
+    currentSource = src;
+    ["mp4", "yt", "hls"].forEach(s => {
+      document.getElementById("src" + s.charAt(0).toUpperCase() + s.slice(1)).classList.toggle("active", s === src);
+    });
+    renderPlayer();
+  }
+
+  function extractYtId(url) {
+    const m = (url || "").match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{6,})/);
+    return m ? m[1] : "";
+  }
+
+  function renderPlayer() {
+    const vid = getCurrentVideo();
+    const frame = document.getElementById("playerFrame");
+    const dlBtn = document.getElementById("downloadBtn");
+
+    if (!vid || !vid.url) {
+      frame.innerHTML = `<div class="player-placeholder">${vid ? "वीडियो लिंक नहीं है" : "इस विषय/बैच में कोई वीडियो नहीं है"}</div>`;
+      dlBtn.href = "#";
+      return;
+    }
+
+    dlBtn.href = vid.url;
+
+    if (currentSource === "yt") {
+      const yid = extractYtId(vid.url);
+      frame.innerHTML = yid
+        ? `<iframe src="https://www.youtube.com/embed/${yid}" allowfullscreen></iframe>`
+        : `<video src="${esc(vid.url)}" controls playsinline></video>`;
+    } else {
+      frame.innerHTML = `<video src="${esc(vid.url)}" controls playsinline></video>`;
+    }
+  }
+
+  function setSubTab(tab) {
+    currentSubTab = tab;
+    document.getElementById("tabPdf").classList.toggle("active", tab === "pdf");
+    document.getElementById("tabNote").classList.toggle("active", tab === "note");
+    renderSubPanel();
+  }
+
+  function renderSubPanel() {
+    const b = getCurrentBatch();
+    const panel = document.getElementById("subPanel");
+    const pdfs = getFilteredPdfs(b);
+    document.getElementById("pdfCount").textContent = pdfs.length;
+
+    if (!b) {
+      panel.innerHTML = "";
+      return;
+    }
+
+    if (currentSubTab === "pdf") {
+      if (!pdfs.length) {
+        panel.innerHTML = `<div class="lecture-date">कोई PDF फ़ाइल उपलब्ध नहीं है</div>`;
+        return;
+      }
+      panel.innerHTML = pdfs.map(p => `
+        <div class="pdf-card">
+          <div class="pdf-meta">
+            <span>📄 ${esc(p.name || "Study_File.pdf")}</span>
+            <span class="pdf-sub">विषय: ${esc(p.subject || "सामान्य")}</span>
+          </div>
+          <div class="pdf-actions">
+            <a class="pdf-open" href="${esc(p.url)}" target="_blank" rel="noopener">फ़ाइल खोलें</a>
+            ${isAdmin ? `<button class="btn-del mini-del" onclick="deletePdf(${p.id})">हटाएं</button>` : ""}
+          </div>
+        </div>
+      `).join("");
+    } else {
+      const vid = getCurrentVideo();
+      panel.innerHTML = `
+        <input type="text" value="${esc(vid?.note || "")}" placeholder="यहाँ अपना नोट लिखें..." onchange="saveNote(this.value)">
+      `;
+    }
+  }
+
+  function saveNote(val) {
+    const vid = getCurrentVideo();
+    if (!vid) return;
+    vid.note = val;
+    saveData();
+  }
+
+  function deletePdf(pdfId) {
+    if (!isAdmin) return;
+    const b = getCurrentBatch();
+    if (!b) return;
+    if (!confirm("क्या आप यह PDF फ़ाइल हटाना चाहते हैं?")) return;
+    b.pdfs = b.pdfs.filter(p => p.id !== pdfId);
+    saveData();
+    renderSubjectDropdown();
+    renderSubPanel();
+  }
+
+  function deleteVideo(vidId) {
+    if (!isAdmin) return;
+    const b = getCurrentBatch();
+    if (!b) return;
+    if (!confirm("क्या आप यह वीडियो हटाना चाहते हैं?")) return;
+    b.videos = b.videos.filter(v => v.id !== vidId);
+    if (currentVidId === vidId) {
+      currentVidId = getFilteredVideos(b)[0]?.id || null;
+    }
+    saveData();
+    renderSubjectDropdown();
+    renderMeta();
+    renderPlayer();
+    renderPlaylist();
+    renderSubPanel();
+  }
+
+  function renderPlaylist() {
+    const b = getCurrentBatch();
+    const listEl = document.getElementById("playlist");
+    const vids = getFilteredVideos(b);
+    document.getElementById("vidCountText").textContent = `${vids.length} वीडियो`;
+
+    if (!vids.length) {
+      listEl.innerHTML = `<div class="lec-row"><div class="lec-sub">कोई वीडियो नहीं जुड़ा है</div></div>`;
+      return;
+    }
+
+    const active = getCurrentVideo();
+    listEl.innerHTML = vids.map((v, i) => {
+      const isAct = active && v.id === active.id;
       return `
-        <div class="card">
-          <div class="card-top">
-            <span class="batch-name">${esc(titleText)}</span>
-            <button class="heart-btn ${b.fav ? "liked" : ""}" onclick="toggleFav(${b.id})" title="Favorite">
-              <svg class="heart-svg" viewBox="0 0 24 24">
-                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-              </svg>
-            </button>
+        <div class="lec-row ${isAct ? "active" : ""}" onclick="selectVideo(${v.id})">
+          <div class="lec-num">${i + 1}</div>
+          <div class="lec-info">
+            <div class="lec-name">${esc(v.title)}</div>
+            <div class="lec-sub">${esc(v.subject || "सामान्य")} • ${esc(v.date || "")}</div>
           </div>
-
-          <div>
-            <div class="list-title">Videos (${vids.length})</div>
-            <div class="link-list">
-              ${vids.length ? vids.map((v, i) => `
-                <a class="item-link vid" href="${esc(v.url)}" target="_blank" rel="noopener">
-                  <span>▶ ${esc(v.label || `Video ${i + 1}`)}</span>
-                  <span>↗</span>
-                </a>
-              `).join("") : `<span class="empty-note">No videos</span>`}
-            </div>
-          </div>
-
-          <div>
-            <div class="list-title">PDFs (${pdfs.length})</div>
-            <div class="link-list">
-              ${pdfs.length ? pdfs.map((p, i) => `
-                <a class="item-link pdf" href="${esc(p.url)}" target="_blank" rel="noopener">
-                  <span>📄 ${esc(p.label || `PDF ${i + 1}`)}</span>
-                  <span>↗</span>
-                </a>
-              `).join("") : `<span class="empty-note">No PDFs</span>`}
-            </div>
-          </div>
-
-          <div class="card-admin">
-            <button class="mini-btn" onclick="openEdit(${b.id})">Edit</button>
-            <button class="mini-btn del" onclick="deleteBatch(${b.id})">Delete</button>
-          </div>
+          ${isAdmin ? `<button class="btn-del mini-del" onclick="event.stopPropagation(); deleteVideo(${v.id})">हटाएं</button>` : ""}
         </div>
       `;
     }).join("");
   }
 
-  function addLinkRow(containerId, fallbackPrefix, data = {}) {
-    const container = document.getElementById(containerId);
-    const count = container.children.length + 1;
-    const row = document.createElement("div");
-    row.className = "dyn-row";
-    row.innerHTML = `
-      <input type="text" class="row-label" placeholder="${fallbackPrefix} ${count}" value="${esc(data.label || "")}">
-      <input type="url" class="row-url" placeholder="https://..." value="${esc(data.url || "")}">
+  function selectVideo(id) {
+    currentVidId = id;
+    renderMeta();
+    renderPlayer();
+    renderPlaylist();
+    if (currentSubTab === "note") renderSubPanel();
+  }
+
+  function renderMeta() {
+    const vid = getCurrentVideo();
+    document.getElementById("vidSubject").textContent = vid ? `विषय: ${vid.subject || "सामान्य"}` : "विषय: —";
+    document.getElementById("vidTitle").textContent = vid ? vid.title : "वीडियो चुनें";
+    document.getElementById("vidDate").textContent = vid && vid.date ? `प्रकाशित: ${vid.date}` : "प्रकाशित: —";
+  }
+
+  function addVideoRow() {
+    const defSubj = document.getElementById("inSubject").value.trim();
+    const div = document.createElement("div");
+    div.className = "dyn-row-3";
+    div.innerHTML = `
+      <input type="text" class="v-subj" placeholder="विषय" value="${esc(defSubj)}">
+      <input type="text" class="v-title" placeholder="वीडियो / फ़ाइल नाम">
+      <input type="url" class="v-url" placeholder="https://... वीडियो लिंक">
       <button type="button" onclick="this.parentElement.remove()">✕</button>
     `;
-    container.appendChild(row);
+    document.getElementById("videoRows").appendChild(div);
   }
 
-  function openBatchModal() {
+  function addPdfRow() {
+    const defSubj = document.getElementById("inSubject").value.trim();
+    const div = document.createElement("div");
+    div.className = "dyn-row-3";
+    div.innerHTML = `
+      <input type="text" class="p-subj" placeholder="विषय" value="${esc(defSubj)}">
+      <input type="text" class="p-name" placeholder="फ़ाइल नाम (उदा. Notes.pdf)">
+      <input type="url" class="p-url" placeholder="https://... PDF लिंक">
+      <button type="button" onclick="this.parentElement.remove()">✕</button>
+    `;
+    document.getElementById("pdfRows").appendChild(div);
+  }
+
+  function openBatchMediaModal() {
     if (!isAdmin) return;
-    document.getElementById("modalTitle").textContent = "Add Batch";
-    document.getElementById("editId").value = "";
-    document.getElementById("batchNameInput").value = "";
+    if (!getCurrentBatch()) return alert("पहले एक बैच चुनें या बनाएं");
+    document.getElementById("inSubject").value = currentSubjectFilter !== "ALL" ? currentSubjectFilter : "";
     document.getElementById("videoRows").innerHTML = "";
     document.getElementById("pdfRows").innerHTML = "";
-    addLinkRow("videoRows", "Video");
-    addLinkRow("pdfRows", "PDF");
-    document.getElementById("batchModal").classList.add("open");
+    addVideoRow();
+    addPdfRow();
+    document.getElementById("mediaModal").classList.add("open");
   }
 
-  function openEdit(id) {
+  function saveBatchMedia() {
     if (!isAdmin) return;
-    const batch = batches.find(b => b.id === id);
-    if (!batch) return;
+    const b = getCurrentBatch();
+    if (!b) return;
 
-    document.getElementById("modalTitle").textContent = "Edit Batch";
-    document.getElementById("editId").value = batch.id;
-    document.getElementById("batchNameInput").value = batch.name || "";
-    document.getElementById("videoRows").innerHTML = "";
-    document.getElementById("pdfRows").innerHTML = "";
+    const batchSubj = document.getElementById("inSubject").value.trim() || "सामान्य";
+    const today = new Date().toLocaleDateString("hi-IN", { day: "numeric", month: "short", year: "numeric" });
+    let addedAny = false;
 
-    (batch.videos && batch.videos.length ? batch.videos : [{}]).forEach(v => addLinkRow("videoRows", "Video", v));
-    (batch.pdfs && batch.pdfs.length ? batch.pdfs : [{}]).forEach(p => addLinkRow("pdfRows", "PDF", p));
-
-    document.getElementById("batchModal").classList.add("open");
-  }
-
-  function closeBatchModal() {
-    document.getElementById("batchModal").classList.remove("open");
-  }
-
-  function collectRows(containerId, defaultPrefix) {
-    const items = [];
-    document.querySelectorAll(`#${containerId} .dyn-row`).forEach((row, idx) => {
-      const label = row.querySelector(".row-label").value.trim();
-      const url = row.querySelector(".row-url").value.trim();
+    document.querySelectorAll("#videoRows .dyn-row-3").forEach((row, idx) => {
+      const subj = row.querySelector(".v-subj").value.trim() || batchSubj;
+      const title = row.querySelector(".v-title").value.trim();
+      const url = row.querySelector(".v-url").value.trim();
       if (url) {
-        items.push({ label: label || `${defaultPrefix} ${idx + 1}`, url });
+        const newVid = {
+          id: Date.now() + idx + Math.floor(Math.random() * 100),
+          subject: subj,
+          title: title || `वीडियो_${b.videos.length + 1}`,
+          date: today,
+          url,
+          note: ""
+        };
+        b.videos.push(newVid);
+        currentVidId = newVid.id;
+        addedAny = true;
       }
     });
-    return items;
-  }
 
-  function saveBatch() {
-    if (!isAdmin) return;
-    const editId = document.getElementById("editId").value;
-    const name = document.getElementById("batchNameInput").value.trim();
-    const videos = collectRows("videoRows", "Video");
-    const pdfs = collectRows("pdfRows", "PDF");
+    document.querySelectorAll("#pdfRows .dyn-row-3").forEach((row, idx) => {
+      const subj = row.querySelector(".p-subj").value.trim() || batchSubj;
+      const name = row.querySelector(".p-name").value.trim();
+      const url = row.querySelector(".p-url").value.trim();
+      if (url) {
+        b.pdfs.push({
+          id: Date.now() + 500 + idx + Math.floor(Math.random() * 100),
+          subject: subj,
+          name: name || `File_${b.pdfs.length + 1}.pdf`,
+          url
+        });
+        addedAny = true;
+      }
+    });
 
-    if (!name) {
-      alert("Enter Batch Name");
-      return;
+    if (!addedAny) {
+      return alert("कम से कम एक वीडियो या PDF लिंक डालें");
     }
 
-    if (editId) {
-      batches = batches.map(b => b.id === Number(editId) ? { ...b, name, videos, pdfs } : b);
-    } else {
-      batches.unshift({
-        id: Date.now(),
-        name,
-        fav: false,
-        videos,
-        pdfs
-      });
-    }
-
-    persist();
-    render();
-    closeBatchModal();
+    saveData();
+    closeModal("mediaModal");
+    renderAll();
   }
 
-  syncAdminState();
-  render();
+  function renderAll() {
+    renderBatchDropdown();
+    renderSubjectDropdown();
+    renderMeta();
+    renderPlayer();
+    renderSubPanel();
+    renderPlaylist();
+  }
+
+  syncAdmin();
+  renderAll();
 </script>
 
 </body>
 </html>
-
