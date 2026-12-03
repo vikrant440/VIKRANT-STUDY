@@ -1,1 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Batch Manager</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --surface: #131a26;
+    --surface-2: #1b2434;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --border: #263145;
+    --accent: #3b82f6;
+    --heart: #ef4444;
+    --ok: #10b981;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    padding: 20px;
+  }
+
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+  }
+
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  button:hover {
+    background: var(--surface-2);
+  }
+
+  button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  button.fav-filter.active {
+    background: var(--heart);
+    border-color: var(--heart);
+  }
+
+  .admin-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .btn-add,
+  .btn-change-pass {
+    display: none;
+  }
+
+  .btn-add {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+  }
+
+  .btn-add:hover {
+    background: #059669;
+  }
+
+  body.is-admin .btn-add,
+  body.is-admin .btn-change-pass {
+    display: inline-block;
+  }
+
+  .btn-admin {
+    background: var(--surface-2);
+  }
+
+  body.is-admin .btn-admin {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #111827;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .batch-name {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text);
+    word-break: break-word;
+  }
+
+  .heart-btn {
+    background: none;
+    border: none;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .heart-btn:hover {
+    background: none;
+  }
+
+  .heart-svg {
+    width: 24px;
+    height: 24px;
+    fill: transparent;
+    stroke: #6b7280;
+    stroke-width: 2;
+    transition: 0.15s;
+  }
+
+  .heart-btn.liked .heart-svg {
+    fill: var(--heart);
+    stroke: var(--heart);
+  }
+
+  .list-title {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .item-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+  }
+
+  .item-link:hover {
+    border-color: var(--accent);
+  }
+
+  .item-link.pdf {
+    border-left: 3px solid #f87171;
+  }
+
+  .item-link.vid {
+    border-left: 3px solid #60a5fa;
+  }
+
+  .empty-note {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .card-admin {
+    display: none;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  body.is-admin .card-admin {
+    display: flex;
+  }
+
+  .mini-btn {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+  }
+
+  .mini-btn.del:hover {
+    border-color: var(--heart);
+    color: #fca5a5;
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    z-index: 50;
+  }
+
+  .modal.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    width: 100%;
+    max-width: 460px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 18px;
+  }
+
+  .modal-box h3 {
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+  }
+
+  .field {
+    margin-bottom: 12px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.86rem;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .dyn-row {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr auto;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .btn-row-add {
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    margin-top: 4px;
+  }
+
+  .modal-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .btn-save {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+  }
+
+  .empty-grid {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 36px;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="filters">
+      <button class="active" data-mode="ALL" onclick="setMode('ALL', this)">All</button>
+      <button class="fav-filter" data-mode="FAV" onclick="setMode('FAV', this)">♥ Favorite (<span id="favCount">0</span>)</button>
+    </div>
+
+    <div class="admin-bar">
+      <button class="btn-add" onclick="openBatchModal()">+ Add Batch</button>
+      <button class="btn-change-pass" onclick="openPassModal()">Change Password</button>
+      <button class="btn-admin" id="adminBtn" onclick="toggleAdmin()">Admin Login</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- Admin Password Login Modal -->
+<div class="modal" id="pinModal">
+  <div class="modal-box">
+    <h3>Admin Login</h3>
+    <div class="field">
+      <label>Password (Default: 1234)</label>
+      <input type="password" id="pinInput" placeholder="Enter password" onkeydown="if(event.key==='Enter') checkPin()">
+    </div>
+    <div class="modal-foot">
+      <button onclick="closePinModal()">Cancel</button>
+      <button class="btn-save" onclick="checkPin()">Unlock</button>
+    </div>
+  </div>
+</div>
+
+<!-- Change Admin Password Modal -->
+<div class="modal" id="passModal">
+  <div class="modal-box">
+    <h3>Change Admin Password</h3>
+    <div class="field">
+      <label>Current Password</label>
+      <input type="password" id="curPassInput" placeholder="Current password">
+    </div>
+    <div class="field">
+      <label>New Password</label>
+      <input type="password" id="newPassInput" placeholder="New password">
+    </div>
+    <div class="field">
+      <label>Confirm New Password</label>
+      <input type="password" id="confirmPassInput" placeholder="Confirm new password" onkeydown="if(event.key==='Enter') updatePassword()">
+    </div>
+    <div class="modal-foot">
+      <button onclick="closePassModal()">Cancel</button>
+      <button class="btn-save" onclick="updatePassword()">Update</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Batch Modal -->
+<div class="modal" id="batchModal">
+  <div class="modal-box">
+    <h3 id="modalTitle">Add Batch</h3>
+    <input type="hidden" id="editId">
+
+    <div class="field">
+      <label>Batch Name</label>
+      <input type="text" id="batchNameInput" placeholder="Enter batch name">
+    </div>
+
+    <div class="field">
+      <label>Videos (Multiple allowed)</label>
+      <div id="videoRows"></div>
+      <button type="button" class="btn-row-add" onclick="addLinkRow('videoRows', 'Video')">+ Video</button>
+    </div>
+
+    <div class="field">
+      <label>PDFs (Multiple allowed)</label>
+      <div id="pdfRows"></div>
+      <button type="button" class="btn-row-add" onclick="addLinkRow('pdfRows', 'PDF')">+ PDF</button>
+    </div>
+
+    <div class="modal-foot">
+      <button onclick="closeBatchModal()">Cancel</button>
+      <button class="btn-save" onclick="saveBatch()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const DEFAULT_PASS = "1234";
+  const PASS_KEY = "dark_batch_admin_pass_v1";
+  const STORAGE_KEY = "dark_batches_with_name_v1";
+
+  function getAdminPass() {
+    return localStorage.getItem(PASS_KEY) || DEFAULT_PASS;
+  }
+
+  let batches = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+    {
+      id: 1,
+      name: "Batch 1",
+      fav: true,
+      videos: [{ label: "Video 1", url: "https://example.com" }],
+      pdfs: [{ label: "PDF 1", url: "https://example.com" }]
+    }
+  ];
+
+  let isAdmin = sessionStorage.getItem("dark_batch_admin") === "1";
+  let mode = "ALL";
+
+  function persist() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(batches));
+  }
+
+  function syncAdminState() {
+    document.body.classList.toggle("is-admin", isAdmin);
+    document.getElementById("adminBtn").textContent = isAdmin ? "Admin Logout" : "Admin Login";
+  }
+
+  function toggleAdmin() {
+    if (isAdmin) {
+      isAdmin = false;
+      sessionStorage.removeItem("dark_batch_admin");
+      syncAdminState();
+    } else {
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinModal").classList.add("open");
+      setTimeout(() => document.getElementById("pinInput").focus(), 40);
+    }
+  }
+
+  function closePinModal() {
+    document.getElementById("pinModal").classList.remove("open");
+  }
+
+  function checkPin() {
+    if (document.getElementById("pinInput").value === getAdminPass()) {
+      isAdmin = true;
+      sessionStorage.setItem("dark_batch_admin", "1");
+      closePinModal();
+      syncAdminState();
+    } else {
+      alert("Wrong password");
+    }
+  }
+
+  function openPassModal() {
+    if (!isAdmin) return;
+    document.getElementById("curPassInput").value = "";
+    document.getElementById("newPassInput").value = "";
+    document.getElementById("confirmPassInput").value = "";
+    document.getElementById("passModal").classList.add("open");
+    setTimeout(() => document.getElementById("curPassInput").focus(), 40);
+  }
+
+  function closePassModal() {
+    document.getElementById("passModal").classList.remove("open");
+  }
+
+  function updatePassword() {
+    if (!isAdmin) return;
+    const curPass = document.getElementById("curPassInput").value;
+    const newPass = document.getElementById("newPassInput").value;
+    const confirmPass = document.getElementById("confirmPassInput").value;
+
+    if (curPass !== getAdminPass()) {
+      alert("Current password is wrong");
+      return;
+    }
+    if (!newPass.trim()) {
+      alert("Enter a new password");
+      return;
+    }
+    if (newPass !== confirmPass) {
+      alert("New passwords do not match");
+      return;
+    }
+
+    localStorage.setItem(PASS_KEY, newPass);
+    closePassModal();
+    alert("Admin password updated");
+  }
+
+  function setMode(nextMode, el) {
+    mode = nextMode;
+    document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
+    el.classList.add("active");
+    render();
+  }
+
+  function toggleFav(id) {
+    batches = batches.map(b => b.id === id ? { ...b, fav: !b.fav } : b);
+    persist();
+    render();
+  }
+
+  function deleteBatch(id) {
+    if (!isAdmin) return;
+    if (confirm("Delete batch?")) {
+      batches = batches.filter(b => b.id !== id);
+      persist();
+      render();
+    }
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function render() {
+    const grid = document.getElementById("grid");
+    document.getElementById("favCount").textContent = batches.filter(b => b.fav).length;
+
+    const list = mode === "FAV" ? batches.filter(b => b.fav) : batches;
+
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty-grid">No batches</div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map((b, idx) => {
+      const vids = (b.videos || []).filter(v => v.url);
+      const pdfs = (b.pdfs || []).filter(p => p.url);
+      const titleText = (b.name && b.name.trim()) ? b.name.trim() : `Batch ${idx + 1}`;
+
+      return `
+        <div class="card">
+          <div class="card-top">
+            <span class="batch-name">${esc(titleText)}</span>
+            <button class="heart-btn ${b.fav ? "liked" : ""}" onclick="toggleFav(${b.id})" title="Favorite">
+              <svg class="heart-svg" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </button>
+          </div>
+
+          <div>
+            <div class="list-title">Videos (${vids.length})</div>
+            <div class="link-list">
+              ${vids.length ? vids.map((v, i) => `
+                <a class="item-link vid" href="${esc(v.url)}" target="_blank" rel="noopener">
+                  <span>▶ ${esc(v.label || `Video ${i + 1}`)}</span>
+                  <span>↗</span>
+                </a>
+              `).join("") : `<span class="empty-note">No videos</span>`}
+            </div>
+          </div>
+
+          <div>
+            <div class="list-title">PDFs (${pdfs.length})</div>
+            <div class="link-list">
+              ${pdfs.length ? pdfs.map((p, i) => `
+                <a class="item-link pdf" href="${esc(p.url)}" target="_blank" rel="noopener">
+                  <span>📄 ${esc(p.label || `PDF ${i + 1}`)}</span>
+                  <span>↗</span>
+                </a>
+              `).join("") : `<span class="empty-note">No PDFs</span>`}
+            </div>
+          </div>
+
+          <div class="card-admin">
+            <button class="mini-btn" onclick="openEdit(${b.id})">Edit</button>
+            <button class="mini-btn del" onclick="deleteBatch(${b.id})">Delete</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function addLinkRow(containerId, fallbackPrefix, data = {}) {
+    const container = document.getElementById(containerId);
+    const count = container.children.length + 1;
+    const row = document.createElement("div");
+    row.className = "dyn-row";
+    row.innerHTML = `
+      <input type="text" class="row-label" placeholder="${fallbackPrefix} ${count}" value="${esc(data.label || "")}">
+      <input type="url" class="row-url" placeholder="https://..." value="${esc(data.url || "")}">
+      <button type="button" onclick="this.parentElement.remove()">✕</button>
+    `;
+    container.appendChild(row);
+  }
+
+  function openBatchModal() {
+    if (!isAdmin) return;
+    document.getElementById("modalTitle").textContent = "Add Batch";
+    document.getElementById("editId").value = "";
+    document.getElementById("batchNameInput").value = "";
+    document.getElementById("videoRows").innerHTML = "";
+    document.getElementById("pdfRows").innerHTML = "";
+    addLinkRow("videoRows", "Video");
+    addLinkRow("pdfRows", "PDF");
+    document.getElementById("batchModal").classList.add("open");
+  }
+
+  function openEdit(id) {
+    if (!isAdmin) return;
+    const batch = batches.find(b => b.id === id);
+    if (!batch) return;
+
+    document.getElementById("modalTitle").textContent = "Edit Batch";
+    document.getElementById("editId").value = batch.id;
+    document.getElementById("batchNameInput").value = batch.name || "";
+    document.getElementById("videoRows").innerHTML = "";
+    document.getElementById("pdfRows").innerHTML = "";
+
+    (batch.videos && batch.videos.length ? batch.videos : [{}]).forEach(v => addLinkRow("videoRows", "Video", v));
+    (batch.pdfs && batch.pdfs.length ? batch.pdfs : [{}]).forEach(p => addLinkRow("pdfRows", "PDF", p));
+
+    document.getElementById("batchModal").classList.add("open");
+  }
+
+  function closeBatchModal() {
+    document.getElementById("batchModal").classList.remove("open");
+  }
+
+  function collectRows(containerId, defaultPrefix) {
+    const items = [];
+    document.querySelectorAll(`#${containerId} .dyn-row`).forEach((row, idx) => {
+      const label = row.querySelector(".row-label").value.trim();
+      const url = row.querySelector(".row-url").value.trim();
+      if (url) {
+        items.push({ label: label || `${defaultPrefix} ${idx + 1}`, url });
+      }
+    });
+    return items;
+  }
+
+  function saveBatch() {
+    if (!isAdmin) return;
+    const editId = document.getElementById("editId").value;
+    const name = document.getElementById("batchNameInput").value.trim();
+    const videos = collectRows("videoRows", "Video");
+    const pdfs = collectRows("pdfRows", "PDF");
+
+    if (!name) {
+      alert("Enter Batch Name");
+      return;
+    }
+
+    if (editId) {
+      batches = batches.map(b => b.id === Number(editId) ? { ...b, name, videos, pdfs } : b);
+    } else {
+      batches.unshift({
+        id: Date.now(),
+        name,
+        fav: false,
+        videos,
+        pdfs
+      });
+    }
+
+    persist();
+    render();
+    closeBatchModal();
+  }
+
+  syncAdminState();
+  render();
+</script>
+
+</body>
+</html>
 
