@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KGS All Batch File Folder</title>
+<title>KGS Batch Folder - Video & PDF (Admin Mode)</title>
 <style>
   :root {
     --primary: #1a237e;
     --secondary: #e53935;
-    --bg: #f0f2f5;
-    --card-bg: #ffffff;
-    --text: #1f2937;
-    --muted: #6b7280;
-    --border: #e5e7eb;
+    --bg: #0f172a;
+    --card-bg: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #334155;
+    --accent: #3b82f6;
   }
 
   * {
@@ -29,22 +30,44 @@
   }
 
   header {
-    background: linear-gradient(135deg, var(--primary), #283593);
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
     color: #fff;
-    padding: 20px;
+    padding: 20px 15px;
     text-align: center;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-bottom: 1px solid var(--border);
   }
 
   header h1 {
-    font-size: 1.6rem;
+    font-size: 1.55rem;
     letter-spacing: 0.5px;
   }
 
   header p {
-    font-size: 0.9rem;
-    opacity: 0.85;
+    font-size: 0.86rem;
+    color: #cbd5e1;
     margin-top: 4px;
+  }
+
+  .role-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+
+  .role-badge.admin {
+    background: rgba(16, 185, 129, 0.2);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+  }
+
+  .role-badge.user {
+    background: rgba(148, 163, 184, 0.15);
+    color: #cbd5e1;
+    border: 1px solid rgba(148, 163, 184, 0.3);
   }
 
   .container {
@@ -53,14 +76,13 @@
     padding: 0 15px;
   }
 
-  /* Controls & Add Form */
   .top-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
 
   .tabs {
@@ -82,14 +104,21 @@
   }
 
   .tab-btn.active, .tab-btn:hover {
-    background: var(--primary);
+    background: var(--accent);
     color: #fff;
-    border-color: var(--primary);
+    border-color: var(--accent);
   }
 
   .tab-btn.fav-tab.active {
     background: var(--secondary);
     border-color: var(--secondary);
+  }
+
+  .admin-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
   }
 
   .btn-add {
@@ -100,8 +129,8 @@
     border-radius: 8px;
     font-weight: 600;
     cursor: pointer;
-    font-size: 0.9rem;
-    display: flex;
+    font-size: 0.88rem;
+    display: none;
     align-items: center;
     gap: 6px;
   }
@@ -110,24 +139,50 @@
     background: #059669;
   }
 
+  .btn-admin {
+    background: #334155;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+
+  .btn-admin:hover {
+    background: #475569;
+  }
+
+  .btn-admin.active-admin {
+    background: #f59e0b;
+    color: #0f172a;
+    border-color: #f59e0b;
+  }
+
+  body.is-admin .btn-add {
+    display: inline-flex;
+  }
+
   .search-box {
     width: 100%;
     padding: 12px 16px;
+    background: var(--card-bg);
     border: 1px solid var(--border);
     border-radius: 10px;
+    color: var(--text);
     font-size: 0.95rem;
     margin-bottom: 20px;
     outline: none;
   }
 
   .search-box:focus {
-    border-color: var(--primary);
+    border-color: var(--accent);
   }
 
-  /* Folder Grid */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 18px;
   }
 
@@ -135,17 +190,17 @@
     background: var(--card-bg);
     border-radius: 12px;
     padding: 18px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    border-top: 4px solid var(--primary);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--accent);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    position: relative;
-    transition: transform 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s;
   }
 
   .card:hover {
     transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
   }
 
   .card-header {
@@ -157,8 +212,8 @@
   }
 
   .badge {
-    background: #e8eaf6;
-    color: var(--primary);
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
     font-size: 0.75rem;
     font-weight: 700;
     padding: 4px 10px;
@@ -166,7 +221,6 @@
     text-transform: uppercase;
   }
 
-  /* Heart (Dil) Favorite Button */
   .heart-btn {
     background: none;
     border: none;
@@ -185,25 +239,25 @@
   .heart-icon {
     width: 26px;
     height: 26px;
-    fill: #e5e7eb;
-    stroke: #9ca3af;
-    stroke-width: 1.5;
+    fill: transparent;
+    stroke: #94a3b8;
+    stroke-width: 2;
     transition: all 0.2s;
   }
 
   .heart-btn.liked .heart-icon {
-    fill: #e53935;
-    stroke: #e53935;
+    fill: #ef4444;
+    stroke: #ef4444;
   }
 
   .card h3 {
     font-size: 1.15rem;
     margin-bottom: 6px;
-    color: #111827;
+    color: #f8fafc;
   }
 
   .card p {
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     color: var(--muted);
     margin-bottom: 16px;
     line-height: 1.4;
@@ -212,15 +266,15 @@
   .card-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 10px;
     margin-top: auto;
   }
 
   .action-link {
     text-decoration: none;
     text-align: center;
-    padding: 8px 10px;
-    border-radius: 6px;
+    padding: 9px 10px;
+    border-radius: 7px;
     font-size: 0.85rem;
     font-weight: 600;
     transition: opacity 0.2s;
@@ -230,38 +284,53 @@
     opacity: 0.9;
   }
 
-  .btn-direct {
-    background: var(--primary);
+  .btn-video {
+    background: #2563eb;
     color: #fff;
   }
 
   .btn-pdf {
-    background: #fef2f2;
-    color: #dc2626;
-    border: 1px solid #fecaca;
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.35);
   }
 
-  .btn-delete {
+  .admin-card-actions {
     grid-column: span 2;
+    display: none;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed rgba(148, 163, 184, 0.2);
+  }
+
+  body.is-admin .admin-card-actions {
+    display: flex;
+  }
+
+  .admin-action-btn {
     background: none;
     border: none;
-    color: #9ca3af;
     font-size: 0.78rem;
+    font-weight: 600;
     cursor: pointer;
-    margin-top: 6px;
-    text-align: right;
+    color: #94a3b8;
   }
 
-  .btn-delete:hover {
-    color: #dc2626;
+  .admin-action-btn.edit:hover {
+    color: #60a5fa;
   }
 
-  /* Modal for Adding New Batch */
+  .admin-action-btn.del:hover {
+    color: #ef4444;
+  }
+
   .modal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.5);
+    background: rgba(0, 0, 0, 0.75);
     align-items: center;
     justify-content: center;
     padding: 15px;
@@ -273,16 +342,18 @@
   }
 
   .modal-box {
-    background: #fff;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
     padding: 22px;
     border-radius: 12px;
     width: 100%;
     max-width: 440px;
+    color: var(--text);
   }
 
   .modal-box h2 {
     margin-bottom: 15px;
-    font-size: 1.25rem;
+    font-size: 1.2rem;
   }
 
   .form-group {
@@ -293,38 +364,53 @@
     display: block;
     font-size: 0.85rem;
     font-weight: 600;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
+    color: #cbd5e1;
   }
 
   .form-group input, .form-group select {
     width: 100%;
-    padding: 9px 12px;
+    padding: 10px 12px;
+    background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 6px;
+    color: var(--text);
     font-size: 0.9rem;
+  }
+
+  .form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .hint-text {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 6px;
   }
 
   .modal-footer {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-    margin-top: 16px;
+    margin-top: 18px;
   }
 
   .btn-cancel {
-    background: #e5e7eb;
+    background: #334155;
+    color: #f8fafc;
     border: none;
-    padding: 8px 14px;
+    padding: 9px 15px;
     border-radius: 6px;
     cursor: pointer;
     font-weight: 600;
   }
 
   .btn-save {
-    background: var(--primary);
+    background: #10b981;
     color: #fff;
     border: none;
-    padding: 8px 16px;
+    padding: 9px 18px;
     border-radius: 6px;
     cursor: pointer;
     font-weight: 600;
@@ -335,16 +421,18 @@
     text-align: center;
     padding: 40px;
     color: var(--muted);
-    background: #fff;
+    background: var(--card-bg);
     border-radius: 12px;
+    border: 1px solid var(--border);
   }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>📁 KGS All Batch File Folder</h1>
+  <h1>📁 KGS Batch Folder (Video & PDF)</h1>
   <p>UPSC • BPSC • Board • NCERT • Khan Sir All Subject • Railway • Other</p>
+  <span id="roleBadge" class="role-badge user">👤 Viewer Mode (Add/Edit/Delete Locked to Admin)</span>
 </header>
 
 <div class="container">
@@ -361,18 +449,38 @@
       <button class="tab-btn" data-cat="Other">Other</button>
     </div>
 
-    <button class="btn-add" onclick="openModal()">+ Add Batch / Link / PDF</button>
+    <div class="admin-controls">
+      <button class="btn-add" onclick="openBatchModal()">+ Add Batch / Video / PDF</button>
+      <button class="btn-admin" id="adminToggleBtn" onclick="handleAdminButton()">🔐 Admin Login</button>
+    </div>
   </div>
 
-  <input type="text" id="searchInput" class="search-box" placeholder="Search batch name, subject, or folder..." onkeyup="renderFolders()">
+  <input type="text" id="searchInput" class="search-box" placeholder="Search batch name or subject..." onkeyup="renderFolders()">
 
   <div class="grid" id="folderGrid"></div>
 </div>
 
-<!-- Add Batch Modal -->
-<div class="modal" id="addModal">
+<!-- Admin PIN Login Modal -->
+<div class="modal" id="loginModal">
   <div class="modal-box">
-    <h2>Add New Batch Folder</h2>
+    <h2>🔐 Admin Login</h2>
+    <div class="form-group">
+      <label>Enter Admin PIN</label>
+      <input type="password" id="adminPinInput" placeholder="Default PIN: 1234" onkeydown="if(event.key==='Enter') verifyAdminPin()">
+      <p class="hint-text">Only Admin can add, edit, or delete batches. (Default PIN: <code>1234</code>)</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeLoginModal()">Cancel</button>
+      <button class="btn-save" onclick="verifyAdminPin()">Unlock Admin</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add / Edit Batch Modal (Admin Only) -->
+<div class="modal" id="batchModal">
+  <div class="modal-box">
+    <h2 id="batchModalTitle">Add Batch (Video & PDF)</h2>
+    <input type="hidden" id="editBatchId">
     <div class="form-group">
       <label>Folder Category</label>
       <select id="bCat">
@@ -386,45 +494,48 @@
       </select>
     </div>
     <div class="form-group">
-      <label>Batch Name</label>
-      <input type="text" id="bTitle" placeholder="e.g., UPSC GS Foundation 2026">
+      <label>Batch Name *</label>
+      <input type="text" id="bTitle" placeholder="e.g., UPSC GS Foundation Batch">
     </div>
     <div class="form-group">
-      <label>Description / Subjects</label>
-      <input type="text" id="bDesc" placeholder="e.g., History, Polity, Geography, Economy">
+      <label>Subject / Short Note</label>
+      <input type="text" id="bDesc" placeholder="e.g., History, Polity, Geography">
     </div>
     <div class="form-group">
-      <label>Direct Batch Link (URL)</label>
-      <input type="url" id="bDirect" placeholder="https://...">
+      <label>Video Link (URL)</label>
+      <input type="url" id="bVideo" placeholder="https://... (Video or Playlist link)">
     </div>
     <div class="form-group">
-      <label>PDF Notes Link (URL)</label>
-      <input type="url" id="bPdf" placeholder="https://... (PDF link)">
+      <label>PDF Link (URL)</label>
+      <input type="url" id="bPdf" placeholder="https://... (PDF or Drive link)">
     </div>
     <div class="modal-footer">
-      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
-      <button class="btn-save" onclick="saveBatch()">Save Folder</button>
+      <button class="btn-cancel" onclick="closeBatchModal()">Cancel</button>
+      <button class="btn-save" onclick="saveBatch()">Save Batch</button>
     </div>
   </div>
 </div>
 
 <script>
+  // Change this PIN if you want a custom admin passcode
+  const ADMIN_PIN = "1234";
+
   const defaultBatches = [
     {
       id: 1,
       category: "UPSC",
       title: "UPSC CSE Foundation Batch",
-      desc: "Prelims + Mains Complete GS, CSAT & Answer Writing",
-      directLink: "https://khanglobalstudies.com",
+      desc: "Prelims + Mains Complete GS & CSAT Classes",
+      videoLink: "https://khanglobalstudies.com",
       pdfLink: "https://khanglobalstudies.com",
       fav: true
     },
     {
       id: 2,
       category: "BPSC",
-      title: "71st / 72nd BPSC Foundation",
-      desc: "Bihar Special, Prelims + Mains Complete Notes & Classes",
-      directLink: "https://khanglobalstudies.com",
+      title: "BPSC Foundation Batch",
+      desc: "Bihar Special, Prelims + Mains Notes & Videos",
+      videoLink: "https://khanglobalstudies.com",
       pdfLink: "https://khanglobalstudies.com",
       fav: false
     },
@@ -432,8 +543,8 @@
       id: 3,
       category: "Board",
       title: "Class 10th & 12th Board Exam",
-      desc: "Bihar Board & CBSE All Subjects Crash Course & Notes",
-      directLink: "https://khanglobalstudies.com",
+      desc: "Bihar Board & CBSE All Subjects",
+      videoLink: "https://khanglobalstudies.com",
       pdfLink: "https://khanglobalstudies.com",
       fav: false
     },
@@ -441,8 +552,8 @@
       id: 4,
       category: "NCERT",
       title: "NCERT Foundation (Class 6th - 12th)",
-      desc: "History, Geography, Polity, Science & Economy NCERT",
-      directLink: "https://khanglobalstudies.com",
+      desc: "History, Geography, Polity, Science & Economy",
+      videoLink: "https://khanglobalstudies.com",
       pdfLink: "https://khanglobalstudies.com",
       fav: false
     },
@@ -450,39 +561,86 @@
       id: 5,
       category: "Khan Sir All Subject",
       title: "Khan Sir GS Special All Subject",
-      desc: "Map, History, Polity, Geography, Economics, Biology, Physics, Chemistry",
-      directLink: "https://khanglobalstudies.com",
+      desc: "Map, History, Polity, Geography, Biology, Physics, Chemistry",
+      videoLink: "https://khanglobalstudies.com",
       pdfLink: "https://khanglobalstudies.com",
       fav: true
     },
     {
       id: 6,
       category: "Railway",
-      title: "Railway ALP / Technician / NTPC / Group D",
-      desc: "CBT 1 & CBT 2 Math, Reasoning, General Science & GK",
-      directLink: "https://khanglobalstudies.com",
+      title: "Railway ALP / NTPC / Group D",
+      desc: "Math, Reasoning, General Science & GK",
+      videoLink: "https://khanglobalstudies.com",
       pdfLink: "https://khanglobalstudies.com",
       fav: false
     },
     {
       id: 7,
       category: "Other",
-      title: "SSC / Bihar Police / Daroga / Defence",
-      desc: "All One-Day Competitive Exams Batch & Practice PDFs",
-      directLink: "https://khanglobalstudies.com",
+      title: "SSC / Bihar Police / Daroga",
+      desc: "All Competitive Exams Classes & PDFs",
+      videoLink: "https://khanglobalstudies.com",
       pdfLink: "https://khanglobalstudies.com",
       fav: false
     }
   ];
 
-  let batches = JSON.parse(localStorage.getItem('kgs_batches_v1')) || defaultBatches;
+  let batches = JSON.parse(localStorage.getItem('kgs_batches_v4')) || defaultBatches;
+  let isAdmin = sessionStorage.getItem('kgs_is_admin') === 'true';
   let currentCategory = 'ALL';
 
   function saveToStorage() {
-    localStorage.setItem('kgs_batches_v1', JSON.stringify(batches));
+    localStorage.setItem('kgs_batches_v4', JSON.stringify(batches));
   }
 
-  // Category Tab Click
+  function applyAdminUI() {
+    const badge = document.getElementById('roleBadge');
+    const adminBtn = document.getElementById('adminToggleBtn');
+
+    if (isAdmin) {
+      document.body.classList.add('is-admin');
+      badge.textContent = "🛡️ Admin Mode Active (Add, Edit & Delete Enabled)";
+      badge.className = "role-badge admin";
+      adminBtn.textContent = "🔓 Admin Logout";
+      adminBtn.classList.add('active-admin');
+    } else {
+      document.body.classList.remove('is-admin');
+      badge.textContent = "👤 Viewer Mode (Add/Edit/Delete Locked to Admin)";
+      badge.className = "role-badge user";
+      adminBtn.textContent = "🔐 Admin Login";
+      adminBtn.classList.remove('active-admin');
+    }
+  }
+
+  function handleAdminButton() {
+    if (isAdmin) {
+      isAdmin = false;
+      sessionStorage.removeItem('kgs_is_admin');
+      applyAdminUI();
+    } else {
+      document.getElementById('adminPinInput').value = '';
+      document.getElementById('loginModal').classList.add('open');
+      setTimeout(() => document.getElementById('adminPinInput').focus(), 50);
+    }
+  }
+
+  function closeLoginModal() {
+    document.getElementById('loginModal').classList.remove('open');
+  }
+
+  function verifyAdminPin() {
+    const pin = document.getElementById('adminPinInput').value.trim();
+    if (pin === ADMIN_PIN) {
+      isAdmin = true;
+      sessionStorage.setItem('kgs_is_admin', 'true');
+      closeLoginModal();
+      applyAdminUI();
+    } else {
+      alert("Incorrect Admin PIN!");
+    }
+  }
+
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -492,33 +650,28 @@
     });
   });
 
-  // Toggle Heart (Dil) Favorite
   function toggleFav(id) {
-    batches = batches.map(item => {
-      if (item.id === id) {
-        return { ...item, fav: !item.fav };
-      }
-      return item;
-    });
+    batches = batches.map(item => item.id === id ? { ...item, fav: !item.fav } : item);
     saveToStorage();
     renderFolders();
   }
 
-  // Delete Custom Batch
   function deleteBatch(id) {
-    if (confirm("Delete this batch folder?")) {
+    if (!isAdmin) {
+      alert("Only Admin can remove batches!");
+      return;
+    }
+    if (confirm("Remove this batch?")) {
       batches = batches.filter(b => b.id !== id);
       saveToStorage();
       renderFolders();
     }
   }
 
-  // Render Cards
   function renderFolders() {
     const grid = document.getElementById('folderGrid');
     const search = document.getElementById('searchInput').value.toLowerCase();
 
-    // Update Favorite Counter
     const favTotal = batches.filter(b => b.fav).length;
     document.getElementById('favCount').textContent = favTotal;
 
@@ -537,7 +690,7 @@
     });
 
     if (filtered.length === 0) {
-      grid.innerHTML = `<div class="empty-msg">No batch folders found here. Click <b>"+ Add Batch / Link / PDF"</b> to add one!</div>`;
+      grid.innerHTML = `<div class="empty-msg">No batches found here.</div>`;
       return;
     }
 
@@ -546,7 +699,7 @@
         <div>
           <div class="card-header">
             <span class="badge">📁 ${b.category}</span>
-            <button class="heart-btn ${b.fav ? 'liked' : ''}" onclick="toggleFav(${b.id})" title="Favorite (Dil)">
+            <button class="heart-btn ${b.fav ? 'liked' : ''}" onclick="toggleFav(${b.id})" title="Choose Favorite (Dil)">
               <svg class="heart-icon" viewBox="0 0 24 24">
                 <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
               </svg>
@@ -557,58 +710,93 @@
         </div>
 
         <div class="card-actions">
-          <a href="${b.directLink || '#'}" target="_blank" class="action-link btn-direct">▶ Direct Batch</a>
-          <a href="${b.pdfLink || '#'}" target="_blank" class="action-link btn-pdf">📄 PDF Notes</a>
-          <button class="btn-delete" onclick="deleteBatch(${b.id})">Remove</button>
+          <a href="${b.videoLink || '#'}" target="_blank" class="action-link btn-video">🎬 Video</a>
+          <a href="${b.pdfLink || '#'}" target="_blank" class="action-link btn-pdf">📄 PDF</a>
+          <div class="admin-card-actions">
+            <button class="admin-action-btn edit" onclick="openEditBatch(${b.id})">✏️ Edit</button>
+            <button class="admin-action-btn del" onclick="deleteBatch(${b.id})">🗑️ Remove</button>
+          </div>
         </div>
       </div>
     `).join('');
   }
 
-  // Modal Controls
-  function openModal() {
-    document.getElementById('addModal').classList.add('open');
+  function openBatchModal() {
+    if (!isAdmin) {
+      alert("Only Admin can add batches!");
+      return;
+    }
+    document.getElementById('batchModalTitle').textContent = "Add Batch (Video & PDF)";
+    document.getElementById('editBatchId').value = "";
+    document.getElementById('bTitle').value = "";
+    document.getElementById('bDesc').value = "";
+    document.getElementById('bVideo').value = "";
+    document.getElementById('bPdf').value = "";
+    document.getElementById('batchModal').classList.add('open');
   }
 
-  function closeModal() {
-    document.getElementById('addModal').classList.remove('open');
+  function openEditBatch(id) {
+    if (!isAdmin) {
+      alert("Only Admin can edit batches!");
+      return;
+    }
+    const batch = batches.find(b => b.id === id);
+    if (!batch) return;
+
+    document.getElementById('batchModalTitle').textContent = "Edit Batch";
+    document.getElementById('editBatchId').value = batch.id;
+    document.getElementById('bCat').value = batch.category;
+    document.getElementById('bTitle').value = batch.title;
+    document.getElementById('bDesc').value = batch.desc;
+    document.getElementById('bVideo').value = batch.videoLink === '#' ? '' : batch.videoLink;
+    document.getElementById('bPdf').value = batch.pdfLink === '#' ? '' : batch.pdfLink;
+    document.getElementById('batchModal').classList.add('open');
+  }
+
+  function closeBatchModal() {
+    document.getElementById('batchModal').classList.remove('open');
   }
 
   function saveBatch() {
-    const category = document.getElementById('bCat').value;
-    const title = document.getElementById('bTitle').value.trim();
-    const desc = document.getElementById('bDesc').value.trim();
-    const directLink = document.getElementById('bDirect').value.trim() || '#';
-    const pdfLink = document.getElementById('bPdf').value.trim() || '#';
-
-    if (!title) {
-      alert("Please enter a Batch Name.");
+    if (!isAdmin) {
+      alert("Only Admin can save changes!");
       return;
     }
 
-    const newBatch = {
-      id: Date.now(),
-      category,
-      title,
-      desc: desc || "All Classes & Study Material",
-      directLink,
-      pdfLink,
-      fav: false
-    };
+    const editId = document.getElementById('editBatchId').value;
+    const category = document.getElementById('bCat').value;
+    const title = document.getElementById('bTitle').value.trim();
+    const desc = document.getElementById('bDesc').value.trim();
+    const videoLink = document.getElementById('bVideo').value.trim() || '#';
+    const pdfLink = document.getElementById('bPdf').value.trim() || '#';
 
-    batches.unshift(newBatch);
+    if (!title) {
+      alert("Please enter Batch Name.");
+      return;
+    }
+
+    if (editId) {
+      batches = batches.map(b => b.id === Number(editId) ? {
+        ...b, category, title, desc: desc || "Video Classes & PDF Notes", videoLink, pdfLink
+      } : b);
+    } else {
+      batches.unshift({
+        id: Date.now(),
+        category,
+        title,
+        desc: desc || "Video Classes & PDF Notes",
+        videoLink,
+        pdfLink,
+        fav: false
+      });
+    }
+
     saveToStorage();
     renderFolders();
-
-    // Clear & Close
-    document.getElementById('bTitle').value = '';
-    document.getElementById('bDesc').value = '';
-    document.getElementById('bDirect').value = '';
-    document.getElementById('bPdf').value = '';
-    closeModal();
+    closeBatchModal();
   }
 
-  // Initial Load
+  applyAdminUI();
   renderFolders();
 </script>
 
