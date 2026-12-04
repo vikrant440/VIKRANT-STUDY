@@ -403,7 +403,9 @@
   <div class="modal-box">
     <h3>Admin Login</h3>
     <div class="field">
-      <label>Password (Default: 1234)</label>
+      <label>Admin Email</label>
+      <input type="email" id="loginEmailInput" placeholder="admin@example.com">
+      <label style="margin-top:10px;">Admin Password</label>
       <input type="password" id="loginPassInput" placeholder="Enter password" onkeydown="if(event.key==='Enter') checkLogin()">
     </div>
     <div class="modal-foot">
@@ -485,112 +487,73 @@
   </div>
 </div>
 
+<!-- Firebase compat SDKs: use your own Firebase Web App config below -->
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+
 <script>
-  const DEFAULT_PASS = "1234";
-  const PASS_KEY = "folder_book_lib_pass_v1";
-  const FOLDERS_KEY = "folder_book_lib_folders_v1";
-  const DB_NAME = "folder_book_library_db_v1";
-  const STORE_NAME = "books_store";
+  /*
+    STEP 1: Replace every value below with your Firebase Web App config.
+    Firebase Console > Project settings > General > Your apps > Web app > Config.
+    Never paste a Service Account JSON or private key here.
+  */
+  const firebaseConfig = {
+    apiKey: "PASTE_API_KEY",
+    authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+    projectId: "PASTE_PROJECT_ID",
+    storageBucket: "PASTE_STORAGE_BUCKET",
+    messagingSenderId: "PASTE_SENDER_ID",
+    appId: "PASTE_APP_ID"
+  };
 
-  function getAdminPass() {
-    return localStorage.getItem(PASS_KEY) || DEFAULT_PASS;
-  }
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+  const storage = firebase.storage();
 
-  let folders = JSON.parse(localStorage.getItem(FOLDERS_KEY)) || ["General"];
-  let db = null;
+  const BOOKS_COLLECTION = "books";
+  const SETTINGS_DOC = "library/settings";
+  let folders = ["General"];
   let books = [];
-  let isAdmin = sessionStorage.getItem("folder_book_lib_admin") === "1";
+  let isAdmin = false;
   let mode = "ALL";
   let selectedFolder = "ALL";
   let activePdfUrl = null;
-
-  function saveFolders() {
-    localStorage.setItem(FOLDERS_KEY, JSON.stringify(folders));
-  }
-
-  function openDB() {
-    return new Promise((resolve, reject) => {
-      const req = indexedDB.open(DB_NAME, 1);
-      req.onupgradeneeded = (e) => {
-        const database = e.target.result;
-        if (!database.objectStoreNames.contains(STORE_NAME)) {
-          database.createObjectStore(STORE_NAME, { keyPath: "id" });
-        }
-      };
-      req.onsuccess = (e) => {
-        db = e.target.result;
-        resolve(db);
-      };
-      req.onerror = (e) => reject(e.target.error);
-    });
-  }
-
-  function loadBooksFromDB() {
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, "readonly");
-      const store = tx.objectStore(STORE_NAME);
-      const req = store.getAll();
-      req.onsuccess = () => {
-        books = (req.result || []).sort((a, b) => b.id - a.id);
-        resolve(books);
-      };
-      req.onerror = (e) => reject(e.target.error);
-    });
-  }
-
-  function putBookToDB(book) {
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, "readwrite");
-      const store = tx.objectStore(STORE_NAME);
-      const req = store.put(book);
-      req.onsuccess = () => resolve();
-      req.onerror = (e) => reject(e.target.error);
-    });
-  }
-
-  function deleteBookFromDB(id) {
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, "readwrite");
-      const store = tx.objectStore(STORE_NAME);
-      const req = store.delete(id);
-      req.onsuccess = () => resolve();
-      req.onerror = (e) => reject(e.target.error);
-    });
-  }
-
-  function esc(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
+  let unsubscribeBooks = null;
+  let unsubscribeSettings = null;
 
   function syncAdminUI() {
     document.body.classList.toggle("is-admin", isAdmin);
     document.getElementById("adminBtn").textContent = isAdmin ? "Admin Logout" : "Admin Login";
   }
 
+  function showFirebaseError(error, context) {
+    console.error(context, error);
+    alert(context + ": " + (error && error.message ? error.message : "Unknown error"));
+  }
+
   function toggleAdmin() {
-    if (isAdmin) {
-      isAdmin = false;
-      sessionStorage.removeItem("folder_book_lib_admin");
-      syncAdminUI();
+    if (auth.currentUser) {
+      auth.signOut().catch(e => showFirebaseError(e, "Logout failed"));
     } else {
+      document.getElementById("loginEmailInput").value = "";
       document.getElementById("loginPassInput").value = "";
       document.getElementById("loginModal").classList.add("open");
-      setTimeout(() => document.getElementById("loginPassInput").focus(), 40);
+      setTimeout(() => document.getElementById("loginEmailInput").focus(), 40);
     }
   }
 
-  function checkLogin() {
-    if (document.getElementById("loginPassInput").value === getAdminPass()) {
-      isAdmin = true;
-      sessionStorage.setItem("folder_book_lib_admin", "1");
+  async function checkLogin() {
+    const email = document.getElementById("loginEmailInput").value.trim();
+    const password = document.getElementById("loginPassInput").value;
+    if (!email || !password) return alert("Enter admin email and password");
+    try {
+      await auth.signInWithEmailAndPassword(email, password);
       closeModal("loginModal");
-      syncAdminUI();
-    } else {
-      alert("Wrong password");
+    } catch (e) {
+      showFirebaseError(e, "Admin login failed");
     }
   }
 
@@ -602,19 +565,22 @@
     document.getElementById("passModal").classList.add("open");
   }
 
-  function updatePassword() {
-    if (!isAdmin) return;
+  async function updatePassword() {
+    if (!auth.currentUser) return;
     const oldP = document.getElementById("oldPassInput").value;
     const newP = document.getElementById("newPassInput").value;
     const confP = document.getElementById("confPassInput").value;
-
-    if (oldP !== getAdminPass()) return alert("Current password is wrong");
     if (!newP.trim()) return alert("Enter a new password");
     if (newP !== confP) return alert("New passwords do not match");
-
-    localStorage.setItem(PASS_KEY, newP);
-    closeModal("passModal");
-    alert("Admin password updated");
+    try {
+      const credential = firebase.auth.EmailAuthProvider.credential(auth.currentUser.email, oldP);
+      await auth.currentUser.reauthenticateWithCredential(credential);
+      await auth.currentUser.updatePassword(newP);
+      closeModal("passModal");
+      alert("Admin password updated");
+    } catch (e) {
+      showFirebaseError(e, "Password update failed");
+    }
   }
 
   function closeModal(id) {
@@ -628,13 +594,18 @@
     setTimeout(() => document.getElementById("folderNameInput").focus(), 40);
   }
 
-  function saveFolder() {
+  async function saveFolder() {
     if (!isAdmin) return;
     const name = document.getElementById("folderNameInput").value.trim();
     if (!name) return alert("Enter folder name");
     if (!folders.includes(name)) {
       folders.push(name);
-      saveFolders();
+      try {
+        await db.doc(SETTINGS_DOC).set({ folders: folders }, { merge: true });
+      } catch (e) {
+        folders = folders.filter(f => f !== name);
+        return showFirebaseError(e, "Folder could not be saved");
+      }
     }
     selectedFolder = name;
     closeModal("folderModal");
@@ -645,20 +616,24 @@
   async function deleteFolder(name, ev) {
     ev.stopPropagation();
     if (!isAdmin) return;
-    if (!confirm(`Delete folder "${name}"? Books inside will move to "General".`)) return;
+    if (!confirm('Delete folder "' + name + '"? Books inside will move to "General".')) return;
+    const oldFolders = [...folders];
     folders = folders.filter(f => f !== name);
     if (!folders.includes("General")) folders.unshift("General");
-    saveFolders();
-
-    for (const b of books) {
-      if (b.folder === name) {
-        b.folder = "General";
-        await putBookToDB(b);
-      }
+    try {
+      const batch = db.batch();
+      books.filter(b => b.folder === name).forEach(b => {
+        batch.update(db.collection(BOOKS_COLLECTION).doc(b.id), { folder: "General" });
+      });
+      batch.set(db.doc(SETTINGS_DOC), { folders: folders }, { merge: true });
+      await batch.commit();
+      if (selectedFolder === name) selectedFolder = "ALL";
+      renderFolders();
+      render();
+    } catch (e) {
+      folders = oldFolders;
+      showFirebaseError(e, "Folder delete failed");
     }
-    if (selectedFolder === name) selectedFolder = "ALL";
-    renderFolders();
-    render();
   }
 
   function selectFolder(name) {
@@ -667,27 +642,29 @@
     render();
   }
 
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
   function renderFolders() {
     const strip = document.getElementById("folderStrip");
     const allChip = `
-      <div class="folder-chip ${selectedFolder === "ALL" ? "active" : ""}" onclick="selectFolder('ALL')">
-        📁 All Folders
-      </div>
-    `;
+      <div class="folder-chip ${selectedFolder === "ALL" ? "active" : ""}" onclick="selectFolder('ALL')">📁 All Folders</div>`;
     const folderChips = folders.map(f => `
       <div class="folder-chip ${selectedFolder === f ? "active" : ""}" onclick="selectFolder('${esc(f)}')">
         <span>📁 ${esc(f)}</span>
         ${f !== "General" ? `<button class="chip-del" title="Delete folder" onclick="deleteFolder('${esc(f)}', event)">✕</button>` : ""}
-      </div>
-    `).join("");
+      </div>`).join("");
     strip.innerHTML = allChip + folderChips;
   }
 
   function populateFolderSelect(chosen) {
-    if (!folders.includes("General")) {
-      folders.unshift("General");
-      saveFolders();
-    }
+    if (!folders.includes("General")) folders.unshift("General");
     const sel = document.getElementById("bookFolderSelect");
     sel.innerHTML = folders.map(f =>
       `<option value="${esc(f)}" ${f === chosen ? "selected" : ""}>${esc(f)}</option>`
@@ -704,25 +681,33 @@
   async function toggleFav(id) {
     const target = books.find(b => b.id === id);
     if (!target) return;
-    target.fav = !target.fav;
-    await putBookToDB(target);
-    render();
+    try {
+      await db.collection(BOOKS_COLLECTION).doc(id).update({ fav: !target.fav });
+    } catch (e) {
+      showFirebaseError(e, "Favorite update failed");
+    }
   }
 
   async function removeBook(id) {
     if (!isAdmin) return;
     if (!confirm("Remove this book?")) return;
-    await deleteBookFromDB(id);
-    books = books.filter(b => b.id !== id);
-    render();
+    const book = books.find(b => b.id === id);
+    try {
+      if (book && book.storagePath) {
+        await storage.ref(book.storagePath).delete().catch(err => {
+          if (err.code !== "storage/object-not-found") throw err;
+        });
+      }
+      await db.collection(BOOKS_COLLECTION).doc(id).delete();
+    } catch (e) {
+      showFirebaseError(e, "Book could not be removed");
+    }
   }
 
   function openPdfBlob(id) {
     const book = books.find(b => b.id === id);
-    if (!book || !book.pdfBlob) return;
-    if (activePdfUrl) URL.revokeObjectURL(activePdfUrl);
-    activePdfUrl = URL.createObjectURL(book.pdfBlob);
-    window.open(activePdfUrl, "_blank", "noopener");
+    if (!book || !book.pdfUrl) return alert("PDF URL is not available");
+    window.open(book.pdfUrl, "_blank", "noopener");
   }
 
   function render() {
@@ -730,7 +715,6 @@
       URL.revokeObjectURL(activePdfUrl);
       activePdfUrl = null;
     }
-
     const grid = document.getElementById("grid");
     const q = document.getElementById("searchInput").value.trim().toLowerCase();
     document.getElementById("favCount").textContent = books.filter(b => b.fav).length;
@@ -749,9 +733,8 @@
 
     grid.innerHTML = filtered.map(b => {
       const hasLink = Boolean(b.link && b.link.trim());
-      const hasPdf = Boolean(b.pdfBlob);
+      const hasPdf = Boolean(b.pdfUrl);
       const folderName = b.folder || "General";
-
       return `
         <div class="card">
           <div>
@@ -760,36 +743,31 @@
                 <span class="folder-badge">📁 ${esc(folderName)}</span>
                 <div class="book-title">${esc(b.name)}</div>
               </div>
-              <button class="heart-btn ${b.fav ? "liked" : ""}" onclick="toggleFav(${b.id})" title="Favorite">
+              <button class="heart-btn ${b.fav ? "liked" : ""}" onclick="toggleFav('${esc(b.id)}')" title="Favorite">
                 <svg class="heart-svg" viewBox="0 0 24 24">
                   <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                 </svg>
               </button>
             </div>
           </div>
-
           <div class="res-list">
             ${hasLink ? `
               <div class="res-item">
                 <span class="res-link">🔗 ${esc(b.link)}</span>
                 <a class="open-pill" href="${esc(b.link)}" target="_blank" rel="noopener">Open</a>
-              </div>
-            ` : ""}
+              </div>` : ""}
             ${hasPdf ? `
               <div class="res-item">
                 <span class="res-link">📄 ${esc(b.pdfName || "Book.pdf")}</span>
-                <button class="open-pill" style="border:none" onclick="openPdfBlob(${b.id})">PDF</button>
-              </div>
-            ` : ""}
+                <button class="open-pill" style="border:none" onclick="openPdfBlob('${esc(b.id)}')">PDF</button>
+              </div>` : ""}
             ${!hasLink && !hasPdf ? `<div class="muted-note">No link or PDF attached</div>` : ""}
           </div>
-
           <div class="card-foot">
-            <button class="mini-btn" onclick="openEditBook(${b.id})">Edit</button>
-            <button class="mini-btn btn-del" onclick="removeBook(${b.id})">Remove</button>
+            <button class="mini-btn" onclick="openEditBook('${esc(b.id)}')">Edit</button>
+            <button class="mini-btn btn-del" onclick="removeBook('${esc(b.id)}')">Remove</button>
           </div>
-        </div>
-      `;
+        </div>`;
     }).join("");
   }
 
@@ -815,60 +793,111 @@
     document.getElementById("bookNameInput").value = book.name || "";
     document.getElementById("bookLinkInput").value = book.link || "";
     document.getElementById("bookPdfInput").value = "";
-    document.getElementById("existingPdfHint").textContent = book.pdfBlob
-      ? `Current PDF: ${book.pdfName || "Book.pdf"} (choose a new file to replace)`
-      : "";
+    document.getElementById("existingPdfHint").textContent = book.pdfUrl
+      ? `Current PDF: ${book.pdfName || "Book.pdf"} (choose a new file to replace)` : "";
     document.getElementById("bookModal").classList.add("open");
   }
 
   async function saveBook() {
-    if (!isAdmin) return;
+    if (!isAdmin || !auth.currentUser) return alert("Please login as admin");
     const editId = document.getElementById("editBookId").value;
     const folder = document.getElementById("bookFolderSelect").value || "General";
     const name = document.getElementById("bookNameInput").value.trim();
     const link = document.getElementById("bookLinkInput").value.trim();
     const fileInput = document.getElementById("bookPdfInput");
     const file = fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
-
     if (!name) return alert("Please enter Book Name");
+    if (file && file.type !== "application/pdf") return alert("Please select a PDF file");
+    if (file && file.size > 25 * 1024 * 1024) return alert("PDF must be 25 MB or smaller");
 
-    if (editId) {
-      const existing = books.find(b => b.id === Number(editId));
-      if (!existing) return;
-      const updated = {
-        ...existing,
-        folder,
-        name,
-        link,
-        pdfBlob: file ? file : existing.pdfBlob,
-        pdfName: file ? file.name : existing.pdfName
+    const saveButton = document.querySelector("#bookModal .btn-ok");
+    saveButton.disabled = true;
+    saveButton.textContent = "Uploading...";
+    try {
+      let existing = editId ? books.find(b => b.id === editId) : null;
+      const id = editId || db.collection(BOOKS_COLLECTION).doc().id;
+      let pdfUrl = existing ? (existing.pdfUrl || "") : "";
+      let pdfName = existing ? (existing.pdfName || "") : "";
+      let storagePath = existing ? (existing.storagePath || "") : "";
+
+      if (file) {
+        const newPath = "library-pdfs/" + id + "/" + Date.now() + "_" + file.name.replace(/[^\w.\-() ]/g, "_");
+        const uploadTask = await storage.ref(newPath).put(file, {
+          contentType: "application/pdf",
+          customMetadata: { originalFileName: file.name }
+        });
+        pdfUrl = await uploadTask.ref.getDownloadURL();
+        pdfName = file.name;
+        const oldPath = storagePath;
+        storagePath = newPath;
+        if (oldPath) {
+          await storage.ref(oldPath).delete().catch(err => {
+            if (err.code !== "storage/object-not-found") console.warn("Old PDF cleanup failed", err);
+          });
+        }
+      }
+
+      const record = {
+        name, folder, link, pdfUrl, pdfName, storagePath,
+        fav: existing ? Boolean(existing.fav) : false,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
       };
-      await putBookToDB(updated);
-    } else {
-      const newBook = {
-        id: Date.now(),
-        folder,
-        name,
-        link,
-        pdfBlob: file || null,
-        pdfName: file ? file.name : "",
-        fav: false
-      };
-      await putBookToDB(newBook);
+      if (!existing) record.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+      await db.collection(BOOKS_COLLECTION).doc(id).set(record, { merge: true });
+      closeModal("bookModal");
+      fileInput.value = "";
+    } catch (e) {
+      showFirebaseError(e, "Book save/upload failed");
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = "Save";
     }
-
-    await loadBooksFromDB();
-    closeModal("bookModal");
-    render();
   }
 
-  (async function init() {
+  function startRealtimeSync() {
+    if (unsubscribeBooks) unsubscribeBooks();
+    if (unsubscribeSettings) unsubscribeSettings();
+
+    unsubscribeBooks = db.collection(BOOKS_COLLECTION).orderBy("createdAt", "desc")
+      .onSnapshot(snapshot => {
+        books = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        render();
+      }, error => showFirebaseError(error, "Books could not be loaded"));
+
+    unsubscribeSettings = db.doc(SETTINGS_DOC).onSnapshot(doc => {
+      const data = doc.exists ? doc.data() : {};
+      folders = Array.isArray(data.folders) && data.folders.length ? data.folders : ["General"];
+      if (!folders.includes("General")) folders.unshift("General");
+      renderFolders();
+      render();
+    }, error => showFirebaseError(error, "Folders could not be loaded"));
+  }
+
+  auth.onAuthStateChanged(user => {
+    isAdmin = Boolean(user);
     syncAdminUI();
-    renderFolders();
-    await openDB();
-    await loadBooksFromDB();
-    render();
-  })();
+  });
+
+  // Public methods used by the existing HTML onclick handlers.
+  Object.assign(window, {
+    toggleAdmin, checkLogin, openPassModal, updatePassword, closeModal,
+    openFolderModal, saveFolder, deleteFolder, selectFolder, setMode,
+    toggleFav, removeBook, openPdfBlob, render, openBookModal,
+    openEditBook, saveBook
+  });
+
+  async function init() {
+    syncAdminUI();
+    try {
+      await db.doc(SETTINGS_DOC).get(); // Check Firebase connection and rules.
+      startRealtimeSync();
+    } catch (e) {
+      showFirebaseError(e, "Firebase connection failed. Check config and Firestore rules");
+      document.getElementById("grid").innerHTML =
+        `<div class="empty-box">Firebase setup incomplete. Check the config and security rules.</div>`;
+    }
+  }
+  init();
 </script>
 
 </body>
