@@ -110,6 +110,8 @@ function startSync(){
  unsubscribeContent=db.collection("content").orderBy("updatedAt","desc").onSnapshot(s=>{contents=s.docs.map(d=>({id:d.id,...d.data()}));render();status("Firebase synced")},e=>status("Content error: "+e.message,true));
  unsubscribeFolders=db.collection("settings").doc("folders").onSnapshot(d=>{folders=d.exists?(d.data().items||["General"]):["General"];if(!folders.includes("General"))folders.unshift("General");renderFolders();fillFolderSelect()},e=>status("Folder error: "+e.message,true));
 }
+(function init(){if(!configured){$("configNotice").classList.remove("hidden");status("Firebase config और Admin UID भरना बाकी है।",true);return}try{firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();storage=firebase.storage();status("Firebase connected")}catch(e){status("Firebase initialization error: "+e.message,true)}})();
+if(auth){
 auth.onAuthStateChanged(user=>{
  currentUser=user;const admin=!!user&&user.uid===ADMIN_UID;
  $("authActions").innerHTML=user?`<span class="muted">${admin?"Admin signed in":"Signed in"}</span> <button onclick="logout()">Logout</button>`:`<button class="primary" onclick="showLogin()">Admin Login</button>`;
@@ -117,6 +119,7 @@ auth.onAuthStateChanged(user=>{
  if(user&&!admin){status("यह account Admin नहीं है। सही Admin account से login करें।",true);auth.signOut();return}
  if(admin){hideLogin();startSync()}else{if(unsubscribeContent)unsubscribeContent();if(unsubscribeFolders)unsubscribeFolders();loadPublic()}
 });
+}
 function loadPublic(){db.collection("content").orderBy("updatedAt","desc").onSnapshot(s=>{const arr=s.docs.map(d=>({id:d.id,...d.data()}));$("publicItems").innerHTML=arr.map(cardHTML).join("")||'<div class="empty">अभी कोई content नहीं है।</div>'},e=>status("Public content load error: "+e.message,true))}
 function render(){
  const q=$("search").value.trim().toLowerCase();const arr=contents.filter(x=>(currentTab==="all"||currentTab==="folders"||x.type===currentTab)&&(`${x.title||""} ${x.description||""} ${x.folder||""}`).toLowerCase().includes(q));
@@ -155,7 +158,6 @@ async function saveContent(){
  }catch(e){alert("Save नहीं हुआ: "+e.message)}finally{btn.disabled=false;btn.textContent="Save"}
 }
 async function deleteContent(id){if(!confirm("यह content हमेशा के लिए हटाना है?"))return;const x=contents.find(c=>c.id===id);try{await db.collection("content").doc(id).delete();if(x?.pdfPath){try{await storage.ref(x.pdfPath).delete()}catch(e){console.warn(e)}}}catch(e){alert(e.message)}}
-(function init(){if(!configured){$("configNotice").classList.remove("hidden");status("Firebase config और Admin UID भरना बाकी है।",true);return}try{firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();storage=firebase.storage();status("Firebase connected")}catch(e){status("Firebase initialization error: "+e.message,true)}})();
 </script>
 </body>
 </html>
