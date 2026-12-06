@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UPSC & SSC CHSL Complete Study Hub — Mind Maps, Exam Guide & PYQ Mock Test</title>
+  <title>All-in-One Govt Exam Hub — UPSC, BPSC, RRB NTPC, SSC CHSL & Online Test</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -19,6 +19,7 @@
       --emerald: #10b981;
       --amber: #f59e0b;
       --rose: #f43f5e;
+      --indigo: #6366f1;
     }
 
     * {
@@ -31,7 +32,7 @@
     body {
       background-color: var(--bg-pure);
       color: var(--text-main);
-      padding: 1.5rem 1rem 3.5rem;
+      padding: 1.5rem 1rem 4rem;
       display: flex;
       justify-content: center;
       min-height: 100vh;
@@ -39,20 +40,20 @@
 
     .container {
       width: 100%;
-      max-width: 940px;
+      max-width: 980px;
       display: flex;
       flex-direction: column;
       gap: 1.5rem;
     }
 
-    /* Master Exam Switcher Bar */
+    /* Master Exam Switcher Bar (6 Portals) */
     .exam-switcher {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.65rem;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      padding: 0.6rem;
+      padding: 0.65rem;
       border-radius: 14px;
     }
 
@@ -60,16 +61,17 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 0.85rem 1rem;
+      padding: 0.78rem 0.75rem;
       border-radius: 10px;
-      font-size: 1rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.22s ease;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
+      text-align: center;
     }
 
     .switch-btn:hover {
@@ -78,30 +80,58 @@
     }
 
     .switch-btn.active-upsc {
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.2));
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.22));
       border-color: var(--cyan);
       color: #ffffff;
-      box-shadow: 0 4px 18px rgba(56, 189, 248, 0.15);
+      box-shadow: 0 4px 18px rgba(56, 189, 248, 0.16);
+    }
+
+    .switch-btn.active-bpsc {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.22), rgba(244, 63, 94, 0.22));
+      border-color: var(--amber);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(245, 158, 11, 0.16);
+    }
+
+    .switch-btn.active-ntpc {
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.25), rgba(56, 189, 248, 0.22));
+      border-color: var(--indigo);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(99, 102, 241, 0.18);
     }
 
     .switch-btn.active-chsl {
       background: linear-gradient(90deg, rgba(16, 185, 129, 0.22), rgba(245, 158, 11, 0.2));
       border-color: var(--emerald);
       color: #ffffff;
-      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.15);
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.16);
+    }
+
+    .switch-btn.active-other {
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.24), rgba(236, 72, 153, 0.22));
+      border-color: var(--purple);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(168, 85, 247, 0.16);
+    }
+
+    .switch-btn.active-test {
+      background: linear-gradient(90deg, rgba(244, 63, 94, 0.24), rgba(56, 189, 248, 0.24));
+      border-color: var(--rose);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(244, 63, 94, 0.18);
     }
 
     .portal-view {
       display: none;
       flex-direction: column;
-      gap: 1.6rem;
+      gap: 1.5rem;
     }
 
     .portal-view.active {
       display: flex;
     }
 
-    /* 1. Hero Card */
+    /* Hero Card */
     .hero-card {
       background: linear-gradient(145deg, #0d1322 0%, #050810 100%);
       border: 1px solid var(--border);
@@ -111,10 +141,11 @@
       box-shadow: 0 10px 35px rgba(56, 189, 248, 0.08);
     }
 
-    .hero-card.chsl-theme {
-      border-top-color: var(--emerald);
-      box-shadow: 0 10px 35px rgba(16, 185, 129, 0.08);
-    }
+    .hero-card.bpsc-theme { border-top-color: var(--amber); box-shadow: 0 10px 35px rgba(245, 158, 11, 0.08); }
+    .hero-card.ntpc-theme { border-top-color: var(--indigo); box-shadow: 0 10px 35px rgba(99, 102, 241, 0.08); }
+    .hero-card.chsl-theme { border-top-color: var(--emerald); box-shadow: 0 10px 35px rgba(16, 185, 129, 0.08); }
+    .hero-card.other-theme { border-top-color: var(--purple); box-shadow: 0 10px 35px rgba(168, 85, 247, 0.08); }
+    .hero-card.test-theme { border-top-color: var(--rose); box-shadow: 0 10px 35px rgba(244, 63, 94, 0.08); }
 
     .hero-top {
       display: flex;
@@ -126,18 +157,18 @@
     }
 
     .hero-title {
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 700;
       background: linear-gradient(90deg, #38bdf8, #a855f7, #f43f5e);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero-title.chsl-grad {
-      background: linear-gradient(90deg, #34d399, #38bdf8, #fbbf24);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
+    .hero-title.bpsc-grad { background: linear-gradient(90deg, #fbbf24, #f43f5e, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-title.ntpc-grad { background: linear-gradient(90deg, #818cf8, #38bdf8, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-title.chsl-grad { background: linear-gradient(90deg, #34d399, #38bdf8, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-title.other-grad { background: linear-gradient(90deg, #c084fc, #f472b6, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-title.test-grad { background: linear-gradient(90deg, #fb7185, #fbbf24, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
     .badge {
       background: rgba(168, 85, 247, 0.15);
@@ -149,15 +180,9 @@
       font-weight: 600;
     }
 
-    .badge.chsl-badge {
-      background: rgba(16, 185, 129, 0.15);
-      color: #6ee7b7;
-      border-color: rgba(16, 185, 129, 0.35);
-    }
-
     .short-desc {
       color: #cbd5e1;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       line-height: 1.65;
       margin-bottom: 1.25rem;
     }
@@ -175,137 +200,43 @@
       flex-wrap: wrap;
       gap: 0.75rem;
       text-decoration: none;
-      padding: 0.9rem 1.2rem;
+      padding: 0.88rem 1.15rem;
       border-radius: 12px;
       color: var(--text-main);
       transition: all 0.25s ease;
     }
 
-    .featured-pdf {
-      background: linear-gradient(90deg, rgba(244, 63, 94, 0.16), rgba(168, 85, 247, 0.16));
-      border: 1px solid rgba(244, 63, 94, 0.45);
-    }
+    .featured-pdf { background: linear-gradient(90deg, rgba(244, 63, 94, 0.16), rgba(168, 85, 247, 0.16)); border: 1px solid rgba(244, 63, 94, 0.45); }
+    .featured-pdf:hover { transform: translateY(-2px); border-color: var(--rose); }
 
-    .featured-pdf:hover {
-      transform: translateY(-2px);
-      border-color: var(--rose);
-      box-shadow: 0 6px 20px rgba(244, 63, 94, 0.22);
-    }
+    .featured-pyq { background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(16, 185, 129, 0.16)); border: 1px solid rgba(56, 189, 248, 0.45); }
+    .featured-pyq:hover { transform: translateY(-2px); border-color: var(--cyan); }
 
-    .featured-pyq {
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(16, 185, 129, 0.16));
-      border: 1px solid rgba(56, 189, 248, 0.45);
-    }
+    .featured-mains { background: linear-gradient(90deg, rgba(168, 85, 247, 0.16), rgba(245, 158, 11, 0.16)); border: 1px solid rgba(168, 85, 247, 0.45); }
+    .featured-mains:hover { transform: translateY(-2px); border-color: var(--purple); }
 
-    .featured-pyq:hover {
-      transform: translateY(-2px);
-      border-color: var(--cyan);
-      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.22);
-    }
-
-    .featured-mains {
-      background: linear-gradient(90deg, rgba(168, 85, 247, 0.16), rgba(245, 158, 11, 0.16));
-      border: 1px solid rgba(168, 85, 247, 0.45);
-    }
-
-    .featured-mains:hover {
-      transform: translateY(-2px);
-      border-color: var(--purple);
-      box-shadow: 0 6px 20px rgba(168, 85, 247, 0.22);
-    }
-
-    .featured-portal {
-      background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(16, 185, 129, 0.18));
-      border: 1px solid rgba(245, 158, 11, 0.5);
-    }
-
-    .featured-portal:hover {
-      transform: translateY(-2px);
-      border-color: var(--amber);
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.24);
-    }
+    .featured-portal { background: linear-gradient(90deg, rgba(245, 158, 11, 0.18), rgba(16, 185, 129, 0.18)); border: 1px solid rgba(245, 158, 11, 0.5); }
+    .featured-portal:hover { transform: translateY(-2px); border-color: var(--amber); }
 
     .featured-left {
       display: flex;
       align-items: center;
       gap: 0.75rem;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
-    .pdf-pill {
-      background: var(--rose);
-      color: #fff;
+    .pdf-pill, .pyq-pill, .mains-pill, .amber-pill {
       font-size: 0.72rem;
       padding: 0.2rem 0.55rem;
       border-radius: 6px;
       font-weight: 700;
       letter-spacing: 0.5px;
     }
-
-    .pyq-pill {
-      background: var(--cyan);
-      color: #000;
-      font-size: 0.72rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .mains-pill {
-      background: var(--purple);
-      color: #fff;
-      font-size: 0.72rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .amber-pill {
-      background: var(--amber);
-      color: #000;
-      font-size: 0.72rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .open-btn-text { color: #fda4af; font-size: 0.85rem; font-weight: 600; }
-    .open-btn-pyq { color: #7dd3fc; font-size: 0.85rem; font-weight: 600; }
-    .open-btn-mains { color: #d8b4fe; font-size: 0.85rem; font-weight: 600; }
-    .open-btn-amber { color: #fcd34d; font-size: 0.85rem; font-weight: 600; }
-
-    /* Quick Navigation Bar */
-    .nav-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      padding: 0.75rem 1rem;
-      border-radius: 12px;
-    }
-
-    .nav-link {
-      text-decoration: none;
-      color: var(--text-main);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      padding: 0.45rem 0.9rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .nav-link:hover {
-      border-color: var(--cyan);
-      background: var(--bg-hover);
-      color: var(--cyan);
-    }
+    .pdf-pill { background: var(--rose); color: #fff; }
+    .pyq-pill { background: var(--cyan); color: #000; }
+    .mains-pill { background: var(--purple); color: #fff; }
+    .amber-pill { background: var(--amber); color: #000; }
 
     /* Section Card */
     .section-card {
@@ -316,16 +247,18 @@
     }
 
     .section-heading {
-      font-size: 1.18rem;
+      font-size: 1.16rem;
       font-weight: 700;
       margin-bottom: 1rem;
       display: flex;
       align-items: center;
-      gap: 0.55rem;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
       color: var(--text-main);
     }
 
-    /* 2. Exam Pattern Grid */
+    /* Exam Pattern Grid */
     .exam-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -343,62 +276,25 @@
     .stage-box.mains { border-left: 4px solid var(--purple); }
     .stage-box.interview { border-left: 4px solid var(--emerald); }
 
-    .stage-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-    }
-
+    .stage-title { font-size: 0.96rem; font-weight: 700; margin-bottom: 0.5rem; }
     .stage-box.prelims .stage-title { color: var(--cyan); }
     .stage-box.mains .stage-title { color: #c084fc; }
     .stage-box.interview .stage-title { color: #34d399; }
 
-    .stage-list {
-      list-style: none;
-      font-size: 0.88rem;
-      color: #cbd5e1;
-      line-height: 1.65;
-    }
+    .stage-list { list-style: none; font-size: 0.87rem; color: #cbd5e1; line-height: 1.65; }
+    .stage-list li::before { content: "• "; color: var(--text-muted); }
 
-    .stage-list li::before {
-      content: "• ";
-      color: var(--text-muted);
-    }
-
-    .eligibility-bar {
-      margin-top: 1rem;
-      background: rgba(245, 158, 11, 0.08);
-      border: 1px solid rgba(245, 158, 11, 0.3);
-      border-radius: 10px;
-      padding: 0.8rem 1rem;
-      font-size: 0.88rem;
-      color: #fde68a;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      justify-content: space-between;
-    }
-
-    /* 3. Mind Map Folder Tree */
-    ul.tree, ul.nested {
-      list-style: none;
-    }
-
+    /* Folder Tree & Custom Direct Drive Link Uploader */
+    ul.tree, ul.nested { list-style: none; }
     ul.nested {
-      margin-left: 1.35rem;
-      padding-left: 0.95rem;
+      margin-left: 1.25rem;
+      padding-left: 0.9rem;
       border-left: 1px dashed #334155;
       display: none;
       margin-top: 0.45rem;
     }
-
-    ul.nested.active {
-      display: block;
-    }
-
-    .node {
-      margin: 0.45rem 0;
-    }
+    ul.nested.active { display: block; }
+    .node { margin: 0.45rem 0; }
 
     .folder-btn {
       width: 100%;
@@ -409,30 +305,19 @@
       border-radius: 10px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 0.65rem;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 600;
       cursor: pointer;
       text-align: left;
       transition: all 0.2s ease;
     }
 
-    .folder-btn:hover {
-      background: var(--bg-hover);
-      border-color: var(--amber);
-    }
-
-    .arrow {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      transition: transform 0.2s ease;
-      width: 14px;
-      display: inline-block;
-    }
-
-    .folder-btn.open .arrow {
-      transform: rotate(90deg);
-    }
+    .folder-btn:hover { background: var(--bg-hover); border-color: var(--amber); }
+    .folder-left { display: flex; align-items: center; gap: 0.65rem; }
+    .arrow { font-size: 0.72rem; color: var(--text-muted); transition: transform 0.2s ease; width: 14px; display: inline-block; }
+    .folder-btn.open .arrow { transform: rotate(90deg); }
 
     .file-link {
       display: flex;
@@ -442,43 +327,146 @@
       color: var(--text-main);
       background: #05080f;
       border: 1px solid var(--border);
-      padding: 0.68rem 0.95rem;
+      padding: 0.65rem 0.95rem;
       border-radius: 10px;
       transition: all 0.2s ease;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
+      gap: 0.5rem;
     }
 
-    .file-link:hover {
-      background: var(--bg-hover);
-      transform: translateX(4px);
-    }
-
-    .file-link.hist:hover { border-color: var(--amber); }
-    .file-link.geo:hover { border-color: var(--emerald); }
-    .file-link.econ:hover { border-color: var(--cyan); }
-    .file-link.pol:hover { border-color: var(--purple); }
-    .file-link.pyq:hover { border-color: var(--rose); }
-
-    .file-info {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
+    .file-link:hover { background: var(--bg-hover); transform: translateX(4px); border-color: var(--cyan); }
+    .file-info { display: flex; align-items: center; gap: 0.6rem; }
 
     .open-tag {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       padding: 0.2rem 0.55rem;
       border-radius: 6px;
+      white-space: nowrap;
     }
-
     .tag-amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
     .tag-emerald { background: rgba(16, 185, 129, 0.15); color: #34d399; }
     .tag-cyan { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
     .tag-purple { background: rgba(168, 85, 247, 0.15); color: #c084fc; }
     .tag-rose { background: rgba(244, 63, 94, 0.15); color: #fda4af; }
 
-    /* 4. Year-by-Year PYQ Controls & Grid */
+    /* README Folder & Direct Drive Link Paste / File Upload Box */
+    .readme-folder-box {
+      margin-top: 0.9rem;
+      background: linear-gradient(145deg, #0b1220 0%, #060911 100%);
+      border: 1px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .readme-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .readme-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .readme-note {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--cyan);
+      padding: 0.55rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .upload-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.6fr auto;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    @media (max-width: 700px) {
+      .upload-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .drive-input {
+      background: #05080f;
+      border: 1px solid #334155;
+      color: var(--text-main);
+      padding: 0.58rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      outline: none;
+      width: 100%;
+    }
+
+    .drive-input:focus { border-color: var(--cyan); }
+
+    .add-link-btn {
+      background: linear-gradient(90deg, var(--cyan), var(--emerald));
+      color: #000;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+
+    .add-link-btn:hover { transform: translateY(-1px); }
+
+    .file-upload-row {
+      margin-top: 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid #1e293b;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .custom-file-btn {
+      background: var(--bg-elevated);
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 0.42rem 0.8rem;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .custom-file-btn:hover { border-color: var(--amber); color: #fbbf24; }
+
+    .del-btn {
+      background: rgba(244, 63, 94, 0.15);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      cursor: pointer;
+      margin-left: 0.4rem;
+    }
+
+    /* Year Cards & Controls */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -499,15 +487,7 @@
       outline: none;
     }
 
-    .search-input:focus {
-      border-color: var(--cyan);
-    }
-
-    .filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 
     .tab-btn {
       background: var(--bg-elevated);
@@ -522,7 +502,7 @@
     }
 
     .tab-btn.active, .tab-btn:hover {
-      background: rgba(168, 85, 247, 0.2);
+      background: rgba(168, 85, 247, 0.22);
       border-color: var(--purple);
       color: #fff;
     }
@@ -545,45 +525,18 @@
       transition: all 0.22s ease;
     }
 
-    .year-card:hover {
-      transform: translateY(-3px);
-      background: var(--bg-hover);
-      border-color: var(--cyan);
-    }
-
+    .year-card:hover { transform: translateY(-3px); background: var(--bg-hover); border-color: var(--cyan); }
     .year-card.accent-cyan { border-top: 3px solid var(--cyan); }
     .year-card.accent-purple { border-top: 3px solid var(--purple); }
     .year-card.accent-emerald { border-top: 3px solid var(--emerald); }
     .year-card.accent-amber { border-top: 3px solid var(--amber); }
     .year-card.accent-rose { border-top: 3px solid var(--rose); }
 
-    .year-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    .year-header { display: flex; align-items: center; justify-content: space-between; }
+    .year-num { font-size: 1.2rem; font-weight: 700; color: var(--text-main); }
+    .era-tag { font-size: 0.72rem; padding: 0.2rem 0.55rem; border-radius: 6px; font-weight: 600; background: rgba(255, 255, 255, 0.06); color: var(--text-muted); }
 
-    .year-num {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .era-tag {
-      font-size: 0.72rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-    }
-
-    .paper-links {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
+    .paper-links { display: flex; flex-direction: column; gap: 0.5rem; }
     .paper-btn {
       display: flex;
       align-items: center;
@@ -598,666 +551,736 @@
       font-weight: 600;
       transition: all 0.2s ease;
     }
+    .paper-btn:hover { border-color: var(--cyan); background: #0d1526; color: #fff; }
+    .link-arrow { color: var(--cyan); font-size: 0.78rem; }
 
-    .paper-btn:hover {
-      border-color: var(--cyan);
-      background: #0d1526;
-      color: #fff;
-    }
+    /* Online Test Styles */
+    .quiz-header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 1rem; }
+    .timer-pill { background: #050810; border: 1.5px solid var(--cyan); color: var(--cyan); padding: 0.45rem 1rem; border-radius: 999px; font-size: 0.92rem; font-weight: 700; }
+    .timer-pill.danger { border-color: var(--rose); color: var(--rose); background: rgba(244, 63, 94, 0.12); }
 
-    .paper-btn span.link-arrow {
-      color: var(--cyan);
-      font-size: 0.78rem;
-    }
+    .quiz-filters { display: flex; flex-direction: column; gap: 0.65rem; background: #050810; border: 1px solid var(--border); padding: 0.9rem; border-radius: 12px; margin-bottom: 1rem; }
+    .qf-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; }
+    .qf-label { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); min-width: 78px; }
 
-    .paper-btn.csat span.link-arrow { color: var(--amber); }
-    .paper-btn.csat:hover { border-color: var(--amber); }
-    .paper-btn.mains span.link-arrow { color: #c084fc; }
-    .paper-btn.mains:hover { border-color: var(--purple); }
+    .stats-strip { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.65rem; background: var(--bg-elevated); border: 1px solid var(--border); padding: 0.7rem 1rem; border-radius: 10px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem; }
 
-    /* ==================== SSC CHSL MOCK TEST STYLES ==================== */
-    .quiz-header-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 1rem;
-    }
-
-    .timer-pill {
-      background: #050810;
-      border: 1.5px solid var(--cyan);
-      color: var(--cyan);
-      padding: 0.45rem 1rem;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .timer-pill.danger {
-      border-color: var(--rose);
-      color: var(--rose);
-      background: rgba(244, 63, 94, 0.12);
-    }
-
-    .quiz-filters {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      background: #050810;
-      border: 1px solid var(--border);
-      padding: 0.9rem;
-      border-radius: 12px;
-      margin-bottom: 1rem;
-    }
-
-    .qf-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .qf-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      min-width: 72px;
-    }
-
-    .stats-strip {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      padding: 0.7rem 1rem;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-
-    .palette-box {
-      background: #050810;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem;
-      margin-bottom: 1rem;
-      max-height: 118px;
-      overflow-y: auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .p-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      border: 1px solid #334155;
-      background: var(--bg-elevated);
-      color: #cbd5e1;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
+    .palette-box { background: #050810; border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem; margin-bottom: 1rem; max-height: 118px; overflow-y: auto; display: flex; flex-wrap: wrap; gap: 5px; }
+    .p-btn { width: 30px; height: 30px; border-radius: 6px; border: 1px solid #334155; background: var(--bg-elevated); color: #cbd5e1; font-size: 0.76rem; font-weight: 700; cursor: pointer; }
     .p-btn.current { border: 2px solid var(--cyan); color: var(--cyan); }
     .p-btn.correct { background: #16a34a; border-color: #22c55e; color: #fff; }
     .p-btn.wrong { background: #dc2626; border-color: #ef4444; color: #fff; }
     .p-btn.skipped { background: #d97706; border-color: #f59e0b; color: #fff; }
 
-    .q-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem;
-    }
+    .q-box { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+    .q-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; font-size: 0.8rem; }
+    .q-text { font-size: 1.04rem; font-weight: 600; color: #f8fafc; line-height: 1.55; margin-bottom: 1rem; }
 
-    .q-meta {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-      font-size: 0.8rem;
-    }
+    .opts-stack { display: flex; flex-direction: column; gap: 0.6rem; }
+    .opt-btn { display: flex; justify-content: space-between; align-items: center; text-align: left; width: 100%; padding: 0.75rem 1rem; background: #050810; border: 1.5px solid #334155; border-radius: 9px; color: #e2e8f0; font-size: 0.92rem; cursor: pointer; transition: all 0.18s; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--cyan); background: var(--bg-hover); }
+    .opt-btn.correct { background: rgba(16, 185, 129, 0.18); border-color: var(--emerald); color: #6ee7b7; font-weight: 600; }
+    .opt-btn.wrong { background: rgba(244, 63, 94, 0.18); border-color: var(--rose); color: #fda4af; }
 
-    .q-text {
-      font-size: 1.04rem;
-      font-weight: 600;
-      color: #f8fafc;
-      line-height: 1.55;
-      margin-bottom: 1rem;
-    }
+    .exp-box { margin-top: 0.9rem; padding: 0.75rem 0.95rem; background: #050810; border-left: 4px solid var(--cyan); border-radius: 6px; font-size: 0.86rem; color: #cbd5e1; display: none; }
 
-    .opts-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .opt-btn {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      text-align: left;
-      width: 100%;
-      padding: 0.75rem 1rem;
-      background: #050810;
-      border: 1.5px solid #334155;
-      border-radius: 9px;
-      color: #e2e8f0;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: all 0.18s;
-    }
-
-    .opt-btn:hover:not(:disabled) {
-      border-color: var(--cyan);
-      background: var(--bg-hover);
-    }
-
-    .opt-btn.correct {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: var(--emerald);
-      color: #6ee7b7;
-      font-weight: 600;
-    }
-
-    .opt-btn.wrong {
-      background: rgba(244, 63, 94, 0.18);
-      border-color: var(--rose);
-      color: #fda4af;
-    }
-
-    .exp-box {
-      margin-top: 0.9rem;
-      padding: 0.75rem 0.95rem;
-      background: #050810;
-      border-left: 4px solid var(--cyan);
-      border-radius: 6px;
-      font-size: 0.86rem;
-      color: #cbd5e1;
-      display: none;
-    }
-
-    .quiz-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-top: 1rem;
-    }
-
-    .q-btn {
-      padding: 0.6rem 1rem;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
+    .quiz-controls { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .q-btn { padding: 0.6rem 1rem; border: none; border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer; }
     .q-btn-prev { background: #334155; color: #f8fafc; }
     .q-btn-skip { background: var(--amber); color: #000; }
     .q-btn-next { background: var(--cyan); color: #000; }
     .q-btn-submit { background: var(--emerald); color: #000; }
 
-    .result-box {
-      display: none;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      text-align: center;
-    }
-
-    .res-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 0.75rem;
-      margin: 1.1rem 0;
-    }
-
-    .res-card {
-      background: #050810;
-      padding: 0.85rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    .res-card strong {
-      display: block;
-      font-size: 1.25rem;
-      margin-top: 0.25rem;
-    }
+    .result-box { display: none; background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; text-align: center; }
+    .res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 0.75rem; margin: 1.1rem 0; }
+    .res-card { background: #050810; padding: 0.85rem; border-radius: 8px; border: 1px solid var(--border); font-size: 0.82rem; color: var(--text-muted); }
+    .res-card strong { display: block; font-size: 1.25rem; margin-top: 0.25rem; }
   </style>
 </head>
 <body>
   <div class="container">
 
-    <!-- Master Portal Switcher (UPSC CSE & SSC CHSL) -->
+    <!-- MASTER 6-TAB NAVIGATION BAR -->
     <div class="exam-switcher">
       <button class="switch-btn active-upsc" id="btn-portal-upsc" onclick="switchPortal('upsc')">
-        🏛️ UPSC सिविल सेवा (CSE)
+        🏛️ UPSC CSE
+      </button>
+      <button class="switch-btn" id="btn-portal-bpsc" onclick="switchPortal('bpsc')">
+        📜 BPSC (Bihar)
+      </button>
+      <button class="switch-btn" id="btn-portal-ntpc" onclick="switchPortal('ntpc')">
+        🚆 RRB NTPC
       </button>
       <button class="switch-btn" id="btn-portal-chsl" onclick="switchPortal('chsl')">
-        🎯 SSC CHSL परीक्षा (100 Qs PYQ Test)
+        🎯 SSC / RRB CHSL
+      </button>
+      <button class="switch-btn" id="btn-portal-other" onclick="switchPortal('other')">
+        🇮🇳 Other Govt Exams
+      </button>
+      <button class="switch-btn" id="btn-portal-test" onclick="switchPortal('test')">
+        ⏱️ Online Test Hub
       </button>
     </div>
 
-    <!-- ==================== PORTAL 1: UPSC CSE ==================== -->
+    <!-- ==================== 1. PORTAL: UPSC CSE ==================== -->
     <div class="portal-view active" id="portal-upsc">
-      <!-- 1. Front Short Details & Featured Links -->
       <div class="hero-card">
         <div class="hero-top">
           <h1 class="hero-title">🏛️ UPSC सिविल सेवा परीक्षा (CSE)</h1>
-          <span class="badge">All-in-One Study & PYQ Portal</span>
+          <span class="badge">Complete Study, Mind Maps & Drive Folder</span>
         </div>
-
         <p class="short-desc">
-          <strong>UPSC (संघ लोक सेवा आयोग)</strong> भारत की सर्वोच्च प्रशासनिक सेवाओं जैसे <strong>IAS, IPS, IFS</strong> और अन्य केंद्रीय सेवाओं में चयन के लिए प्रतिवर्ष सिविल सेवा परीक्षा आयोजित करता है। नीचे परीक्षा का संक्षिप्त विवरण, विषयवार <strong>Mind Maps</strong> और <strong>Year-by-Year PYQs (Prelims + Mains)</strong> एक ही जगह दिए गए हैं।
+          <strong>UPSC (संघ लोक सेवा आयोग)</strong> द्वारा <strong>IAS, IPS, IFS</strong> पदों हेतु आयोजित परीक्षा का संपूर्ण पैटर्न, विषयवार <strong>Mind Maps</strong>, <strong>PYQ PDFs</strong> और नीचे दिए गए <strong>README & Notes Folder</strong> में आप अपने Google Drive लिंक या PDF/Notes फ़ाइलें सीधे जोड़ सकते हैं।
         </p>
 
         <div class="cta-stack">
           <a class="featured-portal" href="https://upscfactory.in/resources/upsc-previous-year-papers/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">
-            <span class="featured-left">
-              <span class="amber-pill">ALL PYQ</span>
-              <span>🌐 UPSC Factory — All-Year Previous Year Papers (Prelims + Mains)</span>
-            </span>
-            <span class="open-btn-amber">Open UPSC Factory ↗</span>
+            <span class="featured-left"><span class="amber-pill">ALL PYQ</span><span>🌐 UPSC Factory — All-Year Previous Year Papers (Prelims + Mains)</span></span>
+            <span style="color:#fcd34d;font-size:0.85rem;font-weight:600;">Open ↗</span>
           </a>
-
           <a class="featured-pdf" href="https://drive.google.com/file/d/18hbvgPKCOq-WQOXQCCZPhi63qd2PdeUA/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-            <span class="featured-left">
-              <span class="pdf-pill">PDF</span>
-              <span>📄 UPSC Complete Guide / Syllabus (upsc.pdf)</span>
-            </span>
-            <span class="open-btn-text">Open PDF ↗</span>
+            <span class="featured-left"><span class="pdf-pill">PDF</span><span>📄 UPSC Complete Guide / Syllabus (upsc.pdf)</span></span>
+            <span style="color:#fda4af;font-size:0.85rem;font-weight:600;">Open PDF ↗</span>
           </a>
-
           <a class="featured-pyq" href="https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-            <span class="featured-left">
-              <span class="pyq-pill">PYQ</span>
-              <span>📝 UPSC PRELIMS PYQ (2019–2023) Master PDF</span>
-            </span>
-            <span class="open-btn-pyq">Open PYQ ↗</span>
+            <span class="featured-left"><span class="pyq-pill">PYQ</span><span>📝 UPSC PRELIMS PYQ (2019–2023) Master PDF</span></span>
+            <span style="color:#7dd3fc;font-size:0.85rem;font-weight:600;">Open PYQ ↗</span>
           </a>
-
           <a class="featured-mains" href="https://www.drishtiias.com/free-downloads/previous-year-papers-mains-papers-by-year-2013" target="_blank" rel="noopener noreferrer">
-            <span class="featured-left">
-              <span class="mains-pill">MAINS</span>
-              <span>✍️ Drishti IAS UPSC Mains PYQ (2013 & Year-wise)</span>
-            </span>
-            <span class="open-btn-mains">Open Drishti IAS ↗</span>
+            <span class="featured-left"><span class="mains-pill">MAINS</span><span>✍️ Drishti IAS UPSC Mains PYQ (2013 & Year-wise)</span></span>
+            <span style="color:#d8b4fe;font-size:0.85rem;font-weight:600;">Open Drishti IAS ↗</span>
           </a>
         </div>
       </div>
 
-      <!-- Quick Jump Navigation -->
-      <div class="nav-bar">
-        <a href="#exam-details" class="nav-link">📋 Exam Details</a>
-        <a href="#mind-maps" class="nav-link">🗂️ Mind Map Folder</a>
-        <a href="#pyq-archive" class="nav-link">📚 All-Year PYQ (2013–2026)</a>
-        <a href="https://upscfactory.in/resources/upsc-previous-year-papers/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" class="nav-link">🌐 UPSC Factory PYQ ↗</a>
-      </div>
-
-      <!-- 2. Exam Details in Hindi -->
-      <div class="section-card" id="exam-details">
-        <h2 class="section-heading">📋 परीक्षा पैटर्न एवं मुख्य विवरण (Exam Details)</h2>
-
+      <!-- Exam Pattern -->
+      <div class="section-card">
+        <h2 class="section-heading">📋 UPSC परीक्षा पैटर्न (Exam Pattern)</h2>
         <div class="exam-grid">
           <div class="stage-box prelims">
             <div class="stage-title">1️⃣ प्रारंभिक परीक्षा (Prelims)</div>
             <ul class="stage-list">
-              <li><strong>प्रकार:</strong> वस्तुनिष्ठ (MCQ)</li>
-              <li><strong>GS Paper-I:</strong> 200 अंक (मेरिट आधारित)</li>
-              <li><strong>CSAT (Paper-II):</strong> 200 अंक (33% क्वालीफाइंग)</li>
+              <li><strong>GS Paper-I:</strong> 200 अंक (100 प्रश्न - मेरिट हेतु)</li>
+              <li><strong>CSAT (Paper-II):</strong> 200 अंक (80 प्रश्न - 33% क्वालीफाइंग)</li>
               <li><strong>नेगेटिव मार्किंग:</strong> 1/3 अंक कटौती</li>
             </ul>
           </div>
-
           <div class="stage-box mains">
-            <div class="stage-title">2️⃣ मुख्य परीक्षा (Mains)</div>
+            <div class="stage-title">2️⃣ मुख्य परीक्षा (Mains - 1750 अंक)</div>
             <ul class="stage-list">
-              <li><strong>प्रकार:</strong> वर्णनात्मक (लिखित - 1750 अंक)</li>
-              <li><strong>अनिवार्य पेपर:</strong> निबंध + GS (I, II, III, IV)</li>
-              <li><strong>वैकल्पिक विषय:</strong> Optional Paper 1 & 2</li>
-              <li><strong>क्वालीफाइंग:</strong> भारतीय भाषा + English</li>
+              <li><strong>अनिवार्य:</strong> निबंध (250) + GS-I, II, III, IV (250×4)</li>
+              <li><strong>वैकल्पिक विषय:</strong> Optional Paper 1 & 2 (250×2)</li>
+              <li><strong>क्वालीफाइंग:</strong> भारतीय भाषा (300) + English (300)</li>
             </ul>
           </div>
-
           <div class="stage-box interview">
-            <div class="stage-title">3️⃣ साक्षात्कार (Interview)</div>
+            <div class="stage-title">3️⃣ साक्षात्कार (Interview - 275 अंक)</div>
             <ul class="stage-list">
-              <li><strong>अंक:</strong> 275 अंक (Personality Test)</li>
               <li><strong>कुल मेरिट:</strong> 1750 + 275 = 2025 अंक</li>
-              <li><strong>चयन:</strong> अंतिम रैंक के आधार पर पद आवंटन</li>
+              <li><strong>योग्यता:</strong> किसी भी विषय से स्नातक (Graduation)</li>
+              <li><strong>आयु सीमा:</strong> 21 से 32 वर्ष (नियमानुसार छूट)</li>
             </ul>
           </div>
-        </div>
-
-        <div class="eligibility-bar">
-          <span>🎓 <strong>योग्यता:</strong> किसी भी विषय से स्नातक (Graduation)</span>
-          <span>🎂 <strong>आयु सीमा:</strong> 21 से 32 वर्ष (आरक्षित वर्ग को नियमानुसार छूट)</span>
         </div>
       </div>
 
-      <!-- 3. UPSC Mind Map Folder Tree -->
-      <div class="section-card" id="mind-maps">
-        <h2 class="section-heading">🗂️ UPSC Mind Map Folder</h2>
-
+      <!-- UPSC Mind Map & Notes Folder + README Uploader -->
+      <div class="section-card">
+        <h2 class="section-heading">🗂️ UPSC Mind Map & Notes Folder (Direct Drive Links + README)</h2>
         <ul class="tree">
           <li class="node">
             <button class="folder-btn open" onclick="toggleFolder(this)">
-              <span class="arrow">▶</span>
-              <span>📂 UPSC Mind Map</span>
+              <span class="folder-left"><span class="arrow">▶</span><span>📂 UPSC Core Study & Mind Map Folder</span></span>
+              <span class="open-tag tag-cyan">6 Built-in Links</span>
             </button>
-
-            <ul class="nested active">
+            <ul class="nested active" id="list-upsc">
               <li class="node">
-                <button class="folder-btn open" onclick="toggleFolder(this)">
-                  <span class="arrow">▶</span>
-                  <span>📁 History (इतिहास)</span>
-                </button>
-                <ul class="nested active">
-                  <li class="node">
-                    <a class="file-link hist" href="https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-                      <span class="file-info">📜 Ancient History (प्राचीन इतिहास)</span>
-                      <span class="open-tag tag-amber">Open ↗</span>
-                    </a>
-                  </li>
-                  <li class="node">
-                    <a class="file-link hist" href="https://drive.google.com/file/d/1iPHcSc-GMRdgb3ysoPwCON1FoBdReEn3/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-                      <span class="file-info">🇮🇳 Modern Indian History (आधुनिक भारत)</span>
-                      <span class="open-tag tag-amber">Open ↗</span>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-
-              <li class="node">
-                <button class="folder-btn open" onclick="toggleFolder(this)">
-                  <span class="arrow">▶</span>
-                  <span>📁 Geography (भूगोल)</span>
-                </button>
-                <ul class="nested active">
-                  <li class="node">
-                    <a class="file-link geo" href="https://drive.google.com/file/d/1KjH1HI70XPF9mmLcL-qeNlyjQI1NCt3l/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-                      <span class="file-info">🗺️ Indian Geography (भारत का भूगोल)</span>
-                      <span class="open-tag tag-emerald">Open ↗</span>
-                    </a>
-                  </li>
-                  <li class="node">
-                    <a class="file-link geo" href="https://drive.google.com/file/d/16huvuFft7OfTqlru1oZ5kbQDAgBovyPy/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-                      <span class="file-info">🌍 Physical Geography (भौतिक भूगोल)</span>
-                      <span class="open-tag tag-emerald">Open ↗</span>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-
-              <li class="node">
-                <a class="file-link econ" href="https://drive.google.com/file/d/1R8himDnM1C_8GBWUZ8jJrSI5PnMZlj9V/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-                  <span class="file-info">📊 Economy (अर्थव्यवस्था)</span>
-                  <span class="open-tag tag-cyan">Open ↗</span>
+                <a class="file-link" href="https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                  <span class="file-info">📜 Ancient History Mind Map (प्राचीन इतिहास)</span>
+                  <span class="open-tag tag-amber">Open Drive ↗</span>
                 </a>
               </li>
-
               <li class="node">
-                <a class="file-link pol" href="https://drive.google.com/file/d/15CUatmHoN_BvhKG49URhF-d5KGK3DEHU/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-                  <span class="file-info">⚖️ Polity (राजव्यवस्था)</span>
-                  <span class="open-tag tag-purple">Open ↗</span>
+                <a class="file-link" href="https://drive.google.com/file/d/1iPHcSc-GMRdgb3ysoPwCON1FoBdReEn3/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                  <span class="file-info">🇮🇳 Modern Indian History Mind Map (आधुनिक भारत)</span>
+                  <span class="open-tag tag-amber">Open Drive ↗</span>
                 </a>
               </li>
-
               <li class="node">
-                <a class="file-link pyq" href="https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-                  <span class="file-info">📝 UPSC PRELIMS PYQ 2019–23</span>
-                  <span class="open-tag tag-rose">Open ↗</span>
+                <a class="file-link" href="https://drive.google.com/file/d/1KjH1HI70XPF9mmLcL-qeNlyjQI1NCt3l/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                  <span class="file-info">🗺️ Indian Geography Mind Map (भारत का भूगोल)</span>
+                  <span class="open-tag tag-emerald">Open Drive ↗</span>
                 </a>
               </li>
-
               <li class="node">
-                <a class="file-link hist" href="https://upscfactory.in/resources/upsc-previous-year-papers/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">
-                  <span class="file-info">🌐 UPSC Factory Complete PYQ Archive</span>
-                  <span class="open-tag tag-amber">Open ↗</span>
+                <a class="file-link" href="https://drive.google.com/file/d/16huvuFft7OfTqlru1oZ5kbQDAgBovyPy/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                  <span class="file-info">🌍 Physical Geography Mind Map (भौतिक भूगोल)</span>
+                  <span class="open-tag tag-emerald">Open Drive ↗</span>
+                </a>
+              </li>
+              <li class="node">
+                <a class="file-link" href="https://drive.google.com/file/d/1R8himDnM1C_8GBWUZ8jJrSI5PnMZlj9V/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                  <span class="file-info">📊 Economy Mind Map (अर्थव्यवस्था)</span>
+                  <span class="open-tag tag-cyan">Open Drive ↗</span>
+                </a>
+              </li>
+              <li class="node">
+                <a class="file-link" href="https://drive.google.com/file/d/15CUatmHoN_BvhKG49URhF-d5KGK3DEHU/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                  <span class="file-info">⚖️ Polity Mind Map (राजव्यवस्था)</span>
+                  <span class="open-tag tag-purple">Open Drive ↗</span>
                 </a>
               </li>
             </ul>
           </li>
         </ul>
+
+        <!-- README Folder & Direct Drive Link Paste / File Uploader for UPSC -->
+        <div class="readme-folder-box">
+          <div class="readme-header">
+            <span class="readme-title">📘 README.md — UPSC Notes & Direct Google Drive Link Manager</span>
+            <span class="open-tag tag-emerald">Auto-Saved in Browser</span>
+          </div>
+          <div class="readme-note">
+            <strong>निर्देश (README):</strong> इस फ़ोल्डर में आप अपने <strong>UPSC Notes, Current Affairs, Optional या NCERT PDF</strong> का सीधा <strong>Google Drive Link</strong> पेस्ट करके जोड़ सकते हैं, या नीचे से लोकल PDF/Notes फ़ाइल अपलोड करके तुरंत खोल सकते हैं।
+          </div>
+          <div class="upload-grid">
+            <input type="text" id="title-upsc" class="drive-input" placeholder="फ़ाइल का नाम (जैसे: Laxmikanth Polity Notes)" />
+            <input type="url" id="url-upsc" class="drive-input" placeholder="यहाँ Google Drive Link पेस्ट करें (https://drive.google.com/...)" />
+            <button class="add-link-btn" onclick="addDriveItem('upsc')">+ Drive Link जोड़ें</button>
+          </div>
+          <div class="file-upload-row">
+            <span>📁 या सीधे अपने डिवाइस से PDF / Notes फ़ाइल अपलोड करें:</span>
+            <label class="custom-file-btn">
+              📤 Upload File (PDF/Doc/Image)
+              <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'upsc')" />
+            </label>
+          </div>
+        </div>
       </div>
 
-      <!-- 4. All-Year PYQ Year-by-Year Section -->
+      <!-- UPSC Year-by-Year PYQ -->
       <div class="section-card" id="pyq-archive">
-        <h2 class="section-heading">📚 UPSC All-Year PYQ (Year-by-Year: 2013–2026)</h2>
-
+        <h2 class="section-heading">📚 UPSC All-Year PYQ (2013–2026)</h2>
         <div class="controls-bar">
-          <input type="text" id="yearSearch" class="search-input" placeholder="🔍 वर्ष खोजें (जैसे: 2013, 2024)..." onkeyup="filterYears()" />
+          <input type="text" id="yearSearch" class="search-input" placeholder="🔍 वर्ष खोजें (जैसे: 2024)..." onkeyup="renderCards()" />
           <div class="filter-tabs">
-            <button class="tab-btn active" onclick="setFilter('all', this)">सभी वर्ष (All)</button>
+            <button class="tab-btn active" onclick="setFilter('all', this)">सभी वर्ष</button>
             <button class="tab-btn" onclick="setFilter('recent', this)">2024–2026</button>
             <button class="tab-btn" onclick="setFilter('2019-2023', this)">2019–2023</button>
             <button class="tab-btn" onclick="setFilter('2013-2018', this)">2013–2018</button>
           </div>
         </div>
-
         <div class="years-grid" id="yearsGrid"></div>
       </div>
     </div>
 
-    <!-- ==================== PORTAL 2: SSC CHSL (HINDI) ==================== -->
-    <div class="portal-view" id="portal-chsl">
-      <!-- 1. SSC CHSL Hero Card -->
-      <div class="hero-card chsl-theme">
+    <!-- ==================== 2. PORTAL: BPSC (BIHAR) ==================== -->
+    <div class="portal-view" id="portal-bpsc">
+      <div class="hero-card bpsc-theme">
         <div class="hero-top">
-          <h1 class="hero-title chsl-grad">🎯 SSC CHSL परीक्षा (10+2) — संपूर्ण पोर्टल</h1>
-          <span class="badge chsl-badge">100 Qs PYQ Mock Test + Exam Guide</span>
+          <h1 class="hero-title bpsc-grad">📜 BPSC (बिहार लोक सेवा आयोग) — CCE & TRE Portal</h1>
+          <span class="badge" style="color:#fde68a;border-color:rgba(245,158,11,0.4);">70th / 71st BPSC + Bihar Special</span>
         </div>
-
         <p class="short-desc">
-          <strong>SSC CHSL (संयुक्त उच्चतर माध्यमिक स्तर परीक्षा)</strong> के माध्यम से भारत सरकार के मंत्रालयों एवं विभागों में <strong>LDC (निम्न श्रेणी लिपिक), JSA (कनिष्ठ सचिवालय सहायक), और DEO (डेटा एंट्री ऑपरेटर)</strong> पदों पर भर्ती की जाती है। नीचे परीक्षा पैटर्न, विषयवार नोट्स फ़ोल्डर, और <strong>100 प्रश्नों का Shift-by-Shift PYQ मॉक टेस्ट (Timer + Tick Mark + Skip)</strong> हिंदी में दिया गया है।
+          <strong>BPSC (बिहार लोक सेवा आयोग)</strong> द्वारा आयोजित <strong>एकीकृत संयुक्त प्रतियोगिता परीक्षा (SDM, DSP, BDO, CO)</strong> एवं शिक्षक भर्ती (BPSC TRE) के लिए परीक्षा पैटर्न, बिहार विशेष नोट्स फ़ोल्डर और <strong>README Direct Drive Link Uploader</strong> नीचे उपलब्ध है।
         </p>
-
         <div class="cta-stack">
-          <a class="featured-portal" href="https://www.adda247.com/jobs/ssc-chsl-previous-year-question-paper/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">
-            <span class="featured-left">
-              <span class="amber-pill">PYQ PDFs</span>
-              <span>📄 Adda247 — SSC CHSL Previous Year Question Papers (All Shifts PDF)</span>
-            </span>
-            <span class="open-btn-amber">Open Adda247 PYQ ↗</span>
+          <a class="featured-portal" href="https://bpsc.bihar.gov.in/" target="_blank" rel="noopener noreferrer">
+            <span class="featured-left"><span class="amber-pill">OFFICIAL</span><span>🏛️ BPSC Official Website & Previous Question Papers</span></span>
+            <span style="color:#fcd34d;font-size:0.85rem;font-weight:600;">Open BPSC ↗</span>
           </a>
-
-          <a class="featured-pyq" href="#chsl-mock-test">
-            <span class="featured-left">
-              <span class="pyq-pill">LIVE TEST</span>
-              <span>📝 SSC CHSL 100-Question Shift-by-Shift PYQ Mock Test (Hindi)</span>
-            </span>
-            <span class="open-btn-pyq">टेस्ट शुरू करें ↓</span>
+          <a class="featured-pyq" href="#" onclick="switchPortal('test'); setMasterExamFilter('BPSC'); return false;">
+            <span class="featured-left"><span class="pyq-pill">LIVE TEST</span><span>⏱️ BPSC Prelims Special Mock Test (Bihar GK + History + Science)</span></span>
+            <span style="color:#7dd3fc;font-size:0.85rem;font-weight:600;">टेस्ट दें →</span>
           </a>
         </div>
       </div>
 
-      <!-- Quick Navigation Bar -->
-      <div class="nav-bar">
-        <a href="#chsl-exam-details" class="nav-link">📋 CHSL Exam Details</a>
-        <a href="#chsl-notes-folder" class="nav-link">🗂️ Subject Notes Folder</a>
-        <a href="#chsl-mock-test" class="nav-link">⏱️ 100 Qs PYQ Mock Test</a>
-        <a href="#chsl-pyq-archive" class="nav-link">📚 Year-by-Year PYQ PDFs</a>
-        <a href="https://www.adda247.com/jobs/ssc-chsl-previous-year-question-paper/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" class="nav-link">🌐 Adda247 CHSL PYQ ↗</a>
-      </div>
-
-      <!-- 2. SSC CHSL Exam Details in Hindi -->
-      <div class="section-card" id="chsl-exam-details">
-        <h2 class="section-heading">📋 SSC CHSL परीक्षा पैटर्न एवं मुख्य विवरण (Exam Details)</h2>
-
+      <!-- BPSC Exam Pattern -->
+      <div class="section-card">
+        <h2 class="section-heading">📋 BPSC एकीकृत परीक्षा पैटर्न (Exam Pattern)</h2>
         <div class="exam-grid">
           <div class="stage-box prelims">
-            <div class="stage-title">1️⃣ Tier-1 परीक्षा (CBT - 200 अंक)</div>
+            <div class="stage-title">1️⃣ प्रारंभिक परीक्षा (Prelims - 150 अंक)</div>
             <ul class="stage-list">
-              <li><strong>कुल प्रश्न:</strong> 100 प्रश्न (समय: 60 मिनट)</li>
-              <li><strong>विषय (25-25 प्रश्न):</strong> Reasoning, GK/GS, Maths, English</li>
-              <li><strong>अंक योजना:</strong> सही = +2 अंक, गलत = -0.50 अंक</li>
-              <li><strong>प्रकृति:</strong> क्वालीफाइंग (Tier-2 चयन हेतु)</li>
+              <li><strong>कुल प्रश्न:</strong> 150 बहुविकल्पीय प्रश्न (2 घंटे)</li>
+              <li><strong>प्रमुख विषय:</strong> बिहार स्पेशल, इतिहास, सामान्य विज्ञान, करंट अफेयर्स</li>
+              <li><strong>नेगेटिव मार्किंग:</strong> प्रत्येक गलत उत्तर पर 1/3 अंक कटौती</li>
             </ul>
           </div>
-
           <div class="stage-box mains">
-            <div class="stage-title">2️⃣ Tier-2 परीक्षा (मुख्य CBT)</div>
+            <div class="stage-title">2️⃣ मुख्य परीक्षा (Mains - 900 अंक मेरिट)</div>
             <ul class="stage-list">
-              <li><strong>Session-I:</strong> Maths (30) + Reasoning (30) = 180 अंक</li>
-              <li><strong>Section-II:</strong> English (40) + GA (20) = 180 अंक</li>
-              <li><strong>Computer Knowledge:</strong> 15 प्रश्न (45 अंक - क्वालीफाइंग)</li>
-              <li><strong>नेगेटिव मार्किंग:</strong> प्रत्येक गलत उत्तर पर -1 अंक</li>
+              <li><strong>सामान्य हिंदी:</strong> 100 अंक (30% क्वालीफाइंग)</li>
+              <li><strong>GS Paper-I & II:</strong> 300 + 300 = 600 अंक</li>
+              <li><strong>निबंध (Essay):</strong> 300 अंक + <strong>Optional:</strong> 100 अंक (MCQ क्वालीफाइंग)</li>
             </ul>
           </div>
-
           <div class="stage-box interview">
-            <div class="stage-title">3️⃣ Skill Test / Typing Test</div>
+            <div class="stage-title">3️⃣ साक्षात्कार (Interview - 120 अंक)</div>
             <ul class="stage-list">
-              <li><strong>LDC / JSA:</strong> अंग्रेजी में 35 wpm या हिंदी में 30 wpm टाइपिंग</li>
-              <li><strong>DEO:</strong> 8,000 से 15,000 Key Depressions प्रति घंटा</li>
-              <li><strong>प्रकृति:</strong> क्वालीफाइंग (अंतिम मेरिट Tier-2 से बनती है)</li>
+              <li><strong>कुल मेरिट:</strong> 900 (Mains) + 120 (Interview) = 1020 अंक</li>
+              <li><strong>योग्यता:</strong> मान्यता प्राप्त विश्वविद्यालय से स्नातक</li>
+              <li><strong>आयु सीमा:</strong> 20/21/22 से 37 वर्ष (अनारक्षित पुरुष), महिला/OBC 40 वर्ष</li>
             </ul>
           </div>
-        </div>
-
-        <div class="eligibility-bar">
-          <span>🎓 <strong>योग्यता:</strong> किसी भी मान्यता प्राप्त बोर्ड से 12वीं (10+2) उत्तीर्ण</span>
-          <span>🎂 <strong>आयु सीमा:</strong> 18 से 27 वर्ष (OBC को 3 वर्ष एवं SC/ST को 5 वर्ष छूट)</span>
         </div>
       </div>
 
-      <!-- 3. SSC CHSL Subject Folder Tree -->
-      <div class="section-card" id="chsl-notes-folder">
-        <h2 class="section-heading">🗂️ SSC CHSL Subject-Wise Notes & PYQ Folder</h2>
-
+      <!-- BPSC Folder & README -->
+      <div class="section-card">
+        <h2 class="section-heading">🗂️ BPSC Notes Folder & README Drive Uploader</h2>
         <ul class="tree">
           <li class="node">
             <button class="folder-btn open" onclick="toggleFolder(this)">
-              <span class="arrow">▶</span>
-              <span>📂 SSC CHSL All Subjects & PYQ Study Folder</span>
+              <span class="folder-left"><span class="arrow">▶</span><span>📂 BPSC Study Materials & Bihar Special Folder</span></span>
+              <span class="open-tag tag-amber">BPSC Folder</span>
             </button>
-
-            <ul class="nested active">
+            <ul class="nested active" id="list-bpsc">
               <li class="node">
-                <a class="file-link pyq" href="https://www.adda247.com/jobs/ssc-chsl-previous-year-question-paper/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">
-                  <span class="file-info">📝 SSC CHSL All Previous Year Question Papers (Adda247)</span>
-                  <span class="open-tag tag-rose">Open PYQ ↗</span>
+                <a class="file-link" href="https://bpsc.bihar.gov.in/" target="_blank" rel="noopener noreferrer">
+                  <span class="file-info">📄 BPSC Official Question Bank & Syllabus Archive</span>
+                  <span class="open-tag tag-amber">Open Official ↗</span>
                 </a>
               </li>
               <li class="node">
-                <a class="file-link econ" href="#ADD_CHSL_REASONING_LINK" onclick="alert('कृपया कोड में SSC CHSL Reasoning Notes का Google Drive लिंक जोड़ें।'); return false;">
-                  <span class="file-info">🧠 सामान्य बुद्धिमत्ता एवं तर्कशक्ति (Reasoning Notes)</span>
-                  <span class="open-tag tag-cyan">+ Add Link</span>
-                </a>
-              </li>
-              <li class="node">
-                <a class="file-link hist" href="#ADD_CHSL_GK_LINK" onclick="alert('कृपया कोड में SSC CHSL Static GK & GS PDF का Google Drive लिंक जोड़ें।'); return false;">
-                  <span class="file-info">🌍 सामान्य जागरूकता (Static GK, History, Polity, Science)</span>
-                  <span class="open-tag tag-amber">+ Add Link</span>
-                </a>
-              </li>
-              <li class="node">
-                <a class="file-link geo" href="#ADD_CHSL_MATHS_LINK" onclick="alert('कृपया कोड में SSC CHSL Maths Formula Book का Google Drive लिंक जोड़ें।'); return false;">
-                  <span class="file-info">📐 परिमाणात्मक अभिरुचि (Maths Arithmetic + Advance Formula)</span>
-                  <span class="open-tag tag-emerald">+ Add Link</span>
-                </a>
-              </li>
-              <li class="node">
-                <a class="file-link pol" href="#ADD_CHSL_ENGLISH_LINK" onclick="alert('कृपया कोड में SSC CHSL English Vocab & Grammar PDF का लिंक जोड़ें।'); return false;">
-                  <span class="file-info">🔤 अंग्रेजी भाषा (Grammar Rules, Idioms, One-Word, Vocab)</span>
-                  <span class="open-tag tag-purple">+ Add Link</span>
+                <a class="file-link" href="#" onclick="switchPortal('test'); setMasterExamFilter('BPSC'); return false;">
+                  <span class="file-info">📝 BPSC Prelims Practice Set (बिहार इतिहास, भूगोल एवं राजव्यवस्था)</span>
+                  <span class="open-tag tag-emerald">Start Test →</span>
                 </a>
               </li>
             </ul>
           </li>
         </ul>
+
+        <div class="readme-folder-box">
+          <div class="readme-header">
+            <span class="readme-title">📘 README.md — BPSC Notes & Direct Google Drive Link Folder</span>
+            <span class="open-tag tag-amber">Bihar Special / GS</span>
+          </div>
+          <div class="readme-note">
+            <strong>निर्देश (README):</strong> यहाँ अपने <strong>Bihar Samagra (Imtiaz Ahmad / Crown / Edu Teria), BPSC PYQ PDF, या Current Affairs</strong> का सीधा Google Drive लिंक पेस्ट करें या नीचे से फ़ाइल अपलोड करें।
+          </div>
+          <div class="upload-grid">
+            <input type="text" id="title-bpsc" class="drive-input" placeholder="नोट्स का नाम (जैसे: Bihar Special GK PDF)" />
+            <input type="url" id="url-bpsc" class="drive-input" placeholder="Google Drive Link पेस्ट करें (https://drive.google.com/...)" />
+            <button class="add-link-btn" onclick="addDriveItem('bpsc')">+ Drive Link जोड़ें</button>
+          </div>
+          <div class="file-upload-row">
+            <span>📁 या डिवाइस से BPSC PDF / Notes फ़ाइल अपलोड करें:</span>
+            <label class="custom-file-btn">
+              📤 Upload BPSC File
+              <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'bpsc')" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 3. PORTAL: RRB NTPC ==================== -->
+    <div class="portal-view" id="portal-ntpc">
+      <div class="hero-card ntpc-theme">
+        <div class="hero-top">
+          <h1 class="hero-title ntpc-grad">🚆 RRB NTPC (रेलवे भर्ती बोर्ड) — Graduate & 10+2 Portal</h1>
+          <span class="badge" style="color:#a5b4fc;border-color:rgba(99,102,241,0.4);">Station Master, Goods Guard, Clerk & Typist</span>
+        </div>
+        <p class="short-desc">
+          <strong>RRB NTPC (Non-Technical Popular Categories)</strong> के अंतर्गत भारतीय रेलवे में <strong>स्टेशन मास्टर, गुड्स ट्रेन मैनेजर, सीनियर क्लर्क, जूनियर क्लर्क एवं अकाउंट्स क्लर्क</strong> पदों हेतु CBT-1, CBT-2 पैटर्न, रेलवे सामान्य विज्ञान नोट्स और ऑनलाइन मॉक टेस्ट उपलब्ध है।
+        </p>
+        <div class="cta-stack">
+          <a class="featured-portal" href="https://www.rrbcdg.gov.in/" target="_blank" rel="noopener noreferrer">
+            <span class="featured-left"><span class="amber-pill">RAILWAY</span><span>🚆 RRB Official Portal — Notification, Syllabus & CBT Updates</span></span>
+            <span style="color:#fcd34d;font-size:0.85rem;font-weight:600;">Open RRB ↗</span>
+          </a>
+          <a class="featured-pyq" href="#" onclick="switchPortal('test'); setMasterExamFilter('NTPC'); return false;">
+            <span class="featured-left"><span class="pyq-pill">LIVE TEST</span><span>⏱️ RRB NTPC CBT-1 & CBT-2 PYQ Mock Test (Science + GK + Maths + Reasoning)</span></span>
+            <span style="color:#7dd3fc;font-size:0.85rem;font-weight:600;">टेस्ट दें →</span>
+          </a>
+        </div>
       </div>
 
-      <!-- 4. Interactive SSC CHSL 100-Question Shift-by-Shift PYQ Mock Test -->
-      <div class="section-card" id="chsl-mock-test">
+      <!-- RRB NTPC Pattern -->
+      <div class="section-card">
+        <h2 class="section-heading">📋 RRB NTPC परीक्षा पैटर्न (Exam Pattern)</h2>
+        <div class="exam-grid">
+          <div class="stage-box prelims">
+            <div class="stage-title">1️⃣ CBT-1 (स्क्रीनिंग परीक्षा - 100 अंक)</div>
+            <ul class="stage-list">
+              <li><strong>कुल प्रश्न:</strong> 100 प्रश्न (समय: 90 मिनट)</li>
+              <li><strong>विषय विभाजन:</strong> GA (40) + Maths (30) + Reasoning (30)</li>
+              <li><strong>नेगेटिव मार्किंग:</strong> प्रत्येक गलत उत्तर पर 1/3 अंक कटौती</li>
+            </ul>
+          </div>
+          <div class="stage-box mains">
+            <div class="stage-title">2️⃣ CBT-2 (मुख्य मेरिट परीक्षा - 120 अंक)</div>
+            <ul class="stage-list">
+              <li><strong>कुल प्रश्न:</strong> 120 प्रश्न (समय: 90 मिनट)</li>
+              <li><strong>विषय विभाजन:</strong> GA (50) + Maths (35) + Reasoning (35)</li>
+              <li><strong>नेगेटिव मार्किंग:</strong> 1/3 अंक कटौती</li>
+            </ul>
+          </div>
+          <div class="stage-box interview">
+            <div class="stage-title">3️⃣ CBAT / Typing Skill Test</div>
+            <ul class="stage-list">
+              <li><strong>Station Master:</strong> Psycho Test (CBAT)</li>
+              <li><strong>Clerk / Typist:</strong> English 30 wpm या Hindi 25 wpm</li>
+              <li><strong>योग्यता:</strong> 12वीं (Level 2-3) एवं स्नातक (Level 4-6)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- RRB NTPC Folder & README -->
+      <div class="section-card">
+        <h2 class="section-heading">🗂️ RRB NTPC Notes Folder & README Drive Uploader</h2>
+        <ul class="tree">
+          <li class="node">
+            <button class="folder-btn open" onclick="toggleFolder(this)">
+              <span class="folder-left"><span class="arrow">▶</span><span>📂 RRB NTPC Science, Static GK & Maths Folder</span></span>
+              <span class="open-tag tag-cyan">NTPC Folder</span>
+            </button>
+            <ul class="nested active" id="list-ntpc">
+              <li class="node">
+                <a class="file-link" href="#" onclick="switchPortal('test'); setMasterExamFilter('NTPC'); return false;">
+                  <span class="file-info">🧪 Railway Speedy Science & NTPC Previous Shift Questions</span>
+                  <span class="open-tag tag-emerald">Start Test →</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="readme-folder-box">
+          <div class="readme-header">
+            <span class="readme-title">📘 README.md — RRB NTPC Notes & Direct Google Drive Link Folder</span>
+            <span class="open-tag tag-cyan">Railway Notes</span>
+          </div>
+          <div class="readme-note">
+            <strong>निर्देश (README):</strong> इस फ़ोल्डर में अपने <strong>Railway Science PDF, Youth Competition NTPC PYQ, या Maths Trick Notes</strong> का Google Drive लिंक पेस्ट करें या नीचे से फ़ाइल अपलोड करें।
+          </div>
+          <div class="upload-grid">
+            <input type="text" id="title-ntpc" class="drive-input" placeholder="नोट्स का नाम (जैसे: RRB NTPC General Science PDF)" />
+            <input type="url" id="url-ntpc" class="drive-input" placeholder="Google Drive Link पेस्ट करें (https://drive.google.com/...)" />
+            <button class="add-link-btn" onclick="addDriveItem('ntpc')">+ Drive Link जोड़ें</button>
+          </div>
+          <div class="file-upload-row">
+            <span>📁 या डिवाइस से RRB NTPC PDF / Notes फ़ाइल अपलोड करें:</span>
+            <label class="custom-file-btn">
+              📤 Upload NTPC File
+              <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'ntpc')" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 4. PORTAL: SSC / RRB CHSL ==================== -->
+    <div class="portal-view" id="portal-chsl">
+      <div class="hero-card chsl-theme">
+        <div class="hero-top">
+          <h1 class="hero-title chsl-grad">🎯 SSC CHSL & RRB 10+2 Level — Complete Study Hub</h1>
+          <span class="badge" style="color:#6ee7b7;border-color:rgba(16,185,129,0.4);">100 Qs PYQ Test + Subject Notes</span>
+        </div>
+        <p class="short-desc">
+          <strong>SSC CHSL (10+2)</strong> एवं <strong>RRB 10+2 क्लर्क/टाइपिस्ट</strong> परीक्षाओं हेतु <strong>LDC, JSA, DEO</strong> पदों का संपूर्ण पैटर्न, 4 प्रमुख विषयों का <strong>Notes Folder</strong>, और <strong>100 प्रश्नों का Shift-by-Shift PYQ ऑनलाइन टेस्ट</strong> नीचे दिया गया है।
+        </p>
+        <div class="cta-stack">
+          <a class="featured-portal" href="https://www.adda247.com/jobs/ssc-chsl-previous-year-question-paper/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">
+            <span class="featured-left"><span class="amber-pill">PYQ PDFs</span><span>📄 Adda247 — SSC CHSL Previous Year Question Papers (All Shifts PDF)</span></span>
+            <span style="color:#fcd34d;font-size:0.85rem;font-weight:600;">Open PDFs ↗</span>
+          </a>
+          <a class="featured-pyq" href="#" onclick="switchPortal('test'); setMasterExamFilter('CHSL'); return false;">
+            <span class="featured-left"><span class="pyq-pill">100 Qs TEST</span><span>⏱️ SSC CHSL 100-Question Shift-by-Shift PYQ Mock Test (Hindi)</span></span>
+            <span style="color:#7dd3fc;font-size:0.85rem;font-weight:600;">100 Qs टेस्ट शुरू करें →</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- CHSL Exam Pattern -->
+      <div class="section-card">
+        <h2 class="section-heading">📋 CHSL (10+2) परीक्षा पैटर्न (Exam Pattern)</h2>
+        <div class="exam-grid">
+          <div class="stage-box prelims">
+            <div class="stage-title">1️⃣ Tier-1 परीक्षा (CBT - 200 अंक)</div>
+            <ul class="stage-list">
+              <li><strong>कुल प्रश्न:</strong> 100 प्रश्न (60 मिनट) — प्रत्येक 2 अंक</li>
+              <li><strong>4 विषय (25-25):</strong> Reasoning, GK/GS, Maths, English</li>
+              <li><strong>नेगेटिव मार्किंग:</strong> प्रत्येक गलत उत्तर पर 0.50 अंक कटौती</li>
+            </ul>
+          </div>
+          <div class="stage-box mains">
+            <div class="stage-title">2️⃣ Tier-2 परीक्षा (मुख्य CBT - 360 अंक)</div>
+            <ul class="stage-list">
+              <li><strong>Session-I:</strong> Maths (30) + Reasoning (30) = 180 अंक</li>
+              <li><strong>Section-II:</strong> English (40) + GA (20) = 180 अंक</li>
+              <li><strong>Computer:</strong> 15 प्रश्न (45 अंक - क्वालीफाइंग), नेगेटिव -1</li>
+            </ul>
+          </div>
+          <div class="stage-box interview">
+            <div class="stage-title">3️⃣ Skill / Typing Test</div>
+            <ul class="stage-list">
+              <li><strong>LDC / JSA:</strong> English 35 wpm या Hindi 30 wpm</li>
+              <li><strong>DEO:</strong> 8,000–15,000 Key Depressions/घंटा</li>
+              <li><strong>योग्यता:</strong> किसी भी स्ट्रीम से 12वीं (10+2) पास</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHSL Subject Notes Folder & README -->
+      <div class="section-card">
+        <h2 class="section-heading">🗂️ CHSL Subject Notes Folder & README Drive Uploader</h2>
+        <ul class="tree">
+          <li class="node">
+            <button class="folder-btn open" onclick="toggleFolder(this)">
+              <span class="folder-left"><span class="arrow">▶</span><span>📂 CHSL Subject-Wise Notes & PYQ Folder (4 Subjects)</span></span>
+              <span class="open-tag tag-emerald">CHSL Folder</span>
+            </button>
+            <ul class="nested active" id="list-chsl">
+              <li class="node">
+                <a class="file-link" href="https://www.adda247.com/jobs/ssc-chsl-previous-year-question-paper/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">
+                  <span class="file-info">📝 SSC CHSL All Previous Year Question Papers (All Shifts)</span>
+                  <span class="open-tag tag-rose">Open PYQ ↗</span>
+                </a>
+              </li>
+              <li class="node">
+                <a class="file-link" href="#" onclick="switchPortal('test'); setMasterExamFilter('CHSL'); setMasterSubjFilter('Reasoning'); return false;">
+                  <span class="file-info">🧠 तर्कशक्ति (Reasoning — Series, Coding, Analogy, Dice Practice)</span>
+                  <span class="open-tag tag-cyan">Practice Test →</span>
+                </a>
+              </li>
+              <li class="node">
+                <a class="file-link" href="#" onclick="switchPortal('test'); setMasterExamFilter('CHSL'); setMasterSubjFilter('GK'); return false;">
+                  <span class="file-info">🌍 सामान्य जागरूकता (Static GK, Dance, Polity, Science Practice)</span>
+                  <span class="open-tag tag-amber">Practice Test →</span>
+                </a>
+              </li>
+              <li class="node">
+                <a class="file-link" href="#" onclick="switchPortal('test'); setMasterExamFilter('CHSL'); setMasterSubjFilter('Maths'); return false;">
+                  <span class="file-info">📐 गणित (Arithmetic + Advance Maths Formulas & PYQ Practice)</span>
+                  <span class="open-tag tag-emerald">Practice Test →</span>
+                </a>
+              </li>
+              <li class="node">
+                <a class="file-link" href="#" onclick="switchPortal('test'); setMasterExamFilter('CHSL'); setMasterSubjFilter('English'); return false;">
+                  <span class="file-info">🔤 अंग्रेजी भाषा (Synonyms, Antonyms, Idioms, One-Word Practice)</span>
+                  <span class="open-tag tag-purple">Practice Test →</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="readme-folder-box">
+          <div class="readme-header">
+            <span class="readme-title">📘 README.md — CHSL Notes & Direct Google Drive Link Folder</span>
+            <span class="open-tag tag-emerald">Maths / English / GK / Reasoning</span>
+          </div>
+          <div class="readme-note">
+            <strong>निर्देश (README):</strong> यहाँ अपने <strong>Blackbook Vocab, Pinnacle CHSL PYQ, Maths Formula Book या Static GK PDF</strong> का Google Drive लिंक पेस्ट करें या नीचे से फ़ाइल अपलोड करें।
+          </div>
+          <div class="upload-grid">
+            <input type="text" id="title-chsl" class="drive-input" placeholder="नोट्स का नाम (जैसे: SSC CHSL Maths Formula PDF)" />
+            <input type="url" id="url-chsl" class="drive-input" placeholder="Google Drive Link पेस्ट करें (https://drive.google.com/...)" />
+            <button class="add-link-btn" onclick="addDriveItem('chsl')">+ Drive Link जोड़ें</button>
+          </div>
+          <div class="file-upload-row">
+            <span>📁 या डिवाइस से CHSL PDF / Notes फ़ाइल अपलोड करें:</span>
+            <label class="custom-file-btn">
+              📤 Upload CHSL File
+              <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'chsl')" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 5. PORTAL: OTHER GOVT EXAMS ==================== -->
+    <div class="portal-view" id="portal-other">
+      <div class="hero-card other-theme">
+        <div class="hero-top">
+          <h1 class="hero-title other-grad">🇮🇳 Other Government Exams (SSC CGL, GD, Bihar Police, Banking, Defence)</h1>
+          <span class="badge">All Central & State Govt Exams</span>
+        </div>
+        <p class="short-desc">
+          <strong>SSC CGL, SSC MTS, SSC GD, Bihar Police / SI (दारोगा), IBPS Banking, एवं NDA/CDS</strong> जैसी अन्य सभी प्रमुख सरकारी परीक्षाओं की जानकारी, आधिकारिक लिंक और कस्टम <strong>Notes + README Drive Link Uploader</strong> एक ही स्थान पर।
+        </p>
+      </div>
+
+      <div class="section-card">
+        <h2 class="section-heading">🏛️ प्रमुख सरकारी परीक्षाएं (Major Govt Exams Overview)</h2>
+        <div class="exam-grid">
+          <div class="stage-box prelims">
+            <div class="stage-title">🎖️ SSC CGL, MTS & GD Constable</div>
+            <ul class="stage-list">
+              <li><strong>SSC CGL (स्नातक):</strong> Income Tax, CBI, ASO पद (Tier-1 + Tier-2)</li>
+              <li><strong>SSC MTS (10वीं):</strong> Maths + Reasoning (Qualifying), GA + English (Merit)</li>
+              <li><strong>SSC GD (10वीं):</strong> 80 प्रश्न (160 अंक) + Physical Efficiency Test (PET)</li>
+            </ul>
+          </div>
+          <div class="stage-box mains">
+            <div class="stage-title">🚓 Bihar Police SI (दारोगा) & Constable</div>
+            <ul class="stage-list">
+              <li><strong>Bihar SI (BPSSC):</strong> Prelims (200 अंक) + Mains (हिंदी + GS) + PET</li>
+              <li><strong>Bihar Constable (CSBC):</strong> लिखित परीक्षा (100 अंक) + शारीरिक दक्षता</li>
+              <li><strong>BSSC Inter Level:</strong> 150 प्रश्न (GS, Science, Maths, Reasoning)</li>
+            </ul>
+          </div>
+          <div class="stage-box interview">
+            <div class="stage-title">🏦 Banking (IBPS/SBI) & Defence</div>
+            <ul class="stage-list">
+              <li><strong>IBPS PO / Clerk / SBI:</strong> Prelims + Mains (Reasoning, Quant, English, Banking GA)</li>
+              <li><strong>UPSC NDA / CDS:</strong> लिखित परीक्षा + SSB इंटरव्यू</li>
+              <li><strong>CTET / STET:</strong> केंद्रीय एवं राज्य शिक्षक पात्रता परीक्षा</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other Govt Exams Folder & README -->
+      <div class="section-card">
+        <h2 class="section-heading">🗂️ Other Govt Exams Notes Folder & README Drive Uploader</h2>
+        <ul class="tree">
+          <li class="node">
+            <button class="folder-btn open" onclick="toggleFolder(this)">
+              <span class="folder-left"><span class="arrow">▶</span><span>📂 All Other Govt Exams Study & Official Links Folder</span></span>
+              <span class="open-tag tag-purple">Multi-Exam Folder</span>
+            </button>
+            <ul class="nested active" id="list-other">
+              <li class="node">
+                <a class="file-link" href="https://ssc.gov.in/" target="_blank" rel="noopener noreferrer">
+                  <span class="file-info">🌐 SSC Official Portal (CGL, CHSL, MTS, GD Notifications & Answer Keys)</span>
+                  <span class="open-tag tag-cyan">Open SSC ↗</span>
+                </a>
+              </li>
+              <li class="node">
+                <a class="file-link" href="https://bpssc.bihar.gov.in/" target="_blank" rel="noopener noreferrer">
+                  <span class="file-info">🚓 BPSSC Bihar Police Sub-Inspector (दारोगा) Official Portal</span>
+                  <span class="open-tag tag-amber">Open BPSSC ↗</span>
+                </a>
+              </li>
+              <li class="node">
+                <a class="file-link" href="https://www.ibps.in/" target="_blank" rel="noopener noreferrer">
+                  <span class="file-info">🏦 IBPS Official Portal (PO, Clerk, RRB Banking Exams)</span>
+                  <span class="open-tag tag-emerald">Open IBPS ↗</span>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+
+        <div class="readme-folder-box">
+          <div class="readme-header">
+            <span class="readme-title">📘 README.md — Other Govt Exams Notes & Direct Google Drive Link</span>
+            <span class="open-tag tag-purple">SSC / Police / Banking</span>
+          </div>
+          <div class="readme-note">
+            <strong>निर्देश (README):</strong> यहाँ अपने <strong>SSC CGL, Bihar SI (दारोगा), BSSC, Banking या Lucent GK</strong> नोट्स का सीधा Google Drive लिंक पेस्ट करें या नीचे से फ़ाइल अपलोड करें।
+          </div>
+          <div class="upload-grid">
+            <input type="text" id="title-other" class="drive-input" placeholder="नोट्स का नाम (जैसे: Bihar Daroga Practice Set PDF)" />
+            <input type="url" id="url-other" class="drive-input" placeholder="Google Drive Link पेस्ट करें (https://drive.google.com/...)" />
+            <button class="add-link-btn" onclick="addDriveItem('other')">+ Drive Link जोड़ें</button>
+          </div>
+          <div class="file-upload-row">
+            <span>📁 या डिवाइस से कोई भी Exam PDF / Notes फ़ाइल अपलोड करें:</span>
+            <label class="custom-file-btn">
+              📤 Upload Exam File
+              <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'other')" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 6. PORTAL: MASTER ONLINE TEST HUB ==================== -->
+    <div class="portal-view" id="portal-test">
+      <div class="hero-card test-theme">
+        <div class="hero-top">
+          <h1 class="hero-title test-grad">⏱️ All-India Govt Exam Online CBT Mock Test (Hindi)</h1>
+          <span class="badge" style="color:#fda4af;border-color:rgba(244,63,94,0.4);">UPSC • BPSC • RRB NTPC • SSC CHSL</span>
+        </div>
+        <p class="short-desc">
+          नीचे परीक्षा <strong>(UPSC, BPSC, RRB NTPC, SSC CHSL)</strong> या <strong>Shift / Subject</strong> चुनें। हर प्रश्न पर <strong>सही (✅) / गलत (❌) टिक मार्क</strong>, <strong>व्याख्या (Explanation)</strong>, <strong>Skip Option</strong> और <strong>Live Countdown Timer</strong> मिलेगा।
+        </p>
+      </div>
+
+      <div class="section-card">
         <div class="quiz-header-bar">
-          <h2 class="section-heading" style="margin-bottom:0;">⏱️ SSC CHSL 100-Question Shift-by-Shift PYQ Test (Hindi)</h2>
-          <div class="timer-pill" id="chsl-timer">⏱️ 60:00</div>
+          <h2 class="section-heading" style="margin-bottom:0;">📝 Live CBT Mock Test Arena</h2>
+          <div class="timer-pill" id="master-timer">⏱️ 60:00</div>
         </div>
 
         <div class="quiz-filters">
-          <div class="qf-row" id="chsl-shift-tabs">
-            <span class="qf-label">📅 Shift:</span>
-            <button class="tab-btn active" onclick="setChslShift('ALL', this)">सभी शिफ्ट (100 Qs)</button>
-            <button class="tab-btn" onclick="setChslShift('2025-S1', this)">2025 Shift-1 (25 Qs)</button>
-            <button class="tab-btn" onclick="setChslShift('2025-S2', this)">2025 Shift-2 (25 Qs)</button>
-            <button class="tab-btn" onclick="setChslShift('2024-S1', this)">2024 Shift-1 (25 Qs)</button>
-            <button class="tab-btn" onclick="setChslShift('2024-S2', this)">2024 Shift-2 (25 Qs)</button>
+          <div class="qf-row" id="master-exam-tabs">
+            <span class="qf-label">🏛️ परीक्षा:</span>
+            <button class="tab-btn active" onclick="setMasterExamFilter('ALL', this)">सभी परीक्षाएं (120 Qs)</button>
+            <button class="tab-btn" onclick="setMasterExamFilter('CHSL', this)">SSC CHSL (100 Qs)</button>
+            <button class="tab-btn" onclick="setMasterExamFilter('UPSC', this)">UPSC CSE</button>
+            <button class="tab-btn" onclick="setMasterExamFilter('BPSC', this)">BPSC Bihar</button>
+            <button class="tab-btn" onclick="setMasterExamFilter('NTPC', this)">RRB NTPC</button>
           </div>
-          <div class="qf-row" id="chsl-subj-tabs">
+          <div class="qf-row" id="master-shift-tabs">
+            <span class="qf-label">📅 Shift:</span>
+            <button class="tab-btn active" onclick="setMasterShiftFilter('ALL', this)">सभी शिफ्ट</button>
+            <button class="tab-btn" onclick="setMasterShiftFilter('2025-S1', this)">2025 Shift-1</button>
+            <button class="tab-btn" onclick="setMasterShiftFilter('2025-S2', this)">2025 Shift-2</button>
+            <button class="tab-btn" onclick="setMasterShiftFilter('2024-S1', this)">2024 Shift-1</button>
+            <button class="tab-btn" onclick="setMasterShiftFilter('2024-S2', this)">2024 Shift-2</button>
+          </div>
+          <div class="qf-row" id="master-subj-tabs">
             <span class="qf-label">📚 विषय:</span>
-            <button class="tab-btn active" onclick="setChslSubject('ALL', this)">सभी विषय (All)</button>
-            <button class="tab-btn" onclick="setChslSubject('Reasoning', this)">तर्कशक्ति (Reasoning)</button>
-            <button class="tab-btn" onclick="setChslSubject('GK', this)">सामान्य जागरूकता (GK)</button>
-            <button class="tab-btn" onclick="setChslSubject('Maths', this)">गणित (Maths)</button>
-            <button class="tab-btn" onclick="setChslSubject('English', this)">अंग्रेजी (English)</button>
+            <button class="tab-btn active" onclick="setMasterSubjFilter('ALL', this)">सभी विषय</button>
+            <button class="tab-btn" onclick="setMasterSubjFilter('Reasoning', this)">तर्कशक्ति (Reasoning)</button>
+            <button class="tab-btn" onclick="setMasterSubjFilter('GK', this)">सामान्य अध्ययन (GK/GS)</button>
+            <button class="tab-btn" onclick="setMasterSubjFilter('Maths', this)">गणित (Maths)</button>
+            <button class="tab-btn" onclick="setMasterSubjFilter('English', this)">अंग्रेजी (English)</button>
           </div>
         </div>
 
         <div class="stats-strip">
-          <span id="chsl-st-count">प्रश्न: 1 / 100</span>
-          <span style="color:#34d399;" id="chsl-st-right">सही (✅): 0</span>
-          <span style="color:#fda4af;" id="chsl-st-wrong">गलत (❌): 0</span>
-          <span style="color:#fbbf24;" id="chsl-st-skip">Skipped (⏭️): 0</span>
+          <span id="m-st-count">प्रश्न: 1 / 120</span>
+          <span style="color:#34d399;" id="m-st-right">सही (✅): 0</span>
+          <span style="color:#fda4af;" id="m-st-wrong">गलत (❌): 0</span>
+          <span style="color:#fbbf24;" id="m-st-skip">Skipped (⏭️): 0</span>
         </div>
 
-        <div class="palette-box" id="chsl-palette"></div>
+        <div class="palette-box" id="m-palette"></div>
 
-        <div id="chsl-quiz-body">
+        <div id="m-quiz-body">
           <div class="q-box">
             <div class="q-meta">
-              <span class="open-tag tag-cyan" id="chsl-q-shift">CHSL 2025 • Shift 1</span>
-              <span class="open-tag tag-emerald" id="chsl-q-subj">विषय: तर्कशक्ति (Reasoning)</span>
+              <span class="open-tag tag-cyan" id="m-q-exam">SSC CHSL • 2025 Shift-1</span>
+              <span class="open-tag tag-emerald" id="m-q-subj">विषय: तर्कशक्ति</span>
             </div>
-            <div class="q-text" id="chsl-q-text"></div>
-            <div class="opts-stack" id="chsl-options"></div>
-            <div class="exp-box" id="chsl-exp"></div>
+            <div class="q-text" id="m-q-text"></div>
+            <div class="opts-stack" id="m-options"></div>
+            <div class="exp-box" id="m-exp"></div>
           </div>
 
           <div class="quiz-controls">
-            <button class="q-btn q-btn-prev" onclick="chslPrev()">⬅️ पिछला (Prev)</button>
+            <button class="q-btn q-btn-prev" onclick="mPrev()">⬅️ पिछला (Prev)</button>
             <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <button class="q-btn q-btn-skip" id="chsl-skip-btn" onclick="chslSkip()">⏭️ Skip Question</button>
-              <button class="q-btn q-btn-next" onclick="chslNext()">अगला (Next) ➡️</button>
-              <button class="q-btn q-btn-submit" onclick="chslSubmit(false)">✅ Submit Test</button>
+              <button class="q-btn q-btn-skip" id="m-skip-btn" onclick="mSkip()">⏭️ Skip Question</button>
+              <button class="q-btn q-btn-next" onclick="mNext()">अगला (Next) ➡️</button>
+              <button class="q-btn q-btn-submit" onclick="mSubmit(false)">✅ Submit Test</button>
             </div>
           </div>
         </div>
 
-        <div class="result-box" id="chsl-result-box">
-          <h3 style="color:#38bdf8; font-size:1.25rem; margin-bottom:0.4rem;">🎯 SSC CHSL PYQ टेस्ट परिणाम</h3>
-          <p id="chsl-res-time" style="color:#94a3b8; font-size:0.88rem;"></p>
+        <div class="result-box" id="m-result-box">
+          <h3 style="color:#38bdf8; font-size:1.25rem; margin-bottom:0.4rem;">🎯 ऑनलाइन मॉक टेस्ट परिणाम (Result)</h3>
+          <p id="m-res-time" style="color:#94a3b8; font-size:0.88rem;"></p>
           <div class="res-grid">
-            <div class="res-card">कुल प्रश्न<strong id="chsl-r-total" style="color:#38bdf8;">0</strong></div>
-            <div class="res-card">सही (✅)<strong id="chsl-r-right" style="color:#34d399;">0</strong></div>
-            <div class="res-card">गलत (❌)<strong id="chsl-r-wrong" style="color:#fda4af;">0</strong></div>
-            <div class="res-card">Skipped (⏭️)<strong id="chsl-r-skip" style="color:#fbbf24;">0</strong></div>
-            <div class="res-card">कुल अंक (SSC)<strong id="chsl-r-score" style="color:#c084fc;">0</strong></div>
+            <div class="res-card">कुल प्रश्न<strong id="m-r-total" style="color:#38bdf8;">0</strong></div>
+            <div class="res-card">सही (✅)<strong id="m-r-right" style="color:#34d399;">0</strong></div>
+            <div class="res-card">गलत (❌)<strong id="m-r-wrong" style="color:#fda4af;">0</strong></div>
+            <div class="res-card">Skipped (⏭️)<strong id="m-r-skip" style="color:#fbbf24;">0</strong></div>
+            <div class="res-card">कुल स्कोर<strong id="m-r-score" style="color:#c084fc;">0</strong></div>
           </div>
-          <p style="font-size:0.8rem; color:#94a3b8; margin-bottom:1rem;">*SSC पैटर्न: सही उत्तर = +2 अंक | गलत उत्तर = -0.50 अंक | Skip = 0 अंक</p>
-          <button class="q-btn q-btn-next" onclick="initChslQuiz()">🔄 दोबारा टेस्ट दें</button>
+          <p style="font-size:0.8rem; color:#94a3b8; margin-bottom:1rem;">*स्कोरिंग: सही = +2 अंक | गलत = -0.50 अंक | Skip = 0 अंक</p>
+          <button class="q-btn q-btn-next" onclick="initMasterQuiz()">🔄 दोबारा टेस्ट दें</button>
         </div>
-      </div>
-
-      <!-- 5. SSC CHSL Year-by-Year PYQ PDFs Archive -->
-      <div class="section-card" id="chsl-pyq-archive">
-        <h2 class="section-heading">📚 SSC CHSL Year-by-Year PYQ PDF Archive (2020–2026)</h2>
-        <div class="years-grid" id="chslYearsGrid"></div>
       </div>
     </div>
 
@@ -1266,35 +1289,103 @@
   <script>
     // ==================== MASTER PORTAL SWITCHER ====================
     function switchPortal(portal) {
-      const upscView = document.getElementById('portal-upsc');
-      const chslView = document.getElementById('portal-chsl');
-      const btnUpsc = document.getElementById('btn-portal-upsc');
-      const btnChsl = document.getElementById('btn-portal-chsl');
-
-      if (portal === 'upsc') {
-        upscView.classList.add('active');
-        chslView.classList.remove('active');
-        btnUpsc.classList.add('active-upsc');
-        btnChsl.classList.remove('active-chsl');
-      } else {
-        chslView.classList.add('active');
-        upscView.classList.remove('active');
-        btnChsl.classList.add('active-chsl');
-        btnUpsc.classList.remove('active-upsc');
-      }
+      const portals = ['upsc', 'bpsc', 'ntpc', 'chsl', 'other', 'test'];
+      portals.forEach(p => {
+        const view = document.getElementById('portal-' + p);
+        const btn = document.getElementById('btn-portal-' + p);
+        if (p === portal) {
+          view.classList.add('active');
+          btn.className = 'switch-btn active-' + p;
+        } else {
+          view.classList.remove('active');
+          btn.className = 'switch-btn';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function toggleFolder(btn) {
       btn.classList.toggle('open');
       const nestedList = btn.nextElementSibling;
-      if (nestedList) {
-        nestedList.classList.toggle('active');
+      if (nestedList) nestedList.classList.toggle('active');
+    }
+
+    // ==================== DIRECT DRIVE LINK & LOCAL FILE UPLOAD MANAGER (README FOLDER) ====================
+    function loadSavedDriveLinks() {
+      const categories = ['upsc', 'bpsc', 'ntpc', 'chsl', 'other'];
+      categories.forEach(cat => {
+        const saved = JSON.parse(localStorage.getItem('study_hub_links_' + cat) || '[]');
+        const listEl = document.getElementById('list-' + cat);
+        if (!listEl) return;
+        saved.forEach((item, idx) => {
+          appendDriveLi(listEl, cat, item.title, item.url, idx, true);
+        });
+      });
+    }
+
+    function appendDriveLi(listEl, cat, title, url, idx, isSaved) {
+      const li = document.createElement('li');
+      li.className = 'node custom-saved-node';
+      li.innerHTML = `
+        <div class="file-link" style="border-color: rgba(56, 189, 248, 0.35);">
+          <a href="${url}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:inherit; display:flex; align-items:center; gap:0.6rem; flex:1;">
+            <span>🔗 ${title}</span>
+          </a>
+          <div style="display:flex; align-items:center;">
+            <a href="${url}" target="_blank" rel="noopener noreferrer" class="open-tag tag-cyan" style="text-decoration:none;">Open Link ↗</a>
+            ${isSaved ? `<button class="del-btn" onclick="deleteDriveItem('${cat}', ${idx}, this)" title="हटाएं">✕</button>` : ''}
+          </div>
+        </div>
+      `;
+      listEl.appendChild(li);
+    }
+
+    function addDriveItem(cat) {
+      const titleInput = document.getElementById('title-' + cat);
+      const urlInput = document.getElementById('url-' + cat);
+      const title = titleInput.value.trim();
+      let url = urlInput.value.trim();
+
+      if (!title || !url) {
+        alert('कृपया फ़ाइल का नाम और Google Drive लिंक दोनों भरें।');
+        return;
       }
+      if (!url.startsWith('http://') && !url.startsWith('https://')) {
+        url = 'https://' + url;
+      }
+
+      const key = 'study_hub_links_' + cat;
+      const saved = JSON.parse(localStorage.getItem(key) || '[]');
+      saved.push({ title, url });
+      localStorage.setItem(key, JSON.stringify(saved));
+
+      const listEl = document.getElementById('list-' + cat);
+      appendDriveLi(listEl, cat, title, url, saved.length - 1, true);
+
+      titleInput.value = '';
+      urlInput.value = '';
+    }
+
+    function deleteDriveItem(cat, idx, btnEl) {
+      const key = 'study_hub_links_' + cat;
+      const saved = JSON.parse(localStorage.getItem(key) || '[]');
+      saved.splice(idx, 1);
+      localStorage.setItem(key, JSON.stringify(saved));
+      const li = btnEl.closest('li');
+      if (li) li.remove();
+    }
+
+    function handleLocalFileUpload(event, cat) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const blobUrl = URL.createObjectURL(file);
+      const listEl = document.getElementById('list-' + cat);
+      appendDriveLi(listEl, cat, `${file.name} (Uploaded Local File)`, blobUrl, -1, false);
+      event.target.value = '';
     }
 
     // ==================== UPSC PYQ ARCHIVE DATA ====================
     const upscFactoryUrl = "https://upscfactory.in/resources/upsc-previous-year-papers/?utm_source=chatgpt.com";
-
     const pyqData = [
       { year: "2026", era: "recent", tag: "Latest", accent: "accent-rose", gsLink: upscFactoryUrl, csatLink: upscFactoryUrl, mainsLink: "https://www.drishtiias.com/free-downloads/previous-year-papers" },
       { year: "2025", era: "recent", tag: "Recent", accent: "accent-cyan", gsLink: upscFactoryUrl, csatLink: upscFactoryUrl, mainsLink: "https://www.drishtiias.com/free-downloads/previous-year-papers" },
@@ -1309,46 +1400,25 @@
       { year: "2016", era: "2013-2018", tag: "Archive", accent: "accent-cyan", gsLink: upscFactoryUrl, csatLink: upscFactoryUrl, mainsLink: "https://www.drishtiias.com/free-downloads/previous-year-papers-mains-papers-by-year-2016" },
       { year: "2015", era: "2013-2018", tag: "Archive", accent: "accent-purple", gsLink: upscFactoryUrl, csatLink: upscFactoryUrl, mainsLink: "https://www.drishtiias.com/free-downloads/previous-year-papers-mains-papers-by-year-2015" },
       { year: "2014", era: "2013-2018", tag: "Archive", accent: "accent-emerald", gsLink: upscFactoryUrl, csatLink: upscFactoryUrl, mainsLink: "https://www.drishtiias.com/free-downloads/previous-year-papers-mains-papers-by-year-2014" },
-      { year: "2013", era: "2013-2018", tag: "New Pattern Start", accent: "accent-cyan", gsLink: upscFactoryUrl, csatLink: upscFactoryUrl, mainsLink: "https://www.drishtiias.com/free-downloads/previous-year-papers-mains-papers-by-year-2013" }
+      { year: "2013", era: "2013-2018", tag: "New Pattern", accent: "accent-cyan", gsLink: upscFactoryUrl, csatLink: upscFactoryUrl, mainsLink: "https://www.drishtiias.com/free-downloads/previous-year-papers-mains-papers-by-year-2013" }
     ];
 
     let currentFilter = 'all';
-
     function renderCards() {
       const grid = document.getElementById('yearsGrid');
       const query = document.getElementById('yearSearch').value.trim();
       grid.innerHTML = '';
-
-      const filtered = pyqData.filter(item => {
-        const matchesEra = currentFilter === 'all' || item.era === currentFilter;
-        const matchesSearch = item.year.includes(query);
-        return matchesEra && matchesSearch;
-      });
-
-      filtered.forEach(item => {
+      pyqData.filter(item => (currentFilter === 'all' || item.era === currentFilter) && item.year.includes(query)).forEach(item => {
         const isFactoryGS = item.gsLink === upscFactoryUrl;
         const card = document.createElement('div');
         card.className = `year-card ${item.accent}`;
         card.innerHTML = `
-          <div class="year-header">
-            <span class="year-num">📅 UPSC ${item.year}</span>
-            <span class="era-tag">${item.tag}</span>
-          </div>
+          <div class="year-header"><span class="year-num">📅 UPSC ${item.year}</span><span class="era-tag">${item.tag}</span></div>
           <div class="paper-links">
-            <a class="paper-btn" href="${item.gsLink}" target="_blank" rel="noopener noreferrer">
-              <span>📘 GS Paper-I (${item.year})</span>
-              <span class="link-arrow">${isFactoryGS ? 'UPSC Factory ↗' : 'Open PDF ↗'}</span>
-            </a>
-            <a class="paper-btn csat" href="${item.csatLink}" target="_blank" rel="noopener noreferrer">
-              <span>🧮 CSAT Paper-II (${item.year})</span>
-              <span class="link-arrow">UPSC Factory ↗</span>
-            </a>
-            <a class="paper-btn mains" href="${item.mainsLink}" target="_blank" rel="noopener noreferrer">
-              <span>✍️ Mains Papers (${item.year})</span>
-              <span class="link-arrow">Drishti IAS ↗</span>
-            </a>
-          </div>
-        `;
+            <a class="paper-btn" href="${item.gsLink}" target="_blank" rel="noopener noreferrer"><span>📘 GS Paper-I (${item.year})</span><span class="link-arrow">${isFactoryGS ? 'UPSC Factory ↗' : 'Open PDF ↗'}</span></a>
+            <a class="paper-btn" href="${item.csatLink}" target="_blank" rel="noopener noreferrer"><span>🧮 CSAT Paper-II (${item.year})</span><span class="link-arrow" style="color:#fbbf24;">UPSC Factory ↗</span></a>
+            <a class="paper-btn" href="${item.mainsLink}" target="_blank" rel="noopener noreferrer"><span>✍️ Mains Papers (${item.year})</span><span class="link-arrow" style="color:#c084fc;">Drishti IAS ↗</span></a>
+          </div>`;
         grid.appendChild(card);
       });
     }
@@ -1360,256 +1430,256 @@
       renderCards();
     }
 
-    function filterYears() {
-      renderCards();
-    }
+    // ==================== MASTER QUESTION BANK (120 QUESTIONS: 100 CHSL + UPSC + BPSC + RRB NTPC) ====================
+    const masterQuestions = [
+      // SSC CHSL 2025 Shift-1 (25 Qs)
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "श्रेणी को पूरा करें: 3, 7, 15, 31, 63, ?", opts: ["125", "127", "129", "131"], ans: 1, exp: "प्रत्येक पद में (×2 + 1) हो रहा है: 63 × 2 + 1 = 127." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "यदि 'PEN' को 35 लिखा जाता है, तो 'BOOK' को क्या लिखा जाएगा?", opts: ["41", "43", "45", "48"], ans: 1, exp: "B(2)+O(15)+O(15)+K(11) = 43." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "विषम शब्द चुनें: (A) टमाटर (B) आलू (C) गाजर (D) मूली", opts: ["टमाटर", "आलू", "गाजर", "मूली"], ans: 0, exp: "आलू, गाजर और मूली जमीन के नीचे उगते हैं, जबकि टमाटर जमीन के ऊपर उगता है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "एक पुरुष की ओर इशारा करते हुए महिला ने कहा, 'उसकी माता मेरी माता की इकलौती पुत्री है।' महिला का उस पुरुष से क्या संबंध है?", opts: ["बहन", "माता", "बुआ", "दादी"], ans: 1, exp: "मेरी माता की इकलौती पुत्री स्वयं वह महिला है, अतः वह पुरुष की माता है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "यदि '+' का अर्थ '×' है और '-' का अर्थ '÷' है, तो 16 - 4 + 3 का मान क्या होगा?", opts: ["10", "12", "15", "9"], ans: 1, exp: "16 ÷ 4 × 3 = 4 × 3 = 12." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "सादृश्य पूरा करें: डॉक्टर : अस्पताल :: शिक्षक : ?", opts: ["पुस्तक", "विद्यालय", "विद्यार्थी", "कलम"], ans: 1, exp: "जिस प्रकार डॉक्टर अस्पताल में कार्य करता है, उसी प्रकार शिक्षक विद्यालय में कार्य करता है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "अंग्रेजी वर्णमाला में बाएं से 15वें अक्षर के बाएं 5वां अक्षर कौन-सा होगा?", opts: ["I", "J", "K", "L"], ans: 1, exp: "15 - 5 = 10वां अक्षर, जो 'J' होता है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "भारतीय संविधान का कौन-सा अनुच्छेद 'अस्पृश्यता के अंत' से संबंधित है?", opts: ["अनुच्छेद 14", "अनुच्छेद 17", "अनुच्छेद 19", "अनुच्छेद 21"], ans: 1, exp: "अनुच्छेद 17 अस्पृश्यता (छुआछूत) के उन्मूलन से संबंधित है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "मानव शरीर की सबसे बड़ी ग्रंथि कौन-सी है?", opts: ["अग्न्याशय", "पीयूष ग्रंथि", "यकृत (Liver)", "थायरॉयड"], ans: 2, exp: "यकृत (Liver) मानव शरीर की सबसे बड़ी ग्रंथि है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "भारतीय राष्ट्रीय कांग्रेस की स्थापना किस वर्ष हुई थी?", opts: ["1885", "1905", "1919", "1920"], ans: 0, exp: "28 दिसंबर 1885 को मुंबई में भारतीय राष्ट्रीय कांग्रेस की स्थापना हुई थी।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "भारत की सबसे लंबी नदी कौन-सी है?", opts: ["यमुना", "गोदावरी", "गंगा", "नर्मदा"], ans: 2, exp: "गंगा (2525 किमी) भारत की सबसे लंबी नदी है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "'कुचिपुड़ी' किस राज्य का शास्त्रीय नृत्य है?", opts: ["तमिलनाडु", "केरल", "आंध्र प्रदेश", "कर्नाटक"], ans: 2, exp: "कुचिपुड़ी आंध्र प्रदेश का प्रसिद्ध शास्त्रीय नृत्य है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "विटामिन C का रासायनिक नाम क्या है?", opts: ["रेटिनॉल", "एस्कॉर्बिक एसिड", "थायमिन", "कैल्सिफेरॉल"], ans: 1, exp: "विटामिन C का रासायनिक नाम एस्कॉर्बिक अम्ल (Ascorbic Acid) है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "Maths", subjLabel: "गणित (Maths)", q: "यदि किसी वस्तु को ₹480 में बेचने पर 20% का लाभ होता है, तो वस्तु का क्रय मूल्य क्या है?", opts: ["₹380", "₹400", "₹420", "₹450"], ans: 1, exp: "क्रय मूल्य = (480 × 100) / 120 = ₹400." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "Maths", subjLabel: "गणित (Maths)", q: "यदि x + 1/x = 5 है, तो x² + 1/x² का मान ज्ञात करें।", opts: ["23", "25", "27", "21"], ans: 0, exp: "x² + 1/x² = 5² - 2 = 25 - 2 = 23." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "Maths", subjLabel: "गणित (Maths)", q: "A किसी कार्य को 10 दिन में तथा B उसे 15 दिन में करता है। दोनों मिलकर कार्य कितने दिन में पूरा करेंगे?", opts: ["5 दिन", "6 दिन", "8 दिन", "7.5 दिन"], ans: 1, exp: "(10 × 15) / (10 + 15) = 150 / 25 = 6 दिन।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "Maths", subjLabel: "गणित (Maths)", q: "72 किमी/घंटा की चाल को मीटर/सेकंड में बदलें।", opts: ["15 m/s", "20 m/s", "25 m/s", "18 m/s"], ans: 1, exp: "72 × (5/18) = 4 × 5 = 20 मीटर/सेकंड।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "Maths", subjLabel: "गणित (Maths)", q: "₹2000 पर 10% वार्षिक दर से 2 वर्ष का साधारण ब्याज क्या होगा?", opts: ["₹200", "₹300", "₹400", "₹420"], ans: 2, exp: "SI = (2000 × 10 × 2) / 100 = ₹400." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "Maths", subjLabel: "गणित (Maths)", q: "प्रथम 10 प्राकृतिक संख्याओं का औसत क्या है?", opts: ["5", "5.5", "6", "4.5"], ans: 1, exp: "औसत = (10 + 1) / 2 = 5.5." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Select the correct synonym of 'ABANDON' (त्यागना):", opts: ["Keep", "Forsake", "Adopt", "Support"], ans: 1, exp: "'Abandon' का पर्यायवाची 'Forsake' है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Select the antonym of 'OPTIMISTIC' (आशावादी):", opts: ["Hopeful", "Pessimistic", "Cheerful", "Bright"], ans: 1, exp: "'Optimistic' का विलोम 'Pessimistic' है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Idiom meaning: 'A piece of cake' का सही अर्थ क्या है?", opts: ["कठिन कार्य", "बहुत आसान कार्य", "स्वादिष्ट भोजन", "छोटा हिस्सा"], ans: 1, exp: "'A piece of cake' का अर्थ बहुत ही आसान काम है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "One-word: 'A person who loves books':", opts: ["Bibliophile", "Philanthropist", "Optimist", "Pacifist"], ans: 0, exp: "पुस्तकों से प्रेम करने वाले को 'Bibliophile' कहते हैं।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Choose the correctly spelt word:", opts: ["Recieve", "Receive", "Receeve", "Recive"], ans: 1, exp: "सही वर्तनी 'Receive' है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-1", shiftCode: "2025-S1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Fill in the blank: He has been living in Delhi _____ 2018.", opts: ["for", "since", "from", "by"], ans: 1, exp: "निश्चित समय (2018) के लिए 'since' लगता है।" },
 
-    // ==================== SSC CHSL YEAR-BY-YEAR PDF ARCHIVE ====================
-    const addaChslUrl = "https://www.adda247.com/jobs/ssc-chsl-previous-year-question-paper/?utm_source=chatgpt.com";
+      // SSC CHSL 2025 Shift-2 (25 Qs)
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "श्रेणी पूरी करें: 2, 6, 12, 20, 30, ?", opts: ["40", "42", "44", "36"], ans: 1, exp: "अंतर +4, +6, +8, +10, +12 है। अतः 30 + 12 = 42." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "यदि 'CAT' = 24 और 'DOG' = 26, तो 'FOX' = ?", opts: ["42", "45", "48", "40"], ans: 1, exp: "F(6) + O(15) + X(24) = 45." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "विषम संख्या चुनें: 27, 64, 125, 144", opts: ["27", "64", "125", "144"], ans: 3, exp: "27, 64, 125 घन हैं, जबकि 144 वर्ग है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "राम उत्तर की ओर 5 किमी चलता है, फिर दाएं मुड़कर 3 किमी चलता है। अब उसका मुख किस दिशा में है?", opts: ["उत्तर", "पूर्व", "दक्षिण", "पश्चिम"], ans: 1, exp: "उत्तर से दाएं मुड़ने पर मुख पूर्व दिशा में होगा।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "दर्पण प्रतिबिंब में 3:00 बजे का समय क्या दिखाई देगा?", opts: ["9:00", "3:00", "6:00", "12:00"], ans: 0, exp: "12:00 - 3:00 = 9:00 दिखाई देगा।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "सादृश्य: भारत : नई दिल्ली :: जापान : ?", opts: ["बीजिंग", "टोक्यो", "सियोल", "बैंकॉक"], ans: 1, exp: "जापान की राजधानी टोक्यो है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "एक पंक्ति में मोहन बाएं से 10वें और दाएं से 15वें स्थान पर है। पंक्ति में कुल कितने छात्र हैं?", opts: ["24", "25", "26", "23"], ans: 0, exp: "10 + 15 - 1 = 24." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "पानीपत का प्रथम युद्ध किस वर्ष लड़ा गया था?", opts: ["1526", "1556", "1761", "1576"], ans: 0, exp: "पानीपत का प्रथम युद्ध 1526 में हुआ था।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "किस नदी को 'दक्षिण गंगा' कहा जाता है?", opts: ["कृष्णा", "कावेरी", "गोदावरी", "महानदी"], ans: 2, exp: "गोदावरी को दक्षिण गंगा कहा जाता है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "राज्यसभा का पदेन सभापति कौन होता है?", opts: ["राष्ट्रपति", "उपराष्ट्रपति", "प्रधानमंत्री", "लोकसभा अध्यक्ष"], ans: 1, exp: "उपराष्ट्रपति राज्यसभा का पदेन सभापति होता है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "कोशिका का 'पावरहाउस' किसे कहा जाता है?", opts: ["राइबोसोम", "माइटोकॉन्ड्रिया", "लाइसोसोम", "केंद्रक"], ans: 1, exp: "माइटोकॉन्ड्रिया को कोशिका का पावरहाउस कहते हैं।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "काजीरंगा राष्ट्रीय उद्यान किस राज्य में स्थित है?", opts: ["पश्चिम बंगाल", "असम", "ओडिशा", "मेघालय"], ans: 1, exp: "काजीरंगा राष्ट्रीय उद्यान असम में स्थित है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "ध्वनि की तीव्रता मापने की इकाई क्या है?", opts: ["हर्ट्ज़", "डेसीबल", "जूल", "वाट"], ans: 1, exp: "ध्वनि की तीव्रता डेसीबल (dB) में मापी जाती है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "Maths", subjLabel: "गणित (Maths)", q: "यदि sin θ = 3/5 है, तो cos θ का मान क्या होगा?", opts: ["4/5", "3/4", "5/4", "4/3"], ans: 0, exp: "cos θ = 4/5." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "Maths", subjLabel: "गणित (Maths)", q: "एक वृत्त की त्रिज्या 7 सेमी है, तो उसका क्षेत्रफल क्या होगा?", opts: ["144 सेमी²", "154 सेमी²", "44 सेमी²", "164 सेमी²"], ans: 1, exp: "(22/7) × 7 × 7 = 154 वर्ग सेमी।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "Maths", subjLabel: "गणित (Maths)", q: "दो संख्याओं का अनुपात 3:4 है और उनका म.स. (HCF) 5 है। उनका ल.स. (LCM) ज्ञात करें।", opts: ["40", "50", "60", "75"], ans: 2, exp: "15 और 20 का LCM = 60." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "Maths", subjLabel: "गणित (Maths)", q: "किसी संख्या का 25% यदि 75 है, तो वह संख्या क्या है?", opts: ["250", "300", "350", "400"], ans: 1, exp: "(75 × 100) / 25 = 300." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "Maths", subjLabel: "गणित (Maths)", q: "एक समबाहु त्रिभुज की प्रत्येक भुजा 6 सेमी है, तो उसका परिमाप क्या होगा?", opts: ["12 सेमी", "18 सेमी", "24 सेमी", "36 सेमी"], ans: 1, exp: "3 × 6 = 18 सेमी।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "Maths", subjLabel: "गणित (Maths)", q: "यदि A : B = 2 : 3 तथा B : C = 4 : 5 हो, तो A : C क्या होगा?", opts: ["8 : 15", "6 : 15", "8 : 12", "2 : 5"], ans: 0, exp: "(2/3) × (4/5) = 8 : 15." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Synonym of 'DILIGENT' (मेहनती):", opts: ["Lazy", "Hardworking", "Careless", "Weak"], ans: 1, exp: "'Diligent' का अर्थ 'Hardworking' होता है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Antonym of 'ANCIENT' (प्राचीन):", opts: ["Old", "Modern", "Historic", "Antique"], ans: 1, exp: "'Ancient' का विलोम 'Modern' है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Idiom: 'Once in a blue moon' का क्या अर्थ है?", opts: ["रोज़ाना", "बहुत कम / कभी-कभार", "पूर्णिमा की रात", "हमेशा"], ans: 1, exp: "इसका अर्थ 'बहुत दुर्लभ या कभी-कभार' है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "One-word: 'A speech delivered without previous preparation':", opts: ["Extempore", "Dialogue", "Monologue", "Debate"], ans: 0, exp: "इसे 'Extempore' कहते हैं।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Passive voice of: 'She writes a letter.'", opts: ["A letter was written by her.", "A letter is written by her.", "A letter is being written by her.", "A letter has written by her."], ans: 1, exp: "A letter is written by her." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2025 Shift-2", shiftCode: "2025-S2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Fill in the blank: Neither Ram nor his friends _____ present.", opts: ["was", "were", "is", "has"], ans: 1, exp: "निकटतम बहुवचन कर्ता (friends) के अनुसार 'were' लगेगा।" },
 
-    const chslYearCards = [
-      { year: "2026", tag: "Latest Target", accent: "accent-emerald", t1: addaChslUrl, t2: addaChslUrl },
-      { year: "2025", tag: "All Shifts PDF", accent: "accent-cyan", t1: addaChslUrl, t2: addaChslUrl },
-      { year: "2024", tag: "All Shifts PDF", accent: "accent-purple", t1: addaChslUrl, t2: addaChslUrl },
-      { year: "2023", tag: "All Shifts PDF", accent: "accent-amber", t1: addaChslUrl, t2: addaChslUrl },
-      { year: "2022", tag: "All Shifts PDF", accent: "accent-rose", t1: addaChslUrl, t2: addaChslUrl },
-      { year: "2021", tag: "Archive PDF", accent: "accent-cyan", t1: addaChslUrl, t2: addaChslUrl }
+      // SSC CHSL 2024 Shift-1 (25 Qs)
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "लुप्त संख्या ज्ञात करें: 5, 11, 23, 47, ?", opts: ["94", "95", "96", "93"], ans: 1, exp: "47 × 2 + 1 = 95." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "यदि 'APPLE' को 'BQQMF' लिखा जाता है, तो 'MANGO' को क्या लिखा जाएगा?", opts: ["NBOHP", "NBOHQ", "MBNHP", "NCOHP"], ans: 0, exp: "प्रत्येक अक्षर में +1 करने पर NBOHP बनेगा।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "विषम चुनें: (A) बुध (B) शुक्र (C) चंद्रमा (D) मंगल", opts: ["बुध", "शुक्र", "चंद्रमा", "मंगल"], ans: 2, exp: "चंद्रमा एक उपग्रह है, बाकी ग्रह हैं।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "मानक पासे में 3 के विपरीत फलक पर कौन-सा अंक होगा?", opts: ["1", "2", "4", "6"], ans: 2, exp: "7 - 3 = 4." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "सार्थक क्रम में सजाएं: 1. पौधा 2. बीज 3. फल 4. फूल", opts: ["2, 1, 4, 3", "1, 2, 3, 4", "2, 1, 3, 4", "4, 3, 2, 1"], ans: 0, exp: "बीज -> पौधा -> फूल -> फल।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "यदि आज सोमवार है, तो 61 दिन बाद कौन-सा दिन होगा?", opts: ["बुधवार", "शनिवार", "रविवार", "मंगलवार"], ans: 1, exp: "61 mod 7 = 5; सोमवार + 5 = शनिवार।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "सादृश्य: थर्मामीटर : तापमान :: बैरोमीटर : ?", opts: ["आर्द्रता", "वायुदाब", "वर्षा", "भूकंप"], ans: 1, exp: "बैरोमीटर वायुदाब मापता है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "भारत में 'पंचवर्षीय योजना' की अवधारणा किस देश से ली गई थी?", opts: ["अमेरिका", "सोवियत संघ (USSR)", "ब्रिटेन", "फ्रांस"], ans: 1, exp: "सोवियत संघ (USSR) से ली गई थी।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "मौलिक अधिकार भारतीय संविधान के किस भाग में वर्णित हैं?", opts: ["भाग-2", "भाग-3", "भाग-4", "भाग-5"], ans: 1, exp: "भाग-3 (अनुच्छेद 12-35) में वर्णित हैं।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "वायुमंडल में सर्वाधिक मात्रा में पाई जाने वाली गैस कौन-सी है?", opts: ["ऑक्सीजन", "नाइट्रोजन", "कार्बन डाइऑक्साइड", "आर्गन"], ans: 1, exp: "नाइट्रोजन (78%) सर्वाधिक है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "'अर्थशास्त्र' नामक प्रसिद्ध ग्रंथ के लेखक कौन थे?", opts: ["कालिदास", "कौटिल्य (चाणक्य)", "बाणभट्ट", "मेगस्थनीज"], ans: 1, exp: "कौटिल्य (चाणक्य) ने अर्थशास्त्र लिखा था।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "रक्त का थक्का जमने में कौन-सा विटामिन सहायक होता है?", opts: ["विटामिन A", "विटामिन B", "विटामिन D", "विटामिन K"], ans: 3, exp: "विटामिन K सहायक होता है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "राष्ट्रीय मतदाता दिवस प्रतिवर्ष कब मनाया जाता है?", opts: ["24 जनवरी", "25 जनवरी", "26 जनवरी", "30 जनवरी"], ans: 1, exp: "25 जनवरी को मनाया जाता है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "Maths", subjLabel: "गणित (Maths)", q: "एक दुकानदार 20% और 10% की दो क्रमिक छूट देता है। समतुल्य एकल छूट क्या होगी?", opts: ["30%", "28%", "25%", "27%"], ans: 1, exp: "20 + 10 - (200/100) = 28%." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "Maths", subjLabel: "गणित (Maths)", q: "एक आयत की लंबाई 12 सेमी और चौड़ाई 8 सेमी है। इसका क्षेत्रफल क्या होगा?", opts: ["40 सेमी²", "96 सेमी²", "84 सेमी²", "108 सेमी²"], ans: 1, exp: "12 × 8 = 96 वर्ग सेमी।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "Maths", subjLabel: "गणित (Maths)", q: "यदि 3x + 7 = 22 है, तो x का मान क्या होगा?", opts: ["3", "4", "5", "6"], ans: 2, exp: "3x = 15 => x = 5." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "Maths", subjLabel: "गणित (Maths)", q: "5 संख्याओं का औसत 20 है। एक संख्या हटाने पर औसत 18 हो जाता है। हटाई गई संख्या क्या है?", opts: ["24", "26", "28", "30"], ans: 2, exp: "100 - 72 = 28." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "Maths", subjLabel: "गणित (Maths)", q: "एक घन की भुजा 4 सेमी है, तो उसका आयतन क्या होगा?", opts: ["16 सेमी³", "32 सेमी³", "64 सेमी³", "48 सेमी³"], ans: 2, exp: "4³ = 64 घन सेमी।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "Maths", subjLabel: "गणित (Maths)", q: "tan 45° + cot 45° का मान क्या है?", opts: ["0", "1", "2", "√2"], ans: 2, exp: "1 + 1 = 2." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Synonym of 'BENEVOLENT' (परोपकारी):", opts: ["Cruel", "Kind", "Selfish", "Greedy"], ans: 1, exp: "'Benevolent' का अर्थ 'Kind' है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Antonym of 'TRANSPARENT' (पारदर्शी):", opts: ["Clear", "Opaque", "Lucid", "Visible"], ans: 1, exp: "'Transparent' का विलोम 'Opaque' है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Idiom: 'Break the ice' का क्या अर्थ है?", opts: ["बर्फ तोड़ना", "चुप्पी तोड़ना / बातचीत शुरू करना", "गुस्सा करना", "हार मान लेना"], ans: 1, exp: "बातचीत आरंभ करना।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "One-word: 'One who knows everything':", opts: ["Omnipotent", "Omniscient", "Omnipresent", "Optimist"], ans: 1, exp: "सर्वज्ञ को 'Omniscient' कहते हैं।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Choose the correctly spelt word:", opts: ["Accomodation", "Accommodation", "Acommodation", "Accommadation"], ans: 1, exp: "सही वर्तनी 'Accommodation' है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-1", shiftCode: "2024-S1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Fill in the blank: She is afraid _____ dogs.", opts: ["from", "of", "with", "by"], ans: 1, exp: "'Afraid of' सही प्रयोग है।" },
+
+      // SSC CHSL 2024 Shift-2 (25 Qs)
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "श्रेणी पूरी करें: 1, 4, 9, 16, 25, ?", opts: ["30", "35", "36", "49"], ans: 2, exp: "6² = 36." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "अक्षर श्रेणी: AZ, BY, CX, DW, ?", opts: ["EV", "EU", "FV", "EW"], ans: 0, exp: "विपरीत अक्षर जोड़ा: EV." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "विषम चुनें: (A) वर्ग (B) आयत (C) वृत्त (D) त्रिभुज", opts: ["वर्ग", "आयत", "वृत्त", "त्रिभुज"], ans: 2, exp: "वृत्त वक्र रेखा से बनता है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "यदि 'TREE' को 'SKY' कहा जाए, तो फल किस पर लगेंगे?", opts: ["WATER", "FOOD", "TREE", "SKY"], ans: 3, exp: "फल TREE पर लगते हैं और TREE को SKY कहा गया है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "4 : 64 :: 5 : ?", opts: ["100", "125", "150", "25"], ans: 1, exp: "5³ = 125." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "घड़ी में 4:30 पर मिनट की सुई पूर्व में है, तो घंटे की सुई किस दिशा में होगी?", opts: ["उत्तर", "उत्तर-पूर्व", "दक्षिण-पूर्व", "उत्तर-पश्चिम"], ans: 1, exp: "उत्तर-पूर्व दिशा में होगी।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "कौन-सा लीप वर्ष (Leap Year) है?", opts: ["2022", "2023", "2024", "2025"], ans: 2, exp: "2024 लीप वर्ष है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "कंप्यूटर में 'CPU' का पूर्ण रूप क्या है?", opts: ["Central Process Unit", "Central Processing Unit", "Computer Personal Unit", "Control Processing Unit"], ans: 1, exp: "Central Processing Unit." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "भारतीय रिजर्व बैंक (RBI) की स्थापना किस वर्ष हुई थी?", opts: ["1935", "1947", "1949", "1950"], ans: 0, exp: "1 अप्रैल 1935 को हुई थी।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "सूर्य के सबसे निकटतम ग्रह कौन-सा है?", opts: ["शुक्र", "पृथ्वी", "बुध", "मंगल"], ans: 2, exp: "बुध (Mercury) सबसे निकट है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "भारत का सर्वोच्च नागरिक सम्मान कौन-सा है?", opts: ["पद्म विभूषण", "भारत रत्न", "पद्म भूषण", "अशोक चक्र"], ans: 1, exp: "भारत रत्न सर्वोच्च सम्मान है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "प्रार्थना समाज की स्थापना किसने की थी?", opts: ["राजा राममोहन राय", "आत्माराम पांडुरंग", "स्वामी दयानंद सरस्वती", "स्वामी विवेकानंद"], ans: 1, exp: "आत्माराम पांडुरंग ने की थी।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK)", q: "जल का क्वथनांक (Boiling Point) कितना होता है?", opts: ["50°C", "80°C", "100°C", "120°C"], ans: 2, exp: "100°C होता है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "Maths", subjLabel: "गणित (Maths)", q: "वर्ग का परिमाप 40 सेमी है, तो उसका क्षेत्रफल क्या होगा?", opts: ["80 सेमी²", "100 सेमी²", "120 सेमी²", "160 सेमी²"], ans: 1, exp: "10² = 100 वर्ग सेमी।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "Maths", subjLabel: "गणित (Maths)", q: "√625 + √144 का मान क्या होगा?", opts: ["35", "37", "39", "41"], ans: 1, exp: "25 + 12 = 37." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "Maths", subjLabel: "गणित (Maths)", q: "नाव की चाल 10 किमी/घंटा और धारा 2 किमी/घंटा है। धारा की दिशा में चाल क्या होगी?", opts: ["8 किमी/घंटा", "10 किमी/घंटा", "12 किमी/घंटा", "14 किमी/घंटा"], ans: 2, exp: "10 + 2 = 12 किमी/घंटा।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "Maths", subjLabel: "गणित (Maths)", q: "15% को भिन्न (Fraction) में बदलें।", opts: ["3/20", "3/25", "1/15", "2/15"], ans: 0, exp: "15/100 = 3/20." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "Maths", subjLabel: "गणित (Maths)", q: "त्रिभुज के दो कोण 50° और 60° हैं, तो तीसरा कोण क्या होगा?", opts: ["60°", "70°", "80°", "90°"], ans: 1, exp: "180° - 110° = 70°." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "Maths", subjLabel: "गणित (Maths)", q: "यदि a = 4 और b = 3 है, तो a² - b² का मान ज्ञात करें।", opts: ["5", "7", "9", "12"], ans: 1, exp: "16 - 9 = 7." },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Synonym of 'COURAGE' (साहस):", opts: ["Fear", "Bravery", "Cowardice", "Timidity"], ans: 1, exp: "'Bravery' सही पर्यायवाची है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Antonym of 'VICTORY' (विजय):", opts: ["Success", "Defeat", "Triumph", "Win"], ans: 1, exp: "'Defeat' सही विलोम है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Idiom: 'Blessing in disguise' का सही अर्थ क्या है?", opts: ["बुरा अभिशाप", "छिपा हुआ वरदान", "धोखा देना", "अचानक लाभ"], ans: 1, exp: "छिपा हुआ वरदान।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "One-word: 'A person who does not believe in God':", opts: ["Theist", "Atheist", "Agnostic", "Monotheist"], ans: 1, exp: "नास्तिक को 'Atheist' कहते हैं।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Fill in the blank: Honesty is _____ best policy.", opts: ["a", "an", "the", "no article"], ans: 2, exp: "Superlative degree से पहले 'the' लगता है।" },
+      { exam: "CHSL", examLabel: "SSC CHSL • 2024 Shift-2", shiftCode: "2024-S2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Choose the correctly spelt word:", opts: ["Enviroment", "Environment", "Envirnment", "Enviorenment"], ans: 1, exp: "सही वर्तनी 'Environment' है।" },
+
+      // UPSC, BPSC & RRB NTPC SPECIAL QUESTIONS (20 Qs = Total 120 Qs)
+      { exam: "UPSC", examLabel: "UPSC CSE • Prelims GS-I", shiftCode: "2025-S1", subject: "GK", subjLabel: "राजव्यवस्था (Polity)", q: "भारतीय संविधान की किस अनुसूची में 'दलबदल विरोधी कानून' (Anti-Defection Law) का प्रावधान है?", opts: ["आठवीं अनुसूची", "नौवीं अनुसूची", "दसवीं अनुसूची", "ग्यारहवीं अनुसूची"], ans: 2, exp: "52वें संविधान संशोधन (1985) द्वारा दसवीं अनुसूची जोड़ी गई।" },
+      { exam: "UPSC", examLabel: "UPSC CSE • Prelims GS-I", shiftCode: "2025-S1", subject: "GK", subjLabel: "अर्थव्यवस्था (Economy)", q: "भारत में 'मौद्रिक नीति समिति' (MPC) की अध्यक्षता कौन करता है?", opts: ["केंद्रीय वित्त मंत्री", "RBI गवर्नर", "मुख्य आर्थिक सलाहकार", "नीति आयोग उपाध्यक्ष"], ans: 1, exp: "भारतीय रिजर्व बैंक (RBI) के गवर्नर MPC के पदेन अध्यक्ष होते हैं।" },
+      { exam: "UPSC", examLabel: "UPSC CSE • Prelims GS-I", shiftCode: "2024-S1", subject: "GK", subjLabel: "इतिहास (History)", q: "सिंधु घाटी सभ्यता का कौन-सा स्थल 'गोदीवाड़ा' (Dockyard) के लिए प्रसिद्ध था?", opts: ["हड़प्पा", "मोहनजोदड़ो", "लोथल", "कालीबंगा"], ans: 2, exp: "गुजरात स्थित लोथल प्रमुख बंदरगाह (Dockyard) नगर था।" },
+      { exam: "UPSC", examLabel: "UPSC CSE • Prelims GS-I", shiftCode: "2024-S1", subject: "GK", subjLabel: "भूगोल (Geography)", q: "कर्क रेखा (Tropic of Cancer) भारत के कितने राज्यों से होकर गुजरती है?", opts: ["6 राज्य", "7 राज्य", "8 राज्य", "9 राज्य"], ans: 2, exp: "कर्क रेखा भारत के 8 राज्यों से होकर गुजरती है।" },
+      { exam: "UPSC", examLabel: "UPSC CSE • Prelims GS-I", shiftCode: "2025-S2", subject: "GK", subjLabel: "पर्यावरण (Environment)", q: "मॉन्ट्रियल प्रोटोकॉल (Montreal Protocol) मुख्य रूप से किससे संबंधित है?", opts: ["कार्बन उत्सर्जन", "ओजोन परत संरक्षण", "जैव विविधता", "आर्द्रभूमि संरक्षण"], ans: 1, exp: "1987 का मॉन्ट्रियल प्रोटोकॉल ओजोन परत को क्षय करने वाले पदार्थों को रोकने से संबंधित है।" },
+      { exam: "UPSC", examLabel: "UPSC CSE • Prelims GS-I", shiftCode: "2025-S2", subject: "GK", subjLabel: "राजव्यवस्था (Polity)", q: "धन विधेयक (Money Bill) की परिभाषा संविधान के किस अनुच्छेद में दी गई है?", opts: ["अनुच्छेद 108", "अनुच्छेद 110", "अनुच्छेद 112", "अनुच्छेद 123"], ans: 1, exp: "अनुच्छेद 110 में धन विधेयक को परिभाषित किया गया है।" },
+      { exam: "UPSC", examLabel: "UPSC CSE • Prelims GS-I", shiftCode: "2024-S2", subject: "GK", subjLabel: "इतिहास (History)", q: "महात्मा गांधी ने किस आंदोलन के दौरान 'करो या मरो' का नारा दिया था?", opts: ["असहयोग आंदोलन", "सविनय अवज्ञा आंदोलन", "भारत छोड़ो आंदोलन (1942)", "चंपारण सत्याग्रह"], ans: 2, exp: "अगस्त 1942 के भारत छोड़ो आंदोलन के दौरान यह नारा दिया गया।" },
+
+      { exam: "BPSC", examLabel: "BPSC CCE • Bihar Special", shiftCode: "2025-S1", subject: "GK", subjLabel: "बिहार विशेष (Bihar GK)", q: "1917 के चंपारण सत्याग्रह में महात्मा गांधी को बिहार आने का निमंत्रण किसने दिया था?", opts: ["डॉ. राजेंद्र प्रसाद", "राजकुमार शुक्ल", "अनुग्रह नारायण सिन्हा", "जयप्रकाश नारायण"], ans: 1, exp: "पंडित राजकुमार शुक्ल के आग्रह पर गांधीजी चंपारण आए थे।" },
+      { exam: "BPSC", examLabel: "BPSC CCE • Bihar Special", shiftCode: "2025-S1", subject: "GK", subjLabel: "बिहार विशेष (Bihar GK)", q: "बिहार का कौन-सा जिला नेपाल के साथ सबसे लंबी सीमा साझा करता है?", opts: ["किशनगंज", "पश्चिमी चंपारण", "मधुबनी", "अररिया"], ans: 1, exp: "पश्चिमी चंपारण क्षेत्रफल में बिहार का सबसे बड़ा जिला है और नेपाल से लंबी सीमा बनाता है।" },
+      { exam: "BPSC", examLabel: "BPSC CCE • Bihar Special", shiftCode: "2024-S1", subject: "GK", subjLabel: "बिहार इतिहास", q: "नालंदा विश्वविद्यालय की स्थापना किस गुप्त शासक ने की थी?", opts: ["समुद्रगुप्त", "चंद्रगुप्त द्वितीय", "कुमारगुप्त प्रथम", "स्कंदगुप्त"], ans: 2, exp: "कुमारगुप्त प्रथम ने 5वीं शताब्दी में नालंदा विश्वविद्यालय की स्थापना की थी।" },
+      { exam: "BPSC", examLabel: "BPSC CCE • Bihar Special", shiftCode: "2024-S1", subject: "GK", subjLabel: "बिहार भूगोल", q: "बिहार में 'कांवर झील' (Kanwar Lake - रामसर स्थल) किस जिले में स्थित है?", opts: ["दरभंगा", "बेगूसराय", "भागलपुर", "मुंगेर"], ans: 1, exp: "कांवर झील पक्षी अभयारण्य बिहार के बेगूसराय जिले में स्थित है।" },
+      { exam: "BPSC", examLabel: "BPSC CCE • Bihar Special", shiftCode: "2025-S2", subject: "GK", subjLabel: "बिहार राजव्यवस्था", q: "बिहार में विधानसभा सीटों की कुल संख्या कितनी है?", opts: ["240", "243", "245", "75"], ans: 1, exp: "बिहार विधानसभा में 243 सीटें तथा विधान परिषद में 75 सीटें हैं।" },
+      { exam: "BPSC", examLabel: "BPSC CCE • Bihar Special", shiftCode: "2025-S2", subject: "GK", subjLabel: "बिहार इतिहास", q: "1857 की क्रांति में बिहार (जगदीशपुर) का नेतृत्व किसने किया था?", opts: ["नाना साहेब", "बाबू कुंवर सिंह", "तात्या टोपे", "मंगल पांडे"], ans: 1, exp: "आरा के जगदीशपुर से बाबू कुंवर सिंह ने नेतृत्व किया था।" },
+      { exam: "BPSC", examLabel: "BPSC CCE • Bihar Special", shiftCode: "2024-S2", subject: "GK", subjLabel: "बिहार भूगोल", q: "गंगा नदी बिहार के किस जिले से राज्य में प्रवेश करती है?", opts: ["बक्सर", "भोजपुर", "सारण", "पटना"], ans: 0, exp: "गंगा नदी बक्सर जिले के चौसा के पास बिहार में प्रवेश करती है।" },
+
+      { exam: "NTPC", examLabel: "RRB NTPC • CBT-1/2", shiftCode: "2025-S1", subject: "GK", subjLabel: "रेलवे विज्ञान (Science)", q: "विद्युत धारा (Electric Current) का SI मात्रक क्या है?", opts: ["वोल्ट (Volt)", "ओम (Ohm)", "एम्पियर (Ampere)", "वाट (Watt)"], ans: 2, exp: "विद्युत धारा का SI मात्रक एम्पियर है।" },
+      { exam: "NTPC", examLabel: "RRB NTPC • CBT-1/2", shiftCode: "2025-S1", subject: "GK", subjLabel: "रेलवे सामान्य ज्ञान", q: "भारतीय रेलवे का राष्ट्रीयकरण किस वर्ष किया गया था?", opts: ["1947", "1950", "1951", "1955"], ans: 2, exp: "1951 में भारतीय रेलवे का राष्ट्रीयकरण हुआ था।" },
+      { exam: "NTPC", examLabel: "RRB NTPC • CBT-1/2", shiftCode: "2024-S1", subject: "GK", subjLabel: "रेलवे विज्ञान (Science)", q: "समतल दर्पण द्वारा बना प्रतिबिंब कैसा होता है?", opts: ["वास्तविक और उल्टा", "आभासी और सीधा", "वास्तविक और सीधा", "आभासी और उल्टा"], ans: 1, exp: "समतल दर्पण हमेशा आभासी, सीधा और वस्तु के बराबर आकार का प्रतिबिंब बनाता है।" },
+      { exam: "NTPC", examLabel: "RRB NTPC • CBT-1/2", shiftCode: "2024-S1", subject: "Maths", subjLabel: "रेलवे गणित (Maths)", q: "एक 150 मीटर लंबी रेलगाड़ी 54 किमी/घंटा की चाल से एक खंभे को कितने सेकंड में पार करेगी?", opts: ["8 सेकंड", "10 सेकंड", "12 सेकंड", "15 सेकंड"], ans: 1, exp: "चाल = 54 × 5/18 = 15 m/s; समय = 150 / 15 = 10 सेकंड।" },
+      { exam: "NTPC", examLabel: "RRB NTPC • CBT-1/2", shiftCode: "2025-S2", subject: "Reasoning", subjLabel: "रेलवे तर्कशक्ति", q: "कथन: सभी ट्रेनें बस हैं। कुछ बसें कार हैं। निष्कर्ष: (I) कुछ ट्रेनें कार हैं। (II) कुछ बसें ट्रेन हैं।", opts: ["केवल I सही", "केवल II सही", "दोनों सही", "कोई नहीं"], ans: 1, exp: "सभी ट्रेनें बस हैं, अतः 'कुछ बसें ट्रेन हैं' निश्चित रूप से सही है।" },
+      { exam: "NTPC", examLabel: "RRB NTPC • CBT-1/2", shiftCode: "2024-S2", subject: "GK", subjLabel: "रेलवे विज्ञान (Science)", q: "लाफिंग गैस (Laughing Gas) का रासायनिक सूत्र क्या है?", opts: ["NO₂", "N₂O", "CO₂", "SO₂"], ans: 1, exp: "नाइट्रस ऑक्साइड (N₂O) को लाफिंग गैस कहा जाता है।" }
     ];
 
-    function renderChslArchive() {
-      const grid = document.getElementById('chslYearsGrid');
-      grid.innerHTML = '';
-      chslYearCards.forEach(item => {
-        const card = document.createElement('div');
-        card.className = `year-card ${item.accent}`;
-        card.innerHTML = `
-          <div class="year-header">
-            <span class="year-num">📅 SSC CHSL ${item.year}</span>
-            <span class="era-tag">${item.tag}</span>
-          </div>
-          <div class="paper-links">
-            <a class="paper-btn" href="${item.t1}" target="_blank" rel="noopener noreferrer">
-              <span>📘 Tier-1 All Shifts (${item.year})</span>
-              <span class="link-arrow">Adda247 PDF ↗</span>
-            </a>
-            <a class="paper-btn mains" href="${item.t2}" target="_blank" rel="noopener noreferrer">
-              <span>✍️ Tier-2 Paper (${item.year})</span>
-              <span class="link-arrow">Adda247 PDF ↗</span>
-            </a>
-          </div>
-        `;
-        grid.appendChild(card);
+    let mExam = "ALL";
+    let mShift = "ALL";
+    let mSubj = "ALL";
+    let mActiveList = [];
+    let mIdx = 0;
+    let mState = [];
+    let mTimerId = null;
+    let mTotalSecs = 0;
+    let mLeftSecs = 0;
+
+    function setMasterExamFilter(code, btn) {
+      mExam = code;
+      document.querySelectorAll('#master-exam-tabs .tab-btn').forEach(b => {
+        b.classList.remove('active');
+        if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(`'${code}'`)) b.classList.add('active');
       });
-    }
-
-    // ==================== SSC CHSL 100 QUESTIONS BANK (HINDI • SHIFT-BY-SHIFT • ALL SUBJECTS) ====================
-    const chslQuestions = [
-      // SHIFT 1: CHSL 2025 Shift-1 (Q1 - Q25)
-      { id: 1, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "श्रेणी को पूरा करें: 3, 7, 15, 31, 63, ?", opts: ["125", "127", "129", "131"], ans: 1, exp: "प्रत्येक पद में (×2 + 1) हो रहा है: 63 × 2 + 1 = 127." },
-      { id: 2, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "यदि 'PEN' को 35 लिखा जाता है, तो 'BOOK' को क्या लिखा जाएगा?", opts: ["41", "43", "45", "48"], ans: 1, exp: "अक्षरों के स्थानीय मानों का योग: B(2)+O(15)+O(15)+K(11) = 43." },
-      { id: 3, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "विषम शब्द चुनें: (A) टमाटर (B) आलू (C) गाजर (D) मूली", opts: ["टमाटर", "आलू", "गाजर", "मूली"], ans: 0, exp: "आलू, गाजर और मूली जमीन के नीचे उगते हैं, जबकि टमाटर जमीन के ऊपर उगता है।" },
-      { id: 4, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "एक पुरुष की ओर इशारा करते हुए महिला ने कहा, 'उसकी माता मेरी माता की इकलौती पुत्री है।' महिला का उस पुरुष से क्या संबंध है?", opts: ["बहन", "माता", "बुआ", "दादी"], ans: 1, exp: "मेरी माता की इकलौती पुत्री स्वयं वह महिला है, अतः वह पुरुष की माता है।" },
-      { id: 5, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "यदि '+' का अर्थ '×' है और '-' का अर्थ '÷' है, तो 16 - 4 + 3 का मान क्या होगा?", opts: ["10", "12", "15", "9"], ans: 1, exp: "16 ÷ 4 × 3 = 4 × 3 = 12." },
-      { id: 6, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "सादृश्य पूरा करें: डॉक्टर : अस्पताल :: शिक्षक : ?", opts: ["पुस्तक", "विद्यालय", "विद्यार्थी", "कलम"], ans: 1, exp: "जिस प्रकार डॉक्टर अस्पताल में कार्य करता है, उसी प्रकार शिक्षक विद्यालय में कार्य करता है।" },
-      { id: 7, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "अंग्रेजी वर्णमाला में बाएं से 15वें अक्षर के बाएं 5वां अक्षर कौन-सा होगा?", opts: ["I", "J", "K", "L"], ans: 1, exp: "15 - 5 = 10वां अक्षर, जो 'J' होता है।" },
-      { id: 8, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "भारतीय संविधान का कौन-सा अनुच्छेद 'अस्पृश्यता के अंत' से संबंधित है?", opts: ["अनुच्छेद 14", "अनुच्छेद 17", "अनुच्छेद 19", "अनुच्छेद 21"], ans: 1, exp: "अनुच्छेद 17 अस्पृश्यता (छुआछूत) के उन्मूलन से संबंधित है।" },
-      { id: 9, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "मानव शरीर की सबसे बड़ी ग्रंथि कौन-सी है?", opts: ["अग्न्याशय", "पीयूष ग्रंथि", "यकृत (Liver)", "थायरॉयड"], ans: 2, exp: "यकृत (Liver) मानव शरीर की सबसे बड़ी ग्रंथि है।" },
-      { id: 10, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "भारतीय राष्ट्रीय कांग्रेस की स्थापना किस वर्ष हुई थी?", opts: ["1885", "1905", "1919", "1920"], ans: 0, exp: "28 दिसंबर 1885 को मुंबई में भारतीय राष्ट्रीय कांग्रेस की स्थापना हुई थी।" },
-      { id: 11, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "भारत की सबसे लंबी नदी कौन-सी है?", opts: ["यमुना", "गोदावरी", "गंगा", "नर्मदा"], ans: 2, exp: "गंगा (2525 किमी) भारत की सबसे लंबी नदी है।" },
-      { id: 12, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "'कुचिपुड़ी' किस राज्य का शास्त्रीय नृत्य है?", opts: ["तमिलनाडु", "केरल", "आंध्र प्रदेश", "कर्नाटक"], ans: 2, exp: "कुचिपुड़ी आंध्र प्रदेश का प्रसिद्ध शास्त्रीय नृत्य है।" },
-      { id: 13, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "विटामिन C का रासायनिक नाम क्या है?", opts: ["रेटिनॉल", "एस्कॉर्बिक एसिड", "थायमिन", "कैल्सिफेरॉल"], ans: 1, exp: "विटामिन C का रासायनिक नाम एस्कॉर्बिक अम्ल (Ascorbic Acid) है।" },
-      { id: 14, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "Maths", subjLabel: "गणित (Maths)", q: "यदि किसी वस्तु को ₹480 में बेचने पर 20% का लाभ होता है, तो वस्तु का क्रय मूल्य क्या है?", opts: ["₹380", "₹400", "₹420", "₹450"], ans: 1, exp: "क्रय मूल्य = (480 × 100) / 120 = ₹400." },
-      { id: 15, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "Maths", subjLabel: "गणित (Maths)", q: "यदि x + 1/x = 5 है, तो x² + 1/x² का मान ज्ञात करें।", opts: ["23", "25", "27", "21"], ans: 0, exp: "x² + 1/x² = 5² - 2 = 25 - 2 = 23." },
-      { id: 16, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "Maths", subjLabel: "गणित (Maths)", q: "A किसी कार्य को 10 दिन में तथा B उसे 15 दिन में करता है। दोनों मिलकर कार्य कितने दिन में पूरा करेंगे?", opts: ["5 दिन", "6 दिन", "8 दिन", "7.5 दिन"], ans: 1, exp: "(10 × 15) / (10 + 15) = 150 / 25 = 6 दिन।" },
-      { id: 17, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "Maths", subjLabel: "गणित (Maths)", q: "72 किमी/घंटा की चाल को मीटर/सेकंड में बदलें।", opts: ["15 m/s", "20 m/s", "25 m/s", "18 m/s"], ans: 1, exp: "72 × (5/18) = 4 × 5 = 20 मीटर/सेकंड।" },
-      { id: 18, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "Maths", subjLabel: "गणित (Maths)", q: "₹2000 पर 10% वार्षिक दर से 2 वर्ष का साधारण ब्याज क्या होगा?", opts: ["₹200", "₹300", "₹400", "₹420"], ans: 2, exp: "SI = (2000 × 10 × 2) / 100 = ₹400." },
-      { id: 19, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "Maths", subjLabel: "गणित (Maths)", q: "प्रथम 10 प्राकृतिक संख्याओं का औसत क्या है?", opts: ["5", "5.5", "6", "4.5"], ans: 1, exp: "औसत = (10 + 1) / 2 = 5.5." },
-      { id: 20, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Select the correct synonym of 'ABANDON' (त्यागना):", opts: ["Keep", "Forsake", "Adopt", "Support"], ans: 1, exp: "'Abandon' का अर्थ त्याग देना या छोड़ देना होता है, जिसका सही पर्यायवाची 'Forsake' है।" },
-      { id: 21, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Select the antonym of 'OPTIMISTIC' (आशावादी):", opts: ["Hopeful", "Pessimistic", "Cheerful", "Bright"], ans: 1, exp: "'Optimistic' (आशावादी) का विलोम 'Pessimistic' (निराशावादी) होता है।" },
-      { id: 22, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Idiom meaning: 'A piece of cake' का सही अर्थ क्या है?", opts: ["कठिन कार्य", "बहुत आसान कार्य", "स्वादिष्ट भोजन", "छोटा हिस्सा"], ans: 1, exp: "'A piece of cake' मुहावरे का अर्थ है — बहुत ही आसान काम (Very easy task)।" },
-      { id: 23, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "One-word substitution: 'A person who loves books' को क्या कहते हैं?", opts: ["Bibliophile", "Philanthropist", "Optimist", "Pacifist"], ans: 0, exp: "पुस्तकों से प्रेम करने वाले व्यक्ति को 'Bibliophile' कहा जाता है।" },
-      { id: 24, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Choose the correctly spelt word:", opts: ["Recieve", "Receive", "Receeve", "Recive"], ans: 1, exp: "सही वर्तनी 'Receive' (प्राप्त करना) है।" },
-      { id: 25, shiftCode: "2025-S1", shiftName: "CHSL 2025 • Shift 1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Fill in the blank: He has been living in Delhi _____ 2018.", opts: ["for", "since", "from", "by"], ans: 1, exp: "निश्चित समय (Point of time - 2018) के लिए 'since' का प्रयोग होता है।" },
-
-      // SHIFT 2: CHSL 2025 Shift-2 (Q26 - Q50)
-      { id: 26, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "श्रेणी पूरी करें: 2, 6, 12, 20, 30, ?", opts: ["40", "42", "44", "36"], ans: 1, exp: "अंतर +4, +6, +8, +10, +12 है। अतः 30 + 12 = 42." },
-      { id: 27, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "यदि 'CAT' = 24 और 'DOG' = 26, तो 'FOX' = ?", opts: ["42", "45", "48", "40"], ans: 1, exp: "F(6) + O(15) + X(24) = 45." },
-      { id: 28, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "विषम संख्या चुनें: 27, 64, 125, 144", opts: ["27", "64", "125", "144"], ans: 3, exp: "27 (3³), 64 (4³), 125 (5³) पूर्ण घन हैं, जबकि 144 (12²) एक वर्ग है।" },
-      { id: 29, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "राम उत्तर की ओर 5 किमी चलता है, फिर दाएं मुड़कर 3 किमी चलता है। अब उसका मुख किस दिशा में है?", opts: ["उत्तर", "पूर्व", "दक्षिण", "पश्चिम"], ans: 1, exp: "उत्तर दिशा से दाएं मुड़ने पर मुख पूर्व दिशा की ओर होगा।" },
-      { id: 30, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "दर्पण प्रतिबिंब में 3:00 बजे का समय क्या दिखाई देगा?", opts: ["9:00", "3:00", "6:00", "12:00"], ans: 0, exp: "12:00 - 3:00 = 9:00 दिखाई देगा।" },
-      { id: 31, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "सादृश्य: भारत : नई दिल्ली :: जापान : ?", opts: ["बीजिंग", "टोक्यो", "सियोल", "बैंकॉक"], ans: 1, exp: "भारत की राजधानी नई दिल्ली है और जापान की राजधानी टोक्यो है।" },
-      { id: 32, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "एक पंक्ति में मोहन बाएं से 10वें और दाएं से 15वें स्थान पर है। पंक्ति में कुल कितने छात्र हैं?", opts: ["24", "25", "26", "23"], ans: 0, exp: "कुल छात्र = 10 + 15 - 1 = 24." },
-      { id: 33, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "पानीपत का प्रथम युद्ध किस वर्ष लड़ा गया था?", opts: ["1526", "1556", "1761", "1576"], ans: 0, exp: "पानीपत का प्रथम युद्ध 1526 में बाबर और इब्राहिम लोदी के बीच हुआ था।" },
-      { id: 34, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "किस नदी को 'दक्षिण गंगा' कहा जाता है?", opts: ["कृष्णा", "कावेरी", "गोदावरी", "महानदी"], ans: 2, exp: "गोदावरी को दक्षिण गंगा या वृद्ध गंगा कहा जाता है।" },
-      { id: 35, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "राज्यसभा का पदेन सभापति कौन होता है?", opts: ["राष्ट्रपति", "उपराष्ट्रपति", "प्रधानमंत्री", "लोकसभा अध्यक्ष"], ans: 1, exp: "अनुच्छेद 64 के अनुसार भारत का उपराष्ट्रपति राज्यसभा का पदेन सभापति होता है।" },
-      { id: 36, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "कोशिका का 'पावरहाउस' किसे कहा जाता है?", opts: ["राइबोसोम", "माइटोकॉन्ड्रिया", "लाइसोसोम", "केंद्रक"], ans: 1, exp: "माइटोकॉन्ड्रिया ATP के रूप में ऊर्जा उत्पन्न करता है, इसलिए इसे कोशिका का पावरहाउस कहते हैं।" },
-      { id: 37, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "काजीरंगा राष्ट्रीय उद्यान किस राज्य में स्थित है?", opts: ["पश्चिम बंगाल", "असम", "ओडिशा", "मेघालय"], ans: 1, exp: "काजीरंगा राष्ट्रीय उद्यान असम में स्थित है और एक सींग वाले गैंडे के लिए प्रसिद्ध है।" },
-      { id: 38, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "ध्वनि की तीव्रता मापने की इकाई क्या है?", opts: ["हर्ट्ज़", "डेसीबल", "जूल", "वाट"], ans: 1, exp: "ध्वनि की तीव्रता डेसीबल (dB) में मापी जाती है।" },
-      { id: 39, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "Maths", subjLabel: "गणित (Maths)", q: "यदि sin θ = 3/5 है, तो cos θ का मान क्या होगा?", opts: ["4/5", "3/4", "5/4", "4/3"], ans: 0, exp: "पाइथागोरस प्रमेय से आधार = √(5² - 3²) = 4, अतः cos θ = 4/5." },
-      { id: 40, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "Maths", subjLabel: "गणित (Maths)", q: "एक वृत्त की त्रिज्या 7 सेमी है, तो उसका क्षेत्रफल क्या होगा? (π = 22/7)", opts: ["144 सेमी²", "154 सेमी²", "44 सेमी²", "164 सेमी²"], ans: 1, exp: "क्षेत्रफल = πr² = (22/7) × 7 × 7 = 154 वर्ग सेमी।" },
-      { id: 41, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "Maths", subjLabel: "गणित (Maths)", q: "दो संख्याओं का अनुपात 3:4 है और उनका म.स. (HCF) 5 है। उनका ल.स. (LCM) ज्ञात करें।", opts: ["40", "50", "60", "75"], ans: 2, exp: "संख्याएं 15 और 20 हैं; उनका LCM = 60." },
-      { id: 42, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "Maths", subjLabel: "गणित (Maths)", q: "किसी संख्या का 25% यदि 75 है, तो वह संख्या क्या है?", opts: ["250", "300", "350", "400"], ans: 1, exp: "संख्या = (75 × 100) / 25 = 300." },
-      { id: 43, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "Maths", subjLabel: "गणित (Maths)", q: "एक समबाहु त्रिभुज की प्रत्येक भुजा 6 सेमी है, तो उसका परिमाप क्या होगा?", opts: ["12 सेमी", "18 सेमी", "24 सेमी", "36 सेमी"], ans: 1, exp: "समबाहु त्रिभुज का परिमाप = 3 × भुजा = 3 × 6 = 18 सेमी।" },
-      { id: 44, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "Maths", subjLabel: "गणित (Maths)", q: "यदि A : B = 2 : 3 तथा B : C = 4 : 5 हो, तो A : C क्या होगा?", opts: ["8 : 15", "6 : 15", "8 : 12", "2 : 5"], ans: 0, exp: "A/C = (2/3) × (4/5) = 8/15 अर्थात 8 : 15." },
-      { id: 45, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Synonym of 'DILIGENT' (मेहनती):", opts: ["Lazy", "Hardworking", "Careless", "Weak"], ans: 1, exp: "'Diligent' का अर्थ परिश्रमी या मेहनती (Hardworking) होता है।" },
-      { id: 46, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Antonym of 'ANCIENT' (प्राचीन):", opts: ["Old", "Modern", "Historic", "Antique"], ans: 1, exp: "'Ancient' (प्राचीन) का विलोम 'Modern' (आधुनिक) है।" },
-      { id: 47, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Idiom meaning: 'Once in a blue moon' का क्या अर्थ है?", opts: ["रोज़ाना", "बहुत कम / कभी-कभार", "पूर्णिमा की रात", "हमेशा"], ans: 1, exp: "'Once in a blue moon' का अर्थ है — बहुत दुर्लभ या कभी-कभार (Very rarely)।" },
-      { id: 48, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "One-word: 'A speech delivered without previous preparation':", opts: ["Extempore", "Dialogue", "Monologue", "Debate"], ans: 0, exp: "बिना पूर्व तैयारी के दिए गए भाषण को 'Extempore' कहते हैं।" },
-      { id: 49, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Passive voice of: 'She writes a letter.'", opts: ["A letter was written by her.", "A letter is written by her.", "A letter is being written by her.", "A letter has written by her."], ans: 1, exp: "Simple Present Tense का Passive: Object + is/am/are + V3 + by + Subject." },
-      { id: 50, shiftCode: "2025-S2", shiftName: "CHSL 2025 • Shift 2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Fill in the blank: Neither Ram nor his friends _____ present.", opts: ["was", "were", "is", "has"], ans: 1, exp: "'Neither...nor' में क्रिया निकटतम कर्ता (friends - plural) के अनुसार 'were' लगेगी।" },
-
-      // SHIFT 3: CHSL 2024 Shift-1 (Q51 - Q75)
-      { id: 51, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "लुप्त संख्या ज्ञात करें: 5, 11, 23, 47, ?", opts: ["94", "95", "96", "93"], ans: 1, exp: "47 × 2 + 1 = 95." },
-      { id: 52, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "यदि 'APPLE' को 'BQQMF' लिखा जाता है, तो 'MANGO' को क्या लिखा जाएगा?", opts: ["NBOHP", "NBOHQ", "MBNHP", "NCOHP"], ans: 0, exp: "प्रत्येक अक्षर में +1 करने पर MANGO -> NBOHP बनता है।" },
-      { id: 53, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "विषम चुनें: (A) बुध (B) शुक्र (C) चंद्रमा (D) मंगल", opts: ["बुध", "शुक्र", "चंद्रमा", "मंगल"], ans: 2, exp: "चंद्रमा एक उपग्रह है, जबकि अन्य तीनों ग्रह हैं।" },
-      { id: 54, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "एक पासे में 1 से 6 तक अंक हैं। यदि 1 के विपरीत 6 और 2 के विपरीत 5 है, तो 3 के विपरीत क्या होगा?", opts: ["1", "2", "4", "6"], ans: 2, exp: "मानक पासे में विपरीत फलकों का योग 7 होता है, अतः 3 के विपरीत 4 होगा।" },
-      { id: 55, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "सार्थक क्रम में सजाएं: 1. पौधा 2. बीज 3. फल 4. फूल", opts: ["2, 1, 4, 3", "1, 2, 3, 4", "2, 1, 3, 4", "4, 3, 2, 1"], ans: 0, exp: "सही क्रम: बीज (2) → पौधा (1) → फूल (4) → फल (3)।" },
-      { id: 56, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "यदि आज सोमवार है, तो 61 दिन बाद कौन-सा दिन होगा?", opts: ["बुधवार", "शनिवार", "रविवार", "मंगलवार"], ans: 1, exp: "61 को 7 से भाग देने पर शेषफल 5 बचता है; सोमवार + 5 दिन = शनिवार।" },
-      { id: 57, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "सादृश्य: थर्मामीटर : तापमान :: बैरोमीटर : ?", opts: ["आर्द्रता", "वायुदाब", "वर्षा", "भूकंप"], ans: 1, exp: "बैरोमीटर से वायुमंडलीय दाब (वायुदाब) मापा जाता है।" },
-      { id: 58, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "भारत में 'पंचवर्षीय योजना' की अवधारणा किस देश से ली गई थी?", opts: ["अमेरिका", "सोवियत संघ (USSR)", "ब्रिटेन", "फ्रांस"], ans: 1, exp: "पंचवर्षीय योजनाओं का मॉडल पूर्व सोवियत संघ (USSR) से लिया गया था।" },
-      { id: 59, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "मौलिक अधिकार भारतीय संविधान के किस भाग में वर्णित हैं?", opts: ["भाग-2", "भाग-3", "भाग-4", "भाग-5"], ans: 1, exp: "मौलिक अधिकार संविधान के भाग-3 (अनुच्छेद 12 से 35) में शामिल हैं।" },
-      { id: 60, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "वायुमंडल में सर्वाधिक मात्रा में पाई जाने वाली गैस कौन-सी है?", opts: ["ऑक्सीजन", "नाइट्रोजन", "कार्बन डाइऑक्साइड", "आर्गन"], ans: 1, exp: "वायुमंडल में नाइट्रोजन लगभग 78% पाई जाती है।" },
-      { id: 61, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "'अर्थशास्त्र' नामक प्रसिद्ध ग्रंथ के लेखक कौन थे?", opts: ["कालिदास", "कौटिल्य (चाणक्य)", "बाणभट्ट", "मेगस्थनीज"], ans: 1, exp: "मौर्य काल के राजनीति और प्रशासन पर आधारित 'अर्थशास्त्र' के रचयिता कौटिल्य थे।" },
-      { id: 62, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "रक्त का थक्का जमने में कौन-सा विटामिन सहायक होता है?", opts: ["विटामिन A", "विटामिन B", "विटामिन D", "विटामिन K"], ans: 3, exp: "विटामिन K रक्त का थक्का जमने (Blood Clotting) के लिए आवश्यक है।" },
-      { id: 63, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "राष्ट्रीय मतदाता दिवस प्रतिवर्ष कब मनाया जाता है?", opts: ["24 जनवरी", "25 जनवरी", "26 जनवरी", "30 जनवरी"], ans: 1, exp: "भारत निर्वाचन आयोग के स्थापना दिवस पर 25 जनवरी को राष्ट्रीय मतदाता दिवस मनाया जाता है।" },
-      { id: 64, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "Maths", subjLabel: "गणित (Maths)", q: "एक दुकानदार 20% और 10% की दो क्रमिक छूट देता है। समतुल्य एकल छूट क्या होगी?", opts: ["30%", "28%", "25%", "27%"], ans: 1, exp: "समतुल्य छूट = 20 + 10 - (20×10)/100 = 30 - 2 = 28%." },
-      { id: 65, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "Maths", subjLabel: "गणित (Maths)", q: "एक आयत की लंबाई 12 सेमी और चौड़ाई 8 सेमी है। इसका क्षेत्रफल क्या होगा?", opts: ["40 सेमी²", "96 सेमी²", "84 सेमी²", "108 सेमी²"], ans: 1, exp: "आयत का क्षेत्रफल = लंबाई × चौड़ाई = 12 × 8 = 96 वर्ग सेमी।" },
-      { id: 66, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "Maths", subjLabel: "गणित (Maths)", q: "यदि 3x + 7 = 22 है, तो x का मान क्या होगा?", opts: ["3", "4", "5", "6"], ans: 2, exp: "3x = 22 - 7 = 15 => x = 5." },
-      { id: 67, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "Maths", subjLabel: "गणित (Maths)", q: "5 संख्याओं का औसत 20 है। यदि एक संख्या हटा दी जाए तो औसत 18 हो जाता है। हटाई गई संख्या क्या है?", opts: ["24", "26", "28", "30"], ans: 2, exp: "हटाई गई संख्या = (5 × 20) - (4 × 18) = 100 - 72 = 28." },
-      { id: 68, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "Maths", subjLabel: "गणित (Maths)", q: "एक घन की भुजा 4 सेमी है, तो उसका आयतन क्या होगा?", opts: ["16 सेमी³", "32 सेमी³", "64 सेमी³", "48 सेमी³"], ans: 2, exp: "घन का आयतन = भुजा³ = 4³ = 64 घन सेमी।" },
-      { id: 69, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "Maths", subjLabel: "गणित (Maths)", q: "tan 45° + cot 45° का मान क्या है?", opts: ["0", "1", "2", "√2"], ans: 2, exp: "tan 45° = 1 और cot 45° = 1, अतः 1 + 1 = 2." },
-      { id: 70, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Synonym of 'BENEVOLENT' (परोपकारी):", opts: ["Cruel", "Kind", "Selfish", "Greedy"], ans: 1, exp: "'Benevolent' का अर्थ दयालु या परोपकारी (Kind) होता है।" },
-      { id: 71, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Antonym of 'TRANSPARENT' (पारदर्शी):", opts: ["Clear", "Opaque", "Lucid", "Visible"], ans: 1, exp: "'Transparent' का विलोम 'Opaque' (अपारदर्शी) होता है।" },
-      { id: 72, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Idiom: 'Break the ice' का क्या अर्थ है?", opts: ["बर्फ तोड़ना", "चुप्पी तोड़ना / बातचीत शुरू करना", "गुस्सा करना", "हार मान लेना"], ans: 1, exp: "'Break the ice' का अर्थ है संकोच दूर कर बातचीत आरंभ करना।" },
-      { id: 73, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "One-word: 'One who knows everything' (सर्वज्ञ):", opts: ["Omnipotent", "Omniscient", "Omnipresent", "Optimist"], ans: 1, exp: "जो सब कुछ जानता हो उसे 'Omniscient' कहते हैं।" },
-      { id: 74, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Choose the correctly spelt word:", opts: ["Accomodation", "Accommodation", "Acommodation", "Accommadation"], ans: 1, exp: "सही वर्तनी 'Accommodation' (ठहरने का स्थान) है।" },
-      { id: 75, shiftCode: "2024-S1", shiftName: "CHSL 2024 • Shift 1", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Fill in the blank: She is afraid _____ dogs.", opts: ["from", "of", "with", "by"], ans: 1, exp: "'Afraid' के साथ हमेशा 'of' preposition का प्रयोग होता है।" },
-
-      // SHIFT 4: CHSL 2024 Shift-2 (Q76 - Q100)
-      { id: 76, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "श्रेणी पूरी करें: 1, 4, 9, 16, 25, ?", opts: ["30", "35", "36", "49"], ans: 2, exp: "यह प्राकृतिक संख्याओं का वर्ग है: 1², 2², 3², 4², 5², 6² = 36." },
-      { id: 77, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "अक्षर श्रेणी: AZ, BY, CX, DW, ?", opts: ["EV", "EU", "FV", "EW"], ans: 0, exp: "प्रत्येक जोड़ा विपरीत अक्षरों का है; D के बाद E और W से पहले V (EV) आएगा।" },
-      { id: 78, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "विषम चुनें: (A) वर्ग (B) आयत (C) वृत्त (D) त्रिभुज", opts: ["वर्ग", "आयत", "वृत्त", "त्रिभुज"], ans: 2, exp: "वर्ग, आयत और त्रिभुज सीधी रेखाओं से बनते हैं, जबकि वृत्त वक्र रेखा से बनता है।" },
-      { id: 79, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "यदि 'WATER' को 'FOOD' कहा जाए, 'FOOD' को 'TREE' कहा जाए और 'TREE' को 'SKY' कहा जाए, तो फल किस पर लगेंगे?", opts: ["WATER", "FOOD", "TREE", "SKY"], ans: 3, exp: "फल 'TREE' पर लगते हैं, और प्रश्न में 'TREE' को 'SKY' कहा गया है।" },
-      { id: 80, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "4 : 64 :: 5 : ?", opts: ["100", "125", "150", "25"], ans: 1, exp: "4³ = 64, उसी प्रकार 5³ = 125." },
-      { id: 81, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "एक घड़ी में 4:30 बज रहे हैं। यदि मिनट की सुई पूर्व दिशा में है, तो घंटे की सुई किस दिशा में होगी?", opts: ["उत्तर", "उत्तर-पूर्व", "दक्षिण-पूर्व", "उत्तर-पश्चिम"], ans: 1, exp: "4:30 पर मिनट की सुई 6 पर (पूर्व) है, तो 4 और 5 के बीच घंटे की सुई उत्तर-पूर्व में होगी।" },
-      { id: 82, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "Reasoning", subjLabel: "तर्कशक्ति (Reasoning)", q: "निम्नलिखित में से कौन-सा लीप वर्ष (Leap Year) है?", opts: ["2022", "2023", "2024", "2025"], ans: 2, exp: "2024 पूर्णतः 4 से विभाज्य है, इसलिए यह लीप वर्ष है।" },
-      { id: 83, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "कंप्यूटर में 'CPU' का पूर्ण रूप क्या है?", opts: ["Central Process Unit", "Central Processing Unit", "Computer Personal Unit", "Control Processing Unit"], ans: 1, exp: "CPU का पूरा नाम Central Processing Unit है।" },
-      { id: 84, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "भारतीय रिजर्व बैंक (RBI) की स्थापना किस वर्ष हुई थी?", opts: ["1935", "1947", "1949", "1950"], ans: 0, exp: "RBI की स्थापना 1 अप्रैल 1935 को हुई थी।" },
-      { id: 85, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "सूर्य के सबसे निकटतम ग्रह कौन-सा है?", opts: ["शुक्र", "पृथ्वी", "बुध", "मंगल"], ans: 2, exp: "बुध (Mercury) सूर्य के सबसे नजदीक और सौरमंडल का सबसे छोटा ग्रह है।" },
-      { id: 86, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "भारत का सर्वोच्च नागरिक सम्मान कौन-सा है?", opts: ["पद्म विभूषण", "भारत रत्न", "पद्म भूषण", "अशोक चक्र"], ans: 1, exp: "भारत रत्न देश का सर्वोच्च नागरिक सम्मान है।" },
-      { id: 87, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "प्रार्थना समाज की स्थापना किसने की थी?", opts: ["राजा राममोहन राय", "आत्माराम पांडुरंग", "स्वामी दयानंद सरस्वती", "स्वामी विवेकानंद"], ans: 1, exp: "1867 में मुंबई में आत्माराम पांडुरंग ने प्रार्थना समाज की स्थापना की थी।" },
-      { id: 88, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "GK", subjLabel: "सामान्य जागरूकता (GK/GS)", q: "जल का क्वथनांक (Boiling Point) कितना होता है?", opts: ["50°C", "80°C", "100°C", "120°C"], ans: 2, exp: "सामान्य वायुमंडलीय दाब पर शुद्ध जल 100°C पर उबलता है।" },
-      { id: 89, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "Maths", subjLabel: "गणित (Maths)", q: "यदि किसी वर्ग का परिमाप 40 सेमी है, तो उसका क्षेत्रफल क्या होगा?", opts: ["80 सेमी²", "100 सेमी²", "120 सेमी²", "160 सेमी²"], ans: 1, exp: "भुजा = 40/4 = 10 सेमी; क्षेत्रफल = 10² = 100 वर्ग सेमी।" },
-      { id: 90, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "Maths", subjLabel: "गणित (Maths)", q: "√625 + √144 का मान क्या होगा?", opts: ["35", "37", "39", "41"], ans: 1, exp: "25 + 12 = 37." },
-      { id: 91, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "Maths", subjLabel: "गणित (Maths)", q: "एक नाव शांत जल में 10 किमी/घंटा की चाल से चलती है और धारा की चाल 2 किमी/घंटा है। धारा की दिशा में नाव की चाल क्या होगी?", opts: ["8 किमी/घंटा", "10 किमी/घंटा", "12 किमी/घंटा", "14 किमी/घंटा"], ans: 2, exp: "धारा की दिशा में चाल = 10 + 2 = 12 किमी/घंटा।" },
-      { id: 92, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "Maths", subjLabel: "गणित (Maths)", q: "15% को भिन्न (Fraction) में बदलें।", opts: ["3/20", "3/25", "1/15", "2/15"], ans: 0, exp: "15/100 = 3/20." },
-      { id: 93, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "Maths", subjLabel: "गणित (Maths)", q: "एक त्रिभुज के दो कोण 50° और 60° हैं, तो तीसरा कोण क्या होगा?", opts: ["60°", "70°", "80°", "90°"], ans: 1, exp: "180° - (50° + 60°) = 70°." },
-      { id: 94, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "Maths", subjLabel: "गणित (Maths)", q: "यदि a = 4 और b = 3 है, तो a² - b² का मान ज्ञात करें।", opts: ["5", "7", "9", "12"], ans: 1, exp: "4² - 3² = 16 - 9 = 7." },
-      { id: 95, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Synonym of 'COURAGE' (साहस):", opts: ["Fear", "Bravery", "Cowardice", "Timidity"], ans: 1, exp: "'Courage' का पर्यायवाची शब्द 'Bravery' (बहादुरी) है।" },
-      { id: 96, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Antonym of 'VICTORY' (विजय):", opts: ["Success", "Defeat", "Triumph", "Win"], ans: 1, exp: "'Victory' (जीत) का विलोम 'Defeat' (हार) होता है।" },
-      { id: 97, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Idiom: 'Blessing in disguise' का सही अर्थ क्या है?", opts: ["बुरा अभिशाप", "छिपा हुआ वरदान (दिखने में बुरा पर असल में अच्छा)", "धोखा देना", "अचानक लाभ"], ans: 1, exp: "ऐसी घटना जो शुरू में बुरी लगे लेकिन बाद में लाभदायक सिद्ध हो।" },
-      { id: 98, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "One-word: 'A person who does not believe in God' (नास्तिक):", opts: ["Theist", "Atheist", "Agnostic", "Monotheist"], ans: 1, exp: "ईश्वर में विश्वास न रखने वाले को 'Atheist' (नास्तिक) कहते हैं।" },
-      { id: 99, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Fill in the blank: Honesty is _____ best policy.", opts: ["a", "an", "the", "no article"], ans: 2, exp: "Superlative degree ('best') से पहले हमेशा definite article 'the' का प्रयोग होता है।" },
-      { id: 100, shiftCode: "2024-S2", shiftName: "CHSL 2024 • Shift 2", subject: "English", subjLabel: "अंग्रेजी (English)", q: "Choose the correctly spelt word:", opts: ["Enviroment", "Environment", "Envirnment", "Enviorenment"], ans: 1, exp: "सही वर्तनी 'Environment' (पर्यावरण) है।" }
-    ];
-
-    let chslShift = "ALL";
-    let chslSubject = "ALL";
-    let chslActiveList = [];
-    let chslIdx = 0;
-    let chslState = [];
-    let chslTimerId = null;
-    let chslTotalSecs = 0;
-    let chslLeftSecs = 0;
-
-    function setChslShift(code, btn) {
-      chslShift = code;
-      document.querySelectorAll('#chsl-shift-tabs .tab-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      initChslQuiz();
+      initMasterQuiz();
     }
 
-    function setChslSubject(code, btn) {
-      chslSubject = code;
-      document.querySelectorAll('#chsl-subj-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+    function setMasterShiftFilter(code, btn) {
+      mShift = code;
+      document.querySelectorAll('#master-shift-tabs .tab-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
-      initChslQuiz();
+      initMasterQuiz();
     }
 
-    function initChslQuiz() {
-      chslActiveList = chslQuestions.filter(q => {
-        const mShift = chslShift === "ALL" || q.shiftCode === chslShift;
-        const mSubj = chslSubject === "ALL" || q.subject === chslSubject;
-        return mShift && mSubj;
+    function setMasterSubjFilter(code, btn) {
+      mSubj = code;
+      document.querySelectorAll('#master-subj-tabs .tab-btn').forEach(b => {
+        b.classList.remove('active');
+        if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(`'${code}'`)) b.classList.add('active');
       });
-      chslIdx = 0;
-      chslState = chslActiveList.map(() => ({ status: "unanswered", chosen: null }));
-
-      document.getElementById('chsl-result-box').style.display = 'none';
-      document.getElementById('chsl-quiz-body').style.display = 'block';
-
-      chslTotalSecs = chslActiveList.length * 36;
-      chslLeftSecs = chslTotalSecs;
-      runChslClock();
-      drawChslPalette();
-      drawChslQuestion();
+      if (btn) btn.classList.add('active');
+      initMasterQuiz();
     }
 
-    function runChslClock() {
-      clearInterval(chslTimerId);
-      paintChslClock();
-      chslTimerId = setInterval(() => {
-        chslLeftSecs--;
-        paintChslClock();
-        if (chslLeftSecs <= 0) {
-          clearInterval(chslTimerId);
-          chslSubmit(true);
+    function initMasterQuiz() {
+      mActiveList = masterQuestions.filter(q => {
+        const okExam = mExam === "ALL" || q.exam === mExam;
+        const okShift = mShift === "ALL" || q.shiftCode === mShift;
+        const okSubj = mSubj === "ALL" || q.subject === mSubj;
+        return okExam && okShift && okSubj;
+      });
+      if (mActiveList.length === 0) {
+        mActiveList = masterQuestions.filter(q => mExam === "ALL" || q.exam === mExam);
+      }
+
+      mIdx = 0;
+      mState = mActiveList.map(() => ({ status: "unanswered", chosen: null }));
+
+      document.getElementById('m-result-box').style.display = 'none';
+      document.getElementById('m-quiz-body').style.display = 'block';
+
+      mTotalSecs = mActiveList.length * 36;
+      mLeftSecs = mTotalSecs;
+      runMasterClock();
+      drawMasterPalette();
+      drawMasterQuestion();
+    }
+
+    function runMasterClock() {
+      clearInterval(mTimerId);
+      paintMasterClock();
+      mTimerId = setInterval(() => {
+        mLeftSecs--;
+        paintMasterClock();
+        if (mLeftSecs <= 0) {
+          clearInterval(mTimerId);
+          mSubmit(true);
         }
       }, 1000);
     }
 
-    function paintChslClock() {
-      const el = document.getElementById('chsl-timer');
-      const m = Math.floor(chslLeftSecs / 60);
-      const s = chslLeftSecs % 60;
+    function paintMasterClock() {
+      const el = document.getElementById('master-timer');
+      const m = Math.floor(mLeftSecs / 60);
+      const s = mLeftSecs % 60;
       el.innerText = `⏱️ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-      if (chslLeftSecs <= 60) el.classList.add('danger');
+      if (mLeftSecs <= 60) el.classList.add('danger');
       else el.classList.remove('danger');
     }
 
-    function drawChslPalette() {
-      const pal = document.getElementById('chsl-palette');
+    function drawMasterPalette() {
+      const pal = document.getElementById('m-palette');
       pal.innerHTML = '';
-      chslActiveList.forEach((_, i) => {
+      mActiveList.forEach((_, i) => {
         const b = document.createElement('button');
         b.className = 'p-btn';
         b.innerText = i + 1;
-        const st = chslState[i].status;
-        if (i === chslIdx) b.classList.add('current');
+        const st = mState[i].status;
+        if (i === mIdx) b.classList.add('current');
         if (st === 'correct') b.classList.add('correct');
         else if (st === 'wrong') b.classList.add('wrong');
         else if (st === 'skipped') b.classList.add('skipped');
 
         b.onclick = () => {
-          chslIdx = i;
-          drawChslQuestion();
-          drawChslPalette();
+          mIdx = i;
+          drawMasterQuestion();
+          drawMasterPalette();
         };
         pal.appendChild(b);
       });
     }
 
-    function drawChslQuestion() {
-      const item = chslActiveList[chslIdx];
-      const st = chslState[chslIdx];
+    function drawMasterQuestion() {
+      const item = mActiveList[mIdx];
+      const st = mState[mIdx];
 
-      document.getElementById('chsl-q-shift').innerText = item.shiftName;
-      document.getElementById('chsl-q-subj').innerText = `विषय: ${item.subjLabel}`;
-      document.getElementById('chsl-q-text').innerText = `प्रश्न ${chslIdx + 1}. ${item.q}`;
+      document.getElementById('m-q-exam').innerText = item.examLabel;
+      document.getElementById('m-q-subj').innerText = `विषय: ${item.subjLabel}`;
+      document.getElementById('m-q-text').innerText = `प्रश्न ${mIdx + 1}. ${item.q}`;
 
-      const box = document.getElementById('chsl-options');
+      const box = document.getElementById('m-options');
       box.innerHTML = '';
-
       const locked = st.status === 'correct' || st.status === 'wrong';
 
       item.opts.forEach((optText, oIdx) => {
@@ -1629,11 +1699,11 @@
         }
 
         btn.innerHTML = `<span><strong>(${String.fromCharCode(65 + oIdx)})</strong> ${optText}</span><span style="font-size:1.05rem;">${mark}</span>`;
-        btn.onclick = () => pickChslOption(oIdx);
+        btn.onclick = () => pickMasterOption(oIdx);
         box.appendChild(btn);
       });
 
-      const exp = document.getElementById('chsl-exp');
+      const exp = document.getElementById('m-exp');
       if (locked) {
         exp.innerHTML = `<strong>हल / व्याख्या:</strong> ${item.exp}`;
         exp.style.display = 'block';
@@ -1641,94 +1711,93 @@
         exp.style.display = 'none';
       }
 
-      const skipBtn = document.getElementById('chsl-skip-btn');
+      const skipBtn = document.getElementById('m-skip-btn');
       skipBtn.disabled = locked;
       skipBtn.style.opacity = locked ? '0.5' : '1';
-
-      updateChslStats();
+      updateMasterStats();
     }
 
-    function pickChslOption(choice) {
-      const st = chslState[chslIdx];
+    function pickMasterOption(choice) {
+      const st = mState[mIdx];
       if (st.status === 'correct' || st.status === 'wrong') return;
-      const item = chslActiveList[chslIdx];
+      const item = mActiveList[mIdx];
       st.chosen = choice;
       st.status = choice === item.ans ? 'correct' : 'wrong';
-      drawChslQuestion();
-      drawChslPalette();
+      drawMasterQuestion();
+      drawMasterPalette();
     }
 
-    function chslSkip() {
-      const st = chslState[chslIdx];
+    function mSkip() {
+      const st = mState[mIdx];
       if (st.status === 'unanswered') st.status = 'skipped';
-      if (chslIdx < chslActiveList.length - 1) {
-        chslIdx++;
-        drawChslQuestion();
-        drawChslPalette();
+      if (mIdx < mActiveList.length - 1) {
+        mIdx++;
+        drawMasterQuestion();
+        drawMasterPalette();
       } else {
-        drawChslPalette();
-        updateChslStats();
+        drawMasterPalette();
+        updateMasterStats();
       }
     }
 
-    function chslNext() {
-      if (chslIdx < chslActiveList.length - 1) {
-        chslIdx++;
-        drawChslQuestion();
-        drawChslPalette();
+    function mNext() {
+      if (mIdx < mActiveList.length - 1) {
+        mIdx++;
+        drawMasterQuestion();
+        drawMasterPalette();
       } else {
-        chslSubmit(false);
+        mSubmit(false);
       }
     }
 
-    function chslPrev() {
-      if (chslIdx > 0) {
-        chslIdx--;
-        drawChslQuestion();
-        drawChslPalette();
+    function mPrev() {
+      if (mIdx > 0) {
+        mIdx--;
+        drawMasterQuestion();
+        drawMasterPalette();
       }
     }
 
-    function updateChslStats() {
-      const r = chslState.filter(s => s.status === 'correct').length;
-      const w = chslState.filter(s => s.status === 'wrong').length;
-      const sk = chslState.filter(s => s.status === 'skipped').length;
+    function updateMasterStats() {
+      const r = mState.filter(s => s.status === 'correct').length;
+      const w = mState.filter(s => s.status === 'wrong').length;
+      const sk = mState.filter(s => s.status === 'skipped').length;
 
-      document.getElementById('chsl-st-count').innerText = `प्रश्न: ${chslIdx + 1} / ${chslActiveList.length}`;
-      document.getElementById('chsl-st-right').innerText = `सही (✅): ${r}`;
-      document.getElementById('chsl-st-wrong').innerText = `गलत (❌): ${w}`;
-      document.getElementById('chsl-st-skip').innerText = `Skipped (⏭️): ${sk}`;
+      document.getElementById('m-st-count').innerText = `प्रश्न: ${mIdx + 1} / ${mActiveList.length}`;
+      document.getElementById('m-st-right').innerText = `सही (✅): ${r}`;
+      document.getElementById('m-st-wrong').innerText = `गलत (❌): ${w}`;
+      document.getElementById('m-st-skip').innerText = `Skipped (⏭️): ${sk}`;
     }
 
-    function chslSubmit(auto = false) {
-      clearInterval(chslTimerId);
-      document.getElementById('chsl-quiz-body').style.display = 'none';
-      document.getElementById('chsl-result-box').style.display = 'block';
+    function mSubmit(auto = false) {
+      clearInterval(mTimerId);
+      document.getElementById('m-quiz-body').style.display = 'none';
+      document.getElementById('m-result-box').style.display = 'block';
 
-      const r = chslState.filter(s => s.status === 'correct').length;
-      const w = chslState.filter(s => s.status === 'wrong').length;
-      const sk = chslState.filter(s => s.status === 'skipped' || s.status === 'unanswered').length;
+      const r = mState.filter(s => s.status === 'correct').length;
+      const w = mState.filter(s => s.status === 'wrong').length;
+      const sk = mState.filter(s => s.status === 'skipped' || s.status === 'unanswered').length;
       const score = (r * 2) - (w * 0.5);
 
-      const spent = chslTotalSecs - chslLeftSecs;
+      const spent = mTotalSecs - mLeftSecs;
       const sm = Math.floor(spent / 60);
       const ss = spent % 60;
 
-      document.getElementById('chsl-res-time').innerText = auto
+      document.getElementById('m-res-time').innerText = auto
         ? "⏰ समय समाप्त! टेस्ट ऑटो-सबमिट हो गया है।"
         : `कुल लिया गया समय: ${sm} मिनट ${ss} सेकंड`;
 
-      document.getElementById('chsl-r-total').innerText = chslActiveList.length;
-      document.getElementById('chsl-r-right').innerText = r;
-      document.getElementById('chsl-r-wrong').innerText = w;
-      document.getElementById('chsl-r-skip').innerText = sk;
-      document.getElementById('chsl-r-score').innerText = `${score} / ${chslActiveList.length * 2}`;
+      document.getElementById('m-r-total').innerText = mActiveList.length;
+      document.getElementById('m-r-right').innerText = r;
+      document.getElementById('m-r-wrong').innerText = w;
+      document.getElementById('m-r-skip').innerText = sk;
+      document.getElementById('m-r-score').innerText = `${score} / ${mActiveList.length * 2}`;
     }
 
-    // Initialize both portals
+    // Initialize everything
+    loadSavedDriveLinks();
     renderCards();
-    renderChslArchive();
-    initChslQuiz();
+    initMasterQuiz();
   </script>
 </body>
 </html>
