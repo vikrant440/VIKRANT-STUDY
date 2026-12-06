@@ -2,162 +2,273 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PW Books - Admin Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Books & PDF Library</title>
 <style>
-:root{--bg:#080d18;--panel:#111a2a;--panel2:#192438;--line:#2a3850;--text:#f3f6fc;--muted:#a8b4c8;--accent:#8b5cf6;--green:#10b981;--red:#ef4444}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:16px}
-.wrap{max-width:1100px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:14px;margin-bottom:14px}
-h1{font-size:1.35rem;margin:0}.sub{color:var(--muted);font-size:.85rem;margin-top:4px}
-button,input,select,textarea{font:inherit}button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:9px 13px;border-radius:9px;font-weight:650;cursor:pointer}button.primary{background:var(--accent);border-color:var(--accent)}button.good{background:var(--green);border-color:var(--green);color:#052e24}button.danger{color:#fecaca;border-color:#74333b;background:#351b25}button:disabled{opacity:.5;cursor:not-allowed}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button.active{background:var(--accent);border-color:var(--accent)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.stat{background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:11px}.stat b{font-size:1.45rem;display:block}.muted{color:var(--muted);font-size:.86rem}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.toolbar input{flex:1;min-width:170px}
-input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:9px}
-label{display:block;font-size:.85rem;color:var(--muted);margin:11px 0 5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:11px}.item{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:9px;min-width:0}.item h3{margin:0;font-size:1rem;overflow-wrap:anywhere}.item .meta{font-size:.8rem;color:var(--muted)}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}.actions button{font-size:.8rem;padding:7px 10px}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 12px}.hidden{display:none!important}.notice{padding:11px;border-radius:9px;background:#172c39;color:#c7f9e8;margin:10px 0;font-size:.88rem}.error{background:#3b1d27;color:#fecaca}.login{max-width:430px;margin:9vh auto}.empty{text-align:center;padding:30px;color:var(--muted)}
-.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:14px;z-index:5}.modal.show{display:flex}.modalbox{width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.modalbox h2{margin:0 0 10px;font-size:1.15rem}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
-a{color:#c4b5fd;overflow-wrap:anywhere}
-@media(max-width:520px){body{padding:10px}.top{padding:12px}.panel{padding:12px}}
+:root{--bg:#070a10;--panel:#0e131d;--panel2:#151c2a;--text:#f3f4f6;--muted:#9ca3af;--border:#232c3d;--accent:#7c3aed;--heart:#ef4444;--ok:#10b981}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--text);padding:16px}.app{max-width:1080px;margin:auto}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:16px}
+.filters,.admin-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select{background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:9px 10px;border-radius:7px;font-size:.9rem}
+input:focus,select:focus{outline:none;border-color:var(--accent)}
+button{cursor:pointer;border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:8px 12px;border-radius:7px;font-size:.85rem;font-weight:600}
+button:hover{filter:brightness(1.12)}button:disabled{opacity:.55;cursor:not-allowed}
+button.active{background:var(--accent);border-color:var(--accent);color:#fff}.fav-tab.active{background:var(--heart);border-color:var(--heart)}
+.btn-ok{background:var(--ok);border-color:var(--ok);color:#fff}.btn-del{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.4);color:#fca5a5}
+.admin-only{display:none}body.is-admin .admin-only{display:inline-flex;align-items:center;gap:6px}
+.btn-admin{background:#1f2937}body.is-admin .btn-admin{background:#f59e0b;border-color:#f59e0b;color:#111827}
+.folder-strip{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.folder-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--border);font-size:.84rem;font-weight:600;cursor:pointer}
+.folder-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}.chip-del{display:none;background:none;border:0;padding:0 2px;color:inherit}body.is-admin .chip-del{display:inline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.folder-badge{display:inline-block;font-size:.72rem;font-weight:700;color:#c4b5fd;background:rgba(124,58,237,.16);border:1px solid rgba(124,58,237,.35);padding:2px 8px;border-radius:999px;margin-bottom:6px}
+.book-title{font-size:1.02rem;font-weight:700;word-break:break-word}.heart-btn{background:none;border:0;padding:2px;font-size:1.35rem;color:#9ca3af}.heart-btn.liked{color:var(--heart)}
+.res-list{display:flex;flex-direction:column;gap:7px}.res-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--border);padding:8px 10px;border-radius:7px;font-size:.84rem}
+.res-link{color:var(--text);text-decoration:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.open-pill{background:var(--accent);color:#fff;text-decoration:none;padding:4px 9px;border-radius:5px;font-size:.75rem;font-weight:700;flex-shrink:0;border:0}
+.muted-note{font-size:.8rem;color:var(--muted)}.card-foot{display:none;justify-content:flex-end;gap:8px;padding-top:8px;border-top:1px solid var(--border)}body.is-admin .card-foot{display:flex}
+.mini-btn{padding:5px 9px;font-size:.76rem}.empty-box{grid-column:1/-1;text-align:center;padding:36px;background:var(--panel);border:1px solid var(--border);border-radius:10px;color:var(--muted)}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:14px;z-index:60}.modal.open{display:flex}
+.modal-box{background:var(--panel);border:1px solid var(--border);border-radius:10px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:18px}.modal-box h3{margin-bottom:12px;font-size:1.02rem}
+.field{margin-bottom:12px}.field label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px}.field input:not([type=file]),.field select{width:100%}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.status{margin:0 0 14px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--muted);font-size:.85rem}
+@media(max-width:560px){body{padding:10px}.filters input{width:100%}.topbar{align-items:stretch}.admin-actions{justify-content:flex-start}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div><h1>📚 PW Books</h1><div class="sub">Books, PDFs, Videos और URLs का Admin Dashboard</div></div>
-    <div id="authActions"><button class="primary" onclick="showLogin()">Admin Login</button></div>
-  </header>
-  <div id="configNotice" class="notice error hidden">पहले HTML में Firebase Web App config भरें।</div>
-  <section id="loginPanel" class="panel login hidden">
-    <h2>Admin Login</h2>
-    <label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Admin email">
-    <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
-    <div class="actions" style="margin-top:14px"><button class="primary" onclick="login()">Login</button><button onclick="hideLogin()">Cancel</button></div>
-    <p class="muted">Admin account Firebase Authentication में पहले बनाया होना चाहिए।</p>
-  </section>
-  <main id="main" class="hidden">
-    <section class="panel">
-      <div class="toolbar" style="justify-content:space-between"><div><b>Admin Dashboard</b><div class="muted" id="adminEmail"></div></div><button onclick="logout()">Logout</button></div>
-      <div class="stats">
-        <div class="stat"><span class="muted">कुल Books</span><b id="bookCount">0</b></div>
-        <div class="stat"><span class="muted">PDF Files</span><b id="pdfCount">0</b></div>
-        <div class="stat"><span class="muted">Videos</span><b id="videoCount">0</b></div>
-        <div class="stat"><span class="muted">URLs</span><b id="urlCount">0</b></div>
-      </div>
-    </section>
-    <nav class="tabs">
-      <button class="active" data-tab="all" onclick="setTab('all',this)">सभी</button>
-      <button data-tab="book" onclick="setTab('book',this)">Books / PDF</button>
-      <button data-tab="video" onclick="setTab('video',this)">Videos</button>
-      <button data-tab="link" onclick="setTab('link',this)">URLs</button>
-      <button data-tab="folders" onclick="setTab('folders',this)">Folders</button>
-    </nav>
-    <section id="contentPanel" class="panel">
-      <div class="toolbar"><input id="search" placeholder="नाम खोजें..." oninput="render()"><button class="good" onclick="openEditor()">+ Add Content</button></div>
-      <div id="items" class="grid"></div>
-    </section>
-    <section id="folderPanel" class="panel hidden">
-      <div class="toolbar"><input id="newFolder" placeholder="नए folder का नाम"><button class="good" onclick="addFolder()">+ Folder बनाएं</button></div>
-      <div id="folders" class="grid"></div>
-    </section>
-  </main>
-  <div id="publicView" class="panel hidden"><h2>Library</h2><p class="muted">कंटेंट देखने के लिए नीचे उपलब्ध items हैं।</p><div id="publicItems" class="grid"></div></div>
-  <div id="status" class="muted" style="text-align:center;margin:12px 0">Firebase से कनेक्ट हो रहा है…</div>
+<div class="app">
+  <div class="topbar">
+    <div class="filters">
+      <button class="active" id="tabAll" onclick="setMode('ALL')">All Books</button>
+      <button class="fav-tab" id="tabFav" onclick="setMode('FAV')">♥ Favorite (<span id="favCount">0</span>)</button>
+      <input type="text" id="searchInput" placeholder="Search book..." oninput="render()">
+    </div>
+    <div class="admin-actions">
+      <button class="btn-ok admin-only" onclick="openFolderModal()">+ New Folder</button>
+      <button class="btn-ok admin-only" onclick="openBookModal()">+ Add Book</button>
+      <button class="btn-admin" id="adminBtn" onclick="toggleAdmin()">Admin Login</button>
+    </div>
+  </div>
+  <div id="status" class="status">कृपया Supabase सेटअप पूरा करें।</div>
+  <div class="folder-strip" id="folderStrip"></div>
+  <div class="grid" id="grid"></div>
 </div>
 
-<div id="editor" class="modal"><div class="modalbox">
-  <h2 id="editorTitle">Add Content</h2><input id="editId" type="hidden">
-  <label>Content Type</label><select id="type" onchange="updateFields()"><option value="book">Book / PDF</option><option value="video">Video</option><option value="link">Website URL</option></select>
-  <label>नाम / Title *</label><input id="title" placeholder="जैसे Physics Chapter 1">
-  <div id="folderField"><label>Folder</label><select id="folderSelect"></select></div>
-  <div id="urlField"><label id="urlLabel">URL (optional)</label><input id="url" type="url" placeholder="https://..."></div>
-  <div id="pdfField"><label>PDF File (optional)</label><input id="pdf" type="file" accept="application/pdf,.pdf"><div class="muted" id="pdfHint"></div></div>
-  <div id="descField"><label>Description (optional)</label><textarea id="description" rows="2" placeholder="छोटी जानकारी"></textarea></div>
-  <div class="modalfoot"><button onclick="closeEditor()">Cancel</button><button class="primary" onclick="saveContent()">Save</button></div>
+<div class="modal" id="loginModal"><div class="modal-box">
+  <h3>Admin Login</h3>
+  <div class="field"><label>Admin Email</label><input type="email" id="loginEmail" placeholder="admin@example.com" autocomplete="username"></div>
+  <div class="field"><label>Password</label><input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password"></div>
+  <div class="modal-foot"><button onclick="closeModal('loginModal')">Cancel</button><button class="btn-ok" onclick="loginAdmin()">Login</button></div>
 </div></div>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
-<script>
-// STEP 1: Firebase Console > Project settings > Your apps > Web app से config कॉपी करें।
-const firebaseConfig = {
-  apiKey: "AIzaSyDZCohztyAMv5vAh5aIX98F-e7wlCiMqmk",
-  authDomain: "vikrant-study--portal.firebaseapp.com",
-  projectId: "vikrant-study--portal",
-  storageBucket: "vikrant-study--portal.firebasestorage.app",
-  messagingSenderId: "415342933896",
-  appId: "1:415342933896:web:ea9936e89fce4d92acec3d",
-  measurementId: "G-NC6T93QP18"
-};
-// STEP 2: Firebase Authentication में बने Admin का UID यहाँ डालें।
-const ADMIN_UID = "oqQccKu0w9aLkX5KrXw8Sv4af3M2";
+<div class="modal" id="folderModal"><div class="modal-box">
+  <h3>Make Folder</h3>
+  <div class="field"><label>Folder Name *</label><input type="text" id="folderNameInput" placeholder="Enter folder name"></div>
+  <div class="modal-foot"><button onclick="closeModal('folderModal')">Cancel</button><button class="btn-ok" onclick="saveFolder()">Create</button></div>
+</div></div>
 
-let auth, db, storage, currentUser=null, contents=[], folders=["General"], currentTab="all", unsubscribeContent=null, unsubscribeFolders=null;
-const $ = id => document.getElementById(id);
-const configured = !JSON.stringify(firebaseConfig).includes("PASTE_") && !ADMIN_UID.includes("PASTE_");
-function status(msg,error=false){$("status").textContent=msg;$("status").classList.toggle("error",error)}
-function showLogin(){$("loginPanel").classList.remove("hidden")}
-function hideLogin(){$("loginPanel").classList.add("hidden")}
-function setTab(tab,btn){currentTab=tab;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));$("folderPanel").classList.toggle("hidden",tab!=="folders");$("contentPanel").classList.toggle("hidden",tab==="folders");render()}
-async function login(){try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value);hideLogin()}catch(e){alert("Login नहीं हुआ: "+e.message)}}
-async function logout(){await auth.signOut()}
-function startSync(){
- if(unsubscribeContent)unsubscribeContent(); if(unsubscribeFolders)unsubscribeFolders();
- unsubscribeContent=db.collection("content").orderBy("updatedAt","desc").onSnapshot(s=>{contents=s.docs.map(d=>({id:d.id,...d.data()}));render();status("Firebase synced")},e=>status("Content error: "+e.message,true));
- unsubscribeFolders=db.collection("settings").doc("folders").onSnapshot(d=>{folders=d.exists?(d.data().items||["General"]):["General"];if(!folders.includes("General"))folders.unshift("General");renderFolders();fillFolderSelect()},e=>status("Folder error: "+e.message,true));
+<div class="modal" id="bookModal"><div class="modal-box">
+  <h3 id="bookModalTitle">Add Book</h3><input type="hidden" id="editBookId">
+  <div class="field"><label>Folder</label><select id="bookFolderSelect"></select></div>
+  <div class="field"><label>Book Name *</label><input type="text" id="bookNameInput" placeholder="Enter book name"></div>
+  <div class="field"><label>Link (Optional URL)</label><input type="url" id="bookLinkInput" placeholder="https://..."></div>
+  <div class="field"><label>Upload PDF File (Optional)</label><input type="file" id="bookPdfInput" accept="application/pdf,.pdf"><div class="muted-note" id="existingPdfHint" style="margin-top:5px"></div></div>
+  <div class="modal-foot"><button onclick="closeModal('bookModal')">Cancel</button><button class="btn-ok" id="saveBookBtn" onclick="saveBook()">Save</button></div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/*
+  STEP 1: Replace these two placeholders with your Supabase Project URL
+  and anon/public key. NEVER put a service_role key in this public HTML.
+*/
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const BUCKET = "books";
+const FAV_KEY = "books_library_favorites_v1";
+
+let supabase = null;
+let books = [];
+let folders = ["General"];
+let isAdmin = false;
+let mode = "ALL";
+let selectedFolder = "ALL";
+let favorites = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
+
+function setStatus(message, isError=false) {
+  const el=document.getElementById("status");
+  el.textContent=message;
+  el.style.color=isError?"#fca5a5":"#9ca3af";
 }
-(function init(){if(!configured){$("configNotice").classList.remove("hidden");status("Firebase config और Admin UID भरना बाकी है।",true);return}try{firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();storage=firebase.storage();status("Firebase connected")}catch(e){status("Firebase initialization error: "+e.message,true)}})();
-if(auth){
-auth.onAuthStateChanged(user=>{
- currentUser=user;const admin=!!user&&user.uid===ADMIN_UID;
- $("authActions").innerHTML=user?`<span class="muted">${admin?"Admin signed in":"Signed in"}</span> <button onclick="logout()">Logout</button>`:`<button class="primary" onclick="showLogin()">Admin Login</button>`;
- $("main").classList.toggle("hidden",!admin);$("publicView").classList.toggle("hidden",false);$("adminEmail").textContent=admin?user.email:"";
- if(user&&!admin){status("यह account Admin नहीं है। सही Admin account से login करें।",true);auth.signOut();return}
- if(admin){hideLogin();startSync()}else{if(unsubscribeContent)unsubscribeContent();if(unsubscribeFolders)unsubscribeFolders();loadPublic()}
-});
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 }
-function loadPublic(){db.collection("content").orderBy("updatedAt","desc").onSnapshot(s=>{const arr=s.docs.map(d=>({id:d.id,...d.data()}));$("publicItems").innerHTML=arr.map(cardHTML).join("")||'<div class="empty">अभी कोई content नहीं है।</div>'},e=>status("Public content load error: "+e.message,true))}
+function safeUrl(value) {
+  try { const u=new URL(value); return ["http:","https:"].includes(u.protocol)?u.href:""; }
+  catch { return ""; }
+}
+function closeModal(id){document.getElementById(id).classList.remove("open");}
+function openFolderModal(){if(isAdmin){document.getElementById("folderNameInput").value="";document.getElementById("folderModal").classList.add("open");}}
+function openBookModal(){
+  if(!isAdmin)return;
+  document.getElementById("bookModalTitle").textContent="Add Book";
+  document.getElementById("editBookId").value="";
+  populateFolderSelect(selectedFolder!=="ALL"?selectedFolder:"General");
+  document.getElementById("bookNameInput").value="";
+  document.getElementById("bookLinkInput").value="";
+  document.getElementById("bookPdfInput").value="";
+  document.getElementById("existingPdfHint").textContent="";
+  document.getElementById("bookModal").classList.add("open");
+}
+function populateFolderSelect(chosen){
+  const select=document.getElementById("bookFolderSelect");
+  select.innerHTML=folders.map(f=>`<option value="${esc(f)}" ${f===chosen?"selected":""}>${esc(f)}</option>`).join("");
+}
+async function toggleAdmin(){
+  if(isAdmin){await supabase.auth.signOut();await refreshAdminState();await loadData();return;}
+  document.getElementById("loginEmail").value="";
+  document.getElementById("loginPassword").value="";
+  document.getElementById("loginModal").classList.add("open");
+}
+async function loginAdmin(){
+  const email=document.getElementById("loginEmail").value.trim();
+  const password=document.getElementById("loginPassword").value;
+  if(!email||!password)return alert("Email और password भरें।");
+  const {error}=await supabase.auth.signInWithPassword({email,password});
+  if(error){alert("Login नहीं हुआ: "+error.message);return;}
+  closeModal("loginModal");
+  await refreshAdminState();
+  await loadData();
+}
+async function refreshAdminState(){
+  const {data:{user}}=await supabase.auth.getUser();
+  if(!user){isAdmin=false;syncAdminUI();return;}
+  const {data,error}=await supabase.from("admin_users").select("id").eq("id",user.id).maybeSingle();
+  isAdmin=!error && !!data;
+  syncAdminUI();
+  if(user && !isAdmin) setStatus("यह अकाउंट Admin सूची में नहीं है; केवल सार्वजनिक Books दिखाई जाएँगी।",true);
+}
+function syncAdminUI(){
+  document.body.classList.toggle("is-admin",isAdmin);
+  document.getElementById("adminBtn").textContent=isAdmin?"Admin Logout":"Admin Login";
+}
+async function saveFolder(){
+  if(!isAdmin)return;
+  const name=document.getElementById("folderNameInput").value.trim();
+  if(!name)return alert("Folder name लिखें।");
+  const {error}=await supabase.from("book_folders").insert({name});
+  if(error){alert("Folder save नहीं हुआ: "+error.message);return;}
+  closeModal("folderModal");await loadData();selectedFolder=name;renderFolders();render();
+}
+async function deleteFolder(name,event){
+  event.stopPropagation();if(!isAdmin||name==="General")return;
+  if(!confirm(`"${name}" folder delete करें? Books General में चली जाएँगी।`))return;
+  const {error:updateError}=await supabase.from("books").update({folder:"General"}).eq("folder",name);
+  if(updateError)return alert("Books move नहीं हुईं: "+updateError.message);
+  const {error}=await supabase.from("book_folders").delete().eq("name",name);
+  if(error)return alert("Folder delete नहीं हुआ: "+error.message);
+  if(selectedFolder===name)selectedFolder="ALL";
+  await loadData();
+}
+function selectFolder(name){selectedFolder=name;renderFolders();render();}
+function renderFolders(){
+  const all=`<div class="folder-chip ${selectedFolder==="ALL"?"active":""}" onclick="selectFolder('ALL')">📁 All Folders</div>`;
+  const chips=folders.map(f=>`<div class="folder-chip ${selectedFolder===f?"active":""}" onclick="selectFolder('${esc(f)}')"><span>📁 ${esc(f)}</span>${isAdmin&&f!=="General"?`<button class="chip-del" title="Delete folder" onclick="deleteFolder('${esc(f)}',event)">✕</button>`:""}</div>`).join("");
+  document.getElementById("folderStrip").innerHTML=all+chips;
+}
+function setMode(next){mode=next;document.getElementById("tabAll").classList.toggle("active",next==="ALL");document.getElementById("tabFav").classList.toggle("active",next==="FAV");render();}
+function saveFavorites(){localStorage.setItem(FAV_KEY,JSON.stringify([...favorites]));}
+function toggleFav(id){if(favorites.has(id))favorites.delete(id);else favorites.add(id);saveFavorites();render();}
 function render(){
- const q=$("search").value.trim().toLowerCase();const arr=contents.filter(x=>(currentTab==="all"||currentTab==="folders"||x.type===currentTab)&&(`${x.title||""} ${x.description||""} ${x.folder||""}`).toLowerCase().includes(q));
- $("items").innerHTML=arr.map(x=>cardHTML(x,true)).join("")||'<div class="empty">इस category में अभी कोई content नहीं है।</div>';
- $("bookCount").textContent=contents.filter(x=>x.type==="book").length;$("pdfCount").textContent=contents.filter(x=>x.pdfUrl).length;$("videoCount").textContent=contents.filter(x=>x.type==="video").length;$("urlCount").textContent=contents.filter(x=>x.type==="link").length;
+  const q=document.getElementById("searchInput").value.trim().toLowerCase();
+  document.getElementById("favCount").textContent=favorites.size;
+  const filtered=books.filter(b=>(mode!=="FAV"||favorites.has(b.id))&&(selectedFolder==="ALL"||b.folder===selectedFolder)&&(!q||b.name.toLowerCase().includes(q)||(b.folder||"").toLowerCase().includes(q)));
+  if(!filtered.length){document.getElementById("grid").innerHTML='<div class="empty-box">No books found</div>';return;}
+  document.getElementById("grid").innerHTML=filtered.map(b=>{
+    const link=safeUrl(b.link||"");
+    const pdf=b.pdf_path?supabase.storage.from(BUCKET).getPublicUrl(b.pdf_path).data.publicUrl:"";
+    return `<div class="card"><div><div class="card-top"><div><span class="folder-badge">📁 ${esc(b.folder||"General")}</span><div class="book-title">${esc(b.name)}</div></div><button class="heart-btn ${favorites.has(b.id)?"liked":""}" onclick="toggleFav('${b.id}')" title="Favorite">♥</button></div></div>
+    <div class="res-list">${link?`<div class="res-item"><span class="res-link">🔗 ${esc(link)}</span><a class="open-pill" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open</a></div>`:""}
+    ${pdf?`<div class="res-item"><span class="res-link">📄 ${esc(b.pdf_name||"Book.pdf")}</span><a class="open-pill" href="${esc(pdf)}" target="_blank" rel="noopener noreferrer">PDF</a></div>`:""}
+    ${!link&&!pdf?'<div class="muted-note">No link or PDF attached</div>':""}</div>
+    ${isAdmin?`<div class="card-foot"><button class="mini-btn" onclick="openEditBook('${b.id}')">Edit</button><button class="mini-btn btn-del" onclick="removeBook('${b.id}')">Remove</button></div>`:""}
+    </div>`;
+  }).join("");
 }
-function cardHTML(x,admin=false){
- let action=x.pdfUrl?`<a href="${safe(x.pdfUrl)}" target="_blank" rel="noopener">PDF खोलें</a>`:x.url?`<a href="${safe(x.url)}" target="_blank" rel="noopener">लिंक खोलें</a>`:"";
- return `<article class="item"><div><div class="meta">${esc(x.type||"content")} · ${esc(x.folder||"General")}</div><h3>${esc(x.title||"Untitled")}</h3><p class="muted">${esc(x.description||"")}</p></div><div>${action}</div>${admin?`<div class="actions"><button onclick="editContent('${x.id}')">Edit</button><button class="danger" onclick="deleteContent('${x.id}')">Delete</button></div>`:""}</article>`;
+async function openEditBook(id){
+  if(!isAdmin)return;
+  const b=books.find(x=>x.id===id);if(!b)return;
+  document.getElementById("bookModalTitle").textContent="Edit Book";
+  document.getElementById("editBookId").value=b.id;
+  populateFolderSelect(b.folder||"General");
+  document.getElementById("bookNameInput").value=b.name||"";
+  document.getElementById("bookLinkInput").value=b.link||"";
+  document.getElementById("bookPdfInput").value="";
+  document.getElementById("existingPdfHint").textContent=b.pdf_path?`Current PDF: ${b.pdf_name||"Book.pdf"} (नई फाइल चुनकर बदलें)`:"";
+  document.getElementById("bookModal").classList.add("open");
 }
-function esc(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function safe(v){return esc(v)}
-function fillFolderSelect(chosen="General"){$("folderSelect").innerHTML=folders.map(f=>`<option ${f===chosen?"selected":""}>${esc(f)}</option>`).join("")}
-function renderFolders(){$("folders").innerHTML=folders.map(f=>`<div class="item"><h3>📁 ${esc(f)}</h3><div class="actions">${f!=="General"?`<button class="danger" onclick="deleteFolder('${encodeURIComponent(f)}')">Delete</button>`:""}</div></div>`).join("")}
-async function addFolder(){const name=$("newFolder").value.trim();if(!name)return alert("Folder का नाम लिखें");if(folders.includes(name))return alert("यह folder पहले से है");try{await db.collection("settings").doc("folders").set({items:[...folders,name]});$("newFolder").value=""}catch(e){alert(e.message)}}
-async function deleteFolder(encoded){const name=decodeURIComponent(encoded);if(name==="General"||!confirm(`"${name}" folder हटाएँ?`))return;const next=folders.filter(x=>x!==name);try{const batch=db.batch();contents.filter(x=>x.folder===name).forEach(x=>batch.update(db.collection("content").doc(x.id),{folder:"General",updatedAt:firebase.firestore.FieldValue.serverTimestamp()}));batch.set(db.collection("settings").doc("folders"),{items:next});await batch.commit()}catch(e){alert(e.message)}}
-function updateFields(){const t=$("type").value;$("folderField").classList.toggle("hidden",t!=="book");$("pdfField").classList.toggle("hidden",t!=="book");$("urlField").classList.toggle("hidden",t==="book");$("urlLabel").textContent=t==="video"?"YouTube Video URL":"Website URL";$("url").placeholder=t==="video"?"https://www.youtube.com/watch?v=...":"https://..."}
-function openEditor(){if(!currentUser||currentUser.uid!==ADMIN_UID)return; $("editorTitle").textContent="Add Content";$("editId").value="";$("type").value="book";$("title").value="";$("url").value="";$("pdf").value="";$("description").value="";$("pdfHint").textContent="";fillFolderSelect();updateFields();$("editor").classList.add("show")}
-function editContent(id){const x=contents.find(c=>c.id===id);if(!x)return;$("editorTitle").textContent="Edit Content";$("editId").value=id;$("type").value=x.type||"book";$("title").value=x.title||"";$("url").value=x.url||"";$("description").value=x.description||"";$("pdf").value="";$("pdfHint").textContent=x.pdfName?"मौजूदा PDF: "+x.pdfName+" (नई PDF चुनकर replace करें)":"";fillFolderSelect(x.folder||"General");updateFields();$("editor").classList.add("show")}
-function closeEditor(){$("editor").classList.remove("show")}
-async function saveContent(){
- if(!currentUser||currentUser.uid!==ADMIN_UID)return alert("Admin login जरूरी है");
- const type=$("type").value,title=$("title").value.trim(),url=$("url").value.trim(),file=$("pdf").files[0],id=$("editId").value;
- if(!title)return alert("Title लिखें");
- if(type!=="book"&&!url)return alert("URL डालें");
- if(url&&!/^https?:\/\//i.test(url))return alert("URL https:// से शुरू होना चाहिए");
- if(file&&(file.type!=="application/pdf"||file.size>25*1024*1024))return alert("केवल 25 MB तक की PDF अपलोड करें");
- const btn=document.querySelector("#editor .primary");btn.disabled=true;btn.textContent="Saving…";
- try{
-  const ref=id?db.collection("content").doc(id):db.collection("content").doc();
-  const old=id?contents.find(x=>x.id===id):null;let pdfUrl=old?.pdfUrl||"",pdfPath=old?.pdfPath||"",pdfName=old?.pdfName||"";
-  if(file){const path=`library-pdfs/${ref.id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;const up=await storage.ref(path).put(file,{contentType:"application/pdf"});pdfUrl=await up.ref.getDownloadURL();pdfPath=path;pdfName=file.name;if(old?.pdfPath){try{await storage.ref(old.pdfPath).delete()}catch(e){console.warn("Old PDF cleanup:",e.message)}}}
-  if(type!=="book"&&old?.pdfPath){try{await storage.ref(old.pdfPath).delete()}catch(e){}pdfUrl="";pdfPath="";pdfName=""}
-  const data={type,title,url:type==="book"?"":url,folder:type==="book"?$("folderSelect").value:"General",description:$("description").value.trim(),pdfUrl:type==="book"?pdfUrl:"",pdfPath:type==="book"?pdfPath:"",pdfName:type==="book"?pdfName:"",updatedAt:firebase.firestore.FieldValue.serverTimestamp(),createdAt:old?.createdAt||firebase.firestore.FieldValue.serverTimestamp()};
-  await ref.set(data,{merge:true});closeEditor();status("Content Firebase में save हो गया।");
- }catch(e){alert("Save नहीं हुआ: "+e.message)}finally{btn.disabled=false;btn.textContent="Save"}
+async function saveBook(){
+  if(!isAdmin)return;
+  const btn=document.getElementById("saveBookBtn");btn.disabled=true;btn.textContent="Saving...";
+  try{
+    const id=document.getElementById("editBookId").value;
+    const folder=document.getElementById("bookFolderSelect").value||"General";
+    const name=document.getElementById("bookNameInput").value.trim();
+    const link=document.getElementById("bookLinkInput").value.trim();
+    const file=document.getElementById("bookPdfInput").files[0]||null;
+    if(!name)throw new Error("Book Name लिखें।");
+    if(link&&!safeUrl(link))throw new Error("Link में सही http/https URL डालें।");
+    if(file&&file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf"))throw new Error("केवल PDF फाइल अपलोड करें।");
+    if(file&&file.size>50*1024*1024)throw new Error("PDF 50 MB से छोटी होनी चाहिए।");
+    const old= id?books.find(b=>b.id===id):null;
+    let pdf_path=old?.pdf_path||null, pdf_name=old?.pdf_name||null;
+    if(file){
+      const cleanName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+      const path=`${crypto.randomUUID()}-${cleanName}`;
+      const {error:uploadError}=await supabase.storage.from(BUCKET).upload(path,file,{contentType:"application/pdf",upsert:false});
+      if(uploadError)throw uploadError;
+      pdf_path=path;pdf_name=file.name;
+    }
+    const record={name,folder,link:link||null,pdf_path,pdf_name};
+    let result;
+    if(id) result=await supabase.from("books").update(record).eq("id",id);
+    else result=await supabase.from("books").insert(record);
+    if(result.error)throw result.error;
+    if(file&&old?.pdf_path) await supabase.storage.from(BUCKET).remove([old.pdf_path]);
+    closeModal("bookModal");await loadData();
+  }catch(error){alert("Save नहीं हुआ: "+(error.message||String(error)));}
+  finally{btn.disabled=false;btn.textContent="Save";}
 }
-async function deleteContent(id){if(!confirm("यह content हमेशा के लिए हटाना है?"))return;const x=contents.find(c=>c.id===id);try{await db.collection("content").doc(id).delete();if(x?.pdfPath){try{await storage.ref(x.pdfPath).delete()}catch(e){console.warn(e)}}}catch(e){alert(e.message)}}
+async function removeBook(id){
+  if(!isAdmin||!confirm("इस Book को delete करें?"))return;
+  const b=books.find(x=>x.id===id);if(!b)return;
+  const {error}=await supabase.from("books").delete().eq("id",id);
+  if(error)return alert("Delete नहीं हुआ: "+error.message);
+  if(b.pdf_path)await supabase.storage.from(BUCKET).remove([b.pdf_path]);
+  favorites.delete(id);saveFavorites();await loadData();
+}
+async function loadData(){
+  if(!supabase)return;
+  setStatus("Books लोड हो रही हैं...");
+  const [bookResult,folderResult]=await Promise.all([
+    supabase.from("books").select("*").order("created_at",{ascending:false}),
+    supabase.from("book_folders").select("name").order("name")
+  ]);
+  if(bookResult.error){setStatus("Books लोड नहीं हुईं: "+bookResult.error.message,true);return;}
+  if(folderResult.error){setStatus("Folders लोड नहीं हुए: "+folderResult.error.message,true);return;}
+  books=bookResult.data||[];
+  folders=["General",...(folderResult.data||[]).map(x=>x.name).filter(n=>n!=="General")];
+  renderFolders();render();setStatus(`कुल ${books.length} Books उपलब्ध हैं।`);
+}
+async function init(){
+  if(!window.supabase){setStatus("Supabase library लोड नहीं हुई। इंटरनेट कनेक्शन जाँचें।",true);return;}
+  if(SUPABASE_URL.includes("YOUR_")||SUPABASE_ANON_KEY.includes("YOUR_")){
+    setStatus("पहले HTML में Supabase Project URL और anon/public key डालें।",true);return;
+  }
+  supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  await refreshAdminState();await loadData();
+}
+init();
 </script>
 </body>
 </html>
