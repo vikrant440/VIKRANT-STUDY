@@ -1,299 +1,640 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BPSC Exam PYQ Year-by-Year Download (Hindi)</title>
-    <style>
-        /* मुख्य कंटेनर - Vikrant Study कलर थीम के साथ */
-        .bpsc-pyq-container {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            max-width: 850px;
-            margin: 25px auto;
-            background: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-            border: 1px solid #e0e0e0;
-            color: #333;
-            line-height: 1.6;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BPSC Study Hub - PYQs, PDF & Telegram Links (Live)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --accent: #10b981;
+    --blue: #2563eb;
+    --tg: #0088cc;
+    --gold: #f59e0b;
+    --red: #ef4444;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  body.theme-dark { --bg: #09090b; --card: #18181b; --border: #27272a; }
+  body.theme-emerald { --bg: #06211c; --card: #0c332c; --border: #134e4a; }
 
-        /* हेडर सेक्शन */
-        .bpsc-header {
-            background: linear-gradient(135deg, #0a2540 0%, #1d4e89 100%);
-            color: #ffffff;
-            padding: 25px 20px;
-            text-align: center;
-        }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 70px; transition: background 0.3s; }
 
-        .bpsc-header h1 {
-            margin: 0;
-            font-size: 24px;
-            letter-spacing: 0.5px;
-        }
+  /* Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(8px);
+    padding: 12px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .brand h1 { font-size: 16px; font-weight: 800; color: #34d399; }
+  .brand small { display: block; font-size: 10px; color: var(--muted); }
+  .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .btn-sm {
+    background: var(--card); color: #fff; border: 1px solid var(--border);
+    padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .btn-admin.active { background: #f59e0b; color: #000; border-color: #f59e0b; }
+  .btn-add { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 700; }
+  .btn-del { background: var(--red); border-color: var(--red); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; border: none; }
 
-        .bpsc-header p {
-            margin: 8px 0 0;
-            color: #f4a261;
-            font-weight: bold;
-            font-size: 15px;
-        }
+  /* Search */
+  .search-wrap { padding: 12px 14px 4px; max-width: 1000px; margin: auto; display: flex; gap: 8px; }
+  .search-wrap input {
+    flex: 1; background: var(--card); border: 1px solid var(--border);
+    color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 14px; outline: none;
+  }
 
-        /* मुख्य बॉडी */
-        .bpsc-body {
-            padding: 22px;
-        }
+  /* Grid Container */
+  .container { padding: 12px 14px; max-width: 1000px; margin: auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
 
-        /* आधिकारिक पोर्टल बैनर */
-        .official-box {
-            background: #eef9f1;
-            border: 1px solid #c3e6cb;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 22px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
+  /* Hub Card */
+  .hub-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .hub-card:hover { border-color: var(--accent); }
+  .hub-top { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+  .hub-icon {
+    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px; color: #fff; background: var(--accent);
+  }
+  .hub-info { flex: 1; }
+  .hub-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .hub-desc { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.3; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: #0f172a; color: #38bdf8; border: 1px solid var(--border); }
+  .tag-count { color: #34d399; }
+  .arrow-btn {
+    width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
+    background: transparent; color: #fff; display: flex; align-items: center; justify-content: center;
+  }
+  .hub-footer {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted);
+  }
+  .quick-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .q-btn {
+    padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 600;
+    text-decoration: none; color: #fff; background: #2563eb; cursor: pointer; border: none;
+  }
+  .q-btn.books { background: #059669; }
+  .q-btn.tg { background: var(--tg); }
 
-        .official-box p {
-            margin: 0;
-            font-size: 14.5px;
-            color: #155724;
-        }
+  /* Item Card */
+  .item-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .item-left { flex: 1; cursor: pointer; }
+  .item-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .item-meta { font-size: 12px; color: var(--muted); }
 
-        .btn-official {
-            background-color: #01875f;
-            color: #ffffff;
-            padding: 10px 18px;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 6px;
-            font-size: 14px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.12);
-        }
+  /* BPSC Year-by-Year PYQ Table Styles */
+  .bpsc-box {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; margin-bottom: 16px;
+  }
+  .bpsc-banner {
+    background: linear-gradient(135deg, #0a2540 0%, #1d4e89 100%);
+    padding: 18px 16px; text-align: center;
+  }
+  .bpsc-banner h2 { font-size: 18px; color: #fff; margin-bottom: 4px; }
+  .bpsc-banner p { font-size: 12px; color: #facc15; font-weight: 600; }
+  .official-bar {
+    background: rgba(16, 185, 129, 0.12); border-bottom: 1px solid var(--border);
+    padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    font-size: 12.5px; color: #a7f3d0;
+  }
+  .btn-official {
+    background: #059669; color: #fff; padding: 7px 13px; border-radius: 7px;
+    text-decoration: none; font-weight: 700; font-size: 12px;
+  }
+  .table-wrap { overflow-x: auto; padding: 12px; }
+  .pyq-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .pyq-table th { background: #0f172a; color: #38bdf8; text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+  .pyq-table td { padding: 10px; border-bottom: 1px solid var(--border); }
+  .dl-btn {
+    display: inline-block; padding: 5px 10px; border-radius: 6px; text-decoration: none;
+    font-weight: 600; font-size: 12px; margin: 2px 4px 2px 0; color: #fff;
+  }
+  .btn-pre { background: #2563eb; }
+  .btn-ans { background: #d97706; }
+  .btn-mains { background: #059669; }
+  .bpsc-tip {
+    padding: 12px 14px; background: rgba(15, 23, 42, 0.6); font-size: 12px; color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
 
-        .section-heading {
-            color: #0a2540;
-            border-left: 4px solid #e69d24;
-            padding-left: 10px;
-            font-size: 18px;
-            margin: 20px 0 12px;
-        }
+  /* PDF / Drive Reader */
+  .viewer-box {
+    width: 100%; aspect-ratio: 4/5; max-height: 76vh; background: #000; border-radius: 12px;
+    overflow: hidden; border: 1px solid var(--border); margin-bottom: 12px;
+  }
+  .viewer-box iframe { width: 100%; height: 100%; border: none; }
+  .btn-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .btn-full {
+    flex: 1; min-width: 140px; padding: 11px; border-radius: 10px; border: none;
+    font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; text-align: center; text-decoration: none;
+  }
 
-        /* वर्षवार PYQ टेबल */
-        .table-wrapper {
-            overflow-x: auto;
-        }
+  /* Admin Only Visibility */
+  .admin-only { display: none !important; }
+  body.is-admin .admin-only { display: inline-flex !important; }
 
-        .pyq-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 10px;
-            font-size: 14.5px;
-        }
-
-        .pyq-table th {
-            background-color: #0a2540;
-            color: #ffffff;
-            text-align: left;
-            padding: 12px;
-        }
-
-        .pyq-table td {
-            padding: 11px 12px;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        .pyq-table tr:nth-child(even) {
-            background-color: #f9fafb;
-        }
-
-        /* डाउनलोड बटन स्टाइल्स */
-        .dl-btn {
-            display: inline-block;
-            padding: 6px 12px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 13px;
-            margin: 2px 4px 2px 0;
-            color: #ffffff;
-        }
-
-        .btn-prelims {
-            background-color: #1d4e89;
-        }
-
-        .btn-answer {
-            background-color: #e69d24;
-        }
-
-        .btn-mains {
-            background-color: #01875f;
-        }
-
-        /* फुटर */
-        .bpsc-footer {
-            background: #f8f9fa;
-            padding: 14px 20px;
-            text-align: center;
-            border-top: 1px solid #eee;
-            font-size: 13.5px;
-            color: #555;
-        }
-    </style>
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.78);
+    display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; width: 100%; max-width: 440px; padding: 18px;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal h2 { font-size: 16px; margin-bottom: 12px; }
+  .form-group { margin-bottom: 10px; }
+  .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .form-group input, .form-group select {
+    width: 100%; background: var(--bg); border: 1px solid var(--border);
+    color: #fff; padding: 9px 10px; border-radius: 8px; font-size: 14px;
+  }
+  .empty { text-align: center; color: var(--muted); padding: 40px 10px; font-size: 14px; }
+  .status-bar { text-align: center; font-size: 11px; padding: 6px; background: #1e293b; color: #34d399; display: none; font-weight: 600; }
+</style>
 </head>
 <body>
 
-<div class="bpsc-pyq-container">
-    <!-- हेडर -->
-    <div class="bpsc-header">
-        <h1>BPSC पिछले वर्षों के प्रश्न पत्र (Year-by-Year PYQs)</h1>
-        <p>प्रारंभिक परीक्षा (Prelims), उत्तर कुंजी (Answer Key) एवं मुख्य परीक्षा (Mains) PDF</p>
+<div id="statusBar" class="status-bar">लोड हो रहा है...</div>
+
+<div class="topbar">
+  <div class="brand">
+    <button id="backBtn" class="btn-sm" style="display:none;" onclick="goBack()">←</button>
+    <div>
+      <h1 id="headerTitle">BPSC & STUDY HUB</h1>
+      <small id="headerSub">PYQ ARCHIVE • DIRECT DRIVE • PDF • TELEGRAM</small>
     </div>
-
-    <!-- बॉडी -->
-    <div class="bpsc-body">
-        
-        <!-- आधिकारिक BPSC पोर्टल लिंक -->
-        <div class="official-box">
-            <p><strong>📌 आधिकारिक स्रोत:</strong> BPSC द्वारा जारी मूल प्रश्न पत्र और अंतिम उत्तर कुंजी सीधे आयोग की वेबसाइट से भी देखे जा सकते हैं।</p>
-            <a href="https://bpsc.bihar.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-official">
-                🌐 BPSC आधिकारिक वेबसाइट
-            </a>
-        </div>
-
-        <h2 class="section-heading">वर्षवार प्रश्न पत्र डाउनलोड सूची (Year-by-Year Archive)</h2>
-        <p style="font-size: 13.5px; color: #555; margin-top: 0;">
-            नीचे दी गई तालिका से अपनी आवश्यकतानुसार परीक्षा वर्ष के सामने <strong>Prelims पेपर</strong>, <strong>उत्तर कुंजी (Answer Key)</strong> या <strong>Mains पेपर</strong> डाउनलोड करें:
-        </p>
-
-        <div class="table-wrapper">
-            <table class="pyq-table">
-                <thead>
-                    <tr>
-                        <th style="width: 26%;">BPSC परीक्षा एवं वर्ष</th>
-                        <th style="width: 44%;">प्रारंभिक परीक्षा (Prelims & Answer Key)</th>
-                        <th style="width: 30%;">मुख्य परीक्षा (Mains GS & Essay)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>71वीं BPSC (2025)</strong></td>
-                        <td>
-                            <a href="YOUR_71_PRE_LINK" target="_blank" class="dl-btn btn-prelims">📄 Prelims PDF</a>
-                            <a href="YOUR_71_ANS_LINK" target="_blank" class="dl-btn btn-answer">✔ Answer Key</a>
-                        </td>
-                        <td>
-                            <a href="YOUR_71_MAINS_LINK" target="_blank" class="dl-btn btn-mains">📚 Mains PDF</a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><strong>70वीं BPSC (2024)</strong></td>
-                        <td>
-                            <a href="YOUR_70_PRE_LINK" target="_blank" class="dl-btn btn-prelims">📄 Prelims PDF</a>
-                            <a href="YOUR_70_ANS_LINK" target="_blank" class="dl-btn btn-answer">✔ Answer Key</a>
-                        </td>
-                        <td>
-                            <a href="YOUR_70_MAINS_LINK" target="_blank" class="dl-btn btn-mains">📚 Mains PDF</a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><strong>69वीं BPSC (2023)</strong></td>
-                        <td>
-                            <a href="YOUR_69_PRE_LINK" target="_blank" class="dl-btn btn-prelims">📄 Prelims PDF</a>
-                            <a href="YOUR_69_ANS_LINK" target="_blank" class="dl-btn btn-answer">✔ Answer Key</a>
-                        </td>
-                        <td>
-                            <a href="YOUR_69_MAINS_LINK" target="_blank" class="dl-btn btn-mains">📚 Mains PDF</a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><strong>68वीं BPSC (2023)</strong></td>
-                        <td>
-                            <a href="YOUR_68_PRE_LINK" target="_blank" class="dl-btn btn-prelims">📄 Prelims PDF</a>
-                            <a href="YOUR_68_ANS_LINK" target="_blank" class="dl-btn btn-answer">✔ Answer Key</a>
-                        </td>
-                        <td>
-                            <a href="YOUR_68_MAINS_LINK" target="_blank" class="dl-btn btn-mains">📚 Mains PDF</a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><strong>67वीं BPSC Re-Exam (2022)</strong></td>
-                        <td>
-                            <a href="YOUR_67_PRE_LINK" target="_blank" class="dl-btn btn-prelims">📄 Prelims PDF</a>
-                            <a href="YOUR_67_ANS_LINK" target="_blank" class="dl-btn btn-answer">✔ Answer Key</a>
-                        </td>
-                        <td>
-                            <a href="YOUR_67_MAINS_LINK" target="_blank" class="dl-btn btn-mains">📚 Mains PDF</a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><strong>66वीं BPSC (2020)</strong></td>
-                        <td>
-                            <a href="YOUR_66_PRE_LINK" target="_blank" class="dl-btn btn-prelims">📄 Prelims PDF</a>
-                            <a href="YOUR_66_ANS_LINK" target="_blank" class="dl-btn btn-answer">✔ Answer Key</a>
-                        </td>
-                        <td>
-                            <a href="YOUR_66_MAINS_LINK" target="_blank" class="dl-btn btn-mains">📚 Mains PDF</a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><strong>65वीं BPSC (2019)</strong></td>
-                        <td>
-                            <a href="YOUR_65_PRE_LINK" target="_blank" class="dl-btn btn-prelims">📄 Prelims PDF</a>
-                            <a href="YOUR_65_ANS_LINK" target="_blank" class="dl-btn btn-answer">✔ Answer Key</a>
-                        </td>
-                        <td>
-                            <a href="YOUR_65_MAINS_LINK" target="_blank" class="dl-btn btn-mains">📚 Mains PDF</a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><strong>64वीं BPSC (2018)</strong></td>
-                        <td>
-                            <a href="YOUR_64_PRE_LINK" target="_blank" class="dl-btn btn-prelims">📄 Prelims PDF</a>
-                            <a href="YOUR_64_ANS_LINK" target="_blank" class="dl-btn btn-answer">✔ Answer Key</a>
-                        </td>
-                        <td>
-                            <a href="YOUR_64_MAINS_LINK" target="_blank" class="dl-btn btn-mains">📚 Mains PDF</a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><strong>63वीं BPSC (2018)</strong></td>
-                        <td>
-                            <a href="YOUR_63_PRE_LINK" target="_blank" class="dl-btn btn-prelims">📄 Prelims PDF</a>
-                            <a href="YOUR_63_ANS_LINK" target="_blank" class="dl-btn btn-answer">✔ Answer Key</a>
-                        </td>
-                        <td>
-                            <a href="YOUR_63_MAINS_LINK" target="_blank" class="dl-btn btn-mains">📚 Mains PDF</a>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><strong>60वीं–62वीं BPSC (2017)</strong></td>
-                        <td>
-                            <a href="YOUR_60_PRE_LINK" target="_blank" class="dl-btn btn-prelims">📄 Prelims PDF</a>
-                            <a href="YOUR_60_ANS_LINK" target="_blank" class="dl-btn btn-answer">✔ Answer Key</a>
-                        </td>
-                        <td>
-                            <a href="YOUR_60_MAINS_LINK" target="_blank" class="dl-btn btn-mains">📚 Mains PDF</a>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-    </div>
-
-    <!-- फुटर -->
-    <div class="bpsc-footer">
-        <strong>तैयारी टिप:</strong> BPSC में बिहार विशेष (Bihar Special), इतिहास, सामान्य विज्ञान और करंट अफेयर्स से सर्वाधिक प्रश्न दोहराए जाते हैं—पिछले 10 वर्षों के प्रश्नों का गहन अभ्यास करें।
-    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn-sm" onclick="cycleTheme()">🎨 Theme</button>
+    <button id="adminAddBtn" class="btn-sm btn-add admin-only" onclick="openAddModal()">+ जोड़ें</button>
+    <button id="adminBtn" class="btn-sm btn-admin" onclick="toggleAdmin()">🔒 Admin</button>
+  </div>
 </div>
 
+<div id="searchWrap" class="search-wrap">
+  <input type="text" id="searchInput" placeholder="BPSC वर्ष, बैच, PDF या Telegram लिंक खोजें..." oninput="render()">
+</div>
+
+<div id="app" class="container"></div>
+
+<!-- Add Modal -->
+<div id="modalBg" class="modal-bg">
+  <div class="modal">
+    <h2 id="modalTitle">नया जोड़ें</h2>
+    <div id="modalBody"></div>
+    <div class="btn-row">
+      <button class="btn-full" style="background:#475569;" onclick="closeModal()">रद्द करें</button>
+      <button class="btn-full" style="background:var(--accent); color:#000;" onclick="saveModal()">सेव करें (Live)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Firebase Realtime Database URL (BPSC Hub के लिए अलग नोड '/bpsc_portal_hubs.json')
+const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
+const ADMIN_PASS = "1234";
+
+// BPSC Year-by-Year PYQ Archive (71st to 60th-62nd)
+const bpscPyqYears = [
+  { exam: "71वीं BPSC (2025)", pre: "YOUR_71_PRE_LINK", ans: "YOUR_71_ANS_LINK", mains: "YOUR_71_MAINS_LINK" },
+  { exam: "70वीं BPSC (2024)", pre: "YOUR_70_PRE_LINK", ans: "YOUR_70_ANS_LINK", mains: "YOUR_70_MAINS_LINK" },
+  { exam: "69वीं BPSC (2023)", pre: "YOUR_69_PRE_LINK", ans: "YOUR_69_ANS_LINK", mains: "YOUR_69_MAINS_LINK" },
+  { exam: "68वीं BPSC (2023)", pre: "YOUR_68_PRE_LINK", ans: "YOUR_68_ANS_LINK", mains: "YOUR_68_MAINS_LINK" },
+  { exam: "67वीं BPSC Re-Exam (2022)", pre: "YOUR_67_PRE_LINK", ans: "YOUR_67_ANS_LINK", mains: "YOUR_67_MAINS_LINK" },
+  { exam: "66वीं BPSC (2020)", pre: "YOUR_66_PRE_LINK", ans: "YOUR_66_ANS_LINK", mains: "YOUR_66_MAINS_LINK" },
+  { exam: "65वीं BPSC (2019)", pre: "YOUR_65_PRE_LINK", ans: "YOUR_65_ANS_LINK", mains: "YOUR_65_MAINS_LINK" },
+  { exam: "64वीं BPSC (2018)", pre: "YOUR_64_PRE_LINK", ans: "YOUR_64_ANS_LINK", mains: "YOUR_64_MAINS_LINK" },
+  { exam: "63वीं BPSC (2018)", pre: "YOUR_63_PRE_LINK", ans: "YOUR_63_ANS_LINK", mains: "YOUR_63_MAINS_LINK" },
+  { exam: "60वीं–62वीं BPSC (2017)", pre: "YOUR_60_PRE_LINK", ans: "YOUR_60_ANS_LINK", mains: "YOUR_60_MAINS_LINK" }
+];
+
+const bpscPyqHub = {
+  id: 'h_bpsc_pyq', short: 'BPSC', color: '#16a34a',
+  title: 'BPSC Year-by-Year PYQ (60वीं से 71वीं तक)',
+  desc: 'BPSC Prelims पेपर, आधिकारिक Answer Key एवं Mains GS/Essay PDF आर्काइव',
+  cat: 'BPSC PYQ Archive',
+  driveUrl: 'https://bpsc.bihar.gov.in/',
+  booksUrl: 'https://drive.google.com/',
+  tgUrl: 'https://t.me/',
+  isBpscTable: true,
+  items: []
+};
+
+const defaultHubs = [
+  bpscPyqHub,
+  {
+    id: 'h_bpsc_notes', short: 'NOTES', color: '#2563eb',
+    title: 'BPSC Prelims & Mains Notes + Telegram Channels',
+    desc: 'Bihar Special, History, Polity, Current Affairs PDF एवं महत्वपूर्ण Telegram ग्रुप लिंक्स',
+    cat: 'BPSC Study Material',
+    driveUrl: 'https://drive.google.com/',
+    booksUrl: 'https://drive.google.com/',
+    tgUrl: 'https://t.me/',
+    items: [
+      { id: 'i1', title: 'BPSC Official Telegram Channel (PDF & Updates)', type: 'telegram', url: 'https://t.me/', date: 'आज' },
+      { id: 'i2', title: 'बिहार विशेष (Bihar Special) संपूर्ण नोट्स PDF', type: 'drive', url: 'https://drive.google.com/', date: 'आज' }
+    ]
+  },
+  {
+    id: 'h_upsc', short: 'UPSC', color: '#475569',
+    title: 'UPSC New Papers & Standard Books',
+    desc: 'UPSC प्रश्न पत्र, NCERT बुक्स व Telegram स्टडी चैनल',
+    cat: 'Government Exams',
+    driveUrl: 'https://drive.google.com/',
+    booksUrl: 'https://drive.google.com/',
+    tgUrl: 'https://t.me/',
+    items: []
+  }
+];
+
+let hubs = [];
+let state = { view: 'hubs', hubId: null, itemId: null, isAdmin: false, themeIdx: 0 };
+
+function showStatus(msg, isError = false) {
+  const bar = document.getElementById('statusBar');
+  bar.innerText = msg;
+  bar.style.color = isError ? '#f87171' : '#34d399';
+  bar.style.display = 'block';
+  setTimeout(() => { bar.style.display = 'none'; }, 3500);
+}
+
+// Firebase से लाइव डेटा लोड करना
+async function loadFromFirebase() {
+  try {
+    document.getElementById('app').innerHTML = `<div class="empty">BPSC लाइव डेटा लोड हो रहा है...</div>`;
+    const res = await fetch(`${FIREBASE_DB_URL}/bpsc_portal_hubs.json`);
+    const data = await res.json();
+    if (data && Array.isArray(data)) {
+      hubs = data.map(h => ({ ...h, items: h.items || [] }));
+      if (!hubs.some(h => h.id === 'h_bpsc_pyq' || h.isBpscTable)) {
+        hubs.unshift(bpscPyqHub);
+        await saveToFirebase();
+      }
+    } else {
+      hubs = defaultHubs;
+      await saveToFirebase();
+    }
+    render();
+  } catch (err) {
+    hubs = defaultHubs;
+    render();
+    showStatus("❌ Firebase से कनेक्ट नहीं हो सका। इंटरनेट या Rules चेक करें।", true);
+  }
+}
+
+// Firebase में लाइव सेव करना
+async function saveToFirebase() {
+  try {
+    showStatus("लाइव सेव हो रहा है...");
+    const res = await fetch(`${FIREBASE_DB_URL}/bpsc_portal_hubs.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(hubs)
+    });
+    if (res.ok) showStatus("✅ सभी डिवाइस पर लाइव अपडेट हो गया!");
+    else showStatus("❌ सेव नहीं हुआ (Firebase Rules चेक करें)", true);
+  } catch (err) {
+    showStatus("❌ नेटवर्क एरर!", true);
+  }
+}
+
+const themes = ['', 'theme-dark', 'theme-emerald'];
+function cycleTheme() {
+  state.themeIdx = (state.themeIdx + 1) % themes.length;
+  document.body.className = (state.isAdmin ? 'is-admin ' : '') + themes[state.themeIdx];
+}
+
+function toggleAdmin() {
+  if (state.isAdmin) {
+    state.isAdmin = false;
+    document.body.classList.remove('is-admin');
+    document.getElementById('adminBtn').innerText = '🔒 Admin';
+    document.getElementById('adminBtn').classList.remove('active');
+    render();
+  } else {
+    const pass = prompt('एडमिन पासवर्ड डालें (डिफ़ॉल्ट: 1234):');
+    if (pass === ADMIN_PASS) {
+      state.isAdmin = true;
+      document.body.classList.add('is-admin');
+      document.getElementById('adminBtn').innerText = '🔓 Admin ON';
+      document.getElementById('adminBtn').classList.add('active');
+      render();
+    } else if (pass !== null) {
+      alert('गलत पासवर्ड!');
+    }
+  }
+}
+
+function getDrivePreview(url) {
+  if (!url) return '';
+  const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+  return url;
+}
+
+function openItem(id) {
+  const hub = hubs.find(h => h.id === state.hubId);
+  const item = (hub.items || []).find(i => i.id === id);
+  if (!item) return;
+  // यदि Telegram लिंक है तो सीधे Telegram ऐप/ब्राउज़र में खोलें
+  if (item.type === 'telegram') {
+    window.open(item.url, '_blank', 'noopener,noreferrer');
+    return;
+  }
+  state.itemId = id;
+  state.view = 'viewer';
+  render();
+}
+
+function render() {
+  const app = document.getElementById('app');
+  const backBtn = document.getElementById('backBtn');
+  const headerTitle = document.getElementById('headerTitle');
+  const adminAddBtn = document.getElementById('adminAddBtn');
+  const searchWrap = document.getElementById('searchWrap');
+  const searchInput = document.getElementById('searchInput');
+  const q = searchInput.value.toLowerCase();
+
+  backBtn.style.display = state.view === 'hubs' ? 'none' : 'inline-block';
+  searchWrap.style.display = state.view === 'viewer' ? 'none' : 'flex';
+
+  if (state.view === 'hubs') {
+    headerTitle.innerText = 'BPSC & STUDY HUB';
+    adminAddBtn.style.display = '';
+    adminAddBtn.innerText = '+ नया फोल्डर/बैच';
+    searchInput.placeholder = 'BPSC वर्ष, फोल्डर, PDF या Telegram खोजें...';
+
+    const list = hubs.filter(h => h.title.toLowerCase().includes(q) || (h.desc || '').toLowerCase().includes(q));
+    if (!list.length) { app.innerHTML = `<div class="empty">कोई फोल्डर या बैच नहीं मिला।</div>`; return; }
+
+    app.innerHTML = `<div class="grid">` + list.map(h => {
+      const isBpsc = h.id === 'h_bpsc_pyq' || h.isBpscTable;
+      const countLabel = isBpsc ? '📜 71वीं - 60वीं PYQs' : `📁 ${(h.items || []).length} फाइल्स / लिंक्स`;
+      return `
+      <div class="hub-card">
+        <div class="hub-top" onclick="openHub('${h.id}')">
+          <div class="hub-icon" style="background:${h.color || '#10b981'}">${h.short || 'BPSC'}</div>
+          <div class="hub-info">
+            <div class="hub-title">${h.title}</div>
+            <div class="hub-desc">${h.desc || ''}</div>
+            <div class="tags">
+              <span class="tag">${h.cat || 'BPSC'}</span>
+              <span class="tag tag-count">${countLabel}</span>
+            </div>
+          </div>
+          <div class="arrow-btn">›</div>
+        </div>
+        <div class="hub-footer">
+          <span>📂 Drive • PDF • Telegram</span>
+          <div class="quick-links">
+            ${h.driveUrl ? `<a class="q-btn" href="${h.driveUrl}" target="_blank">${isBpsc ? 'BPSC Site ↗' : 'Drive ↗'}</a>` : ''}
+            ${h.booksUrl ? `<a class="q-btn books" href="${h.booksUrl}" target="_blank">Books ↗</a>` : ''}
+            ${h.tgUrl ? `<a class="q-btn tg" href="${h.tgUrl}" target="_blank">Telegram ↗</a>` : ''}
+            <button class="btn-del admin-only" onclick="deleteHub('${h.id}')">हटाएं</button>
+          </div>
+        </div>
+      </div>
+    `}).join('') + `</div>`;
+  }
+  else if (state.view === 'items') {
+    const hub = hubs.find(h => h.id === state.hubId);
+    headerTitle.innerText = hub.title;
+
+    // यदि BPSC Year-by-Year PYQ कार्ड खोला गया है
+    if (hub.id === 'h_bpsc_pyq' || hub.isBpscTable) {
+      adminAddBtn.style.display = '';
+      adminAddBtn.innerText = '+ अतिरिक्त PDF / Telegram';
+      searchInput.placeholder = 'वर्ष या परीक्षा खोजें (जैसे: 71वीं, 70वीं, 2024, 67वीं)...';
+
+      const filteredRows = bpscPyqYears.filter(r => r.exam.toLowerCase().includes(q));
+      const extraItems = (hub.items || []).filter(i => i.title.toLowerCase().includes(q));
+
+      let extraHtml = '';
+      if (extraItems.length) {
+        extraHtml = `<div style="margin-top:16px;"><h3 style="font-size:15px; margin-bottom:10px; color:#38bdf8;">📌 अतिरिक्त PDF और Telegram लिंक्स</h3>` +
+          extraItems.map(i => {
+            const icon = i.type === 'telegram' ? '✈️ Telegram लिंक' : i.type === 'drive' ? '📁 Google Drive' : '📄 PDF फाइल';
+            return `
+              <div class="item-card">
+                <div class="item-left" onclick="openItem('${i.id}')">
+                  <div class="item-title">${i.title}</div>
+                  <div class="item-meta">${icon} • 📅 ${i.date || 'आज'}</div>
+                </div>
+                <button class="btn-del admin-only" onclick="deleteItem('${i.id}')">हटाएं</button>
+              </div>
+            `;
+          }).join('') + `</div>`;
+      }
+
+      app.innerHTML = `
+        <div class="bpsc-box">
+          <div class="bpsc-banner">
+            <h2>BPSC पिछले वर्षों के प्रश्न पत्र (Year-by-Year PYQs)</h2>
+            <p>प्रारंभिक परीक्षा (Prelims), उत्तर कुंजी (Answer Key) एवं मुख्य परीक्षा (Mains) PDF</p>
+          </div>
+          <div class="official-bar">
+            <span><strong>📌 आधिकारिक स्रोत:</strong> BPSC द्वारा जारी मूल प्रश्न पत्र और अंतिम उत्तर कुंजी सीधे आयोग की वेबसाइट से देखें।</span>
+            <a href="https://bpsc.bihar.gov.in/" target="_blank" rel="noopener noreferrer" class="btn-official">🌐 BPSC आधिकारिक वेबसाइट</a>
+          </div>
+          <div class="table-wrap">
+            <table class="pyq-table">
+              <thead>
+                <tr>
+                  <th style="width:28%;">BPSC परीक्षा एवं वर्ष</th>
+                  <th style="width:44%;">प्रारंभिक परीक्षा (Prelims & Answer Key)</th>
+                  <th style="width:28%;">मुख्य परीक्षा (Mains GS & Essay)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredRows.length ? filteredRows.map(r => `
+                  <tr>
+                    <td><strong>${r.exam}</strong></td>
+                    <td>
+                      <a href="${r.pre}" target="_blank" class="dl-btn btn-pre">📄 Prelims PDF</a>
+                      <a href="${r.ans}" target="_blank" class="dl-btn btn-ans">✔ Answer Key</a>
+                    </td>
+                    <td>
+                      <a href="${r.mains}" target="_blank" class="dl-btn btn-mains">📚 Mains PDF</a>
+                    </td>
+                  </tr>
+                `).join('') : `<tr><td colspan="3" style="text-align:center; color:var(--muted);">कोई रिकॉर्ड नहीं मिला।</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+          <div class="bpsc-tip">
+            <strong>तैयारी टिप:</strong> BPSC में बिहार विशेष (Bihar Special), इतिहास, सामान्य विज्ञान और करंट अफेयर्स से सर्वाधिक प्रश्न दोहराए जाते हैं—पिछले 10 वर्षों के प्रश्नों का गहन अभ्यास करें।
+          </div>
+        </div>
+        ${extraHtml}
+      `;
+      return;
+    }
+
+    adminAddBtn.style.display = '';
+    adminAddBtn.innerText = '+ PDF / Drive / Telegram';
+    searchInput.placeholder = 'PDF या Telegram लिंक खोजें...';
+
+    const list = (hub.items || []).filter(i => i.title.toLowerCase().includes(q));
+    if (!list.length) {
+      app.innerHTML = `<div class="empty">इस फोल्डर में अभी कोई PDF या Telegram लिंक नहीं है।</div>`;
+      return;
+    }
+
+    app.innerHTML = list.map(i => {
+      const icon = i.type === 'telegram' ? '✈️ Telegram लिंक' : i.type === 'drive' ? '📁 Google Drive' : '📄 Direct PDF';
+      return `
+        <div class="item-card">
+          <div class="item-left" onclick="openItem('${i.id}')">
+            <div class="item-title">${i.title}</div>
+            <div class="item-meta">${icon} • 📅 ${i.date || 'आज'}</div>
+          </div>
+          <button class="btn-del admin-only" onclick="deleteItem('${i.id}')">हटाएं</button>
+        </div>
+      `;
+    }).join('');
+  }
+  else if (state.view === 'viewer') {
+    const hub = hubs.find(h => h.id === state.hubId);
+    const item = (hub.items || []).find(i => i.id === state.itemId);
+    headerTitle.innerText = item.title;
+
+    let embedHtml = '';
+    if (item.type === 'drive') {
+      embedHtml = `<iframe src="${getDrivePreview(item.url)}" allowfullscreen></iframe>`;
+    } else {
+      const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(item.url)}`;
+      embedHtml = `<iframe src="${viewerUrl}"></iframe>`;
+    }
+
+    app.innerHTML = `
+      <div class="viewer-box">${embedHtml}</div>
+      <div style="font-size:16px; font-weight:700; margin-bottom:6px;">${item.title}</div>
+      <div class="btn-row">
+        <a class="btn-full" style="background:#059669;" href="${item.url}" target="_blank">📥 बाहर खोलें / PDF डाउनलोड करें</a>
+        <button class="btn-full" style="background:var(--blue);" onclick="render()">🔄 रीडर रीलोड करें</button>
+      </div>
+    `;
+  }
+}
+
+function openHub(id) { state.hubId = id; state.view = 'items'; document.getElementById('searchInput').value = ''; render(); }
+function goBack() {
+  if (state.view === 'viewer') state.view = 'items';
+  else if (state.view === 'items') {
+    state.view = 'hubs';
+    document.getElementById('searchInput').value = '';
+  }
+  render();
+}
+
+async function deleteHub(id) {
+  if (!state.isAdmin) return;
+  if (confirm('क्या आप इस पूरे फोल्डर को हटाना चाहते हैं?')) {
+    hubs = hubs.filter(h => h.id !== id);
+    render();
+    await saveToFirebase();
+  }
+}
+async function deleteItem(id) {
+  if (!state.isAdmin) return;
+  if (confirm('क्या आप इस फाइल/लिंक को हटाना चाहते हैं?')) {
+    const hub = hubs.find(h => h.id === state.hubId);
+    hub.items = (hub.items || []).filter(i => i.id !== id);
+    render();
+    await saveToFirebase();
+  }
+}
+
+function openAddModal() {
+  if (!state.isAdmin) return;
+  const title = document.getElementById('modalTitle');
+  const body = document.getElementById('modalBody');
+
+  if (state.view === 'hubs') {
+    title.innerText = 'नया फोल्डर / स्टडी हब जोड़ें';
+    body.innerHTML = `
+      <div class="form-group"><label>फोल्डर का नाम</label><input id="f_title" placeholder="जैसे: BPSC Mains Notes / Bihar Special"></div>
+      <div class="form-group"><label>छोटा कोड (Icon पर दिखेगा)</label><input id="f_short" placeholder="जैसे: BPSC, GS, TG" maxlength="5"></div>
+      <div class="form-group"><label>विवरण (Description)</label><input id="f_desc" placeholder="जैसे: PDF नोट्स, PYQ और Telegram चैनल"></div>
+      <div class="form-group"><label>कैटेगरी</label><input id="f_cat" value="BPSC Exam"></div>
+      <div class="form-group"><label>Direct Drive लिंक (वैकल्पिक)</label><input id="f_drive" placeholder="https://drive.google.com/..."></div>
+      <div class="form-group"><label>Books लिंक (वैकल्पिक)</label><input id="f_books" placeholder="https://..."></div>
+      <div class="form-group"><label>Telegram चैनल/ग्रुप लिंक (वैकल्पिक)</label><input id="f_tg" placeholder="https://t.me/..."></div>
+    `;
+  } else if (state.view === 'items') {
+    title.innerText = 'नई PDF / Drive / Telegram लिंक जोड़ें';
+    body.innerHTML = `
+      <div class="form-group"><label>फाइल / लिंक का नाम</label><input id="f_ititle" placeholder="जैसे: 71st BPSC Notes या Telegram Channel"></div>
+      <div class="form-group"><label>प्रकार चुनें</label>
+        <select id="f_itype">
+          <option value="drive">Google Drive (PDF या Folder लिंक)</option>
+          <option value="pdf">Direct PDF लिंक</option>
+          <option value="telegram">Telegram लिंक (t.me/...)</option>
+        </select>
+      </div>
+      <div class="form-group"><label>लिंक (URL) यहाँ पेस्ट करें</label><input id="f_iurl" placeholder="https://..."></div>
+    `;
+  }
+  document.getElementById('modalBg').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+
+async function saveModal() {
+  if (state.view === 'hubs') {
+    const title = document.getElementById('f_title').value.trim();
+    if (!title) return alert('नाम लिखना ज़रूरी है!');
+    hubs.unshift({
+      id: 'h_' + Date.now(),
+      title,
+      short: (document.getElementById('f_short').value.trim() || 'BPSC').toUpperCase(),
+      color: '#10b981',
+      desc: document.getElementById('f_desc').value.trim() || 'BPSC स्टडी मटेरियल',
+      cat: document.getElementById('f_cat').value.trim() || 'BPSC',
+      driveUrl: document.getElementById('f_drive').value.trim(),
+      booksUrl: document.getElementById('f_books').value.trim(),
+      tgUrl: document.getElementById('f_tg').value.trim(),
+      items: []
+    });
+  } else if (state.view === 'items') {
+    const title = document.getElementById('f_ititle').value.trim();
+    const url = document.getElementById('f_iurl').value.trim();
+    if (!title || !url) return alert('नाम और लिंक दोनों भरें!');
+    const hub = hubs.find(h => h.id === state.hubId);
+    if (!hub.items) hub.items = [];
+    hub.items.unshift({
+      id: 'i_' + Date.now(),
+      title,
+      type: document.getElementById('f_itype').value,
+      url,
+      date: new Date().toLocaleDateString('hi-IN')
+    });
+  }
+  closeModal();
+  render();
+  await saveToFirebase();
+}
+
+loadFromFirebase();
+</script>
 </body>
 </html>
-
