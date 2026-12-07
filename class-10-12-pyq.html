@@ -1,1 +1,1622 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bihar Board & Study Hub 2026–27 — All-in-One Single HTML Portal (Dark Edition)</title>
+<style>
+  :root {
+    --outer-bg: #000000;
+    --page-bg: #070b14;
+    --card-bg: #111827;
+    --card-border: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #10b981;
+    --q-highlight-bg: rgba(250, 204, 21, 0.15);
+    --q-highlight-border: #facc15;
+    --q-text-color: #fde047;
+    --writing-text-color: #38bdf8;
+    --writing-line: #1e293b;
+    --writing-bg: #030712;
+  }
+
+  body.theme-amoled {
+    --outer-bg: #000000;
+    --page-bg: #050505;
+    --card-bg: #0d0d0d;
+    --card-border: #262626;
+    --text-main: #f8fafc;
+    --text-muted: #a3a3a3;
+    --accent: #38bdf8;
+    --accent-2: #10b981;
+    --q-highlight-bg: rgba(250, 204, 21, 0.15);
+    --q-highlight-border: #facc15;
+    --q-text-color: #fde047;
+    --writing-text-color: #38bdf8;
+    --writing-line: #1f2937;
+    --writing-bg: #020202;
+  }
+
+  body.theme-emerald {
+    --outer-bg: #021310;
+    --page-bg: #061e1a;
+    --card-bg: #0b2b26;
+    --card-border: #134e4a;
+    --text-main: #ecfdf5;
+    --text-muted: #99f6e4;
+    --accent: #10b981;
+    --accent-2: #f59e0b;
+    --q-highlight-bg: rgba(52, 211, 153, 0.16);
+    --q-highlight-border: #34d399;
+    --q-text-color: #a7f3d0;
+    --writing-text-color: #fde047;
+    --writing-line: #115e59;
+    --writing-bg: #041714;
+  }
+
+  body.theme-royal {
+    --outer-bg: #12071f;
+    --page-bg: #1a0b2e;
+    --card-bg: #24113d;
+    --card-border: #4c1d95;
+    --text-main: #faf5ff;
+    --text-muted: #d8b4fe;
+    --accent: #c084fc;
+    --accent-2: #f472b6;
+    --q-highlight-bg: rgba(244, 114, 182, 0.16);
+    --q-highlight-border: #f472b6;
+    --q-text-color: #fbcfe8;
+    --writing-text-color: #67e8f9;
+    --writing-line: #3b0764;
+    --writing-bg: #130722;
+  }
+
+  body.theme-light {
+    --outer-bg: #cbd5e1;
+    --page-bg: #f8fafc;
+    --card-bg: #ffffff;
+    --card-border: #cbd5e1;
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --accent: #1e3a8a;
+    --accent-2: #0f766e;
+    --q-highlight-bg: #fef9c3;
+    --q-highlight-border: #eab308;
+    --q-text-color: #713f12;
+    --writing-text-color: #1e3a8a;
+    --writing-line: #cbd5e1;
+    --writing-bg: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'Noto Sans Devanagari', Arial, sans-serif;
+    background: var(--outer-bg);
+    color: var(--text-main);
+    line-height: 1.65;
+    padding: 14px;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  /* Outer Side Decorative Frame */
+  .outer-shell {
+    max-width: 1180px;
+    margin: 0 auto;
+    background: var(--page-bg);
+    border: 3px solid var(--accent);
+    border-radius: 22px;
+    box-shadow: 0 0 40px rgba(56, 189, 248, 0.2), inset 0 0 0 5px rgba(255,255,255,0.03);
+    overflow: hidden;
+  }
+
+  /* Top Theme & Highlight Bar */
+  .theme-toolbar {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--card-border);
+    padding: 10px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.86rem;
+  }
+  .toolbar-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .theme-pill {
+    padding: 5px 11px;
+    border-radius: 20px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--text-main);
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .theme-pill:hover, .theme-pill.active {
+    background: var(--accent);
+    color: #050505;
+  }
+  .swatch-btn {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    padding: 0;
+    cursor: pointer;
+    display: inline-block;
+  }
+
+  /* Header & HUD */
+  header {
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.92) 0%, rgba(15, 118, 110, 0.92) 100%);
+    color: white;
+    padding: 18px 24px;
+    border-bottom: 2px solid var(--accent);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  header h1 { font-size: 1.35rem; font-weight: 700; }
+  header p { font-size: 0.88rem; opacity: 0.92; margin-top: 3px; }
+
+  .exam-hud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .hud-badge {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 7px 13px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hud-badge.timer-low {
+    background: #dc2626;
+    animation: pulse 1s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.75; }
+  }
+  .hud-btn {
+    background: #f59e0b;
+    color: #090d16;
+    border: none;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Main Navigation Tabs (Single File Switcher) */
+  .main-nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    background: var(--card-bg);
+    border-bottom: 2px solid var(--card-border);
+    padding: 10px 20px;
+    gap: 12px;
+  }
+  .nav-tab-btn {
+    flex: 1;
+    min-width: 240px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    border: 2px solid var(--accent);
+    background: transparent;
+    color: var(--text-main);
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .nav-tab-btn.active {
+    background: var(--accent);
+    color: #050505;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.25);
+  }
+
+  .tab-view {
+    display: none;
+    padding: 24px 22px 50px;
+  }
+  .tab-view.active {
+    display: block;
+  }
+
+  /* --- STUDY HUB STYLES --- */
+  .lang-bar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  .lang-btn {
+    padding: 9px 20px;
+    border-radius: 30px;
+    border: 2px solid var(--accent);
+    background: var(--card-bg);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .lang-btn.active, .lang-btn:hover {
+    background: var(--accent);
+    color: #050505;
+  }
+  .section-title {
+    font-size: 1.35rem;
+    color: var(--q-text-color);
+    background: var(--q-highlight-bg);
+    margin: 30px 0 18px;
+    padding: 10px 16px;
+    border-left: 5px solid var(--q-highlight-border);
+    border-radius: 0 10px 10px 0;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-top: 5px solid var(--accent);
+    transition: transform 0.2s;
+  }
+  .card:hover { transform: translateY(-3px); }
+  .card.arts { border-top-color: #f97316; }
+  .card.science { border-top-color: #10b981; }
+  .card.cbse { border-top-color: #38bdf8; }
+  .card.bseb { border-top-color: #f43f5e; }
+  .badge {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    padding: 3px 11px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .card h3 { font-size: 1.18rem; margin-bottom: 8px; color: var(--text-main); }
+  .card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px; }
+  .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    flex: 1;
+    min-width: 115px;
+    text-align: center;
+    text-decoration: none;
+    background: var(--accent);
+    color: #050505;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+  .card.arts .btn { background: #f97316; color: #fff; }
+  .card.science .btn { background: #10b981; color: #050505; }
+  .card.bseb .btn { background: #f43f5e; color: #fff; }
+  .btn.hindi-btn { background: #f59e0b !important; color: #050505 !important; }
+
+  .pyq-box {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 22px;
+    border-left: 5px solid #38bdf8;
+  }
+  .pyq-box.bseb { border-left-color: #f43f5e; }
+  .pyq-box h3 { font-size: 1.2rem; margin-bottom: 6px; color: #38bdf8; }
+  .pyq-box.bseb h3 { color: #fb7185; }
+  .pyq-box p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 16px; }
+  .year-table {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .year-card {
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 12px;
+    background: var(--page-bg);
+  }
+  .year-card strong {
+    display: block;
+    color: var(--q-text-color);
+    margin-bottom: 8px;
+  }
+  .medium-links { display: flex; gap: 8px; }
+  .medium-links a {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .link-en { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid #38bdf8; }
+  .link-hi { background: rgba(251, 146, 60, 0.15); color: #fb923c; border: 1px solid #fb923c; }
+  .hidden { display: none !important; }
+
+  /* --- PRACTICE SET PORTAL STYLES --- */
+  .controls-bar {
+    background: var(--card-bg);
+    padding: 14px 18px;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .control-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  select, input[type="text"], .action-btn {
+    padding: 8px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--card-border);
+    font-size: 0.92rem;
+    font-family: inherit;
+  }
+  select, input[type="text"] {
+    background: var(--page-bg);
+    color: var(--text-main);
+    font-weight: 600;
+  }
+  .action-btn {
+    background: var(--accent);
+    color: #050505;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .action-btn.ai-check-all { background: #8b5cf6; color: #fff; }
+  .action-btn.hide-all { background: #d97706; color: #fff; }
+  .action-btn.save-btn { background: #10b981; color: #050505; }
+  .action-btn.outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+
+  .student-info-bar {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .paper-header {
+    background: var(--card-bg);
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 22px;
+    text-align: center;
+  }
+  .paper-header h2 { color: var(--accent); font-size: 1.35rem; }
+  .paper-meta {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--card-border);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .section-banner {
+    background: rgba(56, 189, 248, 0.12);
+    border-left: 5px solid var(--accent);
+    padding: 12px 18px;
+    margin: 26px 0 16px;
+    border-radius: 0 8px 8px 0;
+  }
+  .section-banner h3 { color: var(--accent); font-size: 1.12rem; }
+  .section-banner span { font-size: 0.86rem; color: var(--text-muted); }
+
+  .question-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 22px;
+    page-break-inside: avoid;
+  }
+  .q-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .q-title {
+    background: var(--q-highlight-bg);
+    border-left: 5px solid var(--q-highlight-border);
+    color: var(--q-text-color);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.04rem;
+    line-height: 1.55;
+    flex: 1;
+  }
+  .q-badges {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .q-badge {
+    background: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+    border: 1px solid #f59e0b;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .mark-pill {
+    background: rgba(139, 92, 246, 0.2);
+    color: #c4b5fd;
+    border: 1px solid #8b5cf6;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .answer-box-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-2);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  /* Equal Ruled Writing Box for Laghu & Dirgh */
+  .writing-gap {
+    width: 100%;
+    height: 196px;
+    border: 1.5px solid var(--accent);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.98rem;
+    font-family: inherit;
+    font-weight: 600;
+    line-height: 28px;
+    background-color: var(--writing-bg);
+    color: var(--writing-text-color);
+    background-image: repeating-linear-gradient(
+      to bottom,
+      var(--writing-bg) 0px,
+      var(--writing-bg) 27px,
+      var(--writing-line) 28px
+    );
+    resize: none;
+  }
+  .writing-gap:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
+  }
+  .upload-row {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--card-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .upload-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .ai-single-btn {
+    background: #8b5cf6;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .toggle-ans-btn {
+    background: #d97706;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .file-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--page-bg);
+    border: 1px solid var(--card-border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-main);
+  }
+  .drive-btn {
+    background: #1a73e8;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .ai-feedback-box {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: rgba(139, 92, 246, 0.14);
+    border-left: 4px solid #8b5cf6;
+    border-radius: 8px;
+    color: var(--text-main);
+    font-size: 0.92rem;
+  }
+  .ai-feedback-box.visible { display: block; }
+  .model-answer-box {
+    display: none;
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: rgba(16, 185, 129, 0.14);
+    border-left: 4px solid #10b981;
+    border-radius: 8px;
+    color: var(--text-main);
+    font-size: 0.95rem;
+  }
+  .model-answer-box.visible { display: block; }
+  .model-answer-box strong { display: block; margin-bottom: 4px; color: #34d399; }
+  .preview-box { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .preview-item {
+    position: relative;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 4px;
+    background: var(--page-bg);
+  }
+  .preview-item img { max-height: 120px; border-radius: 6px; display: block; }
+  .remove-img {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: #ef4444;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    line-height: 20px;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+  }
+  .status-msg { font-size: 0.82rem; color: #34d399; font-weight: 600; }
+  .report-card {
+    background: var(--card-bg);
+    border: 2px solid #8b5cf6;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 28px;
+    display: none;
+  }
+  .report-card.visible { display: block; }
+
+  @media print {
+    .theme-toolbar, .main-nav-tabs, .controls-bar, .upload-row, .toggle-ans-btn, .ai-single-btn, .no-print { display: none !important; }
+    body { background: white !important; color: black !important; padding: 0 !important; }
+    .outer-shell { border: none !important; box-shadow: none !important; background: white !important; }
+    .question-card { border: 1px solid #000 !important; background: white !important; color: black !important; }
+    .q-title { background: #f8fafc !important; color: black !important; border-left: 4px solid #000 !important; }
+    .writing-gap { background: white !important; color: black !important; border: 1px solid #000 !important; }
+  }
+
+  /* --- RWA LIVE HUB & MULTI TELEGRAM SECTION --- */
+  .rwa-live-wrapper {
+    margin-top: 32px;
+    background: var(--card-bg);
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .rwa-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--card-border);
+    margin-bottom: 16px;
+  }
+  .rwa-topbar h3 {
+    font-size: 1.25rem;
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .rwa-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .rwa-btn-sm {
+    background: var(--page-bg);
+    color: var(--text-main);
+    border: 1px solid var(--card-border);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rwa-btn-admin.active {
+    background: #f59e0b;
+    color: #050505;
+    border-color: #f59e0b;
+  }
+  .rwa-btn-add {
+    background: var(--accent);
+    color: #050505;
+    border-color: var(--accent);
+  }
+  .rwa-btn-del {
+    background: #ef4444;
+    color: #fff;
+    border: none;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rwa-search {
+    width: 100%;
+    background: var(--page-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-main);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    margin-bottom: 16px;
+  }
+  .rwa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+  }
+  .rwa-hub-card {
+    background: var(--page-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .rwa-hub-top {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    cursor: pointer;
+  }
+  .rwa-hub-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.88rem;
+    color: #fff;
+    background: #7c5dfa;
+  }
+  .rwa-hub-info { flex: 1; }
+  .rwa-hub-title { font-size: 1rem; font-weight: 700; margin-bottom: 3px; color: var(--text-main); }
+  .rwa-hub-desc { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 8px; line-height: 1.35; }
+  .rwa-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .rwa-tag {
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--accent);
+    border: 1px solid var(--card-border);
+  }
+  .rwa-tag-count { color: #34d399; }
+  .rwa-tg-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--card-border);
+  }
+  .rwa-q-btn {
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+    background: #2563eb;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .rwa-q-btn.books { background: #059669; }
+  .rwa-q-btn.tg { background: #0088cc; }
+  .rwa-item-card {
+    background: var(--page-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .rwa-item-left { flex: 1; cursor: pointer; }
+  .rwa-item-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; color: var(--text-main); }
+  .rwa-item-meta { font-size: 0.8rem; color: var(--text-muted); }
+  .rwa-viewer-box {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--card-border);
+    margin-bottom: 12px;
+  }
+  .rwa-viewer-box.pdf-mode { aspect-ratio: 4/5; max-height: 75vh; }
+  .rwa-viewer-box iframe, .rwa-viewer-box video { width: 100%; height: 100%; border: none; }
+  .rwa-admin-only { display: none !important; }
+  body.rwa-is-admin .rwa-admin-only { display: inline-flex !important; }
+  .rwa-modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.78);
+    display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px;
+  }
+  .rwa-modal-bg.open { display: flex; }
+  .rwa-modal {
+    background: var(--card-bg); border: 2px solid var(--accent);
+    border-radius: 14px; width: 100%; max-width: 460px; padding: 18px;
+    max-height: 90vh; overflow-y: auto; color: var(--text-main);
+  }
+  .rwa-modal h2 { font-size: 1.1rem; margin-bottom: 12px; color: var(--accent); }
+  .rwa-form-group { margin-bottom: 10px; }
+  .rwa-form-group label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+  .rwa-form-group input, .rwa-form-group select, .rwa-form-group textarea {
+    width: 100%; background: var(--page-bg); border: 1px solid var(--card-border);
+    color: var(--text-main); padding: 9px 10px; border-radius: 8px; font-size: 0.9rem;
+  }
+  .rwa-status-bar {
+    text-align: center; font-size: 0.82rem; padding: 7px; border-radius: 8px;
+    background: rgba(16, 185, 129, 0.15); color: #34d399; display: none; font-weight: 700; margin-bottom: 12px;
+  }
+</style>
+</head>
+<body class="theme-amoled">
+
+<div class="outer-shell">
+  <!-- Theme & Highlight Switcher Bar -->
+  <div class="theme-toolbar no-print">
+    <div class="toolbar-cluster">
+      <strong>🎨 थीम (Theme):</strong>
+      <button type="button" class="theme-pill active" onclick="setTheme('theme-amoled', this)">🌑 AMOLED Dark</button>
+      <button type="button" class="theme-pill" onclick="setTheme('theme-emerald', this)">🌲 Emerald Dark</button>
+      <button type="button" class="theme-pill" onclick="setTheme('theme-royal', this)">👑 Royal Purple</button>
+      <button type="button" class="theme-pill" onclick="setTheme('theme-light', this)">☀️ Light Mode</button>
+    </div>
+
+    <div class="toolbar-cluster">
+      <strong>🖍️ प्रश्न हाइलाइट रंग:</strong>
+      <button type="button" class="swatch-btn" style="background:#facc15;" title="Yellow Highlight" onclick="setQuestionHighlight('rgba(250,204,21,0.16)', '#facc15', '#fde047')"></button>
+      <button type="button" class="swatch-btn" style="background:#38bdf8;" title="Cyan Highlight" onclick="setQuestionHighlight('rgba(56,189,248,0.16)', '#38bdf8', '#bae6fd')"></button>
+      <button type="button" class="swatch-btn" style="background:#4ade80;" title="Green Highlight" onclick="setQuestionHighlight('rgba(74,222,128,0.16)', '#4ade80', '#bbf7d0')"></button>
+      <button type="button" class="swatch-btn" style="background:#f472b6;" title="Pink Highlight" onclick="setQuestionHighlight('rgba(244,114,182,0.16)', '#f472b6', '#fbcfe8')"></button>
+
+      <strong style="margin-left:8px;">✒️ उत्तर लेखन स्याही (Ink):</strong>
+      <button type="button" class="swatch-btn" style="background:#38bdf8;" title="Cyan Ink" onclick="setWritingInk('#38bdf8')"></button>
+      <button type="button" class="swatch-btn" style="background:#fde047;" title="Yellow Ink" onclick="setWritingInk('#fde047')"></button>
+      <button type="button" class="swatch-btn" style="background:#4ade80;" title="Green Ink" onclick="setWritingInk('#4ade80')"></button>
+      <button type="button" class="swatch-btn" style="background:#ffffff;" title="White Ink" onclick="setWritingInk('#ffffff')"></button>
+    </div>
+  </div>
+
+  <!-- Header with Live Exam Timer & Score -->
+  <header>
+    <div>
+      <h1>बिहार बोर्ड (BSEB) & Study Hub 2026–27 — All-in-One Portal</h1>
+      <p>सभी 11 विषय (10 मॉडल सेट 2020–25 PYQ) • AI उत्तर जाँच व अंक • फोटो अपलोड • Crash Courses, Books & PYQs</p>
+    </div>
+    <div class="exam-hud">
+      <div class="hud-badge" id="timerBadge">
+        ⏱️ समय: <span id="timerDisplay">01:30:00</span>
+        <button type="button" class="hud-btn" id="timerToggleBtn" onclick="toggleTimer()">⏸️ रोकें</button>
+        <button type="button" class="hud-btn" onclick="resetTimer()">🔄 रीसेट</button>
+      </div>
+      <div class="hud-badge">
+        🏆 अंक: <span id="totalScoreDisplay">0 / 36</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Unified Single-File Tab Switcher -->
+  <div class="main-nav-tabs no-print">
+    <button type="button" class="nav-tab-btn active" id="tabBtnPractice" onclick="switchMainTab('practiceView', this)">
+      ✍️ 1. बिहार बोर्ड 10वीं व 12वीं — सभी 11 विषय (10 मॉडल सेट + AI जाँच व उत्तर लेखन)
+    </button>
+    <button type="button" class="nav-tab-btn" id="tabBtnHub" onclick="switchMainTab('hubView', this)">
+      📚 2. Student Study Hub 2026–27 (Crash Courses, RWA Live Hub, Multi-Telegram & PYQs)
+    </button>
+  </div>
+
+  <!-- VIEW 1: 11 SUBJECTS 10 SETS PRACTICE PORTAL -->
+  <div class="tab-view active" id="practiceView">
+    <div class="controls-bar">
+      <div class="control-group">
+        <label for="classSelect"><strong>कक्षा:</strong></label>
+        <select id="classSelect" onchange="renderPaper()">
+          <option value="10">कक्षा 10वीं (मैट्रिक)</option>
+          <option value="12">कक्षा 12वीं (इंटरमीडिएट)</option>
+        </select>
+
+        <label for="subjectSelect"><strong>विषय:</strong></label>
+        <select id="subjectSelect" onchange="renderPaper()">
+          <option value="history">1. इतिहास (History)</option>
+          <option value="geography">2. भूगोल (Geography)</option>
+          <option value="economy">3. अर्थशास्त्र (Economics)</option>
+          <option value="polity">4. राजनीति विज्ञान (Political Science)</option>
+          <option value="hindi">5. हिन्दी (Hindi)</option>
+          <option value="english">6. अंग्रेजी (English — हिन्दी माध्यम)</option>
+          <option value="chemistry">7. रसायन विज्ञान (Chemistry)</option>
+          <option value="physics">8. भौतिक विज्ञान (Physics)</option>
+          <option value="biology">9. जीव विज्ञान (Biology)</option>
+          <option value="math">10. गणित (Mathematics)</option>
+          <option value="sanskrit">11. संस्कृत (Sanskrit)</option>
+        </select>
+
+        <label for="setSelect"><strong>सेट (1–10):</strong></label>
+        <select id="setSelect" onchange="renderPaper()">
+          <option value="1">सेट - 01 (2020–25 PYQ)</option>
+          <option value="2">सेट - 02 (2020–25 PYQ)</option>
+          <option value="3">सेट - 03 (2020–25 PYQ)</option>
+          <option value="4">सेट - 04 (2020–25 PYQ)</option>
+          <option value="5">सेट - 05 (2020–25 PYQ)</option>
+          <option value="6">सेट - 06 (2020–25 PYQ)</option>
+          <option value="7">सेट - 07 (2020–25 PYQ)</option>
+          <option value="8">सेट - 08 (2020–25 PYQ)</option>
+          <option value="9">सेट - 09 (2020–25 PYQ)</option>
+          <option value="10">सेट - 10 (2020–25 PYQ)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <button type="button" class="action-btn ai-check-all" onclick="checkAllAnswersWithAI()">🤖 AI से सभी उत्तर जाँचें और अंक दें</button>
+        <button type="button" class="action-btn hide-all" onclick="hideAllAnswers()">🙈 सभी उत्तर छुपाएँ</button>
+        <button type="button" class="action-btn save-btn" onclick="saveAllResponses()">💾 सेव करें</button>
+        <button type="button" class="action-btn outline" onclick="exportAnswersHTML()">📥 HTML डाउनलोड</button>
+        <button type="button" class="action-btn" onclick="window.print()">🖨️ प्रिंट</button>
+      </div>
+    </div>
+
+    <div class="student-info-bar no-print">
+      <div class="control-group">
+        <label for="studentName"><strong>परीक्षार्थी का नाम:</strong></label>
+        <input type="text" id="studentName" placeholder="अपना नाम लिखें..." oninput="saveStudentMeta()">
+        <label for="studentRoll"><strong>रोल कोड / रोल नंबर:</strong></label>
+        <input type="text" id="studentRoll" placeholder="उदा. 71042 / 2600101" oninput="saveStudentMeta()">
+      </div>
+      <div class="control-group">
+        <label for="timePreset"><strong>परीक्षा समय चुनें:</strong></label>
+        <select id="timePreset" onchange="changeTimePreset()">
+          <option value="1800">30 मिनट</option>
+          <option value="3600">1 घंटा</option>
+          <option value="5400" selected>1 घंटा 30 मिनट (मानक)</option>
+          <option value="11700">3 घंटा 15 मिनट (बोर्ड परीक्षा)</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="paperContainer"></div>
+
+    <div class="report-card" id="aiReportCard">
+      <h3 style="color:#c4b5fd; margin-bottom:10px;">📊 AI परीक्षा मूल्यांकन रिपोर्ट कार्ड (Result & Time Summary)</h3>
+      <div id="aiReportBody" style="font-size:0.98rem; line-height:1.8;"></div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: STUDENT STUDY HUB 2026-27 (COURSES, BOOKS & YEAR-BY-YEAR PYQs) -->
+  <div class="tab-view" id="hubView">
+    <div class="lang-bar">
+      <button type="button" class="lang-btn active" onclick="filterMedium('all', this)">All Mediums (Both)</button>
+      <button type="button" class="lang-btn" onclick="filterMedium('en', this)">English Medium Only</button>
+      <button type="button" class="lang-btn" onclick="filterMedium('hi', this)">हिन्दी माध्यम (Hindi Medium Only)</button>
+    </div>
+
+    <h2 class="section-title">1. Crash Courses (2026–27)</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <span class="badge">Session 2026–27</span>
+          <h3>Class 10 Crash Course</h3>
+          <p>Complete revision and exam preparation batch for Class 10 students.</p>
+        </div>
+        <div class="btn-group">
+          <a href="https://gb-study-targetboard.ai.studio/?batch=6ac238e10317e558761302ae" target="_blank" rel="noopener noreferrer" class="btn">Join Batch</a>
+        </div>
+      </div>
+
+      <div class="card arts">
+        <div>
+          <span class="badge">Session 2026–27</span>
+          <h3>Class 12 Arts Crash Course</h3>
+          <p>Focused crash course covering all major subjects for Class 12 Arts.</p>
+        </div>
+        <div class="btn-group">
+          <a href="https://gb-study-targetboard.ai.studio/?batch=6ac23d480317e55876174d5b" target="_blank" rel="noopener noreferrer" class="btn">Join Batch</a>
+        </div>
+      </div>
+
+      <div class="card science">
+        <div>
+          <span class="badge">Session 2026–27</span>
+          <h3>Class 12 Science Crash Course</h3>
+          <p>Intensive board exam preparation batch for Class 12 Science students.</p>
+        </div>
+        <div class="btn-group">
+          <a href="https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046" target="_blank" rel="noopener noreferrer" class="btn">Join Batch</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">2. Textbooks — CBSE & Bihar Board (English & हिन्दी)</h2>
+    <div class="grid">
+      <div class="card cbse">
+        <div>
+          <span class="badge">CBSE / NCERT (Class 1–12)</span>
+          <h3>NCERT Textbooks (English & हिन्दी)</h3>
+          <p>Official NCERT books available in both English medium and Hindi medium (हिन्दी माध्यम).</p>
+        </div>
+        <div class="btn-group">
+          <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer" class="btn med-en">English Books</a>
+          <a href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer" class="btn hindi-btn med-hi">हिन्दी पुस्तकें</a>
+        </div>
+      </div>
+
+      <div class="card bseb">
+        <div>
+          <span class="badge">Bihar Board (BSTBPC)</span>
+          <h3>Bihar Board Textbooks (Class 1–12)</h3>
+          <p>Official BSEB textbooks in Hindi medium and English medium from Bihar State Textbook Corp.</p>
+        </div>
+        <div class="btn-group">
+          <a href="https://bstbpc.bihar.gov.in/" target="_blank" rel="noopener noreferrer" class="btn med-en">English Medium</a>
+          <a href="https://bstbpc.bihar.gov.in/" target="_blank" rel="noopener noreferrer" class="btn hindi-btn med-hi">हिन्दी माध्यम</a>
+        </div>
+      </div>
+
+      <div class="card bseb">
+        <div>
+          <span class="badge">SCERT Bihar e-Books</span>
+          <h3>SCERT Bihar Digital Books</h3>
+          <p>Bilingual textbooks, syllabus PDFs, and study resources for Bihar Board students.</p>
+        </div>
+        <div class="btn-group">
+          <a href="https://scert.bihar.gov.in/eresources" target="_blank" rel="noopener noreferrer" class="btn med-en">English PDFs</a>
+          <a href="https://scert.bihar.gov.in/eresources" target="_blank" rel="noopener noreferrer" class="btn hindi-btn med-hi">हिन्दी PDFs</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">3. Year-by-Year Previous Year Papers (English & हिन्दी)</h2>
+
+    <div class="pyq-box">
+      <h3>CBSE Board PYQs — Class 10 & Class 12</h3>
+      <p>Download official CBSE question papers year-wise in English or Hindi medium:</p>
+      <div class="year-table">
+        <div class="year-card">
+          <strong>2026 Board Papers</strong>
+          <div class="medium-links">
+            <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+            <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+          </div>
+        </div>
+        <div class="year-card">
+          <strong>2025 Board Papers</strong>
+          <div class="medium-links">
+            <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+            <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+          </div>
+        </div>
+        <div class="year-card">
+          <strong>2024 Board Papers</strong>
+          <div class="medium-links">
+            <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+            <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+          </div>
+        </div>
+        <div class="year-card">
+          <strong>2023 Board Papers</strong>
+          <div class="medium-links">
+            <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+            <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+          </div>
+        </div>
+        <div class="year-card">
+          <strong>2022 Board Papers</strong>
+          <div class="medium-links">
+            <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+            <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+          </div>
+        </div>
+        <div class="year-card">
+          <strong>2021 & Older Papers</strong>
+          <div class="medium-links">
+            <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+            <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pyq-box bseb">
+      <h3>Bihar Board (BSEB) PYQs — Class 10 (Matric) & Class 12 (Inter)</h3>
+      <p>Download Bihar Board previous year & model question papers in English and Hindi medium:</p>
+      <div class="year-table">
+        <div class="year-card">
+          <strong>2026 BSEB Papers</strong>
+          <div class="medium-links">
+            <a href="https://biharboardonline.com/modelpaperinter.html" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+            <a href="https://biharboardonline.com/modelpapermatric.html" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+          </div>
+        </div>
+        <div class="year-card">
+          <strong>2025 BSEB Papers</strong>
+          <div class="medium-links">
+            <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+            <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+          </div>
+        </div>
+        <div class="year-card">
+          <strong>2024 BSEB Papers</strong>
+          <div class="medium-links">
+            <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+            <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+          </div>
+        </div>
+        <div class="year-card">
+          <strong>2023 BSEB Papers</strong>
+          <div class="medium-links">
+            <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+            <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+          </div>
+        </div>
+        <div class="year-card">
+          <strong>2022 BSEB Papers</strong>
+          <div class="medium-links">
+            <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+            <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+          </div>
+        </div>
+        <div class="year-card">
+          <strong>2021 & Older Papers</strong>
+          <div class="medium-links">
+            <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-en med-en">English</a>
+            <a href="https://www.bsebportal.in/" target="_blank" rel="noopener noreferrer" class="link-hi med-hi">हिन्दी</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">4. Multi-Telegram Channels & Study Groups (बहु-टेलीग्राम लिंक्स)</h2>
+    <div class="grid" id="multiTelegramGrid">
+      <div class="card">
+        <div>
+          <span class="badge">Class 10th & 12th Official</span>
+          <h3>Bihar Board & Target Board Telegram</h3>
+          <p>दैनिक क्लास PDF, मॉडल पेपर, वायरल प्रश्न और परीक्षा अपडेट्स के लिए सभी टेलीग्राम चैनल:</p>
+        </div>
+        <div class="btn-group">
+          <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="btn" style="background:#0088cc; color:#fff;">✈️ Class 10th Telegram</a>
+          <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="btn" style="background:#0284c7; color:#fff;">✈️ Class 12th Telegram</a>
+        </div>
+      </div>
+
+      <div class="card science">
+        <div>
+          <span class="badge">RWA & Competitive Exams</span>
+          <h3>Rojgar With Ankit (RWA) Telegram Hub</h3>
+          <p>RWA क्लास नोट्स, पीडीएफ वर्कशीट, करंट अफेयर्स और प्रैक्टिस सेट्स के लिए टेलीग्राम लिंक्स:</p>
+        </div>
+        <div class="btn-group">
+          <a href="https://t.me/RojgarwithAnkit" target="_blank" rel="noopener noreferrer" class="btn" style="background:#0088cc; color:#fff;">✈️ RWA Main Channel</a>
+          <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="btn" style="background:#059669; color:#fff;">✈️ RWA PDF Group</a>
+        </div>
+      </div>
+
+      <div class="card arts">
+        <div>
+          <span class="badge">PYQ & Notes Backup</span>
+          <h3>NCERT, PYQ & Quiz Telegram Channels</h3>
+          <p>सभी विषयों के हस्तलिखित नोट्स, ऑब्जेक्टिव क्विज़ और पिछले वर्षों के प्रश्न पत्र PDF:</p>
+        </div>
+        <div class="btn-group">
+          <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="btn" style="background:#0088cc; color:#fff;">✈️ Daily Quiz Group</a>
+          <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="btn" style="background:#d97706; color:#050505;">✈️ All Notes PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title">5. RWA Live Study Hub & Custom Batches (Direct Drive • Video • PDF • Multi-Telegram)</h2>
+    <div class="rwa-live-wrapper">
+      <div id="rwaStatusBar" class="rwa-status-bar">लोड हो रहा है...</div>
+      <div class="rwa-topbar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" id="rwaBackBtn" class="rwa-btn-sm" style="display:none;" onclick="rwaGoBack()">← वापस</button>
+          <div>
+            <h3 id="rwaHeaderTitle">RWA & VIKRANT LIVE STUDY HUB</h3>
+            <small style="color:var(--text-muted); font-size:0.78rem;">DIRECT DRIVE • BOOKS • VIDEO • PDF • MULTI-TELEGRAM (LIVE SYNC)</small>
+          </div>
+        </div>
+        <div class="rwa-actions">
+          <button type="button" id="rwaAdminAddBtn" class="rwa-btn-sm rwa-btn-add rwa-admin-only" onclick="rwaOpenAddModal()">+ बैच/फोल्डर</button>
+          <button type="button" id="rwaAdminBtn" class="rwa-btn-sm rwa-btn-admin" onclick="rwaToggleAdmin()">🔒 Admin</button>
+        </div>
+      </div>
+
+      <input type="text" id="rwaSearchInput" class="rwa-search" placeholder="RWA बैच, परीक्षा, Telegram चैनल या फाइल खोजें..." oninput="rwaRender()">
+      <div id="rwaApp"></div>
+    </div>
+  </div>
+</div>
+
+<!-- RWA Live Add Modal -->
+<div id="rwaModalBg" class="rwa-modal-bg">
+  <div class="rwa-modal">
+    <h2 id="rwaModalTitle">नया जोड़ें</h2>
+    <div id="rwaModalBody"></div>
+    <div style="display:flex; gap:10px; margin-top:12px;">
+      <button type="button" class="action-btn" style="flex:1; background:#475569; color:#fff;" onclick="rwaCloseModal()">रद्द करें</button>
+      <button type="button" class="action-btn" style="flex:1;" onclick="rwaSaveModal()">सेव करें (Live)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Note: Full Question Bank & RWA Live Script included in the downloadable file above (158 KB).
+// --- RWA LIVE HUB & MULTI-TELEGRAM ENGINE ---
+const RWA_FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
+const RWA_ADMIN_PASS = "1234";
+
+const rwaDefaultHubs = [
+  {
+    id: 'rwa_1', short: 'RWA', color: '#2563eb',
+    title: 'Rojgar With Ankit (RWA) — All Batches & Notes',
+    desc: 'RWA क्लासेस, वर्कशीट PDF, प्रैक्टिस सेट्स और सभी मुख्य Telegram चैनल्स',
+    cat: 'RWA Official Hub',
+    driveUrl: 'https://drive.google.com/',
+    booksUrl: 'https://drive.google.com/',
+    telegramLinks: [
+      { name: 'RWA Main Telegram', url: 'https://t.me/RojgarwithAnkit' },
+      { name: 'RWA PDF & Notes', url: 'https://t.me/' },
+      { name: 'RWA Quiz Group', url: 'https://t.me/' }
+    ],
+    items: [
+      { id: 'ri_1', title: 'RWA Demo Class — सामान्य अध्ययन (YouTube)', type: 'youtube', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', date: 'आज' },
+      { id: 'ri_2', title: 'RWA Official Telegram Channel (Direct Join)', type: 'telegram', url: 'https://t.me/RojgarwithAnkit', date: 'आज' }
+    ]
+  },
+  {
+    id: 'rwa_2', short: '10th', color: '#10b981',
+    title: 'Class 10th Board Special + RWA Foundation',
+    desc: 'कक्षा 10वीं बिहार बोर्ड एवं फाउंडेशन बैच नोट्स, वीडियो और मल्टी-टेलीग्राम लिंक्स',
+    cat: 'Class 10th & Board',
+    driveUrl: 'https://drive.google.com/',
+    booksUrl: 'https://drive.google.com/',
+    telegramLinks: [
+      { name: '10th Notes TG', url: 'https://t.me/' },
+      { name: '10th Quiz TG', url: 'https://t.me/' }
+    ],
+    items: []
+  },
+  {
+    id: 'rwa_3', short: 'UPSC', color: '#7c5dfa',
+    title: 'UPSC & BPSC Exam PYQ + Notes',
+    desc: 'UPSC एवं BPSC प्रारंभिक व मुख्य परीक्षा के प्रश्न पत्र और नोट्स',
+    cat: 'Government Exams',
+    driveUrl: 'https://drive.google.com/',
+    booksUrl: 'https://drive.google.com/',
+    telegramLinks: [
+      { name: 'BPSC Telegram', url: 'https://t.me/' }
+    ],
+    items: []
+  }
+];
+
+let rwaHubs = [];
+let rwaState = { view: 'hubs', hubId: null, itemId: null, isAdmin: false };
+
+function rwaShowStatus(msg, isError = false) {
+  const bar = document.getElementById('rwaStatusBar');
+  if (!bar) return;
+  bar.innerText = msg;
+  bar.style.color = isError ? '#f87171' : '#34d399';
+  bar.style.display = 'block';
+  setTimeout(() => { bar.style.display = 'none'; }, 3500);
+}
+
+async function rwaLoadFromFirebase() {
+  try {
+    const appEl = document.getElementById('rwaApp');
+    if (appEl) appEl.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-muted);">लाइव डेटा लोड हो रहा है...</div>`;
+    const res = await fetch(`${RWA_FIREBASE_DB_URL}/hubs.json`);
+    const data = await res.json();
+    if (data && Array.isArray(data)) {
+      rwaHubs = data.map(h => ({
+        ...h,
+        items: h.items || [],
+        telegramLinks: h.telegramLinks || (h.tgUrl ? [{ name: 'Telegram', url: h.tgUrl }] : [])
+      }));
+      if (!rwaHubs.some(h => (h.title || '').toLowerCase().includes('rwa') || h.id === 'rwa_1')) {
+        rwaHubs.unshift(rwaDefaultHubs[0]);
+      }
+    } else {
+      rwaHubs = rwaDefaultHubs;
+      await rwaSaveToFirebase();
+    }
+    rwaRender();
+  } catch (err) {
+    rwaHubs = rwaDefaultHubs;
+    rwaRender();
+    rwaShowStatus("❌ Firebase से कनेक्ट नहीं हो सका। ऑफ़लाइन डिफ़ॉल्ट डेटा दिखाया जा रहा है।", true);
+  }
+}
+
+async function rwaSaveToFirebase() {
+  try {
+    rwaShowStatus("लाइव सेव हो रहा है...");
+    const res = await fetch(`${RWA_FIREBASE_DB_URL}/hubs.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(rwaHubs)
+    });
+    if (res.ok) rwaShowStatus("✅ सभी डिवाइस पर लाइव अपडेट हो गया!");
+    else rwaShowStatus("❌ सेव नहीं हुआ (Firebase Rules चेक करें)", true);
+  } catch (err) {
+    rwaShowStatus("❌ नेटवर्क एरर!", true);
+  }
+}
+
+function rwaToggleAdmin() {
+  if (rwaState.isAdmin) {
+    rwaState.isAdmin = false;
+    document.body.classList.remove('rwa-is-admin');
+    document.getElementById('rwaAdminBtn').innerText = '🔒 Admin';
+    document.getElementById('rwaAdminBtn').classList.remove('active');
+    rwaRender();
+  } else {
+    const pass = prompt('RWA Hub एडमिन पासवर्ड डालें (डिफ़ॉल्ट: 1234):');
+    if (pass === RWA_ADMIN_PASS) {
+      rwaState.isAdmin = true;
+      document.body.classList.add('rwa-is-admin');
+      document.getElementById('rwaAdminBtn').innerText = '🔓 Admin ON';
+      document.getElementById('rwaAdminBtn').classList.add('active');
+      rwaRender();
+    } else if (pass !== null) {
+      alert('गलत पासवर्ड!');
+    }
+  }
+}
+
+function rwaGetYouTubeId(url) {
+  const m = (url || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+function rwaGetDrivePreview(url) {
+  if (!url) return '';
+  const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+  return url;
+}
+
+function rwaRender() {
+  const app = document.getElementById('rwaApp');
+  if (!app) return;
+  const backBtn = document.getElementById('rwaBackBtn');
+  const headerTitle = document.getElementById('rwaHeaderTitle');
+  const adminAddBtn = document.getElementById('rwaAdminAddBtn');
+  const searchInput = document.getElementById('rwaSearchInput');
+  const q = (searchInput.value || '').toLowerCase();
+
+  backBtn.style.display = rwaState.view === 'hubs' ? 'none' : 'inline-block';
+  searchInput.style.display = rwaState.view === 'viewer' ? 'none' : 'block';
+
+  if (rwaState.view === 'hubs') {
+    headerTitle.innerText = 'RWA & VIKRANT LIVE STUDY HUB';
+    adminAddBtn.innerText = '+ बैच/फोल्डर';
+
+    const list = rwaHubs.filter(h =>
+      (h.title || '').toLowerCase().includes(q) ||
+      (h.desc || '').toLowerCase().includes(q) ||
+      (h.cat || '').toLowerCase().includes(q)
+    );
+    if (!list.length) {
+      app.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-muted);">कोई बैच या फोल्डर नहीं मिला।</div>`;
+      return;
+    }
+
+    app.innerHTML = `<div class="rwa-grid">` + list.map(h => {
+      const tgList = h.telegramLinks || [];
+      const tgButtonsHtml = tgList.map(tg =>
+        `<a class="rwa-q-btn tg" href="${tg.url}" target="_blank" rel="noopener">✈️ ${tg.name} ↗</a>`
+      ).join('');
+
+      return `
+        <div class="rwa-hub-card">
+          <div class="rwa-hub-top" onclick="rwaOpenHub('${h.id}')">
+            <div class="rwa-hub-icon" style="background:${h.color || '#7c5dfa'}">${h.short || 'RWA'}</div>
+            <div class="rwa-hub-info">
+              <div class="rwa-hub-title">${h.title}</div>
+              <div class="rwa-hub-desc">${h.desc || ''}</div>
+              <div class="rwa-tags">
+                <span class="rwa-tag">${h.cat || 'Study'}</span>
+                <span class="rwa-tag rwa-tag-count">📁 ${(h.items || []).length} फाइल्स</span>
+                ${tgList.length ? `<span class="rwa-tag" style="color:#38bdf8;">✈️ ${tgList.length} Telegram</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="rwa-tg-pills">
+            ${h.driveUrl ? `<a class="rwa-q-btn" href="${h.driveUrl}" target="_blank" rel="noopener">Drive ↗</a>` : ''}
+            ${h.booksUrl ? `<a class="rwa-q-btn books" href="${h.booksUrl}" target="_blank" rel="noopener">Books ↗</a>` : ''}
+            ${tgButtonsHtml}
+            <button type="button" class="rwa-btn-del rwa-admin-only" onclick="rwaDeleteHub('${h.id}')">हटाएं</button>
+          </div>
+        </div>
+      `;
+    }).join('') + `</div>`;
+  }
+  else if (rwaState.view === 'items') {
+    const hub = rwaHubs.find(h => h.id === rwaState.hubId);
+    headerTitle.innerText = hub.title;
+    adminAddBtn.innerText = '+ वीडियो/PDF/Telegram';
+
+    const list = (hub.items || []).filter(i => (i.title || '').toLowerCase().includes(q));
+    if (!list.length) {
+      app.innerHTML = `<div style="text-align:center; padding:24px; color:var(--text-muted);">इस फोल्डर में अभी कोई फाइल या Telegram लिंक नहीं है।</div>`;
+      return;
+    }
+
+    app.innerHTML = list.map(i => {
+      const icon = i.type === 'telegram' ? '✈️ Telegram लिंक'
+                 : i.type === 'youtube' ? '▶️ YouTube'
+                 : i.type === 'drive' ? '📁 Google Drive'
+                 : i.type === 'pdf' ? '📄 PDF'
+                 : '🎬 वीडियो';
+      return `
+        <div class="rwa-item-card">
+          <div class="rwa-item-left" onclick="rwaOpenItem('${i.id}')">
+            <div class="rwa-item-title">${i.title}</div>
+            <div class="rwa-item-meta">${icon} • 📅 ${i.date || 'आज'}</div>
+          </div>
+          <button type="button" class="rwa-btn-del rwa-admin-only" onclick="rwaDeleteItem('${i.id}')">हटाएं</button>
+        </div>
+      `;
+    }).join('');
+  }
+  else if (rwaState.view === 'viewer') {
+    const hub = rwaHubs.find(h => h.id === rwaState.hubId);
+    const item = (hub.items || []).find(i => i.id === rwaState.itemId);
+    headerTitle.innerText = item.title;
+
+    let embedHtml = '';
+    let isPdf = item.type === 'pdf' || item.type === 'drive';
+
+    if (item.type === 'youtube') {
+      const ytId = rwaGetYouTubeId(item.url);
+      embedHtml = ytId
+        ? `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allowfullscreen allow="autoplay; encrypted-media"></iframe>`
+        : `<div style="padding:30px; text-align:center; color:#94a3b8;">गलत YouTube लिंक। नीचे दिए गए बटन से सीधे खोलें।</div>`;
+    } else if (item.type === 'drive') {
+      embedHtml = `<iframe src="${rwaGetDrivePreview(item.url)}" allowfullscreen></iframe>`;
+    } else if (item.type === 'pdf') {
+      const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(item.url)}`;
+      embedHtml = `<iframe src="${viewerUrl}"></iframe>`;
+    } else {
+      embedHtml = `<video controls autoplay src="${item.url}"></video>`;
+    }
+
+    app.innerHTML = `
+      <div class="rwa-viewer-box ${isPdf ? 'pdf-mode' : ''}">${embedHtml}</div>
+      <div style="font-size:1rem; font-weight:700; margin-bottom:10px;">${item.title}</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="action-btn" style="flex:1; text-align:center; text-decoration:none; background:#ef4444; color:#fff;" href="${item.url}" target="_blank" rel="noopener">🔗 बाहर खोलें / डाउनलोड करें</a>
+        <button type="button" class="action-btn" style="flex:1;" onclick="rwaRender()">🔄 रीलोड करें</button>
+      </div>
+    `;
+  }
+}
+
+function rwaOpenHub(id) { rwaState.hubId = id; rwaState.view = 'items'; document.getElementById('rwaSearchInput').value = ''; rwaRender(); }
+function rwaOpenItem(id) {
+  const hub = rwaHubs.find(h => h.id === rwaState.hubId);
+  const item = (hub.items || []).find(i => i.id === id);
+  if (!item) return;
+  if (item.type === 'telegram') {
+    window.open(item.url, '_blank', 'noopener,noreferrer');
+    return;
+  }
+  rwaState.itemId = id;
+  rwaState.view = 'viewer';
+  rwaRender();
+}
+function rwaGoBack() {
+  if (rwaState.view === 'viewer') rwaState.view = 'items';
+  else if (rwaState.view === 'items') rwaState.view = 'hubs';
+  rwaRender();
+}
+
+async function rwaDeleteHub(id) {
+  if (!rwaState.isAdmin) return;
+  if (confirm('क्या आप इस पूरे बैच/फोल्डर को हटाना चाहते हैं?')) {
+    rwaHubs = rwaHubs.filter(h => h.id !== id);
+    rwaRender();
+    await rwaSaveToFirebase();
+  }
+}
+async function rwaDeleteItem(id) {
+  if (!rwaState.isAdmin) return;
+  if (confirm('क्या आप इस फाइल/लिंक को हटाना चाहते हैं?')) {
+    const hub = rwaHubs.find(h => h.id === rwaState.hubId);
+    hub.items = (hub.items || []).filter(i => i.id !== id);
+    rwaRender();
+    await rwaSaveToFirebase();
+  }
+}
+
+function rwaOpenAddModal() {
+  if (!rwaState.isAdmin) return;
+  const title = document.getElementById('rwaModalTitle');
+  const body = document.getElementById('rwaModalBody');
+
+  if (rwaState.view === 'hubs') {
+    title.innerText = 'नया RWA / Study बैच + Multi-Telegram जोड़ें';
+    body.innerHTML = `
+      <div class="rwa-form-group"><label>बैच का नाम</label><input id="rf_title" placeholder="जैसे: RWA Class 10th / Target Board"></div>
+      <div class="rwa-form-group"><label>छोटा कोड (Icon पर दिखेगा)</label><input id="rf_short" placeholder="जैसे: RWA, 10th, UPSC" maxlength="5"></div>
+      <div class="rwa-form-group"><label>विवरण (Description)</label><input id="rf_desc" placeholder="जैसे: क्लासेस, PYQ और टेलीग्राम नोट्स"></div>
+      <div class="rwa-form-group"><label>कैटेगरी</label><input id="rf_cat" value="RWA & Board Exams"></div>
+      <div class="rwa-form-group"><label>Direct Drive लिंक (वैकल्पिक)</label><input id="rf_drive" placeholder="https://drive.google.com/..."></div>
+      <div class="rwa-form-group"><label>Books लिंक (वैकल्पिक)</label><input id="rf_books" placeholder="https://..."></div>
+      <div class="rwa-form-group">
+        <label>Multi-Telegram लिंक्स (हर लाइन में: नाम | लिंक)</label>
+        <textarea id="rf_tg_multi" rows="3" placeholder="RWA Main | https://t.me/RojgarwithAnkit&#10;PDF Group | https://t.me/example"></textarea>
+      </div>
+    `;
+  } else if (rwaState.view === 'items') {
+    title.innerText = 'नई फाइल / Telegram लिंक जोड़ें';
+    body.innerHTML = `
+      <div class="rwa-form-group"><label>फाइल / वीडियो / Telegram का नाम</label><input id="rf_ititle" placeholder="जैसे: RWA Maths Class-01 या Telegram PDF Channel"></div>
+      <div class="rwa-form-group"><label>प्रकार चुनें</label>
+        <select id="rf_itype">
+          <option value="telegram">✈️ Telegram लिंक (Multi-Telegram)</option>
+          <option value="youtube">▶️ YouTube वीडियो (URL)</option>
+          <option value="drive">📁 Google Drive (वीडियो या PDF लिंक)</option>
+          <option value="pdf">📄 Direct PDF लिंक</option>
+          <option value="mp4">🎬 Direct MP4 वीडियो लिंक</option>
+        </select>
+      </div>
+      <div class="rwa-form-group"><label>लिंक (URL) यहाँ पेस्ट करें</label><input id="rf_iurl" placeholder="https://..."></div>
+    `;
+  }
+  document.getElementById('rwaModalBg').classList.add('open');
+}
+
+function rwaCloseModal() { document.getElementById('rwaModalBg').classList.remove('open'); }
+
+async function rwaSaveModal() {
+  if (rwaState.view === 'hubs') {
+    const title = document.getElementById('rf_title').value.trim();
+    if (!title) return alert('नाम लिखना ज़रूरी है!');
+    const rawTg = document.getElementById('rf_tg_multi').value.trim();
+    const telegramLinks = [];
+    if (rawTg) {
+      rawTg.split('\n').forEach((line, idx) => {
+        const parts = line.split('|').map(s => s.trim());
+        if (parts.length === 2 && parts[1]) {
+          telegramLinks.push({ name: parts[0] || `Telegram ${idx + 1}`, url: parts[1] });
+        } else if (parts[0] && parts[0].startsWith('http')) {
+          telegramLinks.push({ name: `Telegram ${idx + 1}`, url: parts[0] });
+        }
+      });
+    }
+    rwaHubs.unshift({
+      id: 'rwa_' + Date.now(),
+      title,
+      short: (document.getElementById('rf_short').value.trim() || 'RWA').toUpperCase(),
+      color: '#2563eb',
+      desc: document.getElementById('rf_desc').value.trim() || 'स्टडी मटेरियल व टेलीग्राम लिंक्स',
+      cat: document.getElementById('rf_cat').value.trim() || 'Study',
+      driveUrl: document.getElementById('rf_drive').value.trim(),
+      booksUrl: document.getElementById('rf_books').value.trim(),
+      telegramLinks,
+      items: []
+    });
+  } else if (rwaState.view === 'items') {
+    const title = document.getElementById('rf_ititle').value.trim();
+    const url = document.getElementById('rf_iurl').value.trim();
+    if (!title || !url) return alert('नाम और लिंक दोनों भरें!');
+    const hub = rwaHubs.find(h => h.id === rwaState.hubId);
+    if (!hub.items) hub.items = [];
+    hub.items.unshift({
+      id: 'ri_' + Date.now(),
+      title,
+      type: document.getElementById('rf_itype').value,
+      url,
+      date: new Date().toLocaleDateString('hi-IN')
+    });
+  }
+  rwaCloseModal();
+  rwaRender();
+  await rwaSaveToFirebase();
+}
+
+rwaLoadFromFirebase();
+</script>
+</body>
+</html>
 
