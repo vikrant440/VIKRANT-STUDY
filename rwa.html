@@ -3,85 +3,100 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>स्टडी हब - ऑल-इन-वन ऐप (Live)</title>
+<title>All-in-One Study Hub (Live)</title>
 <style>
   :root {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --border: #334155;
-    --accent: #7c5dfa;
-    --green: #10b981;
-    --red: #ef4444;
+    --bg: #050505;
+    --card: #121215;
+    --border: #27272a;
+    --accent: #7c3aed;
+    --accent-soft: rgba(124, 58, 237, 0.16);
     --text: #f8fafc;
-    --muted: #94a3b8;
+    --muted: #a1a1aa;
   }
-  body.theme-dark { --bg: #09090b; --card: #18181b; --border: #27272a; }
-  body.theme-emerald { --bg: #06211c; --card: #0c332c; --border: #134e4a; }
+  /* Multiple Colour & Dark Theme Options */
+  body.theme-slate { --bg: #0f172a; --card: #1e293b; --border: #334155; --accent: #38bdf8; --accent-soft: rgba(56, 189, 248, 0.15); }
+  body.theme-emerald { --bg: #041c17; --card: #0a2e26; --border: #134e4a; --accent: #10b981; --accent-soft: rgba(16, 185, 129, 0.15); }
+  body.theme-crimson { --bg: #0f070a; --card: #1c1015; --border: #3b1c26; --accent: #f43f5e; --accent-soft: rgba(244, 63, 94, 0.15); }
+  body.theme-saffron { --bg: #0c0905; --card: #1a140c; --border: #382816; --accent: #f97316; --accent-soft: rgba(249, 115, 22, 0.15); }
+  body.theme-light { --bg: #f1f5f9; --card: #ffffff; --border: #cbd5e1; --accent: #4f46e5; --accent-soft: rgba(79, 70, 229, 0.12); --text: #0f172a; --muted: #475569; }
 
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 70px; transition: background 0.3s; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 70px; transition: background 0.25s, color 0.25s; }
 
   /* Topbar */
   .topbar {
     position: sticky; top: 0; z-index: 30;
-    background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(8px);
-    padding: 12px 14px; border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    background: var(--card); border-bottom: 1px solid var(--border);
+    padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
   }
   .brand { display: flex; align-items: center; gap: 8px; }
-  .brand h1 { font-size: 16px; font-weight: 800; color: #38bdf8; }
+  .brand h1 { font-size: 16px; font-weight: 800; color: var(--accent); }
   .brand small { display: block; font-size: 10px; color: var(--muted); }
+
   .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .btn-sm {
-    background: var(--card); color: #fff; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
     padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
   }
   .btn-admin.active { background: #f59e0b; color: #000; border-color: #f59e0b; }
-  .btn-add { background: var(--accent); border-color: var(--accent); }
-  .btn-del { background: var(--red); border-color: var(--red); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; border: none; }
+  .btn-add { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-del { background: #ef4444; color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; border: none; }
 
-  /* Search */
+  /* Theme Dots */
+  .theme-dots { display: flex; gap: 5px; align-items: center; background: var(--bg); padding: 4px 7px; border-radius: 20px; border: 1px solid var(--border); }
+  .t-dot { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid #fff; cursor: pointer; transition: transform 0.15s; }
+  .t-dot:hover { transform: scale(1.2); }
+
+  /* Search & Category Chips */
   .search-wrap { padding: 12px 14px 4px; max-width: 1000px; margin: auto; display: flex; gap: 8px; }
   .search-wrap input {
     flex: 1; background: var(--card); border: 1px solid var(--border);
-    color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 14px; outline: none;
+    color: var(--text); padding: 10px 14px; border-radius: 10px; font-size: 14px; outline: none;
   }
+  .chips-bar { padding: 8px 14px 2px; max-width: 1000px; margin: auto; display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; }
+  .chips-bar::-webkit-scrollbar { display: none; }
+  .chip {
+    padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;
+    background: var(--card); border: 1px solid var(--border); color: var(--muted); cursor: pointer; white-space: nowrap;
+  }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  /* Grid Container */
+  /* Grid & Cards */
   .container { padding: 12px 14px; max-width: 1000px; margin: auto; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
 
-  /* Hub Card */
   .hub-card {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
   }
   .hub-top { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
   .hub-icon {
-    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+    width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 14px; color: #fff; background: var(--accent);
+    font-weight: 800; font-size: 13px; color: #fff; background: var(--accent);
   }
   .hub-info { flex: 1; }
   .hub-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
   .hub-desc { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.3; }
   .tags { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tag { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: #0f172a; color: #38bdf8; border: 1px solid var(--border); }
-  .tag-count { color: #34d399; }
+  .tag { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .tag-count { background: rgba(16, 185, 129, 0.15); color: #10b981; }
   .arrow-btn {
-    width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
-    background: transparent; color: #fff; display: flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; color: var(--muted);
   }
   .hub-footer {
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
     padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted);
   }
-  .quick-links { display: flex; gap: 6px; }
+  .quick-links { display: flex; gap: 6px; flex-wrap: wrap; }
   .q-btn {
-    padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 600;
-    text-decoration: none; color: #fff; background: #2563eb; cursor: pointer; border: none;
+    padding: 5px 9px; border-radius: 7px; font-size: 11px; font-weight: 600;
+    text-decoration: none; color: #fff; background: #2563eb; border: none;
   }
-  .q-btn.books { background: #059669; }
+  .q-btn.notes { background: #059669; }
+  .q-btn.test { background: #d97706; }
 
   /* Item Card */
   .item-card {
@@ -106,7 +121,7 @@
     font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; text-align: center; text-decoration: none;
   }
 
-  /* Admin Only Visibility */
+  /* Admin Only */
   .admin-only { display: none !important; }
   body.is-admin .admin-only { display: inline-flex !important; }
 
@@ -126,10 +141,10 @@
   .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
   .form-group input, .form-group select {
     width: 100%; background: var(--bg); border: 1px solid var(--border);
-    color: #fff; padding: 9px 10px; border-radius: 8px; font-size: 14px;
+    color: var(--text); padding: 9px 10px; border-radius: 8px; font-size: 14px;
   }
   .empty { text-align: center; color: var(--muted); padding: 40px 10px; font-size: 14px; }
-  .status-bar { text-align: center; font-size: 11px; padding: 6px; background: #1e293b; color: #34d399; display: none; font-weight: 600; }
+  .status-bar { text-align: center; font-size: 11px; padding: 6px; background: var(--card); color: #10b981; display: none; font-weight: 600; border-bottom: 1px solid var(--border); }
 </style>
 </head>
 <body>
@@ -140,20 +155,29 @@
   <div class="brand">
     <button id="backBtn" class="btn-sm" style="display:none;" onclick="goBack()">←</button>
     <div>
-      <h1 id="headerTitle">VIKRANT STUDY</h1>
-      <small id="headerSub">DIRECT DRIVE • BOOKS • VIDEO • PDF</small>
+      <h1 id="headerTitle">ALL-IN-ONE STUDY HUB</h1>
+      <small id="headerSub">PW • KGS • GYAN BINDU • RWA • UPSC • BPSC</small>
     </div>
   </div>
   <div class="top-actions">
-    <button class="btn-sm" onclick="cycleTheme()">🎨 Theme</button>
+    <div class="theme-dots" title="Theme & Colour बदलें">
+      <div class="t-dot" style="background:#050505" onclick="setTheme('')" title="AMOLED Dark"></div>
+      <div class="t-dot" style="background:#0f172a" onclick="setTheme('theme-slate')" title="Slate Blue"></div>
+      <div class="t-dot" style="background:#064e3b" onclick="setTheme('theme-emerald')" title="Emerald Green"></div>
+      <div class="t-dot" style="background:#be123c" onclick="setTheme('theme-crimson')" title="Crimson Red"></div>
+      <div class="t-dot" style="background:#ea580c" onclick="setTheme('theme-saffron')" title="Saffron Orange"></div>
+      <div class="t-dot" style="background:#f8fafc" onclick="setTheme('theme-light')" title="Simple Light"></div>
+    </div>
     <button id="adminAddBtn" class="btn-sm btn-add admin-only" onclick="openAddModal()">+ जोड़ें</button>
     <button id="adminBtn" class="btn-sm btn-admin" onclick="toggleAdmin()">🔒 Admin</button>
   </div>
 </div>
 
 <div id="searchWrap" class="search-wrap">
-  <input type="text" id="searchInput" placeholder="बैच, परीक्षा या फाइल खोजें..." oninput="render()">
+  <input type="text" id="searchInput" placeholder="कोई भी बैच, कोचिंग, वीडियो या PDF खोजें..." oninput="render()">
 </div>
+
+<div id="catBar" class="chips-bar"></div>
 
 <div id="app" class="container"></div>
 
@@ -170,40 +194,72 @@
 </div>
 
 <script>
-// आपका Firebase Realtime Database URL
+// Firebase Realtime Database URL (All Batches के लिए '/all_batches_hubs.json')
 const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
-const ADMIN_PASS = "1234"; // एडमिन पासवर्ड
+const ADMIN_PASS = "1234";
 
 const defaultHubs = [
   {
-    id: 'h1', short: 'UPSC', color: '#475569',
-    title: 'UPSC New Papers (Hindi & English)',
-    desc: 'UPSC नए प्रश्न पत्र - हिंदी और अंग्रेजी माध्यम',
-    cat: 'Government Exams',
+    id: 'b_pw', short: 'PW', color: '#7c3aed',
+    title: 'Physics Wallah (PW) All Batches',
+    desc: 'Lakshya, Arjuna, Udaan & SSC/UPSC Wallah Video Lectures, Class Notes & DPP',
+    cat: 'Physics Wallah',
     driveUrl: 'https://drive.google.com/',
-    booksUrl: 'https://drive.google.com/',
+    notesUrl: 'https://drive.google.com/',
+    testUrl: 'https://drive.google.com/',
     items: [
-      { id: 'i1', title: 'आधुनिक इतिहास - Lecture 1 (YouTube)', type: 'youtube', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', date: 'आज' }
+      { id: 'i1', title: 'Physics Lecture-01 (YouTube)', type: 'youtube', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', date: 'आज' }
     ]
   },
   {
-    id: 'h2', short: 'BPSC', color: '#16a34a',
-    title: 'BPSC Exam & PYQ',
-    desc: 'BPSC Prelims, Mains, Previous Year Questions व नोट्स',
-    cat: 'Government Exams',
+    id: 'b_kgs', short: 'KGS', color: '#e11d48',
+    title: 'Khan Global Studies (KGS) Batches',
+    desc: 'UPSC, BPSC, Map Class & GS Foundation by Khan Sir & Team',
+    cat: 'KGS',
     driveUrl: 'https://drive.google.com/',
-    booksUrl: 'https://drive.google.com/',
+    notesUrl: 'https://drive.google.com/',
+    testUrl: '',
+    items: []
+  },
+  {
+    id: 'b_gb', short: 'GB', color: '#ea580c',
+    title: 'Gyan Bindu GS Academy (Patna)',
+    desc: 'Bihar Daroga (SI), BPSC, BSSC & GS Target Batch Notes & Practice Sets',
+    cat: 'Gyan Bindu',
+    driveUrl: 'https://drive.google.com/',
+    notesUrl: 'https://drive.google.com/',
+    testUrl: '',
+    items: []
+  },
+  {
+    id: 'b_rwa', short: 'RWA', color: '#2563eb',
+    title: 'Rojgar With Ankit (RWA) / SSC / Railway',
+    desc: 'SSC CHSL, CGL, RRB NTPC, UP/Bihar Police Classes & PDF Notes',
+    cat: 'SSC / Railway',
+    driveUrl: 'https://drive.google.com/',
+    notesUrl: 'https://drive.google.com/',
+    testUrl: '',
+    items: []
+  },
+  {
+    id: 'b_upsc', short: 'UPSC', color: '#059669',
+    title: 'UPSC & BPSC PYQ + Books Hub',
+    desc: 'Prelims & Mains Previous Year Papers, NCERT Books & Standard Notes',
+    cat: 'UPSC / BPSC',
+    driveUrl: 'https://drive.google.com/',
+    notesUrl: 'https://drive.google.com/',
+    testUrl: '',
     items: []
   }
 ];
 
 let hubs = [];
-let state = { view: 'hubs', hubId: null, itemId: null, isAdmin: false, themeIdx: 0 };
+let state = { view: 'hubs', hubId: null, itemId: null, isAdmin: false, theme: '', selectedCat: 'All' };
 
 function showStatus(msg, isError = false) {
   const bar = document.getElementById('statusBar');
   bar.innerText = msg;
-  bar.style.color = isError ? '#f87171' : '#34d399';
+  bar.style.color = isError ? '#ef4444' : '#10b981';
   bar.style.display = 'block';
   setTimeout(() => { bar.style.display = 'none'; }, 3500);
 }
@@ -211,8 +267,8 @@ function showStatus(msg, isError = false) {
 // Firebase से लाइव डेटा लोड करना
 async function loadFromFirebase() {
   try {
-    document.getElementById('app').innerHTML = `<div class="empty">लाइव डेटा लोड हो रहा है...</div>`;
-    const res = await fetch(`${FIREBASE_DB_URL}/hubs.json`);
+    document.getElementById('app').innerHTML = `<div class="empty">लाइव बैच लोड हो रहे हैं...</div>`;
+    const res = await fetch(`${FIREBASE_DB_URL}/all_batches_hubs.json`);
     const data = await res.json();
     if (data && Array.isArray(data)) {
       hubs = data.map(h => ({ ...h, items: h.items || [] }));
@@ -224,31 +280,35 @@ async function loadFromFirebase() {
   } catch (err) {
     hubs = defaultHubs;
     render();
-    showStatus("❌ Firebase से कनेक्ट नहीं हो सका। इंटरनेट या Rules चेक करें।", true);
+    showStatus("❌ Firebase से कनेक्ट नहीं हो सका। इंटरनेट चेक करें।", true);
   }
 }
 
-// Firebase में लाइव डेटा सेव करना (सभी डिवाइस पर तुरंत अपडेट होगा)
+// Firebase में लाइव सेव करना
 async function saveToFirebase() {
   try {
     showStatus("लाइव सेव हो रहा है...");
-    const res = await fetch(`${FIREBASE_DB_URL}/hubs.json`, {
+    const res = await fetch(`${FIREBASE_DB_URL}/all_batches_hubs.json`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(hubs)
     });
     if (res.ok) showStatus("✅ सभी डिवाइस पर लाइव अपडेट हो गया!");
-    else showStatus("❌ सेव नहीं हुआ (Firebase Rules में read/write true करें)", true);
+    else showStatus("❌ सेव नहीं हुआ (Firebase Rules चेक करें)", true);
   } catch (err) {
     showStatus("❌ नेटवर्क एरर!", true);
   }
 }
 
-const themes = ['', 'theme-dark', 'theme-emerald'];
-function cycleTheme() {
-  state.themeIdx = (state.themeIdx + 1) % themes.length;
-  document.body.className = (state.isAdmin ? 'is-admin ' : '') + themes[state.themeIdx];
+function setTheme(themeClass) {
+  state.theme = themeClass;
+  document.body.className = (state.isAdmin ? 'is-admin ' : '') + themeClass;
+  localStorage.setItem('study_hub_theme', themeClass);
 }
+
+// सेव की गई थीम लोड करें
+const savedTheme = localStorage.getItem('study_hub_theme');
+if (savedTheme !== null) setTheme(savedTheme);
 
 function toggleAdmin() {
   if (state.isAdmin) {
@@ -282,28 +342,45 @@ function getDrivePreview(url) {
   return url;
 }
 
+function setCategory(cat) {
+  state.selectedCat = cat;
+  render();
+}
+
 function render() {
   const app = document.getElementById('app');
   const backBtn = document.getElementById('backBtn');
   const headerTitle = document.getElementById('headerTitle');
   const adminAddBtn = document.getElementById('adminAddBtn');
   const searchWrap = document.getElementById('searchWrap');
+  const catBar = document.getElementById('catBar');
   const q = document.getElementById('searchInput').value.toLowerCase();
 
   backBtn.style.display = state.view === 'hubs' ? 'none' : 'inline-block';
   searchWrap.style.display = state.view === 'viewer' ? 'none' : 'flex';
+  catBar.style.display = state.view === 'hubs' ? 'flex' : 'none';
 
   if (state.view === 'hubs') {
-    headerTitle.innerText = 'VIKRANT STUDY';
-    adminAddBtn.innerText = '+ बैच/फोल्डर';
+    headerTitle.innerText = 'ALL-IN-ONE STUDY HUB';
+    adminAddBtn.innerText = '+ नया बैच';
 
-    const list = hubs.filter(h => h.title.toLowerCase().includes(q) || (h.desc || '').toLowerCase().includes(q));
+    const cats = ['All', ...new Set(hubs.map(h => h.cat || 'General'))];
+    catBar.innerHTML = cats.map(c => `
+      <div class="chip ${state.selectedCat === c ? 'active' : ''}" onclick="setCategory('${c}')">${c}</div>
+    `).join('');
+
+    const list = hubs.filter(h => {
+      const matchCat = state.selectedCat === 'All' || (h.cat || 'General') === state.selectedCat;
+      const matchQ = h.title.toLowerCase().includes(q) || (h.desc || '').toLowerCase().includes(q) || (h.cat || '').toLowerCase().includes(q);
+      return matchCat && matchQ;
+    });
+
     if (!list.length) { app.innerHTML = `<div class="empty">कोई बैच नहीं मिला।</div>`; return; }
 
     app.innerHTML = `<div class="grid">` + list.map(h => `
       <div class="hub-card">
         <div class="hub-top" onclick="openHub('${h.id}')">
-          <div class="hub-icon" style="background:${h.color || '#7c5dfa'}">${h.short || 'ST'}</div>
+          <div class="hub-icon" style="background:${h.color || 'var(--accent)'}">${h.short || 'ST'}</div>
           <div class="hub-info">
             <div class="hub-title">${h.title}</div>
             <div class="hub-desc">${h.desc || ''}</div>
@@ -315,10 +392,11 @@ function render() {
           <div class="arrow-btn">›</div>
         </div>
         <div class="hub-footer">
-          <span>📂 Direct Drive & Books</span>
+          <span>📂 Quick Links</span>
           <div class="quick-links">
             ${h.driveUrl ? `<a class="q-btn" href="${h.driveUrl}" target="_blank">Drive ↗</a>` : ''}
-            ${h.booksUrl ? `<a class="q-btn books" href="${h.booksUrl}" target="_blank">Books ↗</a>` : ''}
+            ${h.notesUrl ? `<a class="q-btn notes" href="${h.notesUrl}" target="_blank">Notes ↗</a>` : ''}
+            ${h.testUrl ? `<a class="q-btn test" href="${h.testUrl}" target="_blank">Test ↗</a>` : ''}
             <button class="btn-del admin-only" onclick="deleteHub('${h.id}')">हटाएं</button>
           </div>
         </div>
@@ -328,11 +406,11 @@ function render() {
   else if (state.view === 'items') {
     const hub = hubs.find(h => h.id === state.hubId);
     headerTitle.innerText = hub.title;
-    adminAddBtn.innerText = '+ वीडियो/Drive/PDF';
+    adminAddBtn.innerText = '+ वीडियो/PDF जोड़ें';
 
     const list = (hub.items || []).filter(i => i.title.toLowerCase().includes(q));
     if (!list.length) {
-      app.innerHTML = `<div class="empty">इस फोल्डर में अभी कोई फाइल नहीं है।</div>`;
+      app.innerHTML = `<div class="empty">इस बैच में अभी कोई फाइल नहीं है।</div>`;
       return;
     }
 
@@ -392,7 +470,7 @@ function goBack() {
 
 async function deleteHub(id) {
   if (!state.isAdmin) return;
-  if (confirm('क्या आप इस पूरे बैच/फोल्डर को हटाना चाहते हैं?')) {
+  if (confirm('क्या आप इस पूरे बैच को हटाना चाहते हैं?')) {
     hubs = hubs.filter(h => h.id !== id);
     render();
     await saveToFirebase();
@@ -414,19 +492,29 @@ function openAddModal() {
   const body = document.getElementById('modalBody');
 
   if (state.view === 'hubs') {
-    title.innerText = 'नया बैच / फोल्डर जोड़ें';
+    title.innerText = 'नया बैच जोड़ें (PW / KGS / GB / RWA / Other)';
     body.innerHTML = `
-      <div class="form-group"><label>बैच का नाम</label><input id="f_title" placeholder="जैसे: Target Board / RWA"></div>
-      <div class="form-group"><label>छोटा नाम (Icon पर दिखेगा)</label><input id="f_short" placeholder="जैसे: TB, RWA, UPSC" maxlength="5"></div>
-      <div class="form-group"><label>विवरण (Description)</label><input id="f_desc" placeholder="जैसे: क्लासेस, PYQ और नोट्स"></div>
-      <div class="form-group"><label>कैटेगरी</label><input id="f_cat" value="Government Exams"></div>
+      <div class="form-group"><label>बैच का नाम</label><input id="f_title" placeholder="जैसे: Lakshya JEE / Bihar Daroga / SSC CGL"></div>
+      <div class="form-group"><label>छोटा कोड (Icon पर दिखेगा)</label><input id="f_short" placeholder="जैसे: PW, KGS, GB, RWA" maxlength="5"></div>
+      <div class="form-group"><label>विवरण (Description)</label><input id="f_desc" placeholder="जैसे: क्लासेस, नोट्स और टेस्ट सीरीज"></div>
+      <div class="form-group"><label>कोचिंग / कैटेगरी</label><input id="f_cat" placeholder="जैसे: Physics Wallah, KGS, Gyan Bindu, UPSC"></div>
+      <div class="form-group"><label>कार्ड का रंग चुनें</label>
+        <select id="f_color">
+          <option value="#7c3aed">Purple (PW)</option>
+          <option value="#e11d48">Crimson Red (KGS)</option>
+          <option value="#ea580c">Saffron Orange (Gyan Bindu)</option>
+          <option value="#2563eb">Royal Blue (RWA / SSC)</option>
+          <option value="#059669">Emerald Green (UPSC / BPSC)</option>
+        </select>
+      </div>
       <div class="form-group"><label>Direct Drive लिंक (वैकल्पिक)</label><input id="f_drive" placeholder="https://drive.google.com/..."></div>
-      <div class="form-group"><label>Books लिंक (वैकल्पिक)</label><input id="f_books" placeholder="https://..."></div>
+      <div class="form-group"><label>Books / Notes लिंक (वैकल्पिक)</label><input id="f_notes" placeholder="https://..."></div>
+      <div class="form-group"><label>Test / DPP लिंक (वैकल्पिक)</label><input id="f_test" placeholder="https://..."></div>
     `;
   } else if (state.view === 'items') {
     title.innerText = 'नई फाइल जोड़ें (YouTube / Drive / PDF)';
     body.innerHTML = `
-      <div class="form-group"><label>फाइल / वीडियो का नाम</label><input id="f_ititle" placeholder="जैसे: Lecture-01 या भूगोल नोट्स"></div>
+      <div class="form-group"><label>फाइल / वीडियो का नाम</label><input id="f_ititle" placeholder="जैसे: Lecture-01 या Class Notes PDF"></div>
       <div class="form-group"><label>फाइल का प्रकार</label>
         <select id="f_itype">
           <option value="youtube">YouTube वीडियो (URL)</option>
@@ -450,12 +538,13 @@ async function saveModal() {
     hubs.unshift({
       id: 'h_' + Date.now(),
       title,
-      short: document.getElementById('f_short').value.trim() || 'NEW',
-      color: '#7c5dfa',
+      short: (document.getElementById('f_short').value.trim() || 'NEW').toUpperCase(),
+      color: document.getElementById('f_color').value,
       desc: document.getElementById('f_desc').value.trim() || 'स्टडी मटेरियल',
-      cat: document.getElementById('f_cat').value.trim() || 'Study',
+      cat: document.getElementById('f_cat').value.trim() || 'General',
       driveUrl: document.getElementById('f_drive').value.trim(),
-      booksUrl: document.getElementById('f_books').value.trim(),
+      notesUrl: document.getElementById('f_notes').value.trim(),
+      testUrl: document.getElementById('f_test').value.trim(),
       items: []
     });
   } else if (state.view === 'items') {
