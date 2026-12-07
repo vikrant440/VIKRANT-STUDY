@@ -3,272 +3,540 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Books & PDF Library</title>
+<title>PW Books & PDF Library - Physics Wallah (Live)</title>
 <style>
-:root{--bg:#070a10;--panel:#0e131d;--panel2:#151c2a;--text:#f3f4f6;--muted:#9ca3af;--border:#232c3d;--accent:#7c3aed;--heart:#ef4444;--ok:#10b981}
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{background:var(--bg);color:var(--text);padding:16px}.app{max-width:1080px;margin:auto}
-.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:16px}
-.filters,.admin-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-input,select{background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:9px 10px;border-radius:7px;font-size:.9rem}
-input:focus,select:focus{outline:none;border-color:var(--accent)}
-button{cursor:pointer;border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:8px 12px;border-radius:7px;font-size:.85rem;font-weight:600}
-button:hover{filter:brightness(1.12)}button:disabled{opacity:.55;cursor:not-allowed}
-button.active{background:var(--accent);border-color:var(--accent);color:#fff}.fav-tab.active{background:var(--heart);border-color:var(--heart)}
-.btn-ok{background:var(--ok);border-color:var(--ok);color:#fff}.btn-del{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.4);color:#fca5a5}
-.admin-only{display:none}body.is-admin .admin-only{display:inline-flex;align-items:center;gap:6px}
-.btn-admin{background:#1f2937}body.is-admin .btn-admin{background:#f59e0b;border-color:#f59e0b;color:#111827}
-.folder-strip{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.folder-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--border);font-size:.84rem;font-weight:600;cursor:pointer}
-.folder-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}.chip-del{display:none;background:none;border:0;padding:0 2px;color:inherit}body.is-admin .chip-del{display:inline}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
-.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.folder-badge{display:inline-block;font-size:.72rem;font-weight:700;color:#c4b5fd;background:rgba(124,58,237,.16);border:1px solid rgba(124,58,237,.35);padding:2px 8px;border-radius:999px;margin-bottom:6px}
-.book-title{font-size:1.02rem;font-weight:700;word-break:break-word}.heart-btn{background:none;border:0;padding:2px;font-size:1.35rem;color:#9ca3af}.heart-btn.liked{color:var(--heart)}
-.res-list{display:flex;flex-direction:column;gap:7px}.res-item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--border);padding:8px 10px;border-radius:7px;font-size:.84rem}
-.res-link{color:var(--text);text-decoration:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.open-pill{background:var(--accent);color:#fff;text-decoration:none;padding:4px 9px;border-radius:5px;font-size:.75rem;font-weight:700;flex-shrink:0;border:0}
-.muted-note{font-size:.8rem;color:var(--muted)}.card-foot{display:none;justify-content:flex-end;gap:8px;padding-top:8px;border-top:1px solid var(--border)}body.is-admin .card-foot{display:flex}
-.mini-btn{padding:5px 9px;font-size:.76rem}.empty-box{grid-column:1/-1;text-align:center;padding:36px;background:var(--panel);border:1px solid var(--border);border-radius:10px;color:var(--muted)}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);align-items:center;justify-content:center;padding:14px;z-index:60}.modal.open{display:flex}
-.modal-box{background:var(--panel);border:1px solid var(--border);border-radius:10px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:18px}.modal-box h3{margin-bottom:12px;font-size:1.02rem}
-.field{margin-bottom:12px}.field label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px}.field input:not([type=file]),.field select{width:100%}
-.modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.status{margin:0 0 14px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--muted);font-size:.85rem}
-@media(max-width:560px){body{padding:10px}.filters input{width:100%}.topbar{align-items:stretch}.admin-actions{justify-content:flex-start}}
+  :root {
+    --bg: #050505;
+    --card: #121215;
+    --border: #27272a;
+    --accent: #7c3aed; /* PW Signature Violet */
+    --accent-light: #a78bfa;
+    --green: #10b981;
+    --blue: #2563eb;
+    --red: #ef4444;
+    --text: #f8fafc;
+    --muted: #a1a1aa;
+  }
+  body.theme-slate { --bg: #0f172a; --card: #1e293b; --border: #334155; --accent: #8b5cf6; }
+  body.theme-emerald { --bg: #041c17; --card: #0a2e26; --border: #134e4a; --accent: #10b981; }
+  body.theme-light { --bg: #f1f5f9; --card: #ffffff; --border: #cbd5e1; --accent: #6d28d9; --text: #0f172a; --muted: #475569; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 75px; transition: background 0.25s, color 0.25s; }
+
+  /* Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: var(--card); border-bottom: 1px solid var(--border);
+    padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .pw-badge {
+    width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #000;
+    display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px;
+    border: 2px solid var(--accent); flex-shrink: 0;
+  }
+  .brand h1 { font-size: 16px; font-weight: 800; color: var(--accent-light); }
+  body.theme-light .brand h1 { color: var(--accent); }
+  .brand small { display: block; font-size: 10px; color: var(--muted); font-weight: 600; }
+
+  .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .btn-sm {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .btn-admin.active { background: #f59e0b; color: #000; border-color: #f59e0b; }
+  .btn-add { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-del { background: #ef4444; color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; border: none; }
+
+  /* Theme Dots */
+  .theme-dots { display: flex; gap: 5px; align-items: center; background: var(--bg); padding: 4px 7px; border-radius: 20px; border: 1px solid var(--border); }
+  .t-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #94a3b8; cursor: pointer; }
+
+  /* Search & Category Chips */
+  .search-wrap { padding: 12px 15px 4px; max-width: 1000px; margin: auto; display: flex; gap: 8px; }
+  .search-wrap input {
+    flex: 1; background: var(--card); border: 1px solid var(--border);
+    color: var(--text); padding: 10px 14px; border-radius: 10px; font-size: 14px; outline: none;
+  }
+  .chips-bar { padding: 8px 15px 2px; max-width: 1000px; margin: auto; display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; }
+  .chips-bar::-webkit-scrollbar { display: none; }
+  .chip {
+    padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;
+    background: var(--card); border: 1px solid var(--border); color: var(--muted); cursor: pointer; white-space: nowrap;
+  }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* Container & Grid */
+  .container { padding: 12px 15px; max-width: 1000px; margin: auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+
+  /* Folder / Book Category Card */
+  .hub-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .hub-card:hover { border-color: var(--accent); }
+  .hub-top { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+  .hub-icon {
+    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px; color: #fff; background: var(--accent);
+  }
+  .hub-info { flex: 1; }
+  .hub-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .hub-desc { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(124, 58, 237, 0.16); color: var(--accent-light); font-weight: 600; }
+  body.theme-light .tag { color: var(--accent); }
+  .tag-count { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+  .arrow-btn {
+    width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; color: var(--muted); font-weight: bold;
+  }
+  .hub-footer {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted);
+  }
+  .quick-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .q-btn {
+    padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 600;
+    text-decoration: none; color: #fff; background: var(--blue); border: none;
+  }
+  .q-btn.books { background: #059669; }
+
+  /* Book / PDF Item Card */
+  .item-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .item-left { flex: 1; cursor: pointer; display: flex; align-items: center; gap: 12px; }
+  .book-icon {
+    width: 38px; height: 38px; border-radius: 9px; background: rgba(124, 58, 237, 0.16);
+    display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+  }
+  .item-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .item-meta { font-size: 11px; color: var(--muted); }
+
+  /* PDF / Drive Reader */
+  .viewer-box {
+    width: 100%; aspect-ratio: 4/5; max-height: 78vh; background: #000; border-radius: 12px;
+    overflow: hidden; border: 1px solid var(--border); margin-bottom: 12px;
+  }
+  .viewer-box iframe { width: 100%; height: 100%; border: none; }
+  .btn-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .btn-full {
+    flex: 1; min-width: 140px; padding: 11px; border-radius: 10px; border: none;
+    font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; text-align: center; text-decoration: none;
+  }
+
+  /* Admin Only Visibility */
+  .admin-only { display: none !important; }
+  body.is-admin .admin-only { display: inline-flex !important; }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.78);
+    display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; width: 100%; max-width: 440px; padding: 18px;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal h2 { font-size: 16px; margin-bottom: 12px; }
+  .form-group { margin-bottom: 10px; }
+  .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .form-group input, .form-group select {
+    width: 100%; background: var(--bg); border: 1px solid var(--border);
+    color: var(--text); padding: 9px 10px; border-radius: 8px; font-size: 14px;
+  }
+  .empty { text-align: center; color: var(--muted); padding: 40px 10px; font-size: 14px; }
+  .status-bar { text-align: center; font-size: 11px; padding: 6px; background: var(--card); color: #10b981; display: none; font-weight: 600; border-bottom: 1px solid var(--border); }
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="topbar">
-    <div class="filters">
-      <button class="active" id="tabAll" onclick="setMode('ALL')">All Books</button>
-      <button class="fav-tab" id="tabFav" onclick="setMode('FAV')">♥ Favorite (<span id="favCount">0</span>)</button>
-      <input type="text" id="searchInput" placeholder="Search book..." oninput="render()">
-    </div>
-    <div class="admin-actions">
-      <button class="btn-ok admin-only" onclick="openFolderModal()">+ New Folder</button>
-      <button class="btn-ok admin-only" onclick="openBookModal()">+ Add Book</button>
-      <button class="btn-admin" id="adminBtn" onclick="toggleAdmin()">Admin Login</button>
+
+<div id="statusBar" class="status-bar">लोड हो रहा है...</div>
+
+<div class="topbar">
+  <div class="brand">
+    <button id="backBtn" class="btn-sm" style="display:none;" onclick="goBack()">←</button>
+    <div class="pw-badge">PW</div>
+    <div>
+      <h1 id="headerTitle">PW BOOKS & PDF LIBRARY</h1>
+      <small id="headerSub">MODULES • HANDBOOKS • PYQ BOOKS • DRIVE FOLDERS</small>
     </div>
   </div>
-  <div id="status" class="status">कृपया Supabase सेटअप पूरा करें।</div>
-  <div class="folder-strip" id="folderStrip"></div>
-  <div class="grid" id="grid"></div>
+  <div class="top-actions">
+    <div class="theme-dots" title="Theme बदलें">
+      <div class="t-dot" style="background:#050505" onclick="setTheme('')" title="AMOLED Dark"></div>
+      <div class="t-dot" style="background:#0f172a" onclick="setTheme('theme-slate')" title="Slate Dark"></div>
+      <div class="t-dot" style="background:#064e3b" onclick="setTheme('theme-emerald')" title="Emerald Dark"></div>
+      <div class="t-dot" style="background:#f8fafc" onclick="setTheme('theme-light')" title="Light Mode"></div>
+    </div>
+    <button id="adminAddBtn" class="btn-sm btn-add admin-only" onclick="openAddModal()">+ जोड़ें</button>
+    <button id="adminBtn" class="btn-sm btn-admin" onclick="toggleAdmin()">🔒 Admin</button>
+  </div>
 </div>
 
-<div class="modal" id="loginModal"><div class="modal-box">
-  <h3>Admin Login</h3>
-  <div class="field"><label>Admin Email</label><input type="email" id="loginEmail" placeholder="admin@example.com" autocomplete="username"></div>
-  <div class="field"><label>Password</label><input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password"></div>
-  <div class="modal-foot"><button onclick="closeModal('loginModal')">Cancel</button><button class="btn-ok" onclick="loginAdmin()">Login</button></div>
-</div></div>
+<div id="searchWrap" class="search-wrap">
+  <input type="text" id="searchInput" placeholder="PW बुक, मॉड्यूल, हैंडबुक या फोल्डर खोजें..." oninput="render()">
+</div>
 
-<div class="modal" id="folderModal"><div class="modal-box">
-  <h3>Make Folder</h3>
-  <div class="field"><label>Folder Name *</label><input type="text" id="folderNameInput" placeholder="Enter folder name"></div>
-  <div class="modal-foot"><button onclick="closeModal('folderModal')">Cancel</button><button class="btn-ok" onclick="saveFolder()">Create</button></div>
-</div></div>
+<div id="catBar" class="chips-bar"></div>
 
-<div class="modal" id="bookModal"><div class="modal-box">
-  <h3 id="bookModalTitle">Add Book</h3><input type="hidden" id="editBookId">
-  <div class="field"><label>Folder</label><select id="bookFolderSelect"></select></div>
-  <div class="field"><label>Book Name *</label><input type="text" id="bookNameInput" placeholder="Enter book name"></div>
-  <div class="field"><label>Link (Optional URL)</label><input type="url" id="bookLinkInput" placeholder="https://..."></div>
-  <div class="field"><label>Upload PDF File (Optional)</label><input type="file" id="bookPdfInput" accept="application/pdf,.pdf"><div class="muted-note" id="existingPdfHint" style="margin-top:5px"></div></div>
-  <div class="modal-foot"><button onclick="closeModal('bookModal')">Cancel</button><button class="btn-ok" id="saveBookBtn" onclick="saveBook()">Save</button></div>
-</div></div>
+<div id="app" class="container"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Add Modal -->
+<div id="modalBg" class="modal-bg">
+  <div class="modal">
+    <h2 id="modalTitle">नया जोड़ें</h2>
+    <div id="modalBody"></div>
+    <div class="btn-row">
+      <button class="btn-full" style="background:#475569;" onclick="closeModal()">रद्द करें</button>
+      <button class="btn-full" style="background:var(--accent);" onclick="saveModal()">सेव करें (Live)</button>
+    </div>
+  </div>
+</div>
+
 <script>
-/*
-  STEP 1: Replace these two placeholders with your Supabase Project URL
-  and anon/public key. NEVER put a service_role key in this public HTML.
-*/
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-const BUCKET = "books";
-const FAV_KEY = "books_library_favorites_v1";
+// Firebase Realtime Database URL (PW Books के लिए अलग नोड '/pw_books_hubs.json')
+const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
+const ADMIN_PASS = "1234";
 
-let supabase = null;
-let books = [];
-let folders = ["General"];
-let isAdmin = false;
-let mode = "ALL";
-let selectedFolder = "ALL";
-let favorites = new Set(JSON.parse(localStorage.getItem(FAV_KEY) || "[]"));
-
-function setStatus(message, isError=false) {
-  const el=document.getElementById("status");
-  el.textContent=message;
-  el.style.color=isError?"#fca5a5":"#9ca3af";
-}
-function esc(value) {
-  return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-}
-function safeUrl(value) {
-  try { const u=new URL(value); return ["http:","https:"].includes(u.protocol)?u.href:""; }
-  catch { return ""; }
-}
-function closeModal(id){document.getElementById(id).classList.remove("open");}
-function openFolderModal(){if(isAdmin){document.getElementById("folderNameInput").value="";document.getElementById("folderModal").classList.add("open");}}
-function openBookModal(){
-  if(!isAdmin)return;
-  document.getElementById("bookModalTitle").textContent="Add Book";
-  document.getElementById("editBookId").value="";
-  populateFolderSelect(selectedFolder!=="ALL"?selectedFolder:"General");
-  document.getElementById("bookNameInput").value="";
-  document.getElementById("bookLinkInput").value="";
-  document.getElementById("bookPdfInput").value="";
-  document.getElementById("existingPdfHint").textContent="";
-  document.getElementById("bookModal").classList.add("open");
-}
-function populateFolderSelect(chosen){
-  const select=document.getElementById("bookFolderSelect");
-  select.innerHTML=folders.map(f=>`<option value="${esc(f)}" ${f===chosen?"selected":""}>${esc(f)}</option>`).join("");
-}
-async function toggleAdmin(){
-  if(isAdmin){await supabase.auth.signOut();await refreshAdminState();await loadData();return;}
-  document.getElementById("loginEmail").value="";
-  document.getElementById("loginPassword").value="";
-  document.getElementById("loginModal").classList.add("open");
-}
-async function loginAdmin(){
-  const email=document.getElementById("loginEmail").value.trim();
-  const password=document.getElementById("loginPassword").value;
-  if(!email||!password)return alert("Email और password भरें।");
-  const {error}=await supabase.auth.signInWithPassword({email,password});
-  if(error){alert("Login नहीं हुआ: "+error.message);return;}
-  closeModal("loginModal");
-  await refreshAdminState();
-  await loadData();
-}
-async function refreshAdminState(){
-  const {data:{user}}=await supabase.auth.getUser();
-  if(!user){isAdmin=false;syncAdminUI();return;}
-  const {data,error}=await supabase.from("admin_users").select("id").eq("id",user.id).maybeSingle();
-  isAdmin=!error && !!data;
-  syncAdminUI();
-  if(user && !isAdmin) setStatus("यह अकाउंट Admin सूची में नहीं है; केवल सार्वजनिक Books दिखाई जाएँगी।",true);
-}
-function syncAdminUI(){
-  document.body.classList.toggle("is-admin",isAdmin);
-  document.getElementById("adminBtn").textContent=isAdmin?"Admin Logout":"Admin Login";
-}
-async function saveFolder(){
-  if(!isAdmin)return;
-  const name=document.getElementById("folderNameInput").value.trim();
-  if(!name)return alert("Folder name लिखें।");
-  const {error}=await supabase.from("book_folders").insert({name});
-  if(error){alert("Folder save नहीं हुआ: "+error.message);return;}
-  closeModal("folderModal");await loadData();selectedFolder=name;renderFolders();render();
-}
-async function deleteFolder(name,event){
-  event.stopPropagation();if(!isAdmin||name==="General")return;
-  if(!confirm(`"${name}" folder delete करें? Books General में चली जाएँगी।`))return;
-  const {error:updateError}=await supabase.from("books").update({folder:"General"}).eq("folder",name);
-  if(updateError)return alert("Books move नहीं हुईं: "+updateError.message);
-  const {error}=await supabase.from("book_folders").delete().eq("name",name);
-  if(error)return alert("Folder delete नहीं हुआ: "+error.message);
-  if(selectedFolder===name)selectedFolder="ALL";
-  await loadData();
-}
-function selectFolder(name){selectedFolder=name;renderFolders();render();}
-function renderFolders(){
-  const all=`<div class="folder-chip ${selectedFolder==="ALL"?"active":""}" onclick="selectFolder('ALL')">📁 All Folders</div>`;
-  const chips=folders.map(f=>`<div class="folder-chip ${selectedFolder===f?"active":""}" onclick="selectFolder('${esc(f)}')"><span>📁 ${esc(f)}</span>${isAdmin&&f!=="General"?`<button class="chip-del" title="Delete folder" onclick="deleteFolder('${esc(f)}',event)">✕</button>`:""}</div>`).join("");
-  document.getElementById("folderStrip").innerHTML=all+chips;
-}
-function setMode(next){mode=next;document.getElementById("tabAll").classList.toggle("active",next==="ALL");document.getElementById("tabFav").classList.toggle("active",next==="FAV");render();}
-function saveFavorites(){localStorage.setItem(FAV_KEY,JSON.stringify([...favorites]));}
-function toggleFav(id){if(favorites.has(id))favorites.delete(id);else favorites.add(id);saveFavorites();render();}
-function render(){
-  const q=document.getElementById("searchInput").value.trim().toLowerCase();
-  document.getElementById("favCount").textContent=favorites.size;
-  const filtered=books.filter(b=>(mode!=="FAV"||favorites.has(b.id))&&(selectedFolder==="ALL"||b.folder===selectedFolder)&&(!q||b.name.toLowerCase().includes(q)||(b.folder||"").toLowerCase().includes(q)));
-  if(!filtered.length){document.getElementById("grid").innerHTML='<div class="empty-box">No books found</div>';return;}
-  document.getElementById("grid").innerHTML=filtered.map(b=>{
-    const link=safeUrl(b.link||"");
-    const pdf=b.pdf_path?supabase.storage.from(BUCKET).getPublicUrl(b.pdf_path).data.publicUrl:"";
-    return `<div class="card"><div><div class="card-top"><div><span class="folder-badge">📁 ${esc(b.folder||"General")}</span><div class="book-title">${esc(b.name)}</div></div><button class="heart-btn ${favorites.has(b.id)?"liked":""}" onclick="toggleFav('${b.id}')" title="Favorite">♥</button></div></div>
-    <div class="res-list">${link?`<div class="res-item"><span class="res-link">🔗 ${esc(link)}</span><a class="open-pill" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open</a></div>`:""}
-    ${pdf?`<div class="res-item"><span class="res-link">📄 ${esc(b.pdf_name||"Book.pdf")}</span><a class="open-pill" href="${esc(pdf)}" target="_blank" rel="noopener noreferrer">PDF</a></div>`:""}
-    ${!link&&!pdf?'<div class="muted-note">No link or PDF attached</div>':""}</div>
-    ${isAdmin?`<div class="card-foot"><button class="mini-btn" onclick="openEditBook('${b.id}')">Edit</button><button class="mini-btn btn-del" onclick="removeBook('${b.id}')">Remove</button></div>`:""}
-    </div>`;
-  }).join("");
-}
-async function openEditBook(id){
-  if(!isAdmin)return;
-  const b=books.find(x=>x.id===id);if(!b)return;
-  document.getElementById("bookModalTitle").textContent="Edit Book";
-  document.getElementById("editBookId").value=b.id;
-  populateFolderSelect(b.folder||"General");
-  document.getElementById("bookNameInput").value=b.name||"";
-  document.getElementById("bookLinkInput").value=b.link||"";
-  document.getElementById("bookPdfInput").value="";
-  document.getElementById("existingPdfHint").textContent=b.pdf_path?`Current PDF: ${b.pdf_name||"Book.pdf"} (नई फाइल चुनकर बदलें)`:"";
-  document.getElementById("bookModal").classList.add("open");
-}
-async function saveBook(){
-  if(!isAdmin)return;
-  const btn=document.getElementById("saveBookBtn");btn.disabled=true;btn.textContent="Saving...";
-  try{
-    const id=document.getElementById("editBookId").value;
-    const folder=document.getElementById("bookFolderSelect").value||"General";
-    const name=document.getElementById("bookNameInput").value.trim();
-    const link=document.getElementById("bookLinkInput").value.trim();
-    const file=document.getElementById("bookPdfInput").files[0]||null;
-    if(!name)throw new Error("Book Name लिखें।");
-    if(link&&!safeUrl(link))throw new Error("Link में सही http/https URL डालें।");
-    if(file&&file.type!=="application/pdf"&&!file.name.toLowerCase().endsWith(".pdf"))throw new Error("केवल PDF फाइल अपलोड करें।");
-    if(file&&file.size>50*1024*1024)throw new Error("PDF 50 MB से छोटी होनी चाहिए।");
-    const old= id?books.find(b=>b.id===id):null;
-    let pdf_path=old?.pdf_path||null, pdf_name=old?.pdf_name||null;
-    if(file){
-      const cleanName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-      const path=`${crypto.randomUUID()}-${cleanName}`;
-      const {error:uploadError}=await supabase.storage.from(BUCKET).upload(path,file,{contentType:"application/pdf",upsert:false});
-      if(uploadError)throw uploadError;
-      pdf_path=path;pdf_name=file.name;
-    }
-    const record={name,folder,link:link||null,pdf_path,pdf_name};
-    let result;
-    if(id) result=await supabase.from("books").update(record).eq("id",id);
-    else result=await supabase.from("books").insert(record);
-    if(result.error)throw result.error;
-    if(file&&old?.pdf_path) await supabase.storage.from(BUCKET).remove([old.pdf_path]);
-    closeModal("bookModal");await loadData();
-  }catch(error){alert("Save नहीं हुआ: "+(error.message||String(error)));}
-  finally{btn.disabled=false;btn.textContent="Save";}
-}
-async function removeBook(id){
-  if(!isAdmin||!confirm("इस Book को delete करें?"))return;
-  const b=books.find(x=>x.id===id);if(!b)return;
-  const {error}=await supabase.from("books").delete().eq("id",id);
-  if(error)return alert("Delete नहीं हुआ: "+error.message);
-  if(b.pdf_path)await supabase.storage.from(BUCKET).remove([b.pdf_path]);
-  favorites.delete(id);saveFavorites();await loadData();
-}
-async function loadData(){
-  if(!supabase)return;
-  setStatus("Books लोड हो रही हैं...");
-  const [bookResult,folderResult]=await Promise.all([
-    supabase.from("books").select("*").order("created_at",{ascending:false}),
-    supabase.from("book_folders").select("name").order("name")
-  ]);
-  if(bookResult.error){setStatus("Books लोड नहीं हुईं: "+bookResult.error.message,true);return;}
-  if(folderResult.error){setStatus("Folders लोड नहीं हुए: "+folderResult.error.message,true);return;}
-  books=bookResult.data||[];
-  folders=["General",...(folderResult.data||[]).map(x=>x.name).filter(n=>n!=="General")];
-  renderFolders();render();setStatus(`कुल ${books.length} Books उपलब्ध हैं।`);
-}
-async function init(){
-  if(!window.supabase){setStatus("Supabase library लोड नहीं हुई। इंटरनेट कनेक्शन जाँचें।",true);return;}
-  if(SUPABASE_URL.includes("YOUR_")||SUPABASE_ANON_KEY.includes("YOUR_")){
-    setStatus("पहले HTML में Supabase Project URL और anon/public key डालें।",true);return;
+const defaultHubs = [
+  {
+    id: 'pwb_1', short: 'JEE', color: '#7c3aed',
+    title: 'PW Arjuna & Lakshya JEE Modules (PDF)',
+    desc: 'Physics, Chemistry & Maths Complete Study Modules, Formula Handbooks & PYQ Books',
+    cat: 'JEE Books',
+    driveUrl: 'https://drive.google.com/',
+    booksUrl: 'https://drive.google.com/',
+    items: [
+      { id: 'bk_1', title: 'PW Physics Formula Handbook (PDF)', type: 'drive', url: 'https://drive.google.com/', date: 'आज' },
+      { id: 'bk_2', title: 'Organic Chemistry Reaction Book (PDF)', type: 'pdf', url: 'https://drive.google.com/', date: 'आज' }
+    ]
+  },
+  {
+    id: 'pwb_2', short: 'NEET', color: '#059669',
+    title: 'PW Yakeen & Arjuna NEET Modules + NCERT Punch',
+    desc: 'Biology, Physics & Chemistry NCERT Punch Books, Mind Maps & Test Modules',
+    cat: 'NEET Books',
+    driveUrl: 'https://drive.google.com/',
+    booksUrl: 'https://drive.google.com/',
+    items: []
+  },
+  {
+    id: 'pwb_3', short: 'SSC', color: '#2563eb',
+    title: 'PW SSC / Railway / Defence Books & E-Books',
+    desc: 'Maths, Reasoning, English & General Awareness Complete PDF Books & PYQ Compilations',
+    cat: 'Govt Exams',
+    driveUrl: 'https://drive.google.com/',
+    booksUrl: 'https://drive.google.com/',
+    items: []
+  },
+  {
+    id: 'pwb_4', short: 'UPSC', color: '#d97706',
+    title: 'PW OnlyIAS UPSC & BPSC Books (Prahaar / Udaan)',
+    desc: 'Polity, History, Geography, Economy & Bihar Special Printed Book PDFs',
+    cat: 'UPSC / BPSC',
+    driveUrl: 'https://drive.google.com/',
+    booksUrl: 'https://drive.google.com/',
+    items: []
   }
-  supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-  await refreshAdminState();await loadData();
+];
+
+let hubs = [];
+let state = { view: 'hubs', hubId: null, itemId: null, isAdmin: false, theme: '', selectedCat: 'All' };
+
+function showStatus(msg, isError = false) {
+  const bar = document.getElementById('statusBar');
+  bar.innerText = msg;
+  bar.style.color = isError ? '#ef4444' : '#10b981';
+  bar.style.display = 'block';
+  setTimeout(() => { bar.style.display = 'none'; }, 3500);
 }
-init();
+
+// Firebase से PW Books डेटा लोड करना
+async function loadFromFirebase() {
+  try {
+    document.getElementById('app').innerHTML = `<div class="empty">PW Books व फोल्डर लोड हो रहे हैं...</div>`;
+    const res = await fetch(`${FIREBASE_DB_URL}/pw_books_hubs.json`);
+    const data = await res.json();
+    if (data && Array.isArray(data)) {
+      hubs = data.map(h => ({ ...h, items: h.items || [] }));
+    } else {
+      hubs = defaultHubs;
+      await saveToFirebase();
+    }
+    render();
+  } catch (err) {
+    hubs = defaultHubs;
+    render();
+    showStatus("❌ Firebase से कनेक्ट नहीं हो सका। इंटरनेट चेक करें।", true);
+  }
+}
+
+// Firebase में लाइव सेव करना
+async function saveToFirebase() {
+  try {
+    showStatus("लाइव सेव हो रहा है...");
+    const res = await fetch(`${FIREBASE_DB_URL}/pw_books_hubs.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(hubs)
+    });
+    if (res.ok) showStatus("✅ सभी डिवाइस पर लाइव अपडेट हो गया!");
+    else showStatus("❌ सेव नहीं हुआ (Firebase Rules चेक करें)", true);
+  } catch (err) {
+    showStatus("❌ नेटवर्क एरर!", true);
+  }
+}
+
+function setTheme(themeClass) {
+  state.theme = themeClass;
+  document.body.className = (state.isAdmin ? 'is-admin ' : '') + themeClass;
+  localStorage.setItem('pw_books_theme', themeClass);
+}
+const savedTheme = localStorage.getItem('pw_books_theme');
+if (savedTheme !== null) setTheme(savedTheme);
+
+function toggleAdmin() {
+  if (state.isAdmin) {
+    state.isAdmin = false;
+    document.body.classList.remove('is-admin');
+    document.getElementById('adminBtn').innerText = '🔒 Admin';
+    document.getElementById('adminBtn').classList.remove('active');
+    render();
+  } else {
+    const pass = prompt('एडमिन पासवर्ड डालें (डिफ़ॉल्ट: 1234):');
+    if (pass === ADMIN_PASS) {
+      state.isAdmin = true;
+      document.body.classList.add('is-admin');
+      document.getElementById('adminBtn').innerText = '🔓 Admin ON';
+      document.getElementById('adminBtn').classList.add('active');
+      render();
+    } else if (pass !== null) {
+      alert('गलत पासवर्ड!');
+    }
+  }
+}
+
+function getDrivePreview(url) {
+  if (!url) return '';
+  const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+  return url;
+}
+
+function setCategory(cat) {
+  state.selectedCat = cat;
+  render();
+}
+
+function render() {
+  const app = document.getElementById('app');
+  const backBtn = document.getElementById('backBtn');
+  const headerTitle = document.getElementById('headerTitle');
+  const adminAddBtn = document.getElementById('adminAddBtn');
+  const searchWrap = document.getElementById('searchWrap');
+  const catBar = document.getElementById('catBar');
+  const q = document.getElementById('searchInput').value.toLowerCase();
+
+  backBtn.style.display = state.view === 'hubs' ? 'none' : 'inline-block';
+  searchWrap.style.display = state.view === 'viewer' ? 'none' : 'flex';
+  catBar.style.display = state.view === 'hubs' ? 'flex' : 'none';
+
+  if (state.view === 'hubs') {
+    headerTitle.innerText = 'PW BOOKS & PDF LIBRARY';
+    adminAddBtn.innerText = '+ Book फोल्डर';
+
+    const cats = ['All', ...new Set(hubs.map(h => h.cat || 'Books'))];
+    catBar.innerHTML = cats.map(c => `
+      <div class="chip ${state.selectedCat === c ? 'active' : ''}" onclick="setCategory('${c}')">${c}</div>
+    `).join('');
+
+    const list = hubs.filter(h => {
+      const matchCat = state.selectedCat === 'All' || (h.cat || 'Books') === state.selectedCat;
+      const matchQ = h.title.toLowerCase().includes(q) || (h.desc || '').toLowerCase().includes(q);
+      return matchCat && matchQ;
+    });
+
+    if (!list.length) { app.innerHTML = `<div class="empty">कोई Book फोल्डर नहीं मिला।</div>`; return; }
+
+    app.innerHTML = `<div class="grid">` + list.map(h => `
+      <div class="hub-card">
+        <div class="hub-top" onclick="openHub('${h.id}')">
+          <div class="hub-icon" style="background:${h.color || '#7c3aed'}">${h.short || 'PW'}</div>
+          <div class="hub-info">
+            <div class="hub-title">${h.title}</div>
+            <div class="hub-desc">${h.desc || ''}</div>
+            <div class="tags">
+              <span class="tag">${h.cat || 'PW Books'}</span>
+              <span class="tag tag-count">📚 ${(h.items || []).length} Books / PDF</span>
+            </div>
+          </div>
+          <div class="arrow-btn">›</div>
+        </div>
+        <div class="hub-footer">
+          <span>📁 Direct Drive & Books</span>
+          <div class="quick-links">
+            ${h.driveUrl ? `<a class="q-btn" href="${h.driveUrl}" target="_blank">Drive Folder ↗</a>` : ''}
+            ${h.booksUrl ? `<a class="q-btn books" href="${h.booksUrl}" target="_blank">All Books ↗</a>` : ''}
+            <button class="btn-del admin-only" onclick="deleteHub('${h.id}')">हटाएं</button>
+          </div>
+        </div>
+      </div>
+    `).join('') + `</div>`;
+  }
+  else if (state.view === 'items') {
+    const hub = hubs.find(h => h.id === state.hubId);
+    headerTitle.innerText = hub.title;
+    adminAddBtn.innerText = '+ Book / PDF जोड़ें';
+
+    const list = (hub.items || []).filter(i => i.title.toLowerCase().includes(q));
+    if (!list.length) {
+      app.innerHTML = `<div class="empty">इस फोल्डर में अभी कोई Book या PDF नहीं है। ऊपर "+ Book / PDF जोड़ें" से जोड़ें।</div>`;
+      return;
+    }
+
+    app.innerHTML = list.map(i => {
+      const label = i.type === 'drive' ? '📁 Google Drive Book/Folder' : '📕 Direct PDF Book';
+      return `
+        <div class="item-card">
+          <div class="item-left" onclick="openViewer('${i.id}')">
+            <div class="book-icon">${i.type === 'drive' ? '📁' : '📕'}</div>
+            <div>
+              <div class="item-title">${i.title}</div>
+              <div class="item-meta">${label} • 📅 ${i.date || 'आज'}</div>
+            </div>
+          </div>
+          <button class="btn-del admin-only" onclick="deleteItem('${i.id}')">हटाएं</button>
+        </div>
+      `;
+    }).join('');
+  }
+  else if (state.view === 'viewer') {
+    const hub = hubs.find(h => h.id === state.hubId);
+    const item = (hub.items || []).find(i => i.id === state.itemId);
+    headerTitle.innerText = item.title;
+
+    let embedHtml = '';
+    if (item.type === 'drive') {
+      embedHtml = `<iframe src="${getDrivePreview(item.url)}" allowfullscreen></iframe>`;
+    } else {
+      const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(item.url)}`;
+      embedHtml = `<iframe src="${viewerUrl}"></iframe>`;
+    }
+
+    app.innerHTML = `
+      <div class="viewer-box">${embedHtml}</div>
+      <div style="font-size:16px; font-weight:700; margin-bottom:6px;">${item.title}</div>
+      <div class="btn-row">
+        <a class="btn-full" style="background:#059669;" href="${item.url}" target="_blank">📥 Drive / PDF में खोलें व डाउनलोड करें</a>
+        <button class="btn-full" style="background:var(--accent);" onclick="render()">🔄 रीडर रीलोड करें</button>
+      </div>
+    `;
+  }
+}
+
+function openHub(id) { state.hubId = id; state.view = 'items'; document.getElementById('searchInput').value = ''; render(); }
+function openViewer(id) { state.itemId = id; state.view = 'viewer'; render(); }
+function goBack() {
+  if (state.view === 'viewer') state.view = 'items';
+  else if (state.view === 'items') state.view = 'hubs';
+  render();
+}
+
+async function deleteHub(id) {
+  if (!state.isAdmin) return;
+  if (confirm('क्या आप इस पूरे Book फोल्डर को हटाना चाहते हैं?')) {
+    hubs = hubs.filter(h => h.id !== id);
+    render();
+    await saveToFirebase();
+  }
+}
+async function deleteItem(id) {
+  if (!state.isAdmin) return;
+  if (confirm('क्या आप इस Book / PDF को हटाना चाहते हैं?')) {
+    const hub = hubs.find(h => h.id === state.hubId);
+    hub.items = (hub.items || []).filter(i => i.id !== id);
+    render();
+    await saveToFirebase();
+  }
+}
+
+function openAddModal() {
+  if (!state.isAdmin) return;
+  const title = document.getElementById('modalTitle');
+  const body = document.getElementById('modalBody');
+
+  if (state.view === 'hubs') {
+    title.innerText = 'नया PW Book फोल्डर जोड़ें';
+    body.innerHTML = `
+      <div class="form-group"><label>फोल्डर / बुक सीरीज का नाम</label><input id="f_title" placeholder="जैसे: PW Lakshya Modules / OnlyIAS Books"></div>
+      <div class="form-group"><label>छोटा कोड (Icon पर दिखेगा)</label><input id="f_short" placeholder="जैसे: JEE, NEET, SSC, UPSC" maxlength="5"></div>
+      <div class="form-group"><label>विवरण (Description)</label><input id="f_desc" placeholder="जैसे: All Subjects PDF Books & Handbooks"></div>
+      <div class="form-group"><label>कैटेगरी</label><input id="f_cat" value="PW Books"></div>
+      <div class="form-group"><label>Google Drive फोल्डर लिंक (वैकल्पिक)</label><input id="f_drive" placeholder="https://drive.google.com/drive/folders/..."></div>
+      <div class="form-group"><label>Direct Books लिंक (वैकल्पिक)</label><input id="f_books" placeholder="https://drive.google.com/..."></div>
+    `;
+  } else if (state.view === 'items') {
+    title.innerText = 'नई Book / PDF / Drive लिंक जोड़ें';
+    body.innerHTML = `
+      <div class="form-group"><label>Book / PDF का नाम</label><input id="f_ititle" placeholder="जैसे: Physics Med Easy या Polity Book PDF"></div>
+      <div class="form-group"><label>लिंक का प्रकार</label>
+        <select id="f_itype">
+          <option value="drive">Google Drive (Book PDF या Folder लिंक)</option>
+          <option value="pdf">Direct PDF लिंक</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Book / Drive लिंक (URL) पेस्ट करें</label><input id="f_iurl" placeholder="https://drive.google.com/..."></div>
+    `;
+  }
+  document.getElementById('modalBg').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+
+async function saveModal() {
+  if (state.view === 'hubs') {
+    const title = document.getElementById('f_title').value.trim();
+    if (!title) return alert('फोल्डर का नाम लिखना ज़रूरी है!');
+    hubs.unshift({
+      id: 'pwb_' + Date.now(),
+      title,
+      short: (document.getElementById('f_short').value.trim() || 'PW').toUpperCase(),
+      color: '#7c3aed',
+      desc: document.getElementById('f_desc').value.trim() || 'PW Books & PDF Study Material',
+      cat: document.getElementById('f_cat').value.trim() || 'PW Books',
+      driveUrl: document.getElementById('f_drive').value.trim(),
+      booksUrl: document.getElementById('f_books').value.trim(),
+      items: []
+    });
+  } else if (state.view === 'items') {
+    const title = document.getElementById('f_ititle').value.trim();
+    const url = document.getElementById('f_iurl').value.trim();
+    if (!title || !url) return alert('Book का नाम और लिंक दोनों भरें!');
+    const hub = hubs.find(h => h.id === state.hubId);
+    if (!hub.items) hub.items = [];
+    hub.items.unshift({
+      id: 'bk_' + Date.now(),
+      title,
+      type: document.getElementById('f_itype').value,
+      url,
+      date: new Date().toLocaleDateString('hi-IN')
+    });
+  }
+  closeModal();
+  render();
+  await saveToFirebase();
+}
+
+loadFromFirebase();
 </script>
 </body>
 </html>
