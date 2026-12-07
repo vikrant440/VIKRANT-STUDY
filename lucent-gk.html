@@ -1,22 +1,437 @@
-<!-- Lucent General Knowledge (GK) Card -->
-<div class="book-review-container" style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 800px; margin: 25px auto; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); overflow: hidden; border: 1px solid #e0e0e0; color: #333; line-height: 1.6;">
-    
-    <!-- हेडर सेक्शन -->
-    <div style="background: linear-gradient(135deg, #0a2540 0%, #1d4e89 100%); color: #ffffff; padding: 22px; text-align: center;">
-        <h2 style="margin: 0; font-size: 23px; letter-spacing: 0.5px;">Lucent's सामान्य ज्ञान (General Knowledge)</h2>
-        <p style="margin: 6px 0 0; color: #f4a261; font-weight: bold; font-size: 14px;">संक्षिप्त विवरण, विषय-सूची, ऐप एवं ऑडियो लिंक</p>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucent GK & Study Books Hub - Live Portal (PDF, Books & Telegram)</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --card: #111827;
+    --card-soft: #1e293b;
+    --border: #334155;
+    --accent: #f59e0b; /* Lucent Gold / Amber */
+    --blue: #2563eb;
+    --green: #10b981;
+    --tg: #0088cc;
+    --red: #ef4444;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  body.theme-amoled { --bg: #000000; --card: #0c0d11; --card-soft: #16181f; --border: #27272a; }
+  body.theme-emerald { --bg: #041c17; --card: #0a2e26; --card-soft: #113d33; --border: #134e4a; --accent: #10b981; }
+  body.theme-light { --bg: #f1f5f9; --card: #ffffff; --card-soft: #f8fafc; --border: #cbd5e1; --accent: #d97706; --text: #0f172a; --muted: #475569; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 80px; transition: background 0.25s, color 0.25s; }
+
+  /* Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--card); border-bottom: 1px solid var(--border);
+    padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-badge {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, #0a2540, #1d4e89); color: #facc15;
+    display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px;
+    border: 1.5px solid #f59e0b; flex-shrink: 0;
+  }
+  .brand h1 { font-size: 16px; font-weight: 800; color: var(--accent); }
+  .brand small { display: block; font-size: 10px; color: var(--muted); font-weight: 600; }
+
+  .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .btn-sm {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .btn-admin.active { background: #f59e0b; color: #000; border-color: #f59e0b; }
+  .btn-add { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 700; }
+  .btn-del { background: var(--red); border-color: var(--red); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; border: none; }
+
+  /* Search */
+  .search-wrap { padding: 12px 15px 4px; max-width: 1000px; margin: auto; display: flex; gap: 8px; }
+  .search-wrap input {
+    flex: 1; background: var(--card); border: 1px solid var(--border);
+    color: var(--text); padding: 10px 14px; border-radius: 10px; font-size: 14px; outline: none;
+  }
+
+  /* Container & Grid */
+  .container { padding: 12px 15px; max-width: 1000px; margin: auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 14px; }
+
+  /* Hub Card */
+  .hub-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .hub-card:hover { border-color: var(--accent); }
+  .hub-top { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+  .hub-icon {
+    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 13px; color: #fff; background: #1d4e89;
+  }
+  .hub-info { flex: 1; }
+  .hub-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .hub-desc { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(245, 158, 11, 0.14); color: var(--accent); font-weight: 600; }
+  .tag-count { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+  .arrow-btn {
+    width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; color: var(--muted);
+  }
+  .hub-footer {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted);
+  }
+  .quick-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .q-btn {
+    padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 600;
+    text-decoration: none; color: #fff; background: var(--blue); border: none;
+  }
+  .q-btn.books { background: #059669; }
+  .q-btn.tg { background: var(--tg); }
+
+  /* Lucent GK Full Featured Card Inside Hub */
+  .lucent-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden; margin-bottom: 18px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.2);
+  }
+  .lucent-header {
+    background: linear-gradient(135deg, #0a2540 0%, #1d4e89 100%);
+    color: #ffffff; padding: 22px 18px; text-align: center;
+  }
+  .lucent-header h2 { font-size: 21px; letter-spacing: 0.4px; margin-bottom: 6px; }
+  .lucent-header p { color: #facc15; font-weight: 700; font-size: 13.5px; }
+  .lucent-body { padding: 20px; }
+  .lucent-intro { font-size: 14.5px; color: var(--text); margin-bottom: 16px; line-height: 1.6; }
+  .lucent-subjects {
+    background: var(--card-soft); padding: 15px 18px; border-radius: 10px;
+    border-left: 4px solid #f59e0b; margin-bottom: 18px;
+  }
+  .lucent-subjects strong { color: var(--accent); display: block; margin-bottom: 8px; font-size: 15px; }
+  .lucent-subjects ul {
+    padding-left: 20px; font-size: 13.5px; color: var(--text);
+    columns: 2; -webkit-columns: 2; -moz-columns: 2; line-height: 1.7;
+  }
+  @media (max-width: 600px) { .lucent-subjects ul { columns: 1; } }
+
+  .lucent-links-box {
+    text-align: center; padding: 18px; background: var(--card-soft);
+    border-radius: 12px; border: 1px dashed var(--accent);
+  }
+  .lucent-links-box h3 { color: var(--accent); font-size: 16px; margin-bottom: 6px; }
+  .lucent-links-box p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .lucent-btn {
+    display: inline-block; padding: 10px 16px; text-decoration: none;
+    font-weight: 700; border-radius: 8px; margin: 5px; font-size: 13.5px; color: #fff;
+  }
+  .lucent-footer {
+    background: var(--card-soft); padding: 12px 18px; text-align: center;
+    border-top: 1px solid var(--border); font-weight: 700; font-size: 13.5px;
+  }
+
+  /* Item Card (PDF / Book / Telegram) */
+  .item-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .item-left { flex: 1; cursor: pointer; }
+  .item-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .item-meta { font-size: 12px; color: var(--muted); }
+
+  /* PDF / Drive Reader */
+  .viewer-box {
+    width: 100%; aspect-ratio: 4/5; max-height: 76vh; background: #000; border-radius: 12px;
+    overflow: hidden; border: 1px solid var(--border); margin-bottom: 12px;
+  }
+  .viewer-box iframe { width: 100%; height: 100%; border: none; }
+  .btn-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .btn-full {
+    flex: 1; min-width: 140px; padding: 11px; border-radius: 10px; border: none;
+    font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; text-align: center; text-decoration: none;
+  }
+
+  /* Admin Only Visibility */
+  .admin-only { display: none !important; }
+  body.is-admin .admin-only { display: inline-flex !important; }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.78);
+    display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; width: 100%; max-width: 440px; padding: 18px;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal h2 { font-size: 16px; margin-bottom: 12px; }
+  .form-group { margin-bottom: 10px; }
+  .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .form-group input, .form-group select {
+    width: 100%; background: var(--bg); border: 1px solid var(--border);
+    color: var(--text); padding: 9px 10px; border-radius: 8px; font-size: 14px;
+  }
+  .empty { text-align: center; color: var(--muted); padding: 40px 10px; font-size: 14px; }
+  .status-bar { text-align: center; font-size: 11px; padding: 6px; background: var(--card); color: #10b981; display: none; font-weight: 600; border-bottom: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div id="statusBar" class="status-bar">लोड हो रहा है...</div>
+
+<div class="topbar">
+  <div class="brand">
+    <button id="backBtn" class="btn-sm" style="display:none;" onclick="goBack()">←</button>
+    <div class="brand-badge">GK</div>
+    <div>
+      <h1 id="headerTitle">LUCENT GK & BOOKS HUB</h1>
+      <small id="headerSub">PDF BOOKS • GOOGLE DRIVE • TELEGRAM LINKS (LIVE)</small>
     </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn-sm" onclick="cycleTheme()">🎨 Theme</button>
+    <button id="adminAddBtn" class="btn-sm btn-add admin-only" onclick="openAddModal()">+ जोड़ें</button>
+    <button id="adminBtn" class="btn-sm btn-admin" onclick="toggleAdmin()">🔒 Admin</button>
+  </div>
+</div>
 
-    <!-- मुख्य विवरण -->
-    <div style="padding: 22px;">
-        <p style="margin-top: 0; font-size: 15px; color: #444;">
-            <strong>पुस्तक परिचय:</strong> संजीव कुमार द्वारा संकलित <em>Lucent's सामान्य ज्ञान</em> भारत की सभी एकदिवसीय प्रतियोगी परीक्षाओं (SSC, Railway, BPSC, UPPSC, Police, NDA/CDS) के लिए सबसे विश्वसनीय और आधारभूत पुस्तक है। इसमें कम शब्दों में संपूर्ण सामान्य अध्ययन का निचोड़ दिया गया है।
-        </p>
+<div id="searchWrap" class="search-wrap">
+  <input type="text" id="searchInput" placeholder="Lucent GK, पुस्तक, PDF या Telegram लिंक खोजें..." oninput="render()">
+</div>
 
-        <!-- संक्षिप्त विषय सूची -->
-        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; border-left: 4px solid #e69d24; margin: 18px 0;">
-            <strong style="color: #0a2540; display: block; margin-bottom: 8px; font-size: 16px;">📚 प्रमुख शामिल विषय (Key Subjects):</strong>
-            <ul style="margin: 0; padding-left: 20px; font-size: 14.5px; columns: 2; -webkit-columns: 2; -moz-columns: 2;">
+<div id="app" class="container"></div>
+
+<!-- Add Modal -->
+<div id="modalBg" class="modal-bg">
+  <div class="modal">
+    <h2 id="modalTitle">नया जोड़ें</h2>
+    <div id="modalBody"></div>
+    <div class="btn-row">
+      <button class="btn-full" style="background:#475569;" onclick="closeModal()">रद्द करें</button>
+      <button class="btn-full" style="background:var(--accent); color:#000;" onclick="saveModal()">सेव करें (Live)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Firebase Realtime Database URL (Lucent & GK Books Hub के लिए अलग नोड '/lucent_books_hubs.json')
+const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
+const ADMIN_PASS = "1234";
+
+const lucentMainHub = {
+  id: 'h_lucent', short: 'GK', color: '#1d4e89',
+  title: "Lucent's सामान्य ज्ञान (General Knowledge) — Complete Guide & PDF",
+  desc: 'संजीव कुमार द्वारा संकलित — विषय-सूची, PDF पुस्तक लिंक, Play Store ऐप एवं Telegram ग्रुप',
+  cat: 'GK & GS Books',
+  driveUrl: 'https://drive.google.com/',
+  booksUrl: 'https://www.amazon.in/s?k=Lucent+General+Knowledge+Hindi',
+  tgUrl: 'https://t.me/',
+  isLucentCard: true,
+  items: [
+    { id: 'li_1', title: "Lucent's सामान्य ज्ञान (Hindi) Complete Book PDF (Drive)", type: 'drive', url: 'https://drive.google.com/', date: 'आज' },
+    { id: 'li_2', title: "Lucent's Objective GK (वस्तुनिष्ठ सामान्य ज्ञान) PDF", type: 'pdf', url: 'https://drive.google.com/', date: 'आज' },
+    { id: 'li_3', title: "Lucent GK & GS Daily Quiz Telegram Channel", type: 'telegram', url: 'https://t.me/', date: 'आज' }
+  ]
+};
+
+const defaultHubs = [
+  lucentMainHub,
+  {
+    id: 'h_sc', short: 'SCI', color: '#059669',
+    title: "Lucent's सामान्य विज्ञान (General Science) & Computer",
+    desc: 'भौतिकी, रसायन, जीव विज्ञान एवं कंप्यूटर सामान्य ज्ञान PDF पुस्तकें व नोट्स',
+    cat: 'Science & Computer',
+    driveUrl: 'https://drive.google.com/',
+    booksUrl: 'https://www.amazon.in/s?k=Lucent+General+Science+Hindi',
+    tgUrl: 'https://t.me/',
+    items: []
+  },
+  {
+    id: 'h_all_books', short: 'BOOK', color: '#7c3aed',
+    title: 'All Competitive Exam Books & Telegram PDF Archive',
+    desc: 'SSC, Railway, BPSC, Bihar Police, NCERT सार संग्रह एवं Telegram PDF चैनल्स',
+    cat: 'Exam Books',
+    driveUrl: 'https://drive.google.com/',
+    booksUrl: 'https://drive.google.com/',
+    tgUrl: 'https://t.me/',
+    items: []
+  }
+];
+
+let hubs = [];
+let state = { view: 'hubs', hubId: null, itemId: null, isAdmin: false, themeIdx: 0 };
+
+function showStatus(msg, isError = false) {
+  const bar = document.getElementById('statusBar');
+  bar.innerText = msg;
+  bar.style.color = isError ? '#ef4444' : '#10b981';
+  bar.style.display = 'block';
+  setTimeout(() => { bar.style.display = 'none'; }, 3500);
+}
+
+// Firebase से लाइव डेटा लोड करना
+async function loadFromFirebase() {
+  try {
+    document.getElementById('app').innerHTML = `<div class="empty">Lucent GK व पुस्तकों का डेटा लोड हो रहा है...</div>`;
+    const res = await fetch(`${FIREBASE_DB_URL}/lucent_books_hubs.json`);
+    const data = await res.json();
+    if (data && Array.isArray(data)) {
+      hubs = data.map(h => ({ ...h, items: h.items || [] }));
+      if (!hubs.some(h => h.id === 'h_lucent' || h.isLucentCard)) {
+        hubs.unshift(lucentMainHub);
+        await saveToFirebase();
+      }
+    } else {
+      hubs = defaultHubs;
+      await saveToFirebase();
+    }
+    render();
+  } catch (err) {
+    hubs = defaultHubs;
+    render();
+    showStatus("❌ Firebase से कनेक्ट नहीं हो सका। इंटरनेट या Rules चेक करें।", true);
+  }
+}
+
+// Firebase में लाइव सेव करना
+async function saveToFirebase() {
+  try {
+    showStatus("लाइव सेव हो रहा है...");
+    const res = await fetch(`${FIREBASE_DB_URL}/lucent_books_hubs.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(hubs)
+    });
+    if (res.ok) showStatus("✅ सभी डिवाइस पर लाइव अपडेट हो गया!");
+    else showStatus("❌ सेव नहीं हुआ (Firebase Rules चेक करें)", true);
+  } catch (err) {
+    showStatus("❌ नेटवर्क एरर!", true);
+  }
+}
+
+const themes = ['', 'theme-amoled', 'theme-emerald', 'theme-light'];
+function cycleTheme() {
+  state.themeIdx = (state.themeIdx + 1) % themes.length;
+  document.body.className = (state.isAdmin ? 'is-admin ' : '') + themes[state.themeIdx];
+}
+
+function toggleAdmin() {
+  if (state.isAdmin) {
+    state.isAdmin = false;
+    document.body.classList.remove('is-admin');
+    document.getElementById('adminBtn').innerText = '🔒 Admin';
+    document.getElementById('adminBtn').classList.remove('active');
+    render();
+  } else {
+    const pass = prompt('एडमिन पासवर्ड डालें (डिफ़ॉल्ट: 1234):');
+    if (pass === ADMIN_PASS) {
+      state.isAdmin = true;
+      document.body.classList.add('is-admin');
+      document.getElementById('adminBtn').innerText = '🔓 Admin ON';
+      document.getElementById('adminBtn').classList.add('active');
+      render();
+    } else if (pass !== null) {
+      alert('गलत पासवर्ड!');
+    }
+  }
+}
+
+function getDrivePreview(url) {
+  if (!url) return '';
+  const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+  return url;
+}
+
+function openItem(id) {
+  const hub = hubs.find(h => h.id === state.hubId);
+  const item = (hub.items || []).find(i => i.id === id);
+  if (!item) return;
+  // यदि Telegram या Store लिंक है तो सीधे बाहर खोलें
+  if (item.type === 'telegram' || item.type === 'book_link') {
+    window.open(item.url, '_blank', 'noopener,noreferrer');
+    return;
+  }
+  state.itemId = id;
+  state.view = 'viewer';
+  render();
+}
+
+function render() {
+  const app = document.getElementById('app');
+  const backBtn = document.getElementById('backBtn');
+  const headerTitle = document.getElementById('headerTitle');
+  const adminAddBtn = document.getElementById('adminAddBtn');
+  const searchWrap = document.getElementById('searchWrap');
+  const searchInput = document.getElementById('searchInput');
+  const q = searchInput.value.toLowerCase();
+
+  backBtn.style.display = state.view === 'hubs' ? 'none' : 'inline-block';
+  searchWrap.style.display = state.view === 'viewer' ? 'none' : 'flex';
+
+  if (state.view === 'hubs') {
+    headerTitle.innerText = 'LUCENT GK & BOOKS HUB';
+    adminAddBtn.innerText = '+ नया बुक फोल्डर';
+    searchInput.placeholder = 'Lucent GK, पुस्तक, PDF या Telegram लिंक खोजें...';
+
+    const list = hubs.filter(h => h.title.toLowerCase().includes(q) || (h.desc || '').toLowerCase().includes(q));
+    if (!list.length) { app.innerHTML = `<div class="empty">कोई पुस्तक या फोल्डर नहीं मिला।</div>`; return; }
+
+    app.innerHTML = `<div class="grid">` + list.map(h => `
+      <div class="hub-card">
+        <div class="hub-top" onclick="openHub('${h.id}')">
+          <div class="hub-icon" style="background:${h.color || '#1d4e89'}">${h.short || 'GK'}</div>
+          <div class="hub-info">
+            <div class="hub-title">${h.title}</div>
+            <div class="hub-desc">${h.desc || ''}</div>
+            <div class="tags">
+              <span class="tag">${h.cat || 'Books'}</span>
+              <span class="tag tag-count">📚 ${(h.items || []).length} PDF / लिंक्स</span>
+            </div>
+          </div>
+          <div class="arrow-btn">›</div>
+        </div>
+        <div class="hub-footer">
+          <span>📂 PDF • Book • Telegram</span>
+          <div class="quick-links">
+            ${h.driveUrl ? `<a class="q-btn" href="${h.driveUrl}" target="_blank" rel="noopener">Drive ↗</a>` : ''}
+            ${h.booksUrl ? `<a class="q-btn books" href="${h.booksUrl}" target="_blank" rel="noopener">Book ↗</a>` : ''}
+            ${h.tgUrl ? `<a class="q-btn tg" href="${h.tgUrl}" target="_blank" rel="noopener">Telegram ↗</a>` : ''}
+            <button class="btn-del admin-only" onclick="deleteHub('${h.id}')">हटाएं</button>
+          </div>
+        </div>
+      </div>
+    `).join('') + `</div>`;
+  }
+  else if (state.view === 'items') {
+    const hub = hubs.find(h => h.id === state.hubId);
+    headerTitle.innerText = hub.title;
+    adminAddBtn.innerText = '+ PDF / Book / Telegram';
+    searchInput.placeholder = 'PDF, पुस्तक या Telegram लिंक खोजें...';
+
+    let lucentDetailHtml = '';
+    if (hub.id === 'h_lucent' || hub.isLucentCard) {
+      lucentDetailHtml = `
+        <div class="lucent-card">
+          <div class="lucent-header">
+            <h2>Lucent's सामान्य ज्ञान (General Knowledge)</h2>
+            <p>संक्षिप्त विवरण, विषय-सूची, PDF पुस्तक, ऐप एवं Telegram लिंक</p>
+          </div>
+          <div class="lucent-body">
+            <p class="lucent-intro">
+              <strong>पुस्तक परिचय:</strong> संजीव कुमार द्वारा संकलित <em>Lucent's सामान्य ज्ञान</em> भारत की सभी एकदिवसीय प्रतियोगी परीक्षाओं (SSC, Railway, BPSC, UPPSC, Police, NDA/CDS) के लिए सबसे विश्वसनीय और आधारभूत पुस्तक है। इसमें कम शब्दों में संपूर्ण सामान्य अध्ययन का निचोड़ दिया गया है।
+            </p>
+            <div class="lucent-subjects">
+              <strong>📚 प्रमुख शामिल विषय (Key Subjects):</strong>
+              <ul>
                 <li>प्राचीन, मध्यकालीन व आधुनिक इतिहास</li>
                 <li>विश्व इतिहास (World History)</li>
                 <li>भारत एवं विश्व का भूगोल</li>
@@ -26,38 +441,172 @@
                 <li>विज्ञान एवं प्रौद्योगिकी (Sci & Tech)</li>
                 <li>विविध (Miscellaneous) व खेलकूद</li>
                 <li>कंप्यूटर सामान्य ज्ञान</li>
-            </ul>
+              </ul>
+            </div>
+            <div class="lucent-links-box">
+              <h3>पुस्तक PDF, ऐप एवं Telegram लिंक</h3>
+              <p>मोबाइल पर पढ़ने, PDF डाउनलोड करने या पुस्तक खरीदने के लिए नीचे दिए गए विकल्पों का उपयोग करें:</p>
+              <a href="https://play.google.com/store/search?q=Lucent+General+Knowledge+Hindi&c=apps" target="_blank" rel="noopener noreferrer" class="lucent-btn" style="background:#01875f;">
+                📱 Play Store GK ऐप
+              </a>
+              <a href="${hub.tgUrl || 'https://t.me/'}" target="_blank" rel="noopener noreferrer" class="lucent-btn" style="background:#0088cc;">
+                ✈️ Telegram PDF चैनल
+              </a>
+              <a href="https://www.amazon.in/s?k=Lucent+General+Knowledge+Hindi" target="_blank" rel="noopener noreferrer" class="lucent-btn" style="background:#1d4e89;">
+                🛒 पुस्तक खरीदें
+              </a>
+            </div>
+          </div>
+          <div class="lucent-footer">
+            उपयोगिता रेटिंग: <span style="color:#f59e0b; font-size:16px;">★★★★★</span> (4.8 / 5) — सभी प्रतियोगी परीक्षाओं के लिए अनिवार्य
+          </div>
         </div>
+      `;
+    }
 
-        <!-- ऐप, ऑडियो और पुस्तक लिंक सेक्शन -->
-        <div style="text-align: center; margin-top: 20px; padding: 18px; background: #f0f4f8; border-radius: 10px; border: 1px dashed #1d4e89;">
-            <h3 style="margin-top: 0; color: #0a2540; font-size: 17px;">ऐप, ऑडियो लेक्चर एवं पुस्तक लिंक</h3>
-            <p style="font-size: 13.5px; color: #555; margin-bottom: 15px;">
-                मोबाइल पर पढ़ने, सुनने (Audio Revision) या पुस्तक खरीदने के लिए नीचे दिए गए विकल्पों का उपयोग करें:
-            </p>
-
-            <!-- Play Store App Link -->
-            <a href="https://play.google.com/store/search?q=Lucent+General+Knowledge+Hindi&c=apps" target="_blank" rel="noopener noreferrer" 
-               style="display: inline-block; background-color: #01875f; color: #ffffff; padding: 11px 20px; text-decoration: none; font-weight: bold; border-radius: 6px; margin: 5px; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.15);">
-               ▶ Play Store GK ऐप
-            </a>
-
-            <!-- Audio Book / YouTube Playlist Link -->
-            <a href="https://www.youtube.com/results?search_query=Lucent+GK+Master+Video+Audio+in+Hindi" target="_blank" rel="noopener noreferrer" 
-               style="display: inline-block; background-color: #d93025; color: #ffffff; padding: 11px 20px; text-decoration: none; font-weight: bold; border-radius: 6px; margin: 5px; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.15);">
-               🎧 Lucent GK ऑडियो / लेक्चर
-            </a>
-
-            <!-- Amazon / Online Purchase Link -->
-            <a href="https://www.amazon.in/s?k=Lucent+General+Knowledge+Hindi" target="_blank" rel="noopener noreferrer" 
-               style="display: inline-block; background-color: #0a2540; color: #ffffff; padding: 11px 20px; text-decoration: none; font-weight: bold; border-radius: 6px; margin: 5px; font-size: 14px; box-shadow: 0 2px 5px rgba(0,0,0,0.15);">
-               🛒 पुस्तक खरीदें
-            </a>
+    const list = (hub.items || []).filter(i => i.title.toLowerCase().includes(q));
+    const itemsHtml = list.length ? list.map(i => {
+      const icon = i.type === 'telegram' ? '✈️ Telegram लिंक'
+                 : i.type === 'drive' ? '📁 Google Drive PDF'
+                 : i.type === 'book_link' ? '🛒 Book / Store लिंक'
+                 : '📕 Direct PDF Book';
+      return `
+        <div class="item-card">
+          <div class="item-left" onclick="openItem('${i.id}')">
+            <div class="item-title">${i.title}</div>
+            <div class="item-meta">${icon} • 📅 ${i.date || 'आज'}</div>
+          </div>
+          <button class="btn-del admin-only" onclick="deleteItem('${i.id}')">हटाएं</button>
         </div>
-    </div>
+      `;
+    }).join('') : `<div class="empty">इस फोल्डर में अभी कोई अतिरिक्त PDF या Telegram लिंक नहीं है।</div>`;
 
-    <!-- फुटर -->
-    <div style="background: #f8f9fa; padding: 12px 20px; text-align: center; border-top: 1px solid #eee; font-weight: bold; color: #0a2540; font-size: 14px;">
-        उपयोगिता रेटिंग: <span style="color: #e69d24; font-size: 17px;">★★★★★</span> (4.8 / 5) — सभी प्रतियोगी परीक्षाओं के लिए अनिवार्य
-    </div>
-</div>
+    app.innerHTML = lucentDetailHtml + itemsHtml;
+  }
+  else if (state.view === 'viewer') {
+    const hub = hubs.find(h => h.id === state.hubId);
+    const item = (hub.items || []).find(i => i.id === state.itemId);
+    headerTitle.innerText = item.title;
+
+    let embedHtml = '';
+    if (item.type === 'drive') {
+      embedHtml = `<iframe src="${getDrivePreview(item.url)}" allowfullscreen></iframe>`;
+    } else {
+      const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(item.url)}`;
+      embedHtml = `<iframe src="${viewerUrl}"></iframe>`;
+    }
+
+    app.innerHTML = `
+      <div class="viewer-box">${embedHtml}</div>
+      <div style="font-size:16px; font-weight:700; margin-bottom:6px;">${item.title}</div>
+      <div class="btn-row">
+        <a class="btn-full" style="background:#059669;" href="${item.url}" target="_blank" rel="noopener">📥 बाहर खोलें / PDF डाउनलोड करें</a>
+        <button class="btn-full" style="background:var(--blue);" onclick="render()">🔄 रीडर रीलोड करें</button>
+      </div>
+    `;
+  }
+}
+
+function openHub(id) { state.hubId = id; state.view = 'items'; document.getElementById('searchInput').value = ''; render(); }
+function goBack() {
+  if (state.view === 'viewer') state.view = 'items';
+  else if (state.view === 'items') {
+    state.view = 'hubs';
+    document.getElementById('searchInput').value = '';
+  }
+  render();
+}
+
+async function deleteHub(id) {
+  if (!state.isAdmin) return;
+  if (confirm('क्या आप इस पूरे फोल्डर को हटाना चाहते हैं?')) {
+    hubs = hubs.filter(h => h.id !== id);
+    render();
+    await saveToFirebase();
+  }
+}
+async function deleteItem(id) {
+  if (!state.isAdmin) return;
+  if (confirm('क्या आप इस फाइल/लिंक को हटाना चाहते हैं?')) {
+    const hub = hubs.find(h => h.id === state.hubId);
+    hub.items = (hub.items || []).filter(i => i.id !== id);
+    render();
+    await saveToFirebase();
+  }
+}
+
+function openAddModal() {
+  if (!state.isAdmin) return;
+  const title = document.getElementById('modalTitle');
+  const body = document.getElementById('modalBody');
+
+  if (state.view === 'hubs') {
+    title.innerText = 'नया बुक फोल्डर / स्टडी हब जोड़ें';
+    body.innerHTML = `
+      <div class="form-group"><label>फोल्डर / पुस्तक का नाम</label><input id="f_title" placeholder="जैसे: Lucent Objective GK / Speedy Current Affairs"></div>
+      <div class="form-group"><label>छोटा कोड (Icon पर दिखेगा)</label><input id="f_short" placeholder="जैसे: GK, SCI, BOOK" maxlength="5"></div>
+      <div class="form-group"><label>विवरण (Description)</label><input id="f_desc" placeholder="जैसे: PDF पुस्तकें, नोट्स और Telegram लिंक्स"></div>
+      <div class="form-group"><label>कैटेगरी</label><input id="f_cat" value="GK & Books"></div>
+      <div class="form-group"><label>Google Drive लिंक (वैकल्पिक)</label><input id="f_drive" placeholder="https://drive.google.com/..."></div>
+      <div class="form-group"><label>Book / Purchase लिंक (वैकल्पिक)</label><input id="f_books" placeholder="https://..."></div>
+      <div class="form-group"><label>Telegram लिंक (वैकल्पिक)</label><input id="f_tg" placeholder="https://t.me/..."></div>
+    `;
+  } else if (state.view === 'items') {
+    title.innerText = 'नई PDF / Book / Telegram लिंक जोड़ें';
+    body.innerHTML = `
+      <div class="form-group"><label>फाइल / पुस्तक / Telegram का नाम</label><input id="f_ititle" placeholder="जैसे: Lucent History PDF या Telegram Channel"></div>
+      <div class="form-group"><label>प्रकार चुनें</label>
+        <select id="f_itype">
+          <option value="drive">📁 Google Drive (PDF या Folder लिंक)</option>
+          <option value="pdf">📕 Direct PDF लिंक</option>
+          <option value="telegram">✈️ Telegram लिंक (t.me/...)</option>
+          <option value="book_link">🛒 Book / Store लिंक</option>
+        </select>
+      </div>
+      <div class="form-group"><label>लिंक (URL) यहाँ पेस्ट करें</label><input id="f_iurl" placeholder="https://..."></div>
+    `;
+  }
+  document.getElementById('modalBg').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+
+async function saveModal() {
+  if (state.view === 'hubs') {
+    const title = document.getElementById('f_title').value.trim();
+    if (!title) return alert('नाम लिखना ज़रूरी है!');
+    hubs.unshift({
+      id: 'h_' + Date.now(),
+      title,
+      short: (document.getElementById('f_short').value.trim() || 'BOOK').toUpperCase(),
+      color: '#1d4e89',
+      desc: document.getElementById('f_desc').value.trim() || 'पुस्तकें एवं PDF अध्ययन सामग्री',
+      cat: document.getElementById('f_cat').value.trim() || 'Books',
+      driveUrl: document.getElementById('f_drive').value.trim(),
+      booksUrl: document.getElementById('f_books').value.trim(),
+      tgUrl: document.getElementById('f_tg').value.trim(),
+      items: []
+    });
+  } else if (state.view === 'items') {
+    const title = document.getElementById('f_ititle').value.trim();
+    const url = document.getElementById('f_iurl').value.trim();
+    if (!title || !url) return alert('नाम और लिंक दोनों भरें!');
+    const hub = hubs.find(h => h.id === state.hubId);
+    if (!hub.items) hub.items = [];
+    hub.items.unshift({
+      id: 'li_' + Date.now(),
+      title,
+      type: document.getElementById('f_itype').value,
+      url,
+      date: new Date().toLocaleDateString('hi-IN')
+    });
+  }
+  closeModal();
+  render();
+  await saveToFirebase();
+}
+
+loadFromFirebase();
+</script>
+</body>
+</html>
