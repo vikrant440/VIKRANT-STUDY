@@ -4,11 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<title>VIKRANT STUDY | All-in-One Merged Learning Hub</title>
+<title>VIKRANT STUDY | All-in-One Learning Hub</title>
 <style>
 :root{
  --bg:#070c17;
- --panel:#111b2d;
+ --bg-grad:
+  radial-gradient(circle at 12% 8%, #ff6ec726 0%, transparent 34%),
+  radial-gradient(circle at 88% 12%, #55d8ff2b 0%, transparent 36%),
+  radial-gradient(circle at 50% 100%, #9b6bff24 0%, transparent 45%),
+  linear-gradient(180deg, #0b1526 0%, #070c17 65%);
+ --panel:#0f192b;
+ --panel-2:#122036;
  --line:#273b54;
  --cyan:#55d8ff;
  --pink:#ff6ec7;
@@ -17,210 +23,282 @@
  --emerald:#42f59b;
  --text:#f5f9ff;
  --muted:#a4b5cc;
+ --header-bg:#091120e8;
+ --custom-bg-img:none;
 }
+
+/* Theme Presets */
+body[data-theme="royal"]{
+ --bg:#12091c;
+ --bg-grad:
+  radial-gradient(circle at 15% 10%, #ffbe4230 0%, transparent 38%),
+  radial-gradient(circle at 85% 15%, #ff5e7e28 0%, transparent 40%),
+  linear-gradient(180deg, #1d0f2e 0%, #0d0614 75%);
+ --panel:#1a0f29;
+ --panel-2:#241538;
+ --line:#4a2d6e;
+ --cyan:#ffd166;
+ --pink:#ff6b6b;
+ --amber:#ffbe42;
+ --header-bg:#140a21eb;
+}
+body[data-theme="emerald"]{
+ --bg:#051410;
+ --bg-grad:
+  radial-gradient(circle at 12% 10%, #42f59b28 0%, transparent 38%),
+  radial-gradient(circle at 88% 12%, #00d2ff24 0%, transparent 40%),
+  linear-gradient(180deg, #09221b 0%, #04100d 75%);
+ --panel:#0b241d;
+ --panel-2:#103228;
+ --line:#1f5747;
+ --cyan:#42f59b;
+ --pink:#38ef7d;
+ --amber:#ffd166;
+ --header-bg:#071a15eb;
+}
+body[data-theme="light"]{
+ --bg:#eef4fb;
+ --bg-grad:
+  radial-gradient(circle at 10% 10%, #55d8ff33 0%, transparent 40%),
+  radial-gradient(circle at 90% 10%, #9b6bff26 0%, transparent 40%),
+  linear-gradient(180deg, #f8fbff 0%, #e6eef8 100%);
+ --panel:#ffffff;
+ --panel-2:#f1f6fc;
+ --line:#cbd8e8;
+ --cyan:#0284c7;
+ --pink:#db2777;
+ --purple:#7c3aed;
+ --amber:#d97706;
+ --emerald:#059669;
+ --text:#0f172a;
+ --muted:#475569;
+ --header-bg:#ffffffeb;
+}
+
 *{box-sizing:border-box}
 body{
  margin:0;
- background:
-  radial-gradient(circle at 12% 8%, #ff6ec726 0%, transparent 34%),
-  radial-gradient(circle at 88% 12%, #55d8ff2b 0%, transparent 36%),
-  radial-gradient(circle at 50% 100%, #9b6bff24 0%, transparent 45%),
-  linear-gradient(180deg, #0b1526 0%, var(--bg) 65%);
+ padding-bottom:92px;
+ background-color:var(--bg);
+ background-image:var(--custom-bg-img), var(--bg-grad);
+ background-size:cover, auto;
+ background-position:center, center;
+ background-attachment:fixed, fixed;
  color:var(--text);
  font-family:Inter,system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;
  min-height:100vh;
+ transition:background .3s ease, color .25s ease;
 }
+body.has-bg-pic::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:rgba(6, 11, 22, 0.72);
+ backdrop-filter:blur(3px);
+ z-index:-1;
+ pointer-events:none;
+}
+body[data-theme="light"].has-bg-pic::before{
+ background:rgba(244, 248, 255, 0.78);
+}
+
 button,input,select,textarea{font:inherit}
 button{touch-action:manipulation}
 
-.outer-rainbow-shell{
- max-width:980px;
- margin:12px auto 96px;
- padding:3px;
- border-radius:28px;
- background:linear-gradient(135deg,#55d8ff,#9b6bff,#ff6ec7,#ffbe42,#42f59b,#55d8ff);
- box-shadow:0 0 36px #55d8ff2b, 0 18px 50px #000000aa;
-}
-@media(max-width:600px){
- .outer-rainbow-shell{margin:0 0 94px;border-radius:0;padding:0 0 3px}
-}
-.app{
- background:linear-gradient(180deg,#0c1627 0%,#080e1a 100%);
- border-radius:25px;
- min-height:calc(100vh - 24px);
- overflow:hidden;
-}
-@media(max-width:600px){.app{border-radius:0}}
-
+/* Clean Top Bar (No Outer Shell) */
 .top{
- position:sticky;top:0;z-index:6;
- padding:14px 18px;
- background:#091120eb;
+ position:sticky;top:0;z-index:12;
+ padding:12px 20px;
+ background:var(--header-bg);
  backdrop-filter:blur(16px);
- border-bottom:2px solid transparent;
- border-image:linear-gradient(90deg,#55d8ff,#ff6ec7,#ffbe42) 1;
+ border-bottom:1.5px solid var(--line);
  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap
 }
 .brand{display:flex;align-items:center;gap:11px}
 .logo{
- width:48px;height:48px;border-radius:16px;
- background:linear-gradient(135deg,#55d8ff,#9b6bff,#ff6ec7);
+ width:48px;height:48px;border-radius:15px;
+ background:linear-gradient(135deg,#55d8ff,#9b6bff,#ffbe42);
  padding:2px;display:grid;place-items:center;
- box-shadow:0 0 18px #55d8ff55;overflow:hidden
+ box-shadow:0 4px 16px #55d8ff44;overflow:hidden;flex:none
 }
 .logo-inner{
- width:100%;height:100%;border-radius:14px;background:#091322;
- display:grid;place-items:center;font-weight:950;font-size:15px;color:var(--cyan);overflow:hidden
+ width:100%;height:100%;border-radius:13px;background:#091322;
+ display:grid;place-items:center;overflow:hidden
 }
-.logo-inner img{width:100%;height:100%;object-fit:cover}
-.brand h1{font-size:19px;margin:0}
-.brand small{color:#ffbe42;font-weight:800;font-size:10px}
+.logo-inner svg, .logo-inner img{width:100%;height:100%;object-fit:cover;display:block}
+.brand h1{font-size:19px;margin:0;letter-spacing:.3px}
+.brand small{color:var(--amber);font-weight:800;font-size:10px;display:block}
 
-.top-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.theme-pill{
+ border:1px solid var(--line);
+ background:var(--panel-2);
+ color:var(--text);
+ border-radius:12px;padding:8px 11px;font-size:11.5px;font-weight:800;cursor:pointer
+}
 .user-pill{border:1px solid #9b6bff88;background:linear-gradient(135deg,#1d1638,#12243d);color:#e0caff;border-radius:12px;padding:8px 11px;font-size:11.5px;font-weight:800;cursor:pointer}
 .user-pill.logged-in{border-color:#42f59b88;background:linear-gradient(135deg,#0f3626,#162440);color:#8cffc4}
 .owner-pill{border:1px solid #357696;background:linear-gradient(135deg,#102c40,#192342);color:#7be3ff;border-radius:12px;padding:8px 11px;font-size:11.5px;font-weight:800;cursor:pointer}
 .owner-pill.unlocked{border-color:#34a86e;background:linear-gradient(135deg,#113c28,#122b38);color:#7dffb3}
-.admin{border:1px solid #55d8ff66;background:linear-gradient(135deg,#193352,#2c1e4a);color:#fff;border-radius:14px;width:42px;height:42px;font-size:20px;cursor:pointer}
+.admin{border:1px solid #55d8ff66;background:linear-gradient(135deg,#193352,#2c1e4a);color:#fff;border-radius:12px;width:38px;height:38px;font-size:19px;cursor:pointer}
 
-main{padding:22px 17px}
+main{max-width:1060px;margin:0 auto;padding:22px 16px}
 .hero{text-align:center}
 .eyebrow{
  display:inline-block;margin-bottom:10px;padding:6px 14px;border-radius:20px;
- font-size:11px;font-weight:800;letter-spacing:.6px;
- background:linear-gradient(90deg,#55d8ff22,#ff6ec722,#ffbe4222);
- border:1px solid #55d8ff66;color:#7be3ff
+ font-size:11px;font-weight:800;letter-spacing:.5px;
+ background:var(--panel-2);
+ border:1px solid var(--line);color:var(--cyan)
 }
-.hero h2{font-size:clamp(25px,5.5vw,36px);margin:0 0 16px}
+.hero h2{font-size:clamp(24px,5vw,34px);margin:0 0 14px}
 .hero h2 span{
- background:linear-gradient(90deg,#55d8ff,#ff6ec7,#ffbe42);
+ background:linear-gradient(90deg,var(--cyan),var(--pink),var(--amber));
  -webkit-background-clip:text;-webkit-text-fill-color:transparent
 }
 .search{
- width:100%;padding:15px 20px;
- border:1.5px solid #324d6e;background:#0e192b;color:#fff;
- border-radius:30px;font-size:15px;outline:none;
- box-shadow:0 0 0 3px #55d8ff14
+ width:100%;max-width:760px;padding:14px 20px;
+ border:1.5px solid var(--line);background:var(--panel);color:var(--text);
+ border-radius:30px;font-size:14.5px;outline:none;
+ box-shadow:0 4px 18px rgba(0,0,0,.15)
 }
-.search:focus{border-color:#ff6ec7;box-shadow:0 0 16px #ff6ec744}
+.search:focus{border-color:var(--cyan)}
 
-.tracker-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 6px;background:#0c1626;border:1px solid #2b4463;border-radius:18px;padding:11px}
-.stat-box{text-align:center;padding:6px 4px;border-radius:12px;background:#122036}
+.tracker-bar{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+ margin:16px 0 8px;background:var(--panel);border:1px solid var(--line);
+ border-radius:18px;padding:10px
+}
+.stat-box{text-align:center;padding:6px 4px;border-radius:12px;background:var(--panel-2)}
 .stat-box b{display:block;font-size:14.5px;color:var(--cyan);margin-bottom:2px}
 .stat-box span{font-size:10px;color:var(--muted);display:block}
 @media(max-width:520px){.tracker-bar{grid-template-columns:repeat(2,1fr)}}
 
-.tabs{display:flex;gap:8px;overflow:auto;margin:16px 0;padding-bottom:5px}
+.tabs{display:flex;gap:8px;overflow:auto;margin:14px 0;padding-bottom:5px}
 .chip{
- white-space:nowrap;border:1px solid #2b425e;background:#101c2f;color:#c5d4e8;
- border-radius:22px;padding:8px 14px;font-size:12px;cursor:pointer
+ white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);
+ border-radius:22px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer
 }
 .chip.active{
- background:linear-gradient(135deg,#14435c,#321d52);
- border-color:#55d8ff;color:#fff;font-weight:700
+ background:linear-gradient(135deg,#0ea5e9,#6366f1);
+ border-color:transparent;color:#fff;font-weight:700
 }
 
 .cards{display:grid;gap:14px}
-@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+@media(min-width:660px){.cards{grid-template-columns:1fr 1fr}}
 
-.card-layer{
- padding:2px;border-radius:22px;
- background:linear-gradient(135deg,#55d8ff88,#9b6bff88,#ff6ec788,#ffbe4288);
- transition:transform .2s, box-shadow .2s
-}
-.card-layer:hover{transform:translateY(-2px);box-shadow:0 10px 26px #55d8ff26}
 .card{
  height:100%;border-radius:20px;padding:15px;
- background:linear-gradient(145deg,#111d30,#0b1322);
- display:flex;flex-direction:column;justify-content:space-between;gap:10px
+ background:var(--panel);
+ border:1.5px solid var(--line);
+ box-shadow:0 6px 20px rgba(0,0,0,.14);
+ display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+ transition:transform .18s, border-color .18s
 }
+.card:hover{transform:translateY(-2px);border-color:var(--cyan)}
 .card-top{display:flex;align-items:center;gap:12px}
 .avatar{
- width:54px;height:54px;flex:none;border-radius:16px;
- background:linear-gradient(135deg,#17344d,#2b1c47);
- border:1.5px solid #55d8ff88;
- display:grid;place-items:center;font-size:14px;font-weight:900;color:#fff;
+ width:56px;height:56px;flex:none;border-radius:16px;
+ background:var(--panel-2);
+ border:1.5px solid var(--line);
+ display:grid;place-items:center;font-size:14px;font-weight:900;color:var(--text);
  overflow:hidden;position:relative
 }
-.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar img, .avatar svg{width:100%;height:100%;object-fit:cover;display:block}
 .details{min-width:0;flex:1}
-.details h4{font-size:15.5px;margin:0 0 4px;color:#fff}
+.details h4{font-size:15.5px;margin:0 0 4px;color:var(--text)}
 .details p{margin:0;color:var(--muted);font-size:12px;line-height:1.4}
 .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.tag{font-size:10px;color:#8be5ff;background:#133247;padding:4px 8px;border-radius:8px;font-weight:700}
-.tag.file{color:#ffd27d;background:#362710;border:1px solid #75531a}
-.tag.book{color:#8cffc4;background:#103625;border:1px solid #247851}
+.tag{font-size:10px;color:var(--cyan);background:var(--panel-2);border:1px solid var(--line);padding:3px 8px;border-radius:8px;font-weight:700}
+.tag.file{color:var(--amber)}
+.tag.book{color:var(--emerald)}
 
 .card-book-bar{
- display:flex;align-items:center;justify-content:space-between;gap:8px;
- padding:8px 11px;border-radius:12px;
- background:linear-gradient(90deg,#103324,#1c1838);
- border:1px solid #2e7356;font-size:11.5px;flex-wrap:wrap
+ display:flex;align-items:center;justify-content:space-between;gap:6px;
+ padding:8px 10px;border-radius:12px;
+ background:var(--panel-2);
+ border:1px solid var(--line);font-size:11px;flex-wrap:wrap
 }
-.card-book-bar span{color:#8cffc4;font-weight:700}
+.card-book-bar span{color:var(--muted);font-weight:700}
+.bar-btns{display:flex;gap:6px;flex-wrap:wrap}
 .mini-action{
- border:1px solid #42f59b88;background:#113827;color:#8cffc4;
- border-radius:8px;padding:5px 10px;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none
+ border:1px solid #10b98166;background:#10b98122;color:var(--emerald);
+ border-radius:8px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none
 }
+.mini-drive{
+ border:1px solid #3b82f677;background:#3b82f622;color:var(--cyan);
+ border-radius:8px;padding:5px 9px;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none
+}
+
 .arrow-group{display:flex;flex-direction:column;gap:6px;align-items:center}
 .arrow{
- border:1px solid #55d8ff88;background:linear-gradient(135deg,#133952,#271b47);
- color:#fff;width:40px;height:40px;border-radius:50%;font-size:21px;cursor:pointer;flex:none;
- display:grid;place-items:center;text-decoration:none
+ border:1px solid var(--cyan);background:var(--panel-2);
+ color:var(--cyan);width:40px;height:40px;border-radius:50%;font-size:21px;cursor:pointer;flex:none;
+ display:grid;place-items:center;text-decoration:none;font-weight:900
 }
 .edit-mini{
- border:1px solid #ffbe4288;background:#2e220e;color:#ffd27d;
+ border:1px solid #f59e0b88;background:#f59e0b22;color:var(--amber);
  border-radius:8px;padding:3px 7px;font-size:10px;font-weight:700;cursor:pointer
 }
 
 .panel-box{
- padding:2px;border-radius:20px;
- background:linear-gradient(135deg,#55d8ff77,#ff6ec777,#ffbe4277);
- margin-bottom:16px
+ border-radius:20px;
+ border:1.5px solid var(--line);
+ background:var(--panel);
+ margin-bottom:16px;
+ box-shadow:0 6px 20px rgba(0,0,0,.14)
 }
-.panel-inner{background:#0c1525;border-radius:18px;padding:16px}
+.panel-inner{padding:16px}
 .panel-inner h3{margin:0 0 10px;color:var(--cyan);font-size:16px}
 
 .dir-table{width:100%;border-collapse:collapse;font-size:12px}
-.dir-table th,.dir-table td{border:1px solid #263b54;padding:8px;text-align:left;vertical-align:top}
-.dir-table th{background:#13283f;color:#7be3ff}
+.dir-table th,.dir-table td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.dir-table th{background:var(--panel-2);color:var(--cyan)}
 
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
 @media(max-width:520px){.stat-grid{grid-template-columns:1fr}}
 .stat-card{
  padding:12px;border-radius:14px;
- background:linear-gradient(135deg,#12243b,#1b1736);
- border:1px solid #325073;text-align:center
+ background:var(--panel-2);
+ border:1px solid var(--line);text-align:center
 }
-.stat-card b{display:block;font-size:17px;color:#ffbe42;margin-bottom:3px}
+.stat-card b{display:block;font-size:17px;color:var(--amber);margin-bottom:3px}
 .stat-card small{color:var(--muted);font-size:11px}
 
-.overlay{display:none;position:fixed;inset:0;z-index:25;background:#02060dd9;backdrop-filter:blur(7px);padding:16px;overflow:auto}
+.overlay{display:none;position:fixed;inset:0;z-index:25;background:rgba(2,6,13,.82);backdrop-filter:blur(7px);padding:16px;overflow:auto}
 .modal{
- max-width:700px;margin:3vh auto;padding:2.5px;border-radius:24px;
- background:linear-gradient(135deg,#55d8ff,#ff6ec7,#ffbe42,#42f59b)
+ max-width:700px;margin:3vh auto;border-radius:22px;
+ border:1.5px solid var(--cyan);
+ background:var(--panel);
+ box-shadow:0 18px 48px rgba(0,0,0,.5)
 }
-.modal-body{background:#101a2c;border-radius:22px;padding:20px}
+.modal-body{padding:20px}
 .modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
-.modal h3{margin:0;font-size:18.5px;color:#fff}
-.close{border:1px solid #3b5370;background:#1a2b42;color:#fff;border-radius:10px;padding:6px 11px;cursor:pointer}
+.modal h3{margin:0;font-size:18px;color:var(--text)}
+.close{border:1px solid var(--line);background:var(--panel-2);color:var(--text);border-radius:10px;padding:6px 11px;cursor:pointer}
 
-.field{display:grid;gap:6px;margin:10px 0}
-.field label{font-size:12px;color:#c3d3e8}
-.field input,.field select,.field textarea{width:100%;border:1px solid #324b69;border-radius:11px;padding:10px;background:#091220;color:#fff}
+.field{display:grid;gap:5px;margin:10px 0}
+.field label{font-size:12px;color:var(--muted);font-weight:600}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px;background:var(--panel-2);color:var(--text)}
 
 .auth-tabs{display:flex;gap:8px;margin-bottom:12px}
-.auth-tab{flex:1;padding:10px;border-radius:12px;border:1px solid #324b69;background:#0a1322;color:#a4b5cc;font-weight:800;cursor:pointer}
-.auth-tab.active{background:linear-gradient(135deg,#14435c,#321d52);border-color:#55d8ff;color:#fff}
+.auth-tab{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--muted);font-weight:800;cursor:pointer}
+.auth-tab.active{background:linear-gradient(135deg,#0ea5e9,#6366f1);border-color:transparent;color:#fff}
 
 .primary,.secondary,.emerald-btn,.danger-btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;font-size:12.5px;text-decoration:none;display:inline-block}
-.primary{background:linear-gradient(90deg,#55d8ff,#7be3ff);color:#06131e}
-.emerald-btn{background:linear-gradient(90deg,#42f59b,#7dffb3);color:#051f12}
-.secondary{background:#1b2d45;color:#e3f2ff;border:1px solid #365375}
+.primary{background:linear-gradient(90deg,#38bdf8,#818cf8);color:#06131e}
+.emerald-btn{background:linear-gradient(90deg,#34d399,#6ee7b7);color:#051f12}
+.secondary{background:var(--panel-2);color:var(--text);border:1px solid var(--line)}
 .danger-btn{background:#3d1522;color:#ff9eb5;border:1px solid #75273d}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
-.quick-add-box{background:#0a1322;border:1.5px dashed #55d8ff88;border-radius:16px;padding:14px;margin-top:14px}
+.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
+.theme-card{
+ padding:12px;border-radius:14px;border:1.5px solid var(--line);
+ background:var(--panel-2);color:var(--text);cursor:pointer;text-align:left;font-weight:700
+}
+.theme-card.active{border-color:var(--cyan);box-shadow:0 0 0 2px #55d8ff33}
+
+.quick-add-box{background:var(--panel-2);border:1.5px dashed var(--cyan);border-radius:16px;padding:14px;margin-top:14px}
 .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:480px){.quick-grid{grid-template-columns:1fr}}
 
@@ -228,12 +306,12 @@ main{padding:22px 17px}
 .folder-item{
  display:flex;align-items:center;justify-content:space-between;gap:10px;
  padding:12px 14px;border-radius:14px;
- background:linear-gradient(135deg,#0d182b,#121629);
- border:1px solid #2b4361;flex-wrap:wrap
+ background:var(--panel-2);
+ border:1px solid var(--line);flex-wrap:wrap
 }
 .folder-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
-.folder-icon{width:36px;height:36px;border-radius:10px;background:#162940;display:grid;place-items:center;font-size:17px;flex:none;overflow:hidden}
-.folder-icon img{width:100%;height:100%;object-fit:cover}
+.folder-icon{width:40px;height:40px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;flex:none;overflow:hidden}
+.folder-icon img,.folder-icon svg{width:100%;height:100%;object-fit:cover}
 .folder-text b{display:block;font-size:13.5px}
 .folder-text small{font-size:11px;color:var(--muted)}
 .folder-actions{display:flex;gap:6px;flex-wrap:wrap}
@@ -244,78 +322,120 @@ main{padding:22px 17px}
 
 .bottom{
  position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:10;
- width:min(600px,calc(100% - 20px));display:flex;gap:4px;padding:6px;
- background:#0d1728f2;border:1.5px solid #55d8ff66;border-radius:28px;
- box-shadow:0 12px 36px #000000cc;backdrop-filter:blur(16px)
+ width:min(620px,calc(100% - 20px));display:flex;gap:4px;padding:6px;
+ background:var(--header-bg);border:1.5px solid var(--line);border-radius:28px;
+ box-shadow:0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(16px)
 }
-.bottom button{flex:1;border:0;background:transparent;color:#8fa3bd;border-radius:22px;padding:8px 3px;font-size:10px;font-weight:700;cursor:pointer}
-.bottom button.active{background:linear-gradient(135deg,#15455e,#2c1c4a);color:#fff;box-shadow:inset 0 0 0 1px #55d8ff88}
+.bottom button{flex:1;border:0;background:transparent;color:var(--muted);border-radius:22px;padding:8px 3px;font-size:10px;font-weight:700;cursor:pointer}
+.bottom button.active{background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff}
 .bottom b{display:block;font-size:14.5px;margin-bottom:2px}
 
-footer{text-align:center;padding:22px 18px;color:#7c90ab;font-size:11px;line-height:1.6}
+footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;line-height:1.6}
 </style>
 </head>
 <body>
-<div class="outer-rainbow-shell">
-<div class="app">
- <header class="top">
-  <div class="brand">
-   <div class="logo">
-    <div class="logo-inner">
-     <img src="logo.png" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-     <span style="display:none">VS</span>
-    </div>
+
+<header class="top">
+ <div class="brand">
+  <div class="logo">
+   <div class="logo-inner" id="mainBrandLogo">
+    <!-- Custom VIKRANT STUDY Best SVG Logo -->
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+     <defs>
+      <linearGradient id="vsGrad" x1="0" y1="0" x2="1" y2="1">
+       <stop offset="0%" stop-color="#0b192c"/>
+       <stop offset="100%" stop-color="#1e1136"/>
+      </linearGradient>
+      <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+       <stop offset="0%" stop-color="#55d8ff"/>
+       <stop offset="50%" stop-color="#ffbe42"/>
+       <stop offset="100%" stop-color="#ff6ec7"/>
+      </linearGradient>
+     </defs>
+     <rect width="100" height="100" rx="20" fill="url(#vsGrad)"/>
+     <polygon points="50,10 61,24 76,17 70,32 30,32 24,17 39,24" fill="#ffbe42"/>
+     <text x="50" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="33" fill="url(#goldGrad)">VS</text>
+     <path d="M24,74 Q50,84 76,74" stroke="#55d8ff" stroke-width="4" fill="none" stroke-linecap="round"/>
+     <text x="50" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="10" fill="#ffffff" letter-spacing="1.5">STUDY</text>
+    </svg>
    </div>
-   <div><h1>VIKRANT <span style="color:var(--cyan)">STUDY</span></h1><small>● ALL-IN-ONE LEARNING HUB • PHONE LOGIN • BOOKS • PYQ</small></div>
   </div>
-  <div class="top-controls">
-   <button class="user-pill" id="userAuthBtn" type="button" onclick="openAuthModal()">📱 Login / Sign Up</button>
-   <button class="owner-pill" id="ownerBtn" type="button" onclick="toggleOwnerMode()">🔒 Admin</button>
-   <button class="admin" id="topAddBtn" type="button" style="display:none" title="नया बैच फ़ोल्डर बनाएँ" onclick="openNewBatchModal()">＋</button>
+  <div>
+   <h1>VIKRANT <span style="color:var(--cyan)">STUDY</span></h1>
+   <small>● ALL-IN-ONE HUB • DIRECT DRIVE • BOOKS • PYQ</small>
   </div>
- </header>
+ </div>
+ <div class="top-controls">
+  <button class="theme-pill" type="button" onclick="openThemeModal()">🎨 Theme / BG</button>
+  <button class="user-pill" id="userAuthBtn" type="button" onclick="openAuthModal()">📱 Login</button>
+  <button class="owner-pill" id="ownerBtn" type="button" onclick="toggleOwnerMode()">🔒 Admin</button>
+  <button class="admin" id="topAddBtn" type="button" style="display:none" title="नया बैच फ़ोल्डर बनाएँ" onclick="openNewBatchModal()">＋</button>
+ </div>
+</header>
 
- <main>
-  <section class="hero">
-   <div class="eyebrow" id="welcomeBanner">✨ रंगीन बाहरी लेयर • LUCENT GK / SCIENCE / VASTUNISTH • UPSC • BPSC • RAILWAY</div>
-   <h2>अपना <span>बैच / कोर्स</span> चुनें</h2>
-   <input id="search" class="search" type="search" placeholder="बैच, Lucent GK, Science, Vastunisth, BPSC या PYQ खोजें..." oninput="render()">
-  </section>
+<main>
+ <section class="hero">
+  <div class="eyebrow" id="welcomeBanner">✨ DIRECT GOOGLE DRIVE • LUCENT GK / SCIENCE / VASTUNISTH • UPSC • BPSC</div>
+  <h2>अपना <span>बैच / कोर्स</span> चुनें</h2>
+  <input id="search" class="search" type="search" placeholder="बैच, Drive लिंक, Lucent GK, Science, BPSC या PYQ खोजें..." oninput="render()">
+ </section>
 
-  <div class="tracker-bar" aria-label="Study Tracker">
-   <div class="stat-box"><b id="barTotalTime">0m 0s</b><span>⏱️ कुल पढ़ाई समय</span></div>
-   <div class="stat-box"><b id="barDailyTime">0m 0s</b><span>📅 आज का समय</span></div>
-   <div class="stat-box"><b id="barMonthTime">0m 0s</b><span>🗓️ इस महीने का समय</span></div>
-   <div class="stat-box"><b id="barBooksCount">0</b><span>📚 कुल किताबें</span></div>
-  </div>
+ <div class="tracker-bar" aria-label="Study Tracker">
+  <div class="stat-box"><b id="barTotalTime">0m 0s</b><span>⏱️ कुल पढ़ाई समय</span></div>
+  <div class="stat-box"><b id="barDailyTime">0m 0s</b><span>📅 आज का समय</span></div>
+  <div class="stat-box"><b id="barMonthTime">0m 0s</b><span>🗓️ इस महीने का समय</span></div>
+  <div class="stat-box"><b id="barBooksCount">0</b><span>📚 कुल किताबें</span></div>
+ </div>
 
-  <div class="tabs" id="filters">
-   <button class="chip active" type="button" data-filter="all">सभी (All)</button>
-   <button class="chip" type="button" data-filter="Lucent Books">Lucent Books (GK/Sci/Obj)</button>
-   <button class="chip" type="button" data-filter="Government Exams">UPSC / BPSC / Railway</button>
-   <button class="chip" type="button" data-filter="School">Class 10 &amp; 12</button>
-   <button class="chip" type="button" data-filter="JEE / NEET">JEE / NEET</button>
-   <button class="chip" type="button" data-filter="Other">अन्य (Other)</button>
-  </div>
+ <div class="tabs" id="filters">
+  <button class="chip active" type="button" data-filter="all">सभी (All)</button>
+  <button class="chip" type="button" data-filter="Lucent Books">Lucent Books</button>
+  <button class="chip" type="button" data-filter="Government Exams">UPSC / BPSC / Railway</button>
+  <button class="chip" type="button" data-filter="School">Class 10 &amp; 12</button>
+  <button class="chip" type="button" data-filter="JEE / NEET">JEE / NEET</button>
+  <button class="chip" type="button" data-filter="Other">अन्य (Other)</button>
+ </div>
 
-  <section class="cards" id="cards"></section>
-  <section id="booksOnePlaceSection" style="display:none"></section>
-  <section id="directorySection" style="display:none"></section>
-  <section id="pyqSection" style="display:none"></section>
-  <section id="reportSection" style="display:none"></section>
- </main>
+ <section class="cards" id="cards"></section>
+ <section id="booksOnePlaceSection" style="display:none"></section>
+ <section id="directorySection" style="display:none"></section>
+ <section id="pyqSection" style="display:none"></section>
+ <section id="reportSection" style="display:none"></section>
+</main>
 
- <footer id="mainFooter">VIKRANT STUDY • LUCENT GK / SCIENCE / VASTUNISTH • UPSC • BPSC • RAILWAY</footer>
-</div>
-</div>
+<footer id="mainFooter">VIKRANT STUDY • OFFICIAL APP LOGOS • DIRECT GOOGLE DRIVE • LUCENT • UPSC • BPSC</footer>
 
 <nav class="bottom" aria-label="मुख्य नेविगेशन">
  <button class="active" id="navBatches" type="button" onclick="switchSection('batches')"><b>⌂</b>बैच</button>
  <button id="navBooks" type="button" onclick="switchSection('books')"><b>📚</b>सभी किताबें</button>
- <button id="navDirectory" type="button" onclick="switchSection('directory')"><b>📁</b>फ़ोल्डर</button>
+ <button id="navDirectory" type="button" onclick="switchSection('directory')"><b>📁</b>Drive / फ़ोल्डर</button>
  <button id="navPyq" type="button" onclick="switchSection('pyq')"><b>📝</b>PYQ / UPSC</button>
  <button id="navReport" type="button" onclick="switchSection('report')"><b>📊</b>Report</button>
 </nav>
+
+<!-- Theme & Background Image Modal -->
+<div class="overlay" id="themeOverlay">
+ <div class="modal" style="max-width:480px">
+  <div class="modal-body">
+   <div class="modalhead"><h3>🎨 Theme और Background Image बदलें</h3><button class="close" onclick="closeThemeModal()">✕</button></div>
+   <p style="margin:0 0 8px;font-size:12px;color:var(--muted)">अपनी पसंद की ऐप थीम चुनें:</p>
+   <div class="theme-grid" id="themeChoices">
+    <button type="button" class="theme-card" data-t="dark" onclick="setAppTheme('dark')">🌌 Cosmic Dark (Default)</button>
+    <button type="button" class="theme-card" data-t="royal" onclick="setAppTheme('royal')">👑 Royal Gold &amp; Purple</button>
+    <button type="button" class="theme-card" data-t="emerald" onclick="setAppTheme('emerald')">🌿 Emerald Forest</button>
+    <button type="button" class="theme-card" data-t="light" onclick="setAppTheme('light')">☀️ Daylight Clean Light</button>
+   </div>
+   <div class="field" style="margin-top:14px">
+    <label>🖼️ Custom Background Image (जैसे: bestpic.jpg या https://...)</label>
+    <input id="customBgInput" placeholder="bestpic.jpg या इमेज URL डालें">
+   </div>
+   <div class="actions">
+    <button type="button" class="primary" onclick="saveCustomBg()">🖼️ Background Set करें</button>
+    <button type="button" class="secondary" onclick="clearCustomBg()">🔄 Default BG</button>
+   </div>
+  </div>
+ </div>
+</div>
 
 <!-- Phone Number Login / Sign Up Modal -->
 <div class="overlay" id="authOverlay">
@@ -334,8 +454,9 @@ footer{text-align:center;padding:22px 18px;color:#7c90ab;font-size:11px;line-hei
    <div class="modalhead"><h3>👑 नया बैच फ़ोल्डर बनाएँ</h3><button class="close" onclick="closeNewBatchModal()">✕</button></div>
    <form id="newBatchForm" onsubmit="createNewBatch(event)">
     <div class="field"><label>बैच का नाम *</label><input id="nbName" required placeholder="जैसे: Lucent History / BPSC 71st"></div>
-    <div class="field"><label>फ़ाइल / फ़ोल्डर का नाम (उदाहरण: vikrant-study.html या folder/file.html)</label><input id="nbHtmlPath" placeholder="जैसे: vikrant-study.html या lucent/gk.html"></div>
-    <div class="field"><label>🖼️ बैच लोगो इमेज (फ़ाइल नाम या URL, खाली छोड़ने पर ऑटो .png लेगा)</label><input id="nbLogoUrl" placeholder="जैसे: vikrant-study.png या https://..."></div>
+    <div class="field"><label>HTML फ़ाइल नाम (उदाहरण: vikrant-study.html)</label><input id="nbHtmlPath" placeholder="जैसे: vikrant-study.html"></div>
+    <div class="field"><label>📂 Direct Google Drive Link (बैच फ़ोल्डर लिंक)</label><input id="nbDriveUrl" type="url" placeholder="https://drive.google.com/drive/folders/..."></div>
+    <div class="field"><label>🖼️ बैच लोगो इमेज (खाली छोड़ने पर Official SVG लोगो दिखेगा)</label><input id="nbLogoUrl" placeholder="जैसे: bestpic.png या https://..."></div>
     <div class="field"><label>विवरण *</label><input id="nbDesc" required placeholder="क्लासेस, PYQ और नोट्स"></div>
     <div class="field"><label>श्रेणी (Category)</label>
      <select id="nbCat">
@@ -358,65 +479,76 @@ footer{text-align:center;padding:22px 18px;color:#7c90ab;font-size:11px;line-hei
 <script>
 "use strict";
 
+/* Official Vector SVG Badges for All Apps + VIKRANT STUDY Best Logo */
+function makeOfficialSvg(bg1, bg2, topText, mainText, subText, accent){
+ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+  <rect width="100" height="100" rx="20" fill="url(#g)"/>
+  <circle cx="82" cy="18" r="14" fill="${accent}" fill-opacity="0.22"/>
+  <text x="50" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="10" fill="${accent}" letter-spacing="1">${topText}</text>
+  <text x="50" y="60" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${mainText.length > 4 ? 22 : 30}" fill="#ffffff">${mainText}</text>
+  <rect x="22" y="70" width="56" height="3.5" rx="2" fill="${accent}"/>
+  <text x="50" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="9.5" fill="#e2e8f0">${subText}</text>
+ </svg>`;
+ return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+
+const OFFICIAL_LOGOS = {
+ "vikrant-study": makeOfficialSvg("#0a192f", "#24133d", "👑 OFFICIAL", "VS", "VIKRANT STUDY", "#ffbe42"),
+ "lucent-gk": makeOfficialSvg("#7f1d1d", "#b91c1c", "LUCENT", "GK", "सामान्य ज्ञान", "#fde047"),
+ "lucent-science": makeOfficialSvg("#064e3b", "#047857", "LUCENT", "SCI", "सामान्य विज्ञान", "#6ee7b7"),
+ "lucent-vastunisth": makeOfficialSvg("#312e81", "#4338ca", "LUCENT", "MCQ", "वस्तुनिष्ठ GK", "#93c5fd"),
+ "upsc-new-papers": makeOfficialSvg("#1e293b", "#0f172a", "GOVT OF INDIA", "UPSC", "IAS / IPS PYQ", "#fbbf24"),
+ "bpsc-exam": makeOfficialSvg("#14532d", "#166534", "BIHAR PSC", "BPSC", "70th / 71st", "#fde047"),
+ "railway-all-exams": makeOfficialSvg("#1e3a8a", "#1d4ed8", "INDIAN RAIL", "RRB", "NTPC • ALP • D", "#38bdf8"),
+ "class-10-12-pyq": makeOfficialSvg("#4c1d95", "#6d28d9", "BOARD EXAM", "10/12", "CBSE & BSEB", "#f472b6"),
+ "target-board": makeOfficialSvg("#991b1b", "#dc2626", "BIHAR BOARD", "TB", "TARGET BOARD", "#fde047"),
+ "career-will": makeOfficialSvg("#0369a1", "#0284c7", "OFFICIAL APP", "CW", "CAREERWILL", "#7dd3fc"),
+ "physics-wallah": makeOfficialSvg("#111827", "#1f2937", "ALAKH PANDEY", "PW", "PHYSICS WALLAH", "#38bdf8"),
+ "utkarsh-class": makeOfficialSvg("#9a3412", "#c2410c", "JODHPUR", "UTK", "UTKARSH", "#fed7aa"),
+ "mission-jeet": makeOfficialSvg("#065f46", "#059669", "BATCH", "MJ", "MISSION JEET", "#a7f3d0"),
+ "rwa": makeOfficialSvg("#b45309", "#d97706", "ANKIT BHATI", "RWA", "ROJGAR", "#fef08a"),
+ "vidykul": makeOfficialSvg("#1e40af", "#2563eb", "STATE BOARD", "VK", "VIDYAKUL", "#93c5fd"),
+ "pw-books": makeOfficialSvg("#18181b", "#27272a", "PUBLICATION", "PWB", "PW BOOKS", "#fbbf24"),
+ "khan-global": makeOfficialSvg("#0f766e", "#0d9488", "KHAN SIR", "KGS", "KHAN GLOBAL", "#5eead4"),
+ "gyan-bindu": makeOfficialSvg("#581c87", "#7e22ce", "PATNA GS", "GB", "GYAN BINDU", "#e9d5ff"),
+ "study-iq": makeOfficialSvg("#1d4ed8", "#1e3a8a", "EDUCATION", "IQ", "STUDY IQ", "#93c5fd"),
+ "unacademy": makeOfficialSvg("#064e3b", "#059669", "LET'S CRACK IT", "UA", "UNACADEMY", "#34d399")
+};
+
 const defaultOnePlaceBooks = [
- {id:"bk_lu_gk", board:"Lucent", title:"Lucent General Knowledge (लुसेंट सामान्य ज्ञान)", pdfUrl:"lucent-gk.html"},
- {id:"bk_lu_sc", board:"Lucent", title:"Lucent General Science (लुसेंट सामान्य विज्ञान)", pdfUrl:"lucent-science.html"},
- {id:"bk_lu_va", board:"Lucent", title:"Lucent Vastunisth (लुसेंट वस्तुनिष्ठ सामान्य ज्ञान)", pdfUrl:"lucent-vastunisth.html"},
- {id:"bk_cb_10", board:"CBSE", title:"CBSE Class 10 NCERT Books (All Subjects)", pdfUrl:"https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1"},
- {id:"bk_cb_12", board:"CBSE", title:"CBSE Class 12 NCERT Books (Physics, Chem, Maths, Bio)", pdfUrl:"https://cbseacademic.nic.in/"},
- {id:"bk_bh_10", board:"Bihar Board", title:"Bihar Board (BSEB) Class 10 Textbooks", pdfUrl:"https://biharboardonline.com/modelpapermatric.html"},
- {id:"bk_bh_12", board:"Bihar Board", title:"Bihar Board (BSEB) Class 12 Textbooks", pdfUrl:"https://biharboardonline.com/modelpaperinter.html"},
- {id:"bk_upsc_1", board:"UPSC / Exam", title:"UPSC & GS Foundation Reference Books", pdfUrl:"https://www.upsc.gov.in/"}
+ {id:"bk_lu_gk", board:"Lucent", title:"Lucent General Knowledge (लुसेंट सामान्य ज्ञान)", pdfUrl:"lucent-gk.html", driveUrl:"https://drive.google.com/drive/"},
+ {id:"bk_lu_sc", board:"Lucent", title:"Lucent General Science (लुसेंट सामान्य विज्ञान)", pdfUrl:"lucent-science.html", driveUrl:"https://drive.google.com/drive/"},
+ {id:"bk_lu_va", board:"Lucent", title:"Lucent Vastunisth (लुसेंट वस्तुनिष्ठ सामान्य ज्ञान)", pdfUrl:"lucent-vastunisth.html", driveUrl:"https://drive.google.com/drive/"},
+ {id:"bk_cb_10", board:"CBSE", title:"CBSE Class 10 NCERT Books (All Subjects)", pdfUrl:"https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1", driveUrl:"https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1"},
+ {id:"bk_cb_12", board:"CBSE", title:"CBSE Class 12 NCERT Books (Physics, Chem, Maths, Bio)", pdfUrl:"https://cbseacademic.nic.in/", driveUrl:"https://drive.google.com/drive/"},
+ {id:"bk_bh_10", board:"Bihar Board", title:"Bihar Board (BSEB) Class 10 Textbooks", pdfUrl:"https://biharboardonline.com/modelpapermatric.html", driveUrl:"https://drive.google.com/drive/"},
+ {id:"bk_bh_12", board:"Bihar Board", title:"Bihar Board (BSEB) Class 12 Textbooks", pdfUrl:"https://biharboardonline.com/modelpaperinter.html", driveUrl:"https://drive.google.com/drive/"},
+ {id:"bk_upsc_1", board:"UPSC / Exam", title:"UPSC & GS Foundation Reference Books", pdfUrl:"https://www.upsc.gov.in/", driveUrl:"https://drive.google.com/drive/"}
 ];
 
 const defaultBatches = [
  {
   slug: "vikrant-study",
   htmlFile: "vikrant-study.html",
-  logoUrl: "vikrant-study.png",
+  driveUrl: "https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS",
+  logoUrl: "",
   name: "VIKRANT STUDY",
   category: "Other",
-  desc: "KGS PDF, Gyan Bindu, PW Mind Map, NCERT और स्टडी नोट्स",
+  desc: "KGS PDF, Gyan Bindu, PW Mind Map, NCERT और Direct Google Drive नोट्स",
   initial: "VS",
   items: [
-   {id:"vs_1", title:"PW Mind Map Notes", sub:"Google Drive फ़ोल्डर", videoUrl:"", pdfUrl:"https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS", webUrl:""},
-   {id:"vs_2", title:"KGS & Gyan Bindu Notes", sub:"GS नोट्स फ़ोल्डर", videoUrl:"", pdfUrl:"", webUrl:""}
+   {id:"vs_1", title:"PW Mind Map Notes (Direct Drive)", sub:"Google Drive फ़ोल्डर", videoUrl:"", pdfUrl:"https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS", webUrl:"https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS"}
   ]
  },
- {
-  slug: "lucent-gk",
-  htmlFile: "lucent-gk.html",
-  logoUrl: "lucent-gk.png",
-  name: "Lucent GK (लुसेंट सामान्य ज्ञान)",
-  category: "Lucent Books",
-  desc: "इतिहास, भूगोल, संविधान, अर्थव्यवस्था, विविध व कंप्यूटर",
-  initial: "LGK",
-  items: []
- },
- {
-  slug: "lucent-science",
-  htmlFile: "lucent-science.html",
-  logoUrl: "lucent-science.png",
-  name: "Lucent General Science (सामान्य विज्ञान)",
-  category: "Lucent Books",
-  desc: "भौतिक विज्ञान (Physics), रसायन विज्ञान (Chemistry) व जीव विज्ञान (Biology)",
-  initial: "LSC",
-  items: []
- },
- {
-  slug: "lucent-vastunisth",
-  htmlFile: "lucent-vastunisth.html",
-  logoUrl: "lucent-vastunisth.png",
-  name: "Lucent Vastunisth (वस्तुनिष्ठ सामान्य ज्ञान)",
-  category: "Lucent Books",
-  desc: "अध्यायवार वस्तुनिष्ठ प्रश्न (Objective MCQ) और प्रैक्टिस सेट",
-  initial: "LVS",
-  items: []
- },
+ { slug: "lucent-gk", htmlFile: "lucent-gk.html", driveUrl: "https://drive.google.com/drive/", logoUrl: "", name: "Lucent GK (लुसेंट सामान्य ज्ञान)", category: "Lucent Books", desc: "इतिहास, भूगोल, संविधान, अर्थव्यवस्था, विविध व कंप्यूटर", initial: "LGK", items: [] },
+ { slug: "lucent-science", htmlFile: "lucent-science.html", driveUrl: "https://drive.google.com/drive/", logoUrl: "", name: "Lucent General Science (सामान्य विज्ञान)", category: "Lucent Books", desc: "भौतिक विज्ञान, रसायन विज्ञान व जीव विज्ञान", initial: "LSC", items: [] },
+ { slug: "lucent-vastunisth", htmlFile: "lucent-vastunisth.html", driveUrl: "https://drive.google.com/drive/", logoUrl: "", name: "Lucent Vastunisth (वस्तुनिष्ठ सामान्य ज्ञान)", category: "Lucent Books", desc: "अध्यायवार वस्तुनिष्ठ प्रश्न (Objective MCQ) और प्रैक्टिस सेट", initial: "LVS", items: [] },
  {
   slug: "upsc-new-papers",
   htmlFile: "upsc-new-papers.html",
-  logoUrl: "upsc-new-papers.png",
+  driveUrl: "https://drive.google.com/drive/",
+  logoUrl: "",
   name: "UPSC New Papers (Hindi & English)",
   category: "Government Exams",
   desc: "UPSC नए प्रश्न पत्र — हिंदी और अंग्रेजी माध्यम",
@@ -429,7 +561,8 @@ const defaultBatches = [
  {
   slug: "bpsc-exam",
   htmlFile: "bpsc-exam.html",
-  logoUrl: "bpsc-exam.png",
+  driveUrl: "https://drive.google.com/drive/",
+  logoUrl: "",
   name: "BPSC Exam & PYQ",
   category: "Government Exams",
   desc: "BPSC Prelims, Mains, Previous Year Questions व नोट्स",
@@ -438,54 +571,44 @@ const defaultBatches = [
    {id:"bp_1", title:"BPSC Previous Year Question Booklets", sub:"पिछले वर्षों के प्रश्न पत्र", videoUrl:"", pdfUrl:"https://bpsc.bihar.gov.in/hi/question-booklets-2/", webUrl:"https://bpsc.bihar.gov.in/"}
   ]
  },
- {
-  slug: "railway-all-exams",
-  htmlFile: "railway-all-exams.html",
-  logoUrl: "railway-all-exams.png",
-  name: "Railway All Exams (NTPC, Group D, ALP, JE)",
-  category: "Government Exams",
-  desc: "रेलवे की सभी परीक्षाओं के Previous Year Questions व क्लासेस",
-  initial: "RLY",
-  items: [
-   {id:"rl_1", title:"RRB NTPC / Group D / ALP PYQ Set", sub:"रेलवे पुराने प्रश्न पत्र", videoUrl:"", pdfUrl:"", webUrl:""}
-  ]
- },
+ { slug: "railway-all-exams", htmlFile: "railway-all-exams.html", driveUrl: "https://drive.google.com/drive/", logoUrl: "", name: "Railway All Exams (NTPC, Group D, ALP, JE)", category: "Government Exams", desc: "रेलवे की सभी परीक्षाओं के Previous Year Questions व क्लासेस", initial: "RLY", items: [] },
  {
   slug: "class-10-12-pyq",
   htmlFile: "class-10-12-pyq.html",
-  logoUrl: "class-10-12-pyq.png",
+  driveUrl: "https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1",
+  logoUrl: "",
   name: "Class 10 & 12 PYQ (CBSE & Bihar Board)",
   category: "School",
   desc: "कक्षा 10 और 12 (CBSE व Bihar Board) के Previous Year Questions",
   initial: "10/12",
   items: [
    {id:"pyq_cb10", title:"CBSE Class 10 Previous Year Questions", sub:"Sample & Board Papers", videoUrl:"", pdfUrl:"https://www.cbse.gov.in/cbsenew/samplepaper.html", webUrl:""},
-   {id:"pyq_cb12", title:"CBSE Class 12 Previous Year Questions", sub:"Sample & Board Papers", videoUrl:"", pdfUrl:"https://www.cbse.gov.in/cbsenew/samplepaper.html", webUrl:""},
-   {id:"pyq_bh10", title:"Bihar Board Class 10 PYQ & Model Papers", sub:"मैट्रिक प्रश्न पत्र", videoUrl:"", pdfUrl:"https://biharboardonline.com/modelpapermatric.html", webUrl:""},
-   {id:"pyq_bh12", title:"Bihar Board Class 12 PYQ & Model Papers", sub:"इंटरमीडिएट प्रश्न पत्र", videoUrl:"", pdfUrl:"https://biharboardonline.com/modelpaperinter.html", webUrl:""}
+   {id:"pyq_bh10", title:"Bihar Board Class 10 PYQ & Model Papers", sub:"मैट्रिक प्रश्न पत्र", videoUrl:"", pdfUrl:"https://biharboardonline.com/modelpapermatric.html", webUrl:""}
   ]
  },
- { slug: "target-board", htmlFile: "target-board.html", logoUrl: "target-board.png", name: "TARGET BOARD", category: "School", desc: "Target Board क्लासेस और नोट्स", initial: "TB", items: [] },
- { slug: "career-will", htmlFile: "career-will.html", logoUrl: "career-will.png", name: "Career Will", category: "Government Exams", desc: "करियर विल बैच और PYQ", initial: "CW", items: [] },
- { slug: "physics-wallah", htmlFile: "physics-wallah.html", logoUrl: "physics-wallah.png", name: "Physics Wallah", category: "School", desc: "PW स्कूल व प्रतियोगी बैच", initial: "PW", items: [] },
- { slug: "utkarsh-class", htmlFile: "utkarsh-class.html", logoUrl: "utkarsh-class.png", name: "UTKARSH CLASS", category: "School", desc: "उत्कर्ष क्लासेस बैच", initial: "UT", items: [] },
- { slug: "mission-jeet", htmlFile: "mission-jeet.html", logoUrl: "mission-jeet.png", name: "Mission Jeet", category: "Government Exams", desc: "मिशन जीत कोर्सेज", initial: "MJ", items: [] },
- { slug: "rwa", htmlFile: "rwa.html", logoUrl: "rwa.png", name: "RWA", category: "School", desc: "रोजगार विद अंकित बैच", initial: "RWA", items: [] },
- { slug: "vidykul", htmlFile: "vidykul.html", logoUrl: "vidykul.png", name: "VIDYKUL", category: "School", desc: "विद्याकुल स्कूल बैच", initial: "VK", items: [] },
- { slug: "pw-books", htmlFile: "pw-books.html", logoUrl: "pw-books.png", name: "PW Books", category: "School", desc: "PW किताबें व नोट्स", initial: "PB", items: [] },
- { slug: "khan-global", htmlFile: "khan-global.html", logoUrl: "khan-global.png", name: "Khan Global", category: "Government Exams", desc: "खान ग्लोबल स्टडीज", initial: "KG", items: [] },
- { slug: "gyan-bindu", htmlFile: "gyan-bindu.html", logoUrl: "gyan-bindu.png", name: "GYAN BINDU", category: "Government Exams", desc: "ज्ञान बिंदु GS अकादमी", initial: "GB", items: [] },
- { slug: "study-iq", htmlFile: "study-iq.html", logoUrl: "study-iq.png", name: "Study IQ", category: "Government Exams", desc: "स्टडी IQ तैयारी", initial: "IQ", items: [] },
- { slug: "unacademy", htmlFile: "unacademy.html", logoUrl: "unacademy.png", name: "Unacademy", category: "JEE / NEET", desc: "अनएकेडमी बैच", initial: "UA", items: [] }
+ { slug: "target-board", htmlFile: "target-board.html", driveUrl: "https://drive.google.com/drive/", logoUrl: "", name: "TARGET BOARD", category: "School", desc: "Target Board क्लासेस और नोट्स", initial: "TB", items: [] },
+ { slug: "career-will", htmlFile: "career-will.html", driveUrl: "https://drive.google.com/drive/", logoUrl: "", name: "Career Will", category: "Government Exams", desc: "करियर विल बैच और PYQ", initial: "CW", items: [] },
+ { slug: "physics-wallah", htmlFile: "physics-wallah.html", driveUrl: "https://drive.google.com/drive/", logoUrl: "", name: "Physics Wallah", category: "School", desc: "PW स्कूल व प्रतियोगी बैच", initial: "PW", items: [] },
+ { slug: "utkarsh-class", htmlFile: "utkarsh-class.html", driveUrl: "https://drive.google.com/drive/", logoUrl: "", name: "UTKARSH CLASS", category: "School", desc: "उत्कर्ष क्लासेस बैच", initial: "UT", items: [] },
+ { slug: "mission-jeet", htmlFile: "mission-jeet.html", driveUrl: "https://drive.google.com/drive/", logoUrl: "", name: "Mission Jeet", category: "Government Exams", desc: "मिशन जीत कोर्सेज", initial: "MJ", items: [] },
+ { slug: "rwa", htmlFile: "rwa.html", driveUrl: "https://drive.google.com/drive/", logoUrl: "", name: "RWA", category: "School", desc: "रोजगार विद अंकित बैच", initial: "RWA", items: [] },
+ { slug: "vidykul", htmlFile: "vidykul.html", driveUrl: "https://drive.google.com/drive/", logoUrl: "", name: "VIDYKUL", category: "School", desc: "विद्याकुल स्कूल बैच", initial: "VK", items: [] },
+ { slug: "pw-books", htmlFile: "pw-books.html", driveUrl: "https://drive.google.com/drive/", logoUrl: "", name: "PW Books", category: "School", desc: "PW किताबें व नोट्स", initial: "PB", items: [] },
+ { slug: "khan-global", htmlFile: "khan-global.html", driveUrl: "https://drive.google.com/drive/", logoUrl: "", name: "Khan Global", category: "Government Exams", desc: "खान ग्लोबल स्टडीज", initial: "KG", items: [] },
+ { slug: "gyan-bindu", htmlFile: "gyan-bindu.html", driveUrl: "https://drive.google.com/drive/", logoUrl: "", name: "GYAN BINDU", category: "Government Exams", desc: "ज्ञान बिंदु GS अकादमी", initial: "GB", items: [] },
+ { slug: "study-iq", htmlFile: "study-iq.html", driveUrl: "https://drive.google.com/drive/", logoUrl: "", name: "Study IQ", category: "Government Exams", desc: "स्टडी IQ तैयारी", initial: "IQ", items: [] },
+ { slug: "unacademy", htmlFile: "unacademy.html", driveUrl: "https://drive.google.com/drive/", logoUrl: "", name: "Unacademy", category: "JEE / NEET", desc: "अनएकेडमी बैच", initial: "UA", items: [] }
 ];
 
 const OWNER_PIN_KEY = "vs_owner_pin_secure_v1";
 const OWNER_STATE_KEY = "vs_is_owner_secure_v1";
-const LOCAL_BATCHES_KEY = "vs_local_batches_html_v5";
-const LOCAL_BOOKS_KEY = "vs_local_books_merged_v2";
+const LOCAL_BATCHES_KEY = "vs_local_batches_html_v6";
+const LOCAL_BOOKS_KEY = "vs_local_books_merged_v3";
 const REPORT_KEY = "vs_report_merged_v1";
 const USERS_DB_KEY = "vs_phone_users_v1";
 const CURRENT_USER_KEY = "vs_current_phone_user_v1";
+const THEME_KEY = "vs_app_theme_v1";
+const BG_PIC_KEY = "vs_custom_bg_pic_v1";
 
 let isOwner = localStorage.getItem(OWNER_STATE_KEY) === "true";
 let currentUser = null;
@@ -498,6 +621,47 @@ let currentSection = "batches";
 let batches = [];
 let allBooks = [];
 let activeBatchSlug = null;
+
+/* Theme & Custom BG Management */
+function applySavedTheme(){
+ const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
+ document.body.setAttribute("data-theme", savedTheme);
+ document.querySelectorAll(".theme-card").forEach(btn => {
+  btn.classList.toggle("active", btn.dataset.t === savedTheme);
+ });
+ const bgPic = localStorage.getItem(BG_PIC_KEY) || "";
+ const bgInput = document.getElementById("customBgInput");
+ if (bgInput) bgInput.value = bgPic;
+ if (bgPic) {
+  document.documentElement.style.setProperty("--custom-bg-img", `url("${bgPic.replace(/"/g, '\\"')}")`);
+  document.body.classList.add("has-bg-pic");
+ } else {
+  document.documentElement.style.setProperty("--custom-bg-img", "none");
+  document.body.classList.remove("has-bg-pic");
+ }
+}
+function setAppTheme(themeName){
+ localStorage.setItem(THEME_KEY, themeName);
+ applySavedTheme();
+}
+function saveCustomBg(){
+ const val = document.getElementById("customBgInput").value.trim();
+ if (!val) return clearCustomBg();
+ localStorage.setItem(BG_PIC_KEY, val);
+ applySavedTheme();
+ closeThemeModal();
+}
+function clearCustomBg(){
+ localStorage.removeItem(BG_PIC_KEY);
+ applySavedTheme();
+}
+function openThemeModal(){
+ applySavedTheme();
+ document.getElementById("themeOverlay").style.display = "block";
+}
+function closeThemeModal(){
+ document.getElementById("themeOverlay").style.display = "none";
+}
 
 function todayKey(){
  const d = new Date();
@@ -562,6 +726,7 @@ function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","
 function safeUrl(u){
  const val = String(u || "").trim();
  if (!val) return "";
+ if (val.startsWith("data:image/svg+xml")) return val;
  if (/^[a-zA-Z0-9_\-./]+\.(html?|png|jpe?g|webp|gif|svg)(#.*)?$/i.test(val)) return val;
  try { const x = new URL(val); return (x.protocol==="http:"||x.protocol==="https:") ? x.href : ""; } catch { return ""; }
 }
@@ -574,14 +739,18 @@ function normalizeHtmlPath(rawPath, fallbackSlug){
 }
 function getBatchHtmlFile(b){ return normalizeHtmlPath(b.htmlFile, b.slug); }
 function getOnlyFileName(path){ return String(path || "").split("/").pop() || "batch.html"; }
+
 function getBatchLogoUrl(b){
  const custom = safeUrl(b.logoUrl);
- return custom || `${b.slug}.png`;
+ if (custom) return custom;
+ if (OFFICIAL_LOGOS[b.slug]) return OFFICIAL_LOGOS[b.slug];
+ return makeOfficialSvg("#0f172a", "#1e293b", "VIKRANT STUDY", (b.initial || b.name.slice(0,3)).toUpperCase(), b.category || "BATCH", "#55d8ff");
 }
+
 function renderBatchAvatar(b){
  const logoSrc = getBatchLogoUrl(b);
- const fallbackText = esc(b.initial || b.name.slice(0,3).toUpperCase());
- return `<img src="${esc(logoSrc)}" alt="${esc(b.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span style="display:none">${fallbackText}</span>`;
+ const fallbackSvg = OFFICIAL_LOGOS[b.slug] || OFFICIAL_LOGOS["vikrant-study"];
+ return `<img src="${esc(logoSrc)}" alt="${esc(b.name)}" onerror="this.onerror=null;this.src='${esc(fallbackSvg)}'">`;
 }
 
 /* Phone Number Login / Sign Up Functions */
@@ -595,13 +764,13 @@ function updateAuthUI(){
  const btn = document.getElementById("userAuthBtn");
  const banner = document.getElementById("welcomeBanner");
  if (currentUser && currentUser.phone) {
-  btn.textContent = `👤 ${currentUser.name} (${currentUser.phone})`;
+  btn.textContent = `👤 ${currentUser.name}`;
   btn.classList.add("logged-in");
-  banner.textContent = `👋 स्वागत है ${currentUser.name} (+91 ${currentUser.phone}) • LUCENT GK / SCIENCE / VASTUNISTH • UPSC • BPSC`;
+  banner.textContent = `👋 स्वागत है ${currentUser.name} (+91 ${currentUser.phone}) • DIRECT DRIVE • LUCENT • UPSC • BPSC`;
  } else {
-  btn.textContent = "📱 Login / Sign Up";
+  btn.textContent = "📱 Login";
   btn.classList.remove("logged-in");
-  banner.textContent = "✨ रंगीन बाहरी लेयर • LUCENT GK / SCIENCE / VASTUNISTH • UPSC • BPSC • RAILWAY";
+  banner.textContent = "✨ DIRECT GOOGLE DRIVE • LUCENT GK / SCIENCE / VASTUNISTH • UPSC • BPSC";
  }
 }
 
@@ -610,22 +779,18 @@ function openAuthModal(mode){
  renderAuthModal();
  document.getElementById("authOverlay").style.display = "block";
 }
-
-function closeAuthModal(){
- document.getElementById("authOverlay").style.display = "none";
-}
+function closeAuthModal(){ document.getElementById("authOverlay").style.display = "none"; }
 
 function renderAuthModal(){
  const box = document.getElementById("authContent");
  const titleEl = document.getElementById("authModalTitle");
-
  if (currentUser && currentUser.phone) {
   titleEl.textContent = "👤 आपका Student प्रोफ़ाइल";
   box.innerHTML = `
-   <div style="background:#0a1322;border:1px solid #2b4361;border-radius:14px;padding:14px;margin-bottom:12px">
+   <div style="background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px">
     <p style="margin:0 0 6px;font-size:14px"><b>नाम:</b> ${esc(currentUser.name)}</p>
     <p style="margin:0 0 6px;font-size:14px"><b>मोबाइल नंबर:</b> +91 ${esc(currentUser.phone)}</p>
-    <p style="margin:0;font-size:12px;color:#8cffc4">✓ आपका पढ़ाई समय और रिपोर्ट इस मोबाइल नंबर से सेव हो रही है।</p>
+    <p style="margin:0;font-size:12px;color:var(--emerald)">✓ आपका पढ़ाई समय और रिपोर्ट इस मोबाइल नंबर से सेव हो रही है।</p>
    </div>
    <div class="actions">
     <button type="button" class="danger-btn" onclick="logoutPhoneUser()">🚪 Logout करें</button>
@@ -644,18 +809,14 @@ function renderAuthModal(){
    <form onsubmit="handlePhoneLogin(event)">
     <div class="field"><label>मोबाइल नंबर (10 अंक) *</label><input id="loginPhone" type="tel" maxlength="10" required placeholder="9876543210"></div>
     <div class="field"><label>पासवर्ड / 4-अंक PIN *</label><input id="loginPass" type="password" required placeholder="अपना पासवर्ड डालें"></div>
-    <div class="actions">
-     <button type="submit" class="primary" style="width:100%">Login करें ↗</button>
-    </div>
+    <div class="actions"><button type="submit" class="primary" style="width:100%">Login करें ↗</button></div>
    </form>
   ` : `
    <form onsubmit="handlePhoneSignup(event)">
     <div class="field"><label>आपका पूरा नाम *</label><input id="signupName" required placeholder="जैसे: Vikrant Kumar"></div>
     <div class="field"><label>मोबाइल नंबर (10 अंक) *</label><input id="signupPhone" type="tel" maxlength="10" required placeholder="9876543210"></div>
     <div class="field"><label>नया पासवर्ड / PIN बनाएँ (कम से कम 4 अंक) *</label><input id="signupPass" type="password" minlength="4" required placeholder="कम से कम 4 अंक"></div>
-    <div class="actions">
-     <button type="submit" class="emerald-btn" style="width:100%">Sign Up करें ✓</button>
-    </div>
+    <div class="actions"><button type="submit" class="emerald-btn" style="width:100%">Sign Up करें ✓</button></div>
    </form>
   `}`;
 }
@@ -667,10 +828,8 @@ function handlePhoneSignup(e){
  const pass = document.getElementById("signupPass").value.trim();
  if (phone.length !== 10) return alert("कृपया 10 अंकों का सही मोबाइल नंबर डालें।");
  if (pass.length < 4) return alert("कृपया कम से कम 4 अंकों का पासवर्ड बनाएं।");
-
  const users = JSON.parse(localStorage.getItem(USERS_DB_KEY) || "{}");
  if (users[phone]) return alert("यह मोबाइल नंबर पहले से रजिस्टर्ड है! कृपया Login करें।");
-
  users[phone] = { name, phone, pass, createdAt: todayKey() };
  localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
  currentUser = { name, phone };
@@ -686,12 +845,10 @@ function handlePhoneLogin(e){
  const phone = normalizePhone(document.getElementById("loginPhone").value);
  const pass = document.getElementById("loginPass").value.trim();
  if (phone.length !== 10) return alert("कृपया 10 अंकों का सही मोबाइल नंबर डालें।");
-
  const users = JSON.parse(localStorage.getItem(USERS_DB_KEY) || "{}");
  const user = users[phone];
  if (!user) return alert("यह मोबाइल नंबर रजिस्टर्ड नहीं है। पहले Sign Up करें।");
  if (user.pass !== pass) return alert("गलत पासवर्ड! कृपया सही पासवर्ड डालें।");
-
  currentUser = { name: user.name, phone: user.phone };
  localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(currentUser));
  loadStudyReport();
@@ -723,16 +880,14 @@ function triggerDownload(filename, content){
 function updateOwnerUI(){
  const btn = document.getElementById("ownerBtn");
  const addBtn = document.getElementById("topAddBtn");
- const navDir = document.getElementById("navDirectory");
  const footer = document.getElementById("mainFooter");
 
- btn.textContent = isOwner ? "👑 Admin Mode" : "🔒 Admin";
+ btn.textContent = isOwner ? "👑 Admin" : "🔒 Admin";
  btn.classList.toggle("unlocked", isOwner);
  addBtn.style.display = isOwner ? "inline-grid" : "none";
- navDir.innerHTML = isOwner ? "<b>📁</b>फ़ाइलें" : "<b>📁</b>फ़ोल्डर";
  footer.innerHTML = isOwner
-  ? `VIKRANT STUDY • Admin Mode सक्रिय — लोगो के लिए <code>&lt;batch&gt;.png</code> रखें या <b>✏️ Edit</b> से बदलें।`
-  : `VIKRANT STUDY • LUCENT GK / SCIENCE / VASTUNISTH • UPSC • BPSC • RAILWAY`;
+  ? `VIKRANT STUDY • Admin Mode सक्रिय — <b>✏️ Edit</b> से Direct Google Drive Link और HTML फ़ाइल अपडेट करें।`
+  : `VIKRANT STUDY • OFFICIAL APP LOGOS • DIRECT GOOGLE DRIVE • LUCENT • UPSC • BPSC`;
 }
 
 function toggleOwnerMode(){
@@ -771,9 +926,9 @@ function toggleOwnerMode(){
 
 function loadData(){
  const bMap = new Map();
- defaultBatches.forEach(b => bMap.set(b.slug, { ...b, htmlFile: getBatchHtmlFile(b), logoUrl: getBatchLogoUrl(b), items: b.items || [] }));
+ defaultBatches.forEach(b => bMap.set(b.slug, { ...b, htmlFile: getBatchHtmlFile(b), driveUrl: b.driveUrl || "", logoUrl: b.logoUrl || "", items: b.items || [] }));
  const localB = JSON.parse(localStorage.getItem(LOCAL_BATCHES_KEY) || "{}");
- Object.keys(localB).forEach(slug => bMap.set(slug, { ...localB[slug], htmlFile: getBatchHtmlFile(localB[slug]), logoUrl: getBatchLogoUrl(localB[slug]), items: localB[slug].items || [] }));
+ Object.keys(localB).forEach(slug => bMap.set(slug, { ...localB[slug], htmlFile: getBatchHtmlFile(localB[slug]), driveUrl: localB[slug].driveUrl || "", logoUrl: localB[slug].logoUrl || "", items: localB[slug].items || [] }));
  batches = Array.from(bMap.values());
 
  const savedLocalBooks = JSON.parse(localStorage.getItem(LOCAL_BOOKS_KEY) || "null");
@@ -821,43 +976,43 @@ function render(){
 
  const filtered = batches.filter(b => {
   const htmlPath = getBatchHtmlFile(b);
-  const searchPool = isOwner
-   ? `${b.name} ${htmlPath} ${b.desc} ${(b.items||[]).map(i=>i.title).join(" ")}`
-   : `${b.name} ${b.desc} ${(b.items||[]).map(i=>i.title).join(" ")}`;
+  const searchPool = `${b.name} ${htmlPath} ${b.desc} ${(b.items||[]).map(i=>i.title).join(" ")}`;
   return (filter === "all" || b.category === filter) && searchPool.toLowerCase().includes(q);
  });
 
  document.getElementById("cards").innerHTML = filtered.map(b => {
   const itemCount = (b.items || []).length;
   const htmlPath = getBatchHtmlFile(b);
+  const driveLink = safeUrl(b.driveUrl);
   return `
-  <div class="card-layer">
-   <article class="card">
-    <div>
-     <div class="card-top">
-      <div class="avatar">${renderBatchAvatar(b)}</div>
-      <div class="details">
-       <h4>${esc(b.name)}</h4>
-       <p>${esc(b.desc)}</p>
-       <div class="meta">
-        <span class="tag">${esc(b.category)}</span>
-        ${isOwner ? `<span class="tag file">📄 ${esc(htmlPath)}</span>` : ""}
-        <span class="tag book">📄 ${itemCount} Items</span>
-       </div>
-      </div>
-      <div class="arrow-group">
-       <a class="arrow" title="बैच खोलें" href="${esc(htmlPath)}">›</a>
-       ${isOwner ? `<button class="edit-mini" type="button" onclick="openBatch('${esc(b.slug)}')">✏️ Edit</button>` : ""}
+  <article class="card">
+   <div>
+    <div class="card-top">
+     <div class="avatar">${renderBatchAvatar(b)}</div>
+     <div class="details">
+      <h4>${esc(b.name)}</h4>
+      <p>${esc(b.desc)}</p>
+      <div class="meta">
+       <span class="tag">${esc(b.category)}</span>
+       ${isOwner ? `<span class="tag file">📄 ${esc(htmlPath)}</span>` : ""}
+       <span class="tag book">📄 ${itemCount} Items</span>
       </div>
      </div>
+     <div class="arrow-group">
+      <a class="arrow" title="बैच पेज खोलें" href="${esc(htmlPath)}">›</a>
+      ${isOwner ? `<button class="edit-mini" type="button" onclick="openBatch('${esc(b.slug)}')">✏️ Edit</button>` : ""}
+     </div>
     </div>
+   </div>
 
-    <div class="card-book-bar">
-     <span>📚 One-Place Books (${allBooks.length})</span>
-     <button type="button" class="mini-action" onclick="switchSection('books')">एक जगह Book खोलें ↗</button>
+   <div class="card-book-bar">
+    <span>📂 Direct Drive &amp; Books</span>
+    <div class="bar-btns">
+     ${driveLink ? `<a class="mini-drive" href="${esc(driveLink)}" target="_blank">📂 Drive ↗</a>` : ""}
+     <button type="button" class="mini-action" onclick="switchSection('books')">📚 Books ↗</button>
     </div>
-   </article>
-  </div>`;
+   </div>
+  </article>`;
  }).join("");
 }
 
@@ -867,8 +1022,9 @@ function addOnePlaceBook(e){
  const board = document.getElementById("opBookBoard").value;
  const title = document.getElementById("opBookTitle").value.trim();
  const pdfUrl = safeUrl(document.getElementById("opBookUrl").value.trim());
+ const driveUrl = safeUrl(document.getElementById("opBookDriveUrl").value.trim());
  if (!title) return alert("कृपया किताब का नाम लिखें।");
- allBooks.push({ id: "opb_" + Date.now(), board, title, pdfUrl });
+ allBooks.push({ id: "opb_" + Date.now(), board, title, pdfUrl, driveUrl });
  saveBooksLocally();
  renderOnePlaceBooks(document.getElementById("search").value.toLowerCase().trim());
 }
@@ -884,19 +1040,15 @@ function buildBooksHtml(){
  return `<!doctype html>
 <html lang="hi">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>All Books | VIKRANT STUDY</title>
-<style>body{font-family:sans-serif;background:#080e1a;color:#fff;padding:20px;max-width:800px;margin:auto}a{color:#55d8ff}.item{background:#111d30;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #273b54}</style>
+<style>body{font-family:sans-serif;background:#080e1a;color:#fff;padding:20px;max-width:800px;margin:auto}a{color:#55d8ff;margin-right:12px}.item{background:#111d30;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #273b54}</style>
 </head><body>
 <a href="index.html">← वापस मुख्य पेज पर जाएँ</a>
-<h2>📚 सभी किताबें (VIKRANT STUDY)</h2>
-${allBooks.map(b => `<div class="item"><b>${esc(b.title)}</b> (${esc(b.board)})<br>${b.pdfUrl ? `<a href="${esc(b.pdfUrl)}" target="_blank">Book खोलें ↗</a>` : ""}</div>`).join("\n")}
+<h2>📚 सभी किताबें व Direct Drive (VIKRANT STUDY)</h2>
+${allBooks.map(b => `<div class="item"><b>${esc(b.title)}</b> (${esc(b.board)})<br>${b.pdfUrl ? `<a href="${esc(b.pdfUrl)}" target="_blank">📖 Book खोलें ↗</a>` : ""}${b.driveUrl ? `<a href="${esc(b.driveUrl)}" target="_blank">📂 Direct Drive ↗</a>` : ""}</div>`).join("\n")}
 </body></html>`;
 }
 
-function downloadBooksHtml(){
- if (!isOwner) return;
- triggerDownload("books-library.html", buildBooksHtml());
-}
-
+function downloadBooksHtml(){ if(isOwner) triggerDownload("books-library.html", buildBooksHtml()); }
 function copyBooksHtml(){
  if (!isOwner) return;
  navigator.clipboard.writeText(buildBooksHtml());
@@ -911,7 +1063,7 @@ function renderOnePlaceBooks(q){
 
  document.getElementById("booksOnePlaceSection").innerHTML = `
   <div class="panel-box"><div class="panel-inner">
-   <h3>📚 सभी किताबें एक ही जगह ${isOwner ? `(<code>books-library.html</code>)` : ""}</h3>
+   <h3>📚 सभी किताबें और Direct Drive लिंक ${isOwner ? `(<code>books-library.html</code>)` : ""}</h3>
    <div class="tabs" style="margin:8px 0 12px">
     <button class="chip ${bookFilter==='all'?'active':''}" onclick="bookFilter='all';renderOnePlaceBooks(document.getElementById('search').value.toLowerCase().trim())">सभी Books (${allBooks.length})</button>
     <button class="chip ${bookFilter==='Lucent'?'active':''}" onclick="bookFilter='Lucent';renderOnePlaceBooks(document.getElementById('search').value.toLowerCase().trim())">Lucent Books</button>
@@ -927,22 +1079,26 @@ function renderOnePlaceBooks(q){
        <div class="folder-text"><b>${esc(bk.title)}</b><small>बोर्ड / श्रेणी: ${esc(bk.board)}</small></div>
       </div>
       <div class="folder-actions">
-       ${bk.pdfUrl ? `<a class="badge-btn badge-book" href="${esc(bk.pdfUrl)}">Book खोलें ↗</a>` : `<span class="tag">जल्द उपलब्ध</span>`}
+       ${bk.driveUrl ? `<a class="badge-btn" href="${esc(bk.driveUrl)}" target="_blank">📂 Direct Drive ↗</a>` : ""}
+       ${bk.pdfUrl ? `<a class="badge-btn badge-book" href="${esc(bk.pdfUrl)}">📖 Book खोलें ↗</a>` : ""}
        ${isOwner ? `<button class="badge-btn badge-del" onclick="removeOnePlaceBook('${esc(bk.id)}')">✕ Remove</button>` : ""}
       </div>
      </div>
-    `).join("") : `<p style="color:#9aa9bd;font-size:13px">कोई किताब नहीं मिली।</p>`}
+    `).join("") : `<p style="color:var(--muted);font-size:13px">कोई किताब नहीं मिली।</p>`}
    </div>
 
    ${isOwner ? `
     <div class="quick-add-box">
-     <b style="color:#8cffc4;font-size:13px">👑 Admin: एक ही जगह नई Book जोड़ें (Lucent / CBSE / Bihar Board / अन्य)</b>
+     <b style="color:var(--emerald);font-size:13px">👑 Admin: नई Book और Direct Drive लिंक जोड़ें</b>
      <form onsubmit="addOnePlaceBook(event)" style="margin-top:8px">
       <div class="quick-grid">
        <div class="field" style="margin:0"><label>Board / श्रेणी</label><select id="opBookBoard"><option>Lucent</option><option>CBSE</option><option>Bihar Board</option><option>UPSC / Exam</option></select></div>
        <div class="field" style="margin:0"><label>किताब का नाम *</label><input id="opBookTitle" required placeholder="जैसे: Lucent GK / Class 10 Maths"></div>
       </div>
-      <div class="field" style="margin:8px 0 0"><label>Book / HTML फ़ाइल / PDF लिंक</label><input id="opBookUrl" placeholder="जैसे: lucent-gk.html या https://..."></div>
+      <div class="quick-grid" style="margin-top:8px">
+       <div class="field" style="margin:0"><label>📖 Book / HTML फ़ाइल लिंक</label><input id="opBookUrl" placeholder="जैसे: lucent-gk.html या https://..."></div>
+       <div class="field" style="margin:0"><label>📂 Direct Google Drive Link</label><input id="opBookDriveUrl" type="url" placeholder="https://drive.google.com/..."></div>
+      </div>
       <div class="actions">
        <button type="submit" class="primary">+ Book जोड़ें</button>
        <button type="button" class="emerald-btn" onclick="downloadBooksHtml()">💾 books-library.html डाउनलोड करें</button>
@@ -956,35 +1112,32 @@ function renderOnePlaceBooks(q){
 function renderDirectory(q){
  const list = batches.filter(b => {
   const htmlPath = getBatchHtmlFile(b);
-  const txt = isOwner
-   ? `${b.name} ${htmlPath} ${(b.items||[]).map(i=>i.title).join(" ")}`
-   : `${b.name} ${b.category} ${(b.items||[]).map(i=>i.title).join(" ")}`;
+  const txt = `${b.name} ${htmlPath} ${b.category} ${(b.items||[]).map(i=>i.title).join(" ")}`;
   return txt.toLowerCase().includes(q);
  });
 
  document.getElementById("directorySection").innerHTML = `
   <div class="panel-box"><div class="panel-inner">
-   <h3>📁 ${isOwner ? `सभी फ़ाइल और बैच की सूची (${list.length})` : `सभी बैच और फ़ोल्डर की सूची (${list.length})`}</h3>
+   <h3>📁 सभी फ़ाइल और Direct Google Drive फ़ोल्डर (${list.length})</h3>
    <table class="dir-table">
     <tr>
      <th>क्र.</th>
-     <th>बैच / फ़ोल्डर नाम</th>
-     ${isOwner ? `<th>फ़ाइल / लोगो</th>` : ""}
-     <th>आइटम</th>
-     <th>एक्शन</th>
+     <th>बैच / ऐप नाम</th>
+     ${isOwner ? `<th>फ़ाइल नाम</th>` : ""}
+     <th>Direct Links</th>
     </tr>
     ${list.map((b, idx) => {
      const htmlPath = getBatchHtmlFile(b);
-     const logoPath = getBatchLogoUrl(b);
+     const dUrl = safeUrl(b.driveUrl);
      return `
      <tr>
       <td>${idx+1}</td>
-      <td><b>${esc(b.name)}</b><br><small style="color:#9aa9bd">${esc(b.category)}</small></td>
-      ${isOwner ? `<td><code>${esc(htmlPath)}</code><br><small style="color:#8cffc4">🖼️ ${esc(logoPath)}</small></td>` : ""}
-      <td>${(b.items||[]).length}</td>
+      <td><b>${esc(b.name)}</b><br><small style="color:var(--muted)">${esc(b.category)}</small></td>
+      ${isOwner ? `<td><code>${esc(htmlPath)}</code></td>` : ""}
       <td style="display:flex;gap:5px;flex-wrap:wrap">
-       <a class="badge-btn" href="${esc(htmlPath)}">खोलें ↗</a>
-       ${isOwner ? `<button class="badge-btn badge-pdf" onclick="openBatch('${esc(b.slug)}')">✏️ Edit / Logo</button>` : ""}
+       <a class="badge-btn badge-book" href="${esc(htmlPath)}">📄 Page ↗</a>
+       ${dUrl ? `<a class="badge-btn" href="${esc(dUrl)}" target="_blank">📂 Direct Drive ↗</a>` : ""}
+       ${isOwner ? `<button class="badge-btn badge-pdf" onclick="openBatch('${esc(b.slug)}')">✏️ Edit</button>` : ""}
        ${isOwner ? `<button class="badge-btn badge-book" onclick="downloadBatchHtml('${esc(b.slug)}')">💾 Save</button>` : ""}
       </td>
      </tr>`;
@@ -1002,18 +1155,20 @@ function renderPyqAndUpsc(){
    <div class="folder-list">
     ${pyqBatches.map(b => {
      const htmlPath = getBatchHtmlFile(b);
+     const dUrl = safeUrl(b.driveUrl);
      return `
      <div class="folder-item">
       <div class="folder-info">
        <div class="folder-icon">${renderBatchAvatar(b)}</div>
        <div class="folder-text">
         <b>${esc(b.name)}</b>
-        <small>${esc(b.desc)}${isOwner ? ` • <code>${esc(htmlPath)}</code>` : ""}</small>
+        <small>${esc(b.desc)}</small>
        </div>
       </div>
       <div class="folder-actions">
-       <a class="badge-btn" href="${esc(htmlPath)}">बैच खोलें ↗</a>
-       ${isOwner ? `<button class="badge-btn badge-pdf" onclick="openBatch('${esc(b.slug)}')">✏️ Edit / Update</button>` : ""}
+       ${dUrl ? `<a class="badge-btn" href="${esc(dUrl)}" target="_blank">📂 Drive ↗</a>` : ""}
+       <a class="badge-btn badge-book" href="${esc(htmlPath)}">बैच खोलें ↗</a>
+       ${isOwner ? `<button class="badge-btn badge-pdf" onclick="openBatch('${esc(b.slug)}')">✏️ Edit</button>` : ""}
       </div>
      </div>`;
     }).join("")}
@@ -1036,13 +1191,13 @@ function renderStudentReport(){
     <div class="stat-card"><b>${fmtTime(studyReport.totalSec)}</b><small>⏱️ कुल समय</small></div>
    </div>
 
-   <h4 style="margin:14px 0 6px;color:#7be3ff;font-size:13.5px">📅 Daily Time Report</h4>
+   <h4 style="margin:14px 0 6px;color:var(--cyan);font-size:13.5px">📅 Daily Time Report</h4>
    <table class="dir-table">
     <tr><th>तारीख</th><th>पढ़ाई का समय</th></tr>
     ${dailyRows.length ? dailyRows.map(([d, s]) => `<tr><td>${esc(d)}</td><td>${fmtTime(s)}</td></tr>`).join("") : `<tr><td colspan="2">अभी कोई Daily रिकॉर्ड नहीं है।</td></tr>`}
    </table>
 
-   <h4 style="margin:14px 0 6px;color:#ff9ee0;font-size:13.5px">🗓️ Monthly Time Report</h4>
+   <h4 style="margin:14px 0 6px;color:var(--pink);font-size:13.5px">🗓️ Monthly Time Report</h4>
    <table class="dir-table">
     <tr><th>महीना</th><th>पढ़ाई का समय</th></tr>
     ${monthlyRows.length ? monthlyRows.map(([m, s]) => `<tr><td>${esc(m)}</td><td>${fmtTime(s)}</td></tr>`).join("") : `<tr><td colspan="2">अभी कोई Monthly रिकॉर्ड नहीं है।</td></tr>`}
@@ -1066,14 +1221,15 @@ function createNewBatch(e){
  if (!isOwner) return;
  const name = document.getElementById("nbName").value.trim();
  const rawPath = document.getElementById("nbHtmlPath").value.trim();
+ const driveUrl = safeUrl(document.getElementById("nbDriveUrl").value.trim());
  const rawLogo = document.getElementById("nbLogoUrl").value.trim();
  const desc = document.getElementById("nbDesc").value.trim();
  const category = document.getElementById("nbCat").value;
  const slug = toSlug(name);
  if (batches.some(b => b.slug === slug)) return alert("इस नाम का बैच पहले से मौजूद है!");
  const htmlFile = normalizeHtmlPath(rawPath, slug);
- const logoUrl = safeUrl(rawLogo) || `${slug}.png`;
- const newBatch = { slug, htmlFile, logoUrl, name, category, desc, initial: name.slice(0,3).toUpperCase(), items: [] };
+ const logoUrl = safeUrl(rawLogo) || "";
+ const newBatch = { slug, htmlFile, driveUrl, logoUrl, name, category, desc, initial: name.slice(0,3).toUpperCase(), items: [] };
  batches.push(newBatch);
  saveBatchLocally(newBatch);
  document.getElementById("newBatchForm").reset();
@@ -1088,14 +1244,16 @@ function updateBatchHtmlFile(e, slug){
  const b = batches.find(x => x.slug === slug);
  if (!b) return;
  const rawInput = document.getElementById("editHtmlPath").value.trim();
+ const rawDriveInput = document.getElementById("editDrivePath").value.trim();
  const rawLogoInput = document.getElementById("editLogoPath").value.trim();
- if (!rawInput) return alert("कृपया फ़ाइल या फ़ोल्डर का सही नाम लिखें।");
+ if (!rawInput) return alert("कृपया फ़ाइल का सही नाम लिखें।");
  b.htmlFile = normalizeHtmlPath(rawInput, slug);
- b.logoUrl = safeUrl(rawLogoInput) || `${slug}.png`;
+ b.driveUrl = safeUrl(rawDriveInput);
+ b.logoUrl = safeUrl(rawLogoInput);
  saveBatchLocally(b);
  openBatch(slug);
  render();
- alert(`फ़ाइल पाथ "${b.htmlFile}" और लोगो "${b.logoUrl}" अपडेट हो गया!`);
+ alert(`"${b.name}" का Direct Drive लिंक, फ़ाइल पाथ और लोगो अपडेट हो गया!`);
 }
 
 function importExistingHtmlFile(event, slug){
@@ -1114,11 +1272,12 @@ function importExistingHtmlFile(event, slug){
     if (Array.isArray(parsed.items)) {
      b.items = parsed.items;
      if (parsed.desc) b.desc = parsed.desc;
+     if (parsed.driveUrl) b.driveUrl = parsed.driveUrl;
      if (parsed.logoUrl) b.logoUrl = parsed.logoUrl;
      saveBatchLocally(b);
      openBatch(slug);
      render();
-     alert(`"${file.name}" का डेटा लोड हो गया! अब आप एडिट करके वापस सेव कर सकते हैं।`);
+     alert(`"${file.name}" का डेटा लोड हो गया!`);
      return;
     }
    } catch(err){}
@@ -1139,7 +1298,7 @@ function addItemToBatch(e, slug){
  const pdfUrl = safeUrl(document.getElementById("itPdf").value.trim());
  const webUrl = safeUrl(document.getElementById("itWeb").value.trim());
  if (!title || (!videoUrl && !pdfUrl && !webUrl)) {
-  return alert("कृपया टॉपिक का नाम और Video, PDF या URL में से कम से कम एक लिंक डालें।");
+  return alert("कृपया टॉपिक का नाम और Video, PDF या Direct Drive URL में से कम से कम एक लिंक डालें।");
  }
  b.items.push({ id: "item_" + Date.now(), title, sub, videoUrl, pdfUrl, webUrl });
  saveBatchLocally(b);
@@ -1161,9 +1320,9 @@ function buildBatchHtmlContent(b){
  const htmlPath = getBatchHtmlFile(b);
  const onlyFileName = getOnlyFileName(htmlPath);
  const logoSrc = getBatchLogoUrl(b);
- const fallbackText = esc(b.initial || b.name.slice(0,3).toUpperCase());
+ const driveSrc = safeUrl(b.driveUrl);
  const backLink = htmlPath.includes("/") ? "../index.html" : "index.html";
- const embeddedJson = JSON.stringify({ slug: b.slug, name: b.name, desc: b.desc, htmlFile: htmlPath, logoUrl: logoSrc, items: b.items || [] });
+ const embeddedJson = JSON.stringify({ slug: b.slug, name: b.name, desc: b.desc, htmlFile: htmlPath, driveUrl: driveSrc, logoUrl: logoSrc, items: b.items || [] });
 
  return `<!doctype html>
 <html lang="hi">
@@ -1174,14 +1333,15 @@ function buildBatchHtmlContent(b){
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080e1a;color:#f5f9ff;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif;padding:18px}
-.wrap{max-width:800px;margin:auto}
+.wrap{max-width:820px;margin:auto}
 .top-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .back{color:#55d8ff;text-decoration:none;font-weight:800;font-size:14px}
-.head{background:linear-gradient(135deg,#111d30,#181530);border:1.5px solid #355880;padding:18px;border-radius:18px;margin-bottom:16px;display:flex;align-items:center;gap:14px}
-.b-logo{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,#17344d,#2b1c47);border:1.5px solid #55d8ff88;display:grid;place-items:center;font-weight:900;font-size:16px;overflow:hidden;flex:none}
+.head{background:linear-gradient(135deg,#111d30,#181530);border:1.5px solid #355880;padding:18px;border-radius:18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.head-left{display:flex;align-items:center;gap:14px}
+.b-logo{width:60px;height:60px;border-radius:16px;background:#091322;border:1.5px solid #55d8ff88;display:grid;place-items:center;overflow:hidden;flex:none}
 .b-logo img{width:100%;height:100%;object-fit:cover}
 .item{background:#0f192b;border:1px solid #273b54;padding:14px;border-radius:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.btn{padding:7px 12px;border-radius:9px;text-decoration:none;font-size:12px;font-weight:700;background:#12334a;color:#7be3ff;border:1px solid #357696;cursor:pointer;display:inline-block}
+.btn{padding:8px 13px;border-radius:10px;text-decoration:none;font-size:12px;font-weight:700;background:#12334a;color:#7be3ff;border:1px solid #357696;cursor:pointer;display:inline-block}
 .btn-lock{background:#121e33;color:#8fa3bd;border-color:#2b425e;font-size:11px;padding:6px 10px}
 .btn-green{background:#113d29;color:#82ffc2;border-color:#2b8559}
 .btn-del{background:#3b1420;color:#ff9eb5;border-color:#75273d}
@@ -1192,36 +1352,37 @@ body{margin:0;background:#080e1a;color:#f5f9ff;font-family:system-ui,-apple-syst
 <body>
 <div class="wrap">
  <div class="top-bar">
-  <a class="back" href="${backLink}">← सभी बैच पर वापस जाएँ</a>
+  <a class="back" href="${backLink}">← VIKRANT STUDY होम पर वापस जाएँ</a>
   <button class="btn btn-lock" id="adminToggleBtn" type="button" onclick="toggleBatchAdmin()">🔒 Admin</button>
  </div>
 
  <div class="head">
-  <div class="b-logo">
-   <img id="batchLogoImg" src="${esc(logoSrc)}" alt="Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-   <span style="display:none">${fallbackText}</span>
+  <div class="head-left">
+   <div class="b-logo"><img id="batchLogoImg" src="${esc(logoSrc)}" alt="Logo"></div>
+   <div>
+    <h2 style="margin:0 0 6px">${esc(b.name)}</h2>
+    <p style="margin:0;color:#a4b5cc;font-size:13px">${esc(b.desc)}</p>
+   </div>
   </div>
-  <div>
-   <h2 style="margin:0 0 6px">${esc(b.name)}</h2>
-   <p style="margin:0;color:#a4b5cc;font-size:13px">${esc(b.desc)}<span id="fileBadge" style="display:none"> • फ़ाइल: <code>${esc(onlyFileName)}</code></span></p>
+  <div id="driveHeaderBtn">
+   ${driveSrc ? `<a class="btn btn-green" href="${esc(driveSrc)}" target="_blank">📂 Direct Google Drive ↗</a>` : ""}
   </div>
  </div>
 
  <div class="edit-panel" id="editPanel">
-  <b style="color:#55d8ff">👑 Admin: "${esc(onlyFileName)}" का लोगो और Video/PDF बदलें:</b>
-  <div style="display:flex;gap:8px;margin:8px 0 12px;flex-wrap:wrap">
-   <input id="bLogoInput" value="${esc(logoSrc)}" placeholder="लोगो फ़ाइल नाम (जैसे: vikrant-study.png) या URL" style="margin:0;flex:1;min-width:200px">
-   <button class="btn btn-green" type="button" onclick="updateBatchLogo()">🖼️ लोगो बदलें</button>
-  </div>
+  <b style="color:#55d8ff">👑 Admin: "${esc(onlyFileName)}" अपडेट करें:</b>
+  <input id="bDriveInput" value="${esc(driveSrc)}" placeholder="📂 Direct Google Drive Folder URL">
+  <input id="bLogoInput" value="${esc(logoSrc)}" placeholder="🖼️ Logo URL">
+  <button class="btn btn-green" type="button" onclick="updateBatchMeta()" style="margin-bottom:12px">✓ Drive व Logo अपडेट करें</button>
   <form onsubmit="addNewItem(event)">
    <input id="tTitle" required placeholder="टॉपिक / क्लास का नाम *">
    <input id="tSub" placeholder="विवरण (वैकल्पिक)">
    <input id="tVideo" type="url" placeholder="🎬 Video URL (https://...)">
    <input id="tPdf" type="url" placeholder="📄 PDF URL (https://...)">
-   <input id="tWeb" type="url" placeholder="🔗 अन्य URL (https://...)">
+   <input id="tWeb" type="url" placeholder="📂 Direct Drive / अन्य URL (https://...)">
    <div style="display:flex;gap:8px;flex-wrap:wrap">
     <button class="btn" type="submit">+ लिस्ट में जोड़ें</button>
-    <button class="btn btn-green" type="button" onclick="saveUpdatedHtmlFile()">💾 ${esc(onlyFileName)} डाउनलोड/अपडेट करें</button>
+    <button class="btn btn-green" type="button" onclick="saveUpdatedHtmlFile()">💾 ${esc(onlyFileName)} डाउनलोड करें</button>
    </div>
   </form>
  </div>
@@ -1241,53 +1402,38 @@ function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","
 function applyAdminUI(){
  document.getElementById("adminToggleBtn").textContent = isAdmin ? "👑 Admin Mode (Lock)" : "🔒 Admin";
  document.getElementById("editPanel").style.display = isAdmin ? "block" : "none";
- document.getElementById("fileBadge").style.display = isAdmin ? "inline" : "none";
  renderList();
 }
 
-function updateBatchLogo(){
+function updateBatchMeta(){
  if (!isAdmin) return;
- const newLogo = document.getElementById("bLogoInput").value.trim();
- if (!newLogo) return;
- BATCH_DATA.logoUrl = newLogo;
- const img = document.getElementById("batchLogoImg");
- img.style.display = "block";
- img.nextElementSibling.style.display = "none";
- img.src = newLogo;
- alert("लोगो अपडेट हो गया! स्थायी सेव करने के लिए नीचे डाउनलोड बटन दबाएं।");
+ BATCH_DATA.driveUrl = document.getElementById("bDriveInput").value.trim();
+ BATCH_DATA.logoUrl = document.getElementById("bLogoInput").value.trim();
+ if (BATCH_DATA.logoUrl) document.getElementById("batchLogoImg").src = BATCH_DATA.logoUrl;
+ document.getElementById("driveHeaderBtn").innerHTML = BATCH_DATA.driveUrl
+  ? '<a class="btn btn-green" href="' + esc(BATCH_DATA.driveUrl) + '" target="_blank">📂 Direct Google Drive ↗</a>' : '';
+ alert("अपडेट हो गया! स्थायी सेव करने के लिए डाउनलोड बटन दबाएं।");
 }
 
 function toggleBatchAdmin(){
- if (isAdmin) {
-  isAdmin = false;
-  localStorage.setItem(STATE_KEY, "false");
-  applyAdminUI();
-  return;
- }
+ if (isAdmin) { isAdmin = false; localStorage.setItem(STATE_KEY, "false"); applyAdminUI(); return; }
  const savedPin = localStorage.getItem(PIN_KEY);
  if (!savedPin) {
   const pin = prompt("नया Admin PIN सेट करें (कम से कम 4 अंक):");
   if (!pin || pin.trim().length < 4) return alert("कम से कम 4 अंकों का PIN डालें।");
   localStorage.setItem(PIN_KEY, pin.trim());
   localStorage.setItem(STATE_KEY, "true");
-  isAdmin = true;
-  applyAdminUI();
-  return;
+  isAdmin = true; applyAdminUI(); return;
  }
  const entered = prompt("Admin PIN डालें:");
- if (entered === savedPin) {
-  isAdmin = true;
-  localStorage.setItem(STATE_KEY, "true");
-  applyAdminUI();
- } else if (entered !== null) {
-  alert("गलत PIN!");
- }
+ if (entered === savedPin) { isAdmin = true; localStorage.setItem(STATE_KEY, "true"); applyAdminUI(); }
+ else if (entered !== null) alert("गलत PIN!");
 }
 
 function renderList(){
  const box = document.getElementById("itemsList");
  if (!BATCH_DATA.items.length) {
-  box.innerHTML = '<p style="color:#a4b5cc">इस बैच में अभी कोई क्लास या PDF नहीं है।</p>';
+  box.innerHTML = '<p style="color:#a4b5cc">इस बैच में अभी कोई क्लास या PDF नहीं है। ऊपर दिए Direct Google Drive बटन से सभी फ़ाइलें देखें।</p>';
   return;
  }
  box.innerHTML = BATCH_DATA.items.map((it, idx) => \`
@@ -1296,7 +1442,7 @@ function renderList(){
    <div style="display:flex;gap:8px;flex-wrap:wrap">
     \${it.videoUrl ? \`<a class="btn" href="\${esc(it.videoUrl)}" target="_blank">▶ Video ↗</a>\` : ""}
     \${it.pdfUrl ? \`<a class="btn" href="\${esc(it.pdfUrl)}" target="_blank">📄 PDF ↗</a>\` : ""}
-    \${it.webUrl ? \`<a class="btn" href="\${esc(it.webUrl)}" target="_blank">🔗 URL ↗</a>\` : ""}
+    \${it.webUrl ? \`<a class="btn btn-green" href="\${esc(it.webUrl)}" target="_blank">📂 Direct Drive ↗</a>\` : ""}
     \${isAdmin ? \`<button class="btn btn-del" onclick="delItem(\${idx})">✕ हटाएँ</button>\` : ""}
    </div>
   </div>
@@ -1317,16 +1463,11 @@ function addNewItem(e){
  renderList();
 }
 
-function delItem(idx){
- if(!isAdmin || !confirm("हटाएँ?")) return;
- BATCH_DATA.items.splice(idx, 1);
- renderList();
-}
+function delItem(idx){ if(isAdmin && confirm("हटाएँ?")){ BATCH_DATA.items.splice(idx, 1); renderList(); } }
 
 function saveUpdatedHtmlFile(){
  if (!isAdmin) return;
  document.getElementById("editPanel").style.display = "none";
- document.getElementById("fileBadge").style.display = "none";
  document.getElementById("adminToggleBtn").textContent = "🔒 Admin";
  const currentDoc = document.documentElement.outerHTML;
  const updatedJson = JSON.stringify(BATCH_DATA);
@@ -1352,17 +1493,15 @@ function downloadBatchHtml(slug){
  if (!isOwner) return;
  const b = batches.find(x => x.slug === slug);
  if (!b) return;
- const onlyFileName = getOnlyFileName(getBatchHtmlFile(b));
- triggerDownload(onlyFileName, buildBatchHtmlContent(b));
+ triggerDownload(getOnlyFileName(getBatchHtmlFile(b)), buildBatchHtmlContent(b));
 }
 
 function copyBatchHtml(slug){
  if (!isOwner) return;
  const b = batches.find(x => x.slug === slug);
  if (!b) return;
- const onlyFileName = getOnlyFileName(getBatchHtmlFile(b));
  navigator.clipboard.writeText(buildBatchHtmlContent(b));
- alert(`${onlyFileName} का पूरा HTML कोड कॉपी हो गया!`);
+ alert(`${getOnlyFileName(getBatchHtmlFile(b))} का पूरा HTML कोड कॉपी हो गया!`);
 }
 
 function openBatch(slug){
@@ -1371,69 +1510,74 @@ function openBatch(slug){
  if (!b) return;
  activeBatchSlug = slug;
  const htmlPath = getBatchHtmlFile(b);
- const logoPath = getBatchLogoUrl(b);
+ const drivePath = safeUrl(b.driveUrl);
+ const logoPath = b.logoUrl || "";
  const onlyFileName = getOnlyFileName(htmlPath);
 
  let html = `<div class="modal-body">
-  <div class="modalhead"><h3>✏️ ${esc(b.name)} (${esc(htmlPath)})</h3><button class="close" onclick="closeBatch()">✕</button></div>
-  <p style="color:#a4b5cc;margin:0 0 10px;font-size:12.5px">${esc(b.desc)}</p>
+  <div class="modalhead"><h3>✏️ ${esc(b.name)}</h3><button class="close" onclick="closeBatch()">✕</button></div>
+  <p style="color:var(--muted);margin:0 0 10px;font-size:12.5px">${esc(b.desc)}</p>
   <div class="actions" style="margin-bottom:12px">
    <a class="primary" href="${esc(htmlPath)}">🌐 ${esc(htmlPath)} खोलें ↗</a>
-   <button type="button" class="emerald-btn" onclick="downloadBatchHtml('${esc(b.slug)}')">💾 ${esc(onlyFileName)} डाउनलोड/अपडेट करें</button>
+   <button type="button" class="emerald-btn" onclick="downloadBatchHtml('${esc(b.slug)}')">💾 ${esc(onlyFileName)} डाउनलोड करें</button>
    <button type="button" class="secondary" onclick="copyBatchHtml('${esc(b.slug)}')">📋 कोड कॉपी करें</button>
   </div>
 
   <form onsubmit="updateBatchHtmlFile(event,'${esc(b.slug)}')" class="quick-add-box" style="margin-bottom:12px">
-   <b style="color:#ffd27d;font-size:12.5px">📄 फ़ोल्डर/फ़ाइल नाम और 🖼️ बैच लोगो बदलें:</b>
+   <b style="color:var(--amber);font-size:12.5px">📂 Direct Google Drive Link, HTML फ़ाइल व 🖼️ Logo बदलें:</b>
    <div class="field" style="margin:8px 0 0">
-    <label>फ़ाइल / फ़ोल्डर पाथ (उदाहरण: vikrant-study.html या folder/vikrant-study.html)</label>
-    <input id="editHtmlPath" value="${esc(htmlPath)}" required>
+    <label>📂 Direct Google Drive Folder Link (सभी फ़ाइलों का मुख्य Drive लिंक)</label>
+    <input id="editDrivePath" type="url" value="${esc(drivePath)}" placeholder="https://drive.google.com/drive/folders/...">
    </div>
-   <div class="field" style="margin:8px 0 0">
-    <label>🖼️ बैच लोगो इमेज (उदाहरण: vikrant-study.png, logo.png या https://...)</label>
-    <input id="editLogoPath" value="${esc(logoPath)}" placeholder="vikrant-study.png">
+   <div class="quick-grid" style="margin-top:8px">
+    <div class="field" style="margin:0">
+     <label>HTML फ़ाइल नाम</label>
+     <input id="editHtmlPath" value="${esc(htmlPath)}" required>
+    </div>
+    <div class="field" style="margin:0">
+     <label>🖼️ Custom Logo URL (खाली = Official SVG)</label>
+     <input id="editLogoPath" value="${esc(logoPath)}" placeholder="bestpic.png या https://...">
+    </div>
    </div>
    <div class="actions">
-    <button type="submit" class="primary">फ़ाइल नाम व लोगो सेव करें</button>
+    <button type="submit" class="primary">✓ Drive लिंक व सेटिंग सेव करें</button>
    </div>
-   <div style="margin-top:10px;font-size:12px;color:#9ceaff">
+   <div style="margin-top:10px;font-size:12px;color:var(--cyan)">
     📂 पुरानी <code>${esc(onlyFileName)}</code> फ़ाइल से डेटा लोड करें:
     <input type="file" accept=".html,.htm" onchange="importExistingHtmlFile(event,'${esc(b.slug)}')" style="margin-top:5px;font-size:11.5px">
    </div>
   </form>
 
   <div class="quick-add-box">
-   <b style="color:var(--cyan);font-size:13px">👑 "${esc(onlyFileName)}" में Video, PDF और URL जोड़ें या बदलें</b>
+   <b style="color:var(--cyan);font-size:13px">👑 "${esc(onlyFileName)}" में Video, PDF या Direct Drive लिंक जोड़ें</b>
    <form onsubmit="addItemToBatch(event,'${esc(b.slug)}')" style="margin-top:8px">
     <div class="quick-grid">
-     <div class="field" style="margin:0"><label>टॉपिक / क्लास नाम *</label><input id="itTitle" required placeholder="जैसे: PYQ Set 01"></div>
+     <div class="field" style="margin:0"><label>टॉपिक / क्लास नाम *</label><input id="itTitle" required placeholder="जैसे: All PDF Drive Folder"></div>
      <div class="field" style="margin:0"><label>विवरण</label><input id="itSub" placeholder="नोट्स / वीडियो विवरण"></div>
     </div>
     <div class="quick-grid">
      <div class="field" style="margin:0"><label>🎬 Video URL</label><input id="itVideo" type="url" placeholder="https://..."></div>
      <div class="field" style="margin:0"><label>📄 PDF URL</label><input id="itPdf" type="url" placeholder="https://..."></div>
     </div>
-    <div class="field" style="margin:8px 0 0"><label>🔗 अन्य URL</label><input id="itWeb" type="url" placeholder="https://..."></div>
-    <div class="actions">
-     <button type="submit" class="primary">+ जोड़ें</button>
-    </div>
+    <div class="field" style="margin:8px 0 0"><label>📂 Direct Google Drive / अन्य URL</label><input id="itWeb" type="url" placeholder="https://drive.google.com/..."></div>
+    <div class="actions"><button type="submit" class="primary">+ जोड़ें</button></div>
    </form>
   </div>
 
   <div class="folder-list">` + (b.items && b.items.length ? b.items.map(it => `
   <div class="folder-item">
    <div class="folder-info">
-    <div class="folder-icon">${it.videoUrl ? "🎬" : (it.pdfUrl ? "📄" : "🔗")}</div>
+    <div class="folder-icon">${it.videoUrl ? "🎬" : (it.pdfUrl ? "📄" : "📂")}</div>
     <div class="folder-text"><b>${esc(it.title)}</b><small>${esc(it.sub || "")}</small></div>
    </div>
    <div class="folder-actions">
     ${it.videoUrl ? `<a class="badge-btn" href="${esc(it.videoUrl)}" target="_blank">▶ Video ↗</a>` : ""}
     ${it.pdfUrl ? `<a class="badge-btn badge-pdf" href="${esc(it.pdfUrl)}" target="_blank">📄 PDF ↗</a>` : ""}
-    ${it.webUrl ? `<a class="badge-btn" href="${esc(it.webUrl)}" target="_blank">🔗 URL ↗</a>` : ""}
+    ${it.webUrl ? `<a class="badge-btn badge-book" href="${esc(it.webUrl)}" target="_blank">📂 Drive ↗</a>` : ""}
     <button class="badge-btn badge-del" onclick="removeItemFromBatch('${esc(b.slug)}','${esc(it.id)}')">✕ Remove</button>
    </div>
   </div>
- `).join("") : `<p style="color:#9aa9bd;font-size:13px;text-align:center;padding:12px">इस बैच में अभी कोई आइटम नहीं है।</p>`) + `</div></div>`;
+ `).join("") : `<p style="color:var(--muted);font-size:13px;text-align:center;padding:12px">इस बैच में अभी कोई आइटम नहीं है।</p>`) + `</div></div>`;
 
  document.getElementById("detailModal").innerHTML = html;
  document.getElementById("detailOverlay").style.display = "block";
@@ -1444,6 +1588,7 @@ function closeBatch(){
  activeBatchSlug = null;
 }
 
+applySavedTheme();
 updateAuthUI();
 updateOwnerUI();
 loadData();
