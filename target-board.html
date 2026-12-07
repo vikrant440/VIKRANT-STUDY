@@ -1,601 +1,639 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GB STUDY - Target Board Batches (1 to 29)</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>स्टडी हब - Target Board + All-in-One ऐप (Live)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --border: #334155;
+    --accent: #7c5dfa;
+    --green: #10b981;
+    --red: #ef4444;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+  body.theme-dark { --bg: #09090b; --card: #18181b; --border: #27272a; }
+  body.theme-emerald { --bg: #06211c; --card: #0c332c; --border: #134e4a; }
 
-        body {
-            background-color: #0b111a;
-            color: #ffffff;
-            padding: 20px;
-        }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 70px; transition: background 0.3s; }
 
-        .container {
-            max-width: 1160px;
-            margin: 0 auto;
-        }
+  /* Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(8px);
+    padding: 12px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; }
+  .brand h1 { font-size: 16px; font-weight: 800; color: #38bdf8; }
+  .brand small { display: block; font-size: 10px; color: var(--muted); }
+  .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .btn-sm {
+    background: var(--card); color: #fff; border: 1px solid var(--border);
+    padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .btn-admin.active { background: #f59e0b; color: #000; border-color: #f59e0b; }
+  .btn-add { background: var(--accent); border-color: var(--accent); }
+  .btn-del { background: var(--red); border-color: var(--red); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; border: none; }
 
-        .top-header {
-            margin-bottom: 24px;
-            border-bottom: 1px solid #1e293b;
-            padding-bottom: 14px;
-        }
+  /* Search */
+  .search-wrap { padding: 12px 14px 4px; max-width: 1000px; margin: auto; display: flex; gap: 8px; }
+  .search-wrap input {
+    flex: 1; background: var(--card); border: 1px solid var(--border);
+    color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 14px; outline: none;
+  }
 
-        .top-header h1 {
-            font-size: 22px;
-            font-weight: 700;
-            color: #f8fafc;
-        }
+  /* Grid Container */
+  .container { padding: 12px 14px; max-width: 1000px; margin: auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
 
-        .top-header p {
-            font-size: 13px;
-            color: #94a3b8;
-            margin-top: 4px;
-        }
+  /* Hub Card */
+  .hub-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .hub-top { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+  .hub-icon {
+    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 14px; color: #fff; background: var(--accent);
+  }
+  .hub-info { flex: 1; }
+  .hub-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .hub-desc { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.3; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: #0f172a; color: #38bdf8; border: 1px solid var(--border); }
+  .tag-count { color: #34d399; }
+  .arrow-btn {
+    width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
+    background: transparent; color: #fff; display: flex; align-items: center; justify-content: center;
+  }
+  .hub-footer {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted);
+  }
+  .quick-links { display: flex; gap: 6px; }
+  .q-btn {
+    padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 600;
+    text-decoration: none; color: #fff; background: #2563eb; cursor: pointer; border: none;
+  }
+  .q-btn.books { background: #059669; }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 20px;
-        }
+  /* Item Card */
+  .item-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .item-left { flex: 1; cursor: pointer; }
+  .item-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .item-meta { font-size: 12px; color: var(--muted); }
 
-        .card {
-            background-color: #131b26;
-            border: 1px solid #232f42;
-            border-radius: 12px;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
+  /* Target Board Full Embedded Grid inside Viewer */
+  .tb-header {
+    margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .tb-header h2 { font-size: 18px; color: #22c55e; }
+  .tb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .tb-card {
+    background: #131b26; border: 1px solid #232f42; border-radius: 12px; padding: 14px;
+    display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s;
+  }
+  .tb-card:hover { transform: translateY(-3px); border-color: #22c55e; }
+  .tb-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+  .tb-title { font-size: 15px; font-weight: 700; line-height: 1.4; color: #f1f5f9; }
+  .tb-badge-new { background: #facc15; color: #0f172a; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; white-space: nowrap; }
+  .tb-banner { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; margin-bottom: 12px; background: #1e293b; }
+  .tb-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tb-lang { position: absolute; bottom: 8px; left: 8px; background: #22c55e; color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+  .tb-info { font-size: 12px; color: #94a3b8; margin-bottom: 12px; line-height: 1.5; }
+  .tb-price-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; padding-top: 8px; border-top: 1px solid #1e293b; }
+  .tb-free { color: #22c55e; font-size: 16px; font-weight: 700; }
+  .tb-old { color: #64748b; text-decoration: line-through; font-size: 12px; }
+  .tb-free-tag { background: #16a34a; color: #fff; font-size: 10px; font-weight: 600; padding: 3px 7px; border-radius: 4px; margin-left: auto; }
+  .tb-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tb-btn { display: flex; align-items: center; justify-content: center; padding: 9px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; text-align: center; }
+  .tb-btn-study { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+  .tb-btn-enroll { background: #22c55e; color: #fff; }
+  .tb-btn-unenroll { background: #7f1d1d; color: #fecaca; border: 1px solid #991b1b; }
 
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: #22c55e;
-        }
+  /* Viewer */
+  .viewer-box {
+    width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px;
+    overflow: hidden; border: 1px solid var(--border); margin-bottom: 12px;
+  }
+  .viewer-box.pdf-mode { aspect-ratio: 4/5; max-height: 75vh; }
+  .viewer-box iframe, .viewer-box video { width: 100%; height: 100%; border: none; }
+  .btn-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .btn-full {
+    flex: 1; min-width: 140px; padding: 11px; border-radius: 10px; border: none;
+    font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; text-align: center; text-decoration: none;
+  }
 
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
+  /* Admin Only Visibility */
+  .admin-only { display: none !important; }
+  body.is-admin .admin-only { display: inline-flex !important; }
 
-        .card-title {
-            font-size: 16px;
-            font-weight: 700;
-            line-height: 1.4;
-            color: #f1f5f9;
-        }
-
-        .badge-new {
-            background-color: #facc15;
-            color: #0f172a;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 8px;
-            border-radius: 6px;
-            white-space: nowrap;
-        }
-
-        .banner-wrapper {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            border-radius: 8px;
-            overflow: hidden;
-            margin-bottom: 14px;
-            background-color: #1e293b;
-        }
-
-        .banner-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .lang-badge {
-            position: absolute;
-            bottom: 8px;
-            left: 8px;
-            background-color: #22c55e;
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 600;
-            padding: 2px 8px;
-            border-radius: 4px;
-        }
-
-        .info-list {
-            list-style: none;
-            margin-bottom: 14px;
-            font-size: 13px;
-            color: #94a3b8;
-        }
-
-        .info-list li {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 6px;
-        }
-
-        .info-list li i {
-            color: #64748b;
-            width: 16px;
-            text-align: center;
-        }
-
-        .info-list li strong {
-            color: #e2e8f0;
-            font-weight: 600;
-        }
-
-        .price-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 16px;
-            padding-top: 10px;
-            border-top: 1px solid #1e293b;
-        }
-
-        .price-free {
-            color: #22c55e;
-            font-size: 17px;
-            font-weight: 700;
-        }
-
-        .price-old {
-            color: #64748b;
-            text-decoration: line-through;
-            font-size: 13px;
-        }
-
-        .badge-free {
-            background-color: #16a34a;
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 600;
-            padding: 3px 8px;
-            border-radius: 4px;
-            margin-left: auto;
-        }
-
-        .btn-group {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-
-        .btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 10px 12px;
-            border-radius: 8px;
-            font-size: 14px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: opacity 0.2s ease, background-color 0.2s ease;
-        }
-
-        .btn-study {
-            background-color: #1e293b;
-            color: #f8fafc;
-            border: 1px solid #334155;
-        }
-
-        .btn-study:hover {
-            background-color: #334155;
-        }
-
-        .btn-enroll {
-            background-color: #22c55e;
-            color: #ffffff;
-        }
-
-        .btn-enroll:hover {
-            background-color: #16a34a;
-        }
-
-        .btn-unenroll {
-            background-color: #7f1d1d;
-            color: #fecaca;
-            border: 1px solid #991b1b;
-        }
-
-        .btn-unenroll:hover {
-            background-color: #991b1b;
-        }
-    </style>
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+    display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 14px; width: 100%; max-width: 440px; padding: 18px;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal h2 { font-size: 16px; margin-bottom: 12px; }
+  .form-group { margin-bottom: 10px; }
+  .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .form-group input, .form-group select {
+    width: 100%; background: var(--bg); border: 1px solid var(--border);
+    color: #fff; padding: 9px 10px; border-radius: 8px; font-size: 14px;
+  }
+  .empty { text-align: center; color: var(--muted); padding: 40px 10px; font-size: 14px; }
+  .status-bar { text-align: center; font-size: 11px; padding: 6px; background: #1e293b; color: #34d399; display: none; font-weight: 600; }
+</style>
 </head>
 <body>
 
-<div class="container">
-    <div class="top-header">
-        <h1>GB STUDY - Target Board Batches</h1>
-        <p>All Batches (1 to 29) with Batch Name & Thumbnail Image</p>
-    </div>
+<div id="statusBar" class="status-bar">लोड हो रहा है...</div>
 
-    <div class="grid" id="batchesGrid"></div>
+<div class="topbar">
+  <div class="brand">
+    <button id="backBtn" class="btn-sm" style="display:none;" onclick="goBack()">←</button>
+    <div>
+      <h1 id="headerTitle">VIKRANT STUDY</h1>
+      <small id="headerSub">TARGET BOARD • DIRECT DRIVE • BOOKS • VIDEO • PDF</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn-sm" onclick="cycleTheme()">🎨 Theme</button>
+    <button id="adminAddBtn" class="btn-sm btn-add admin-only" onclick="openAddModal()">+ जोड़ें</button>
+    <button id="adminBtn" class="btn-sm btn-admin" onclick="toggleAdmin()">🔒 Admin</button>
+  </div>
+</div>
+
+<div id="searchWrap" class="search-wrap">
+  <input type="text" id="searchInput" placeholder="बैच, परीक्षा या फाइल खोजें..." oninput="render()">
+</div>
+
+<div id="app" class="container"></div>
+
+<!-- Add Modal -->
+<div id="modalBg" class="modal-bg">
+  <div class="modal">
+    <h2 id="modalTitle">नया जोड़ें</h2>
+    <div id="modalBody"></div>
+    <div class="btn-row">
+      <button class="btn-full" style="background:#475569;" onclick="closeModal()">रद्द करें</button>
+      <button class="btn-full" style="background:var(--accent);" onclick="saveModal()">सेव करें (Live)</button>
+    </div>
+  </div>
 </div>
 
 <script>
-    const batches = [
-        {
-            id: 1,
-            title: "वरदान बैच - 12th Science Batch 2026-27",
-            lang: "Hindi",
-            audience: "For Class 12th Board Exam Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=696f785373cd1e3b3306170c",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=1.+Vardaan+12th+Science+2026-27",
-            actionType: "enroll"
-        },
-        {
-            id: 2,
-            title: "टॉपर बैच - Class 10th Bihar Board 2027",
-            lang: "Hindi",
-            audience: "For Class 10th Board Exam Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=697a0890f708feadceaf8e29",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=2.+Topper+Batch+Class+10th+2027",
-            actionType: "enroll"
-        },
-        {
-            id: 3,
-            title: "सफलता बैच - 11th Science Batch 2026-27",
-            lang: "Hindi",
-            audience: "For Class 11th Foundation Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=69d254f9d39eaab65a925dc1",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=3.+Safalta+11th+Science+2026-27",
-            actionType: "enroll"
-        },
-        {
-            id: 4,
-            title: "वरदान बैच - 12th Arts Batch 2026-27",
-            lang: "Hindi",
-            audience: "For Class 12th Board Exam Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=696f7abc73cd1e3b3315f095",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=4.+Vardaan+12th+Arts+2026-27",
-            actionType: "enroll"
-        },
-        {
-            id: 5,
-            title: "सार्थक बैच - Polytechnic Batch 2026",
-            lang: "Hindi",
-            audience: "For Polytechnic Entrance Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=699ee30a545ca6af28270d88",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=5.+Sarthak+Polytechnic+2026",
-            actionType: "enroll"
-        },
-        {
-            id: 6,
-            title: "उड़ान बैच - Class 9th Full Course 2026-27",
-            lang: "Hindi",
-            audience: "For Class 9th Foundation Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=697a073adf7e6d81153bd909",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=6.+Udaan+Class+9th+2026-27",
-            actionType: "enroll"
-        },
-        {
-            id: 7,
-            title: "सफलता बैच - 11th Arts Batch 2026-27",
-            lang: "Hindi",
-            audience: "For Class 11th Foundation Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=69d2558bb197cb3b2106bdc8",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=7.+Safalta+11th+Arts+2026-27",
-            actionType: "enroll"
-        },
-        {
-            id: 8,
-            title: "लक्ष्य बैच - CUET BATCH 2026 FOR ALL BOARD",
-            lang: "Hindi",
-            audience: "For CUET 2026 All Board Aspirants",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=697cc0a6c7a835952ed60208",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=8.+Lakshya+CUET+2026",
-            actionType: "enroll"
-        },
-        {
-            id: 9,
-            title: "Vardaan Batch - 12th Science English Medium 2026-27",
-            lang: "English",
-            audience: "For Class English Medium Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=69948967257aa65f3cebce73",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=9.+Vardaan+12th+Science+English",
-            actionType: "enroll"
-        },
-        {
-            id: 10,
-            title: "CLASS 10TH CRASH COURSE FOR 2026-27 Exam",
-            lang: "Hindi",
-            audience: "For Class 10th Board Exam Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 1,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=6ac238e10317e558761302ae",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=10.+Class+10th+Crash+Course+2026-27",
-            actionType: "enroll"
-        },
-        {
-            id: 11,
-            title: "12th Science Crash Course For 2026-27 Exam",
-            lang: "Hindi",
-            audience: "For Class 12th Board Exam Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 1,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=11.+12th+Science+Crash+Course+2026-27",
-            actionType: "enroll"
-        },
-        {
-            id: 12,
-            title: "सफलता बैच - 11th Science Batch English Medium 2026-27",
-            lang: "English",
-            audience: "For Class 11th English Medium Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=69d254066641ce574c8171e3",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=12.+Safalta+11th+Science+English",
-            actionType: "enroll"
-        },
-        {
-            id: 13,
-            title: "वरदान बैच - 12th Up Board Batch 2026-27",
-            lang: "Hindi",
-            audience: "For UP Board Students (Hindi Medium)",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=69b6a989050250fc29633466",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=13.+Vardaan+12th+UP+Board+2026-27",
-            actionType: "enroll"
-        },
-        {
-            id: 14,
-            title: "12th Arts Crash Course For 2026-27 Exam",
-            lang: "Hindi",
-            audience: "For Class 12th Board Exam Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 1,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=6ac23d480317e55876174d5b",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=14.+12th+Arts+Crash+Course+2026-27",
-            actionType: "unenroll"
-        },
-        {
-            id: 15,
-            title: "10th Crash Course For 2026 Exam",
-            lang: "Hindi",
-            audience: "For Class 10th Board Exam Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 1,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=695f6a7164de4499a93dbc34",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=15.+10th+Crash+Course+2026",
-            actionType: "enroll"
-        },
-        {
-            id: 16,
-            title: "सफलता बैच - 11th Batch Up Board 2027",
-            lang: "Hindi",
-            audience: "For UP Board Students (Hindi Medium)",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=69e3af663bf8ae9d98041a55",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=16.+Safalta+11th+UP+Board+2027",
-            actionType: "enroll"
-        },
-        {
-            id: 17,
-            title: "TOPPER 3.0 Batch - 10th Exam 2026 ( All Subject )",
-            lang: "Hindi",
-            audience: "For Class 10th Board Exam Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=695f713464de4499a93dcbd4",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=17.+TOPPER+3.0+Batch+10th+2026",
-            actionType: "enroll"
-        },
-        {
-            id: 18,
-            title: "Safalta Batch - 11th & 12th Science Batch 2025-27",
-            lang: "Hindi",
-            audience: "For Class 11th & 12th Science Students",
-            validity: "Session 2025-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=695f75cc64de4499a93dd043",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=18.+Safalta+11th+and+12th+Science+2025-27",
-            actionType: "enroll"
-        },
-        {
-            id: 19,
-            title: "12th Science English Medium Crash Course 2026-27",
-            lang: "English",
-            audience: "For Class English Medium Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 1,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=695f6ff064de4499a93dcab5",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=19.+12th+Science+English+Crash+Course",
-            actionType: "enroll"
-        },
-        {
-            id: 20,
-            title: "Uddan Batch - 9th Class 2025-26",
-            lang: "Hindi",
-            audience: "For Class 9th Foundation Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=695e8a9f64de4499a93ca2fc",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=20.+Uddan+Batch+9th+Class+2025-26",
-            actionType: "enroll"
-        },
-        {
-            id: 21,
-            title: "Class 12th Arts Crash Course",
-            lang: "Hindi",
-            audience: "For Class 12th Board Exam Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 1,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=695f708964de4499a93dcb83",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=21.+Class+12th+Arts+Crash+Course",
-            actionType: "enroll"
-        },
-        {
-            id: 22,
-            title: "Vardaan Batch - 12th Arts Batch 2025-26 ( All... )",
-            lang: "Hindi",
-            audience: "For Class 12th Board Exam Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=695f776964de4499a93dd154",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=22.+Vardaan+12th+Arts+2025-26",
-            actionType: "enroll"
-        },
-        {
-            id: 23,
-            title: "Safalta Batch - 11th & 12th Arts Batch 2025-27",
-            lang: "Hindi",
-            audience: "For Class 11th & 12th Arts Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=695f78b564de4499a93dd1ef",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=23.+Safalta+11th+and+12th+Arts+2025-27",
-            actionType: "enroll"
-        },
-        {
-            id: 24,
-            title: "Uday Batch - CLASS 12TH ENGLISH MEDIUM (... )",
-            lang: "English",
-            audience: "For Class 12th English Medium Students",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=695f7a0d64de4499a93dd2a9",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=24.+Uday+Batch+Class+12th+English",
-            actionType: "enroll"
-        },
-        {
-            id: 25,
-            title: "CLASS 12TH UP BOARD ALL SUBJECT CRASH...",
-            lang: "Hindi",
-            audience: "For UP Board Students (Hindi Medium)",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 1,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=69639cf8eefd2beed5d51b76",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=25.+Class+12th+UP+Board+Crash+Course",
-            actionType: "enroll"
-        },
-        {
-            id: 26,
-            title: "टॉपर बैच - Class 10th Up Board 2026-27",
-            lang: "Hindi",
-            audience: "For UP Board Students (Hindi Medium)",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=69d886ee01265eed182f0a3f",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=26.+Topper+Batch+Class+10th+UP+2026-27",
-            actionType: "enroll"
-        },
-        {
-            id: 27,
-            title: "उड़ान बैच - 2027 9th Class Up Board",
-            lang: "Hindi",
-            audience: "For UP Board Students (Hindi Medium)",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 4,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=69c21bdcc2d0768e443f15e7",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=27.+Udaan+Batch+2027+9th+UP+Board",
-            actionType: "enroll"
-        },
-        {
-            id: 28,
-            title: "BRAHAMASTRA - 12TH CRASH COURSE UP...",
-            lang: "Hindi",
-            audience: "For UP Board Students (Hindi Medium)",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 1,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=6af4506ace620bc0746b980b",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=28.+Brahamastra+12th+Crash+Course+UP",
-            actionType: "enroll"
-        },
-        {
-            id: 29,
-            title: "10th Up Board Crash Course For 2027 Exam",
-            lang: "Hindi",
-            audience: "For UP Board Students (Hindi Medium)",
-            validity: "Session 2026-27",
-            oldPrice: "₹ 1,999",
-            url: "https://gb-study-targetboard.ai.studio/?batch=6addfd3d3dc025a56353527f",
-            img: "https://placehold.co/600x340/0f172a/facc15?text=29.+10th+UP+Board+Crash+Course+2027",
-            actionType: "enroll"
-        }
-    ];
+// आपका Firebase Realtime Database URL
+const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
+const ADMIN_PASS = "1234"; // एडमिन पासवर्ड
 
-    const grid = document.getElementById("batchesGrid");
+// Target Board All Batches (1 to 29)
+const targetBoardBatches = [
+  { id: 1, title: "वरदान बैच - 12th Science Batch 2026-27", lang: "Hindi", audience: "For Class 12th Board Exam Students", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=696f785373cd1e3b3306170c", img: "https://placehold.co/600x340/0f172a/facc15?text=1.+Vardaan+12th+Science+2026-27", actionType: "enroll" },
+  { id: 2, title: "टॉपर बैच - Class 10th Bihar Board 2027", lang: "Hindi", audience: "For Class 10th Board Exam Students", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=697a0890f708feadceaf8e29", img: "https://placehold.co/600x340/0f172a/facc15?text=2.+Topper+Batch+Class+10th+2027", actionType: "enroll" },
+  { id: 3, title: "सफलता बैच - 11th Science Batch 2026-27", lang: "Hindi", audience: "For Class 11th Foundation Students", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=69d254f9d39eaab65a925dc1", img: "https://placehold.co/600x340/0f172a/facc15?text=3.+Safalta+11th+Science+2026-27", actionType: "enroll" },
+  { id: 4, title: "वरदान बैच - 12th Arts Batch 2026-27", lang: "Hindi", audience: "For Class 12th Board Exam Students", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=696f7abc73cd1e3b3315f095", img: "https://placehold.co/600x340/0f172a/facc15?text=4.+Vardaan+12th+Arts+2026-27", actionType: "enroll" },
+  { id: 5, title: "सार्थक बैच - Polytechnic Batch 2026", lang: "Hindi", audience: "For Polytechnic Entrance Students", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=699ee30a545ca6af28270d88", img: "https://placehold.co/600x340/0f172a/facc15?text=5.+Sarthak+Polytechnic+2026", actionType: "enroll" },
+  { id: 6, title: "उड़ान बैच - Class 9th Full Course 2026-27", lang: "Hindi", audience: "For Class 9th Foundation Students", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=697a073adf7e6d81153bd909", img: "https://placehold.co/600x340/0f172a/facc15?text=6.+Udaan+Class+9th+2026-27", actionType: "enroll" },
+  { id: 7, title: "सफलता बैच - 11th Arts Batch 2026-27", lang: "Hindi", audience: "For Class 11th Foundation Students", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=69d2558bb197cb3b2106bdc8", img: "https://placehold.co/600x340/0f172a/facc15?text=7.+Safalta+11th+Arts+2026-27", actionType: "enroll" },
+  { id: 8, title: "लक्ष्य बैच - CUET BATCH 2026 FOR ALL BOARD", lang: "Hindi", audience: "For CUET 2026 All Board Aspirants", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=697cc0a6c7a835952ed60208", img: "https://placehold.co/600x340/0f172a/facc15?text=8.+Lakshya+CUET+2026", actionType: "enroll" },
+  { id: 9, title: "Vardaan Batch - 12th Science English Medium 2026-27", lang: "English", audience: "For Class English Medium Students", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=69948967257aa65f3cebce73", img: "https://placehold.co/600x340/0f172a/facc15?text=9.+Vardaan+12th+Science+English", actionType: "enroll" },
+  { id: 10, title: "CLASS 10TH CRASH COURSE FOR 2026-27 Exam", lang: "Hindi", audience: "For Class 10th Board Exam Students", validity: "Session 2026-27", oldPrice: "₹ 1,999", url: "https://gb-study-targetboard.ai.studio/?batch=6ac238e10317e558761302ae", img: "https://placehold.co/600x340/0f172a/facc15?text=10.+Class+10th+Crash+Course+2026-27", actionType: "enroll" },
+  { id: 11, title: "12th Science Crash Course For 2026-27 Exam", lang: "Hindi", audience: "For Class 12th Board Exam Students", validity: "Session 2026-27", oldPrice: "₹ 1,999", url: "https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046", img: "https://placehold.co/600x340/0f172a/facc15?text=11.+12th+Science+Crash+Course+2026-27", actionType: "enroll" },
+  { id: 12, title: "सफलता बैच - 11th Science Batch English Medium 2026-27", lang: "English", audience: "For Class 11th English Medium Students", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=69d254066641ce574c8171e3", img: "https://placehold.co/600x340/0f172a/facc15?text=12.+Safalta+11th+Science+English", actionType: "enroll" },
+  { id: 13, title: "वरदान बैच - 12th Up Board Batch 2026-27", lang: "Hindi", audience: "For UP Board Students (Hindi Medium)", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=69b6a989050250fc29633466", img: "https://placehold.co/600x340/0f172a/facc15?text=13.+Vardaan+12th+UP+Board+2026-27", actionType: "enroll" },
+  { id: 14, title: "12th Arts Crash Course For 2026-27 Exam", lang: "Hindi", audience: "For Class 12th Board Exam Students", validity: "Session 2026-27", oldPrice: "₹ 1,999", url: "https://gb-study-targetboard.ai.studio/?batch=6ac23d480317e55876174d5b", img: "https://placehold.co/600x340/0f172a/facc15?text=14.+12th+Arts+Crash+Course+2026-27", actionType: "unenroll" },
+  { id: 15, title: "10th Crash Course For 2026 Exam", lang: "Hindi", audience: "For Class 10th Board Exam Students", validity: "Session 2026-27", oldPrice: "₹ 1,999", url: "https://gb-study-targetboard.ai.studio/?batch=695f6a7164de4499a93dbc34", img: "https://placehold.co/600x340/0f172a/facc15?text=15.+10th+Crash+Course+2026", actionType: "enroll" },
+  { id: 16, title: "सफलता बैच - 11th Batch Up Board 2027", lang: "Hindi", audience: "For UP Board Students (Hindi Medium)", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=69e3af663bf8ae9d98041a55", img: "https://placehold.co/600x340/0f172a/facc15?text=16.+Safalta+11th+UP+Board+2027", actionType: "enroll" },
+  { id: 17, title: "TOPPER 3.0 Batch - 10th Exam 2026 ( All Subject )", lang: "Hindi", audience: "For Class 10th Board Exam Students", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=695f713464de4499a93dcbd4", img: "https://placehold.co/600x340/0f172a/facc15?text=17.+TOPPER+3.0+Batch+10th+2026", actionType: "enroll" },
+  { id: 18, title: "Safalta Batch - 11th & 12th Science Batch 2025-27", lang: "Hindi", audience: "For Class 11th & 12th Science Students", validity: "Session 2025-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=695f75cc64de4499a93dd043", img: "https://placehold.co/600x340/0f172a/facc15?text=18.+Safalta+11th+and+12th+Science+2025-27", actionType: "enroll" },
+  { id: 19, title: "12th Science English Medium Crash Course 2026-27", lang: "English", audience: "For Class English Medium Students", validity: "Session 2026-27", oldPrice: "₹ 1,999", url: "https://gb-study-targetboard.ai.studio/?batch=695f6ff064de4499a93dcab5", img: "https://placehold.co/600x340/0f172a/facc15?text=19.+12th+Science+English+Crash+Course", actionType: "enroll" },
+  { id: 20, title: "Uddan Batch - 9th Class 2025-26", lang: "Hindi", audience: "For Class 9th Foundation Students", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=695e8a9f64de4499a93ca2fc", img: "https://placehold.co/600x340/0f172a/facc15?text=20.+Uddan+Batch+9th+Class+2025-26", actionType: "enroll" },
+  { id: 21, title: "Class 12th Arts Crash Course", lang: "Hindi", audience: "For Class 12th Board Exam Students", validity: "Session 2026-27", oldPrice: "₹ 1,999", url: "https://gb-study-targetboard.ai.studio/?batch=695f708964de4499a93dcb83", img: "https://placehold.co/600x340/0f172a/facc15?text=21.+Class+12th+Arts+Crash+Course", actionType: "enroll" },
+  { id: 22, title: "Vardaan Batch - 12th Arts Batch 2025-26 ( All... )", lang: "Hindi", audience: "For Class 12th Board Exam Students", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=695f776964de4499a93dd154", img: "https://placehold.co/600x340/0f172a/facc15?text=22.+Vardaan+12th+Arts+2025-26", actionType: "enroll" },
+  { id: 23, title: "Safalta Batch - 11th & 12th Arts Batch 2025-27", lang: "Hindi", audience: "For Class 11th & 12th Arts Students", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=695f78b564de4499a93dd1ef", img: "https://placehold.co/600x340/0f172a/facc15?text=23.+Safalta+11th+and+12th+Arts+2025-27", actionType: "enroll" },
+  { id: 24, title: "Uday Batch - CLASS 12TH ENGLISH MEDIUM (... )", lang: "English", audience: "For Class 12th English Medium Students", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=695f7a0d64de4499a93dd2a9", img: "https://placehold.co/600x340/0f172a/facc15?text=24.+Uday+Batch+Class+12th+English", actionType: "enroll" },
+  { id: 25, title: "CLASS 12TH UP BOARD ALL SUBJECT CRASH...", lang: "Hindi", audience: "For UP Board Students (Hindi Medium)", validity: "Session 2026-27", oldPrice: "₹ 1,999", url: "https://gb-study-targetboard.ai.studio/?batch=69639cf8eefd2beed5d51b76", img: "https://placehold.co/600x340/0f172a/facc15?text=25.+Class+12th+UP+Board+Crash+Course", actionType: "enroll" },
+  { id: 26, title: "टॉपर बैच - Class 10th Up Board 2026-27", lang: "Hindi", audience: "For UP Board Students (Hindi Medium)", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=69d886ee01265eed182f0a3f", img: "https://placehold.co/600x340/0f172a/facc15?text=26.+Topper+Batch+Class+10th+UP+2026-27", actionType: "enroll" },
+  { id: 27, title: "उड़ान बैच - 2027 9th Class Up Board", lang: "Hindi", audience: "For UP Board Students (Hindi Medium)", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=69c21bdcc2d0768e443f15e7", img: "https://placehold.co/600x340/0f172a/facc15?text=27.+Udaan+Batch+2027+9th+UP+Board", actionType: "enroll" },
+  { id: 28, title: "BRAHAMASTRA - 12TH CRASH COURSE UP...", lang: "Hindi", audience: "For UP Board Students (Hindi Medium)", validity: "Session 2026-27", oldPrice: "₹ 1,999", url: "https://gb-study-targetboard.ai.studio/?batch=6af4506ace620bc0746b980b", img: "https://placehold.co/600x340/0f172a/facc15?text=28.+Brahamastra+12th+Crash+Course+UP", actionType: "enroll" },
+  { id: 29, title: "10th Up Board Crash Course For 2027 Exam", lang: "Hindi", audience: "For UP Board Students (Hindi Medium)", validity: "Session 2026-27", oldPrice: "₹ 1,999", url: "https://gb-study-targetboard.ai.studio/?batch=6addfd3d3dc025a56353527f", img: "https://placehold.co/600x340/0f172a/facc15?text=29.+10th+UP+Board+Crash+Course+2027", actionType: "enroll" }
+];
 
-    grid.innerHTML = batches.map(batch => {
-        const rightBtn = batch.actionType === "unenroll"
-            ? `<a href="${batch.url}" target="_blank" class="btn btn-unenroll"><i class="fa-solid fa-xmark"></i> Unenroll</a>`
-            : `<a href="${batch.url}" target="_blank" class="btn btn-enroll">Enroll Now <i class="fa-regular fa-bookmark"></i></a>`;
+const targetBoardHub = {
+  id: 'h_tb', short: 'TB', color: '#16a34a',
+  title: 'Target Board All Batches (1 to 29)',
+  desc: 'Bihar Board & UP Board Class 9th, 10th, 11th, 12th, Polytechnic & CUET Free Batches',
+  cat: 'Board Exams',
+  driveUrl: 'https://gb-study-targetboard.ai.studio/',
+  booksUrl: 'https://drive.google.com/',
+  isTargetBoard: true,
+  items: []
+};
 
-        return `
-            <div class="card">
-                <div>
-                    <div class="card-header">
-                        <h3 class="card-title">${batch.id}. ${batch.title}</h3>
-                        <span class="badge-new">New</span>
-                    </div>
-                    <div class="banner-wrapper">
-                        <img src="${batch.img}" alt="${batch.title}">
-                        <span class="lang-badge">${batch.lang}</span>
-                    </div>
-                    <ul class="info-list">
-                        <li><i class="fa-solid fa-user-graduate"></i> ${batch.audience}</li>
-                        <li><i class="fa-regular fa-calendar"></i> Valid till <strong>${batch.validity}</strong></li>
-                    </ul>
-                </div>
-                <div>
-                    <div class="price-row">
-                        <span class="price-free">₹ FREE</span>
-                        <span class="price-old">${batch.oldPrice}</span>
-                        <span class="badge-free">100% Free For Students</span>
-                    </div>
-                    <div class="btn-group">
-                        <a href="${batch.url}" target="_blank" class="btn btn-study"><i class="fa-solid fa-eye"></i> Study</a>
-                        ${rightBtn}
-                    </div>
-                </div>
+const defaultHubs = [
+  targetBoardHub,
+  {
+    id: 'h1', short: 'UPSC', color: '#475569',
+    title: 'UPSC New Papers (Hindi & English)',
+    desc: 'UPSC नए प्रश्न पत्र - हिंदी और अंग्रेजी माध्यम',
+    cat: 'Government Exams',
+    driveUrl: 'https://drive.google.com/',
+    booksUrl: 'https://drive.google.com/',
+    items: [
+      { id: 'i1', title: 'आधुनिक इतिहास - Lecture 1 (YouTube)', type: 'youtube', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', date: 'आज' }
+    ]
+  },
+  {
+    id: 'h2', short: 'BPSC', color: '#16a34a',
+    title: 'BPSC Exam & PYQ',
+    desc: 'BPSC Prelims, Mains, Previous Year Questions व नोट्स',
+    cat: 'Government Exams',
+    driveUrl: 'https://drive.google.com/',
+    booksUrl: 'https://drive.google.com/',
+    items: []
+  }
+];
+
+let hubs = [];
+let state = { view: 'hubs', hubId: null, itemId: null, isAdmin: false, themeIdx: 0 };
+
+function showStatus(msg, isError = false) {
+  const bar = document.getElementById('statusBar');
+  bar.innerText = msg;
+  bar.style.color = isError ? '#f87171' : '#34d399';
+  bar.style.display = 'block';
+  setTimeout(() => { bar.style.display = 'none'; }, 3500);
+}
+
+// Firebase से लाइव डेटा लोड करना और Target Board सुनिश्चित करना
+async function loadFromFirebase() {
+  try {
+    document.getElementById('app').innerHTML = `<div class="empty">लाइव डेटा लोड हो रहा है...</div>`;
+    const res = await fetch(`${FIREBASE_DB_URL}/hubs.json`);
+    const data = await res.json();
+    if (data && Array.isArray(data)) {
+      hubs = data.map(h => ({ ...h, items: h.items || [] }));
+      // यदि Firebase में पहले से Target Board कार्ड नहीं है, तो सबसे ऊपर जोड़ें
+      if (!hubs.some(h => h.id === 'h_tb' || h.isTargetBoard)) {
+        hubs.unshift(targetBoardHub);
+        await saveToFirebase();
+      }
+    } else {
+      hubs = defaultHubs;
+      await saveToFirebase();
+    }
+    render();
+  } catch (err) {
+    hubs = defaultHubs;
+    render();
+    showStatus("❌ Firebase से कनेक्ट नहीं हो सका। इंटरनेट या Rules चेक करें।", true);
+  }
+}
+
+// Firebase में लाइव डेटा सेव करना (सभी डिवाइस पर तुरंत अपडेट होगा)
+async function saveToFirebase() {
+  try {
+    showStatus("लाइव सेव हो रहा है...");
+    const res = await fetch(`${FIREBASE_DB_URL}/hubs.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(hubs)
+    });
+    if (res.ok) showStatus("✅ सभी डिवाइस पर लाइव अपडेट हो गया!");
+    else showStatus("❌ सेव नहीं हुआ (Firebase Rules में read/write true करें)", true);
+  } catch (err) {
+    showStatus("❌ नेटवर्क एरर!", true);
+  }
+}
+
+const themes = ['', 'theme-dark', 'theme-emerald'];
+function cycleTheme() {
+  state.themeIdx = (state.themeIdx + 1) % themes.length;
+  document.body.className = (state.isAdmin ? 'is-admin ' : '') + themes[state.themeIdx];
+}
+
+function toggleAdmin() {
+  if (state.isAdmin) {
+    state.isAdmin = false;
+    document.body.classList.remove('is-admin');
+    document.getElementById('adminBtn').innerText = '🔒 Admin';
+    document.getElementById('adminBtn').classList.remove('active');
+    render();
+  } else {
+    const pass = prompt('एडमिन पासवर्ड डालें (डिफ़ॉल्ट: 1234):');
+    if (pass === ADMIN_PASS) {
+      state.isAdmin = true;
+      document.body.classList.add('is-admin');
+      document.getElementById('adminBtn').innerText = '🔓 Admin ON';
+      document.getElementById('adminBtn').classList.add('active');
+      render();
+    } else if (pass !== null) {
+      alert('गलत पासवर्ड!');
+    }
+  }
+}
+
+function getYouTubeId(url) {
+  const m = (url || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+function getDrivePreview(url) {
+  if (!url) return '';
+  const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+  return url;
+}
+
+function render() {
+  const app = document.getElementById('app');
+  const backBtn = document.getElementById('backBtn');
+  const headerTitle = document.getElementById('headerTitle');
+  const adminAddBtn = document.getElementById('adminAddBtn');
+  const searchWrap = document.getElementById('searchWrap');
+  const searchInput = document.getElementById('searchInput');
+  const q = searchInput.value.toLowerCase();
+
+  backBtn.style.display = state.view === 'hubs' ? 'none' : 'inline-block';
+  searchWrap.style.display = state.view === 'viewer' ? 'none' : 'flex';
+
+  if (state.view === 'hubs') {
+    headerTitle.innerText = 'VIKRANT STUDY';
+    adminAddBtn.innerText = '+ बैच/फोल्डर';
+    searchInput.placeholder = 'बैच, परीक्षा या फाइल खोजें...';
+
+    const list = hubs.filter(h => h.title.toLowerCase().includes(q) || (h.desc || '').toLowerCase().includes(q));
+    if (!list.length) { app.innerHTML = `<div class="empty">कोई बैच नहीं मिला।</div>`; return; }
+
+    app.innerHTML = `<div class="grid">` + list.map(h => {
+      const isTB = h.id === 'h_tb' || h.isTargetBoard;
+      const countText = isTB ? `🎯 29 Batches` : `📁 ${(h.items || []).length} फाइल्स`;
+      return `
+      <div class="hub-card">
+        <div class="hub-top" onclick="openHub('${h.id}')">
+          <div class="hub-icon" style="background:${h.color || '#7c5dfa'}">${h.short || 'ST'}</div>
+          <div class="hub-info">
+            <div class="hub-title">${h.title}</div>
+            <div class="hub-desc">${h.desc || ''}</div>
+            <div class="tags">
+              <span class="tag">${h.cat || 'Study'}</span>
+              <span class="tag tag-count">${countText}</span>
             </div>
-        `;
-    }).join("");
-</script>
+          </div>
+          <div class="arrow-btn">›</div>
+        </div>
+        <div class="hub-footer">
+          <span>${isTB ? '🎓 Class 9th - 12th Free Batches' : '📂 Direct Drive & Books'}</span>
+          <div class="quick-links">
+            ${h.driveUrl ? `<a class="q-btn" href="${h.driveUrl}" target="_blank">${isTB ? 'Portal ↗' : 'Drive ↗'}</a>` : ''}
+            ${h.booksUrl ? `<a class="q-btn books" href="${h.booksUrl}" target="_blank">Books ↗</a>` : ''}
+            <button class="btn-del admin-only" onclick="deleteHub('${h.id}')">हटाएं</button>
+          </div>
+        </div>
+      </div>
+    `}).join('') + `</div>`;
+  }
+  else if (state.view === 'items') {
+    const hub = hubs.find(h => h.id === state.hubId);
+    headerTitle.innerText = hub.title;
 
+    // अगर Target Board हब खोला गया है तो सभी 29 बैच दिखाएं
+    if (hub.id === 'h_tb' || hub.isTargetBoard) {
+      adminAddBtn.style.display = 'none';
+      searchInput.placeholder = 'Target Board बैच खोजें (जैसे: 10th, 12th, Vardaan, Topper, UP Board)...';
+
+      const filteredTB = targetBoardBatches.filter(b =>
+        b.title.toLowerCase().includes(q) ||
+        b.audience.toLowerCase().includes(q) ||
+        b.lang.toLowerCase().includes(q) ||
+        String(b.id) === q.trim()
+      );
+
+      if (!filteredTB.length) {
+        app.innerHTML = `<div class="empty">कोई Target Board बैच नहीं मिला।</div>`;
+        return;
+      }
+
+      app.innerHTML = `
+        <div class="tb-header">
+          <div>
+            <h2>GB STUDY - Target Board Batches</h2>
+            <small style="color:var(--muted);">Showing ${filteredTB.length} of 29 Batches (100% Free For Students)</small>
+          </div>
+        </div>
+        <div class="tb-grid">
+          ${filteredTB.map(batch => {
+            const rightBtn = batch.actionType === "unenroll"
+              ? `<a href="${batch.url}" target="_blank" class="tb-btn tb-btn-unenroll">✕ Unenroll</a>`
+              : `<a href="${batch.url}" target="_blank" class="tb-btn tb-btn-enroll">Enroll Now 🔖</a>`;
+
+            return `
+              <div class="tb-card">
+                <div>
+                  <div class="tb-card-top">
+                    <h3 class="tb-title">${batch.id}. ${batch.title}</h3>
+                    <span class="tb-badge-new">New</span>
+                  </div>
+                  <div class="tb-banner">
+                    <img src="${batch.img}" alt="${batch.title}" loading="lazy">
+                    <span class="tb-lang">${batch.lang}</span>
+                  </div>
+                  <div class="tb-info">
+                    <div>🎓 ${batch.audience}</div>
+                    <div>📅 Valid till <strong style="color:#e2e8f0;">${batch.validity}</strong></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="tb-price-row">
+                    <span class="tb-free">₹ FREE</span>
+                    <span class="tb-old">${batch.oldPrice}</span>
+                    <span class="tb-free-tag">100% Free</span>
+                  </div>
+                  <div class="tb-btns">
+                    <a href="${batch.url}" target="_blank" class="tb-btn tb-btn-study">👁️ Study</a>
+                    ${rightBtn}
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+      return;
+    }
+
+    adminAddBtn.style.display = '';
+    adminAddBtn.innerText = '+ वीडियो/Drive/PDF';
+    searchInput.placeholder = 'फाइल या वीडियो खोजें...';
+
+    const list = (hub.items || []).filter(i => i.title.toLowerCase().includes(q));
+    if (!list.length) {
+      app.innerHTML = `<div class="empty">इस फोल्डर में अभी कोई फाइल नहीं है।</div>`;
+      return;
+    }
+
+    app.innerHTML = list.map(i => {
+      const icon = i.type === 'youtube' ? '▶️ YouTube' : i.type === 'drive' ? '📁 Google Drive' : i.type === 'pdf' ? '📄 PDF' : '🎬 वीडियो';
+      return `
+        <div class="item-card">
+          <div class="item-left" onclick="openViewer('${i.id}')">
+            <div class="item-title">${i.title}</div>
+            <div class="item-meta">${icon} • 📅 ${i.date || 'आज'}</div>
+          </div>
+          <button class="btn-del admin-only" onclick="deleteItem('${i.id}')">हटाएं</button>
+        </div>
+      `;
+    }).join('');
+  }
+  else if (state.view === 'viewer') {
+    const hub = hubs.find(h => h.id === state.hubId);
+    const item = (hub.items || []).find(i => i.id === state.itemId);
+    headerTitle.innerText = item.title;
+
+    let embedHtml = '';
+    let isPdf = item.type === 'pdf' || item.type === 'drive';
+
+    if (item.type === 'youtube') {
+      const ytId = getYouTubeId(item.url);
+      embedHtml = ytId
+        ? `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allowfullscreen allow="autoplay; encrypted-media"></iframe>`
+        : `<div class="empty">गलत YouTube लिंक। नीचे दिए गए बटन से सीधे खोलें।</div>`;
+    } else if (item.type === 'drive') {
+      embedHtml = `<iframe src="${getDrivePreview(item.url)}" allowfullscreen></iframe>`;
+    } else if (item.type === 'pdf') {
+      const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(item.url)}`;
+      embedHtml = `<iframe src="${viewerUrl}"></iframe>`;
+    } else {
+      embedHtml = `<video controls autoplay src="${item.url}"></video>`;
+    }
+
+    app.innerHTML = `
+      <div class="viewer-box ${isPdf ? 'pdf-mode' : ''}">${embedHtml}</div>
+      <div style="font-size:16px; font-weight:700; margin-bottom:6px;">${item.title}</div>
+      <div class="btn-row">
+        <a class="btn-full" style="background:#ef4444;" href="${item.url}" target="_blank">🔗 बाहर खोलें / डाउनलोड करें</a>
+        <button class="btn-full" style="background:var(--accent);" onclick="render()">🔄 रीलोड करें</button>
+      </div>
+    `;
+  }
+}
+
+function openHub(id) { state.hubId = id; state.view = 'items'; document.getElementById('searchInput').value = ''; render(); }
+function openViewer(id) { state.itemId = id; state.view = 'viewer'; render(); }
+function goBack() {
+  if (state.view === 'viewer') state.view = 'items';
+  else if (state.view === 'items') {
+    state.view = 'hubs';
+    document.getElementById('searchInput').value = '';
+    document.getElementById('adminAddBtn').style.display = '';
+  }
+  render();
+}
+
+async function deleteHub(id) {
+  if (!state.isAdmin) return;
+  if (confirm('क्या आप इस पूरे बैच/फोल्डर को हटाना चाहते हैं?')) {
+    hubs = hubs.filter(h => h.id !== id);
+    render();
+    await saveToFirebase();
+  }
+}
+async function deleteItem(id) {
+  if (!state.isAdmin) return;
+  if (confirm('क्या आप इस फाइल को हटाना चाहते हैं?')) {
+    const hub = hubs.find(h => h.id === state.hubId);
+    hub.items = (hub.items || []).filter(i => i.id !== id);
+    render();
+    await saveToFirebase();
+  }
+}
+
+function openAddModal() {
+  if (!state.isAdmin) return;
+  const title = document.getElementById('modalTitle');
+  const body = document.getElementById('modalBody');
+
+  if (state.view === 'hubs') {
+    title.innerText = 'नया बैच / फोल्डर जोड़ें';
+    body.innerHTML = `
+      <div class="form-group"><label>बैच का नाम</label><input id="f_title" placeholder="जैसे: Target Board / RWA"></div>
+      <div class="form-group"><label>छोटा नाम (Icon पर दिखेगा)</label><input id="f_short" placeholder="जैसे: TB, RWA, UPSC" maxlength="5"></div>
+      <div class="form-group"><label>विवरण (Description)</label><input id="f_desc" placeholder="जैसे: क्लासेस, PYQ और नोट्स"></div>
+      <div class="form-group"><label>कैटेगरी</label><input id="f_cat" value="Government Exams"></div>
+      <div class="form-group"><label>Direct Drive लिंक (वैकल्पिक)</label><input id="f_drive" placeholder="https://drive.google.com/..."></div>
+      <div class="form-group"><label>Books लिंक (वैकल्पिक)</label><input id="f_books" placeholder="https://..."></div>
+    `;
+  } else if (state.view === 'items') {
+    title.innerText = 'नई फाइल जोड़ें (YouTube / Drive / PDF)';
+    body.innerHTML = `
+      <div class="form-group"><label>फाइल / वीडियो का नाम</label><input id="f_ititle" placeholder="जैसे: Lecture-01 या भूगोल नोट्स"></div>
+      <div class="form-group"><label>फाइल का प्रकार</label>
+        <select id="f_itype">
+          <option value="youtube">YouTube वीडियो (URL)</option>
+          <option value="drive">Google Drive (वीडियो या PDF लिंक)</option>
+          <option value="pdf">Direct PDF लिंक</option>
+          <option value="mp4">Direct MP4 वीडियो लिंक</option>
+        </select>
+      </div>
+      <div class="form-group"><label>लिंक (URL) यहाँ पेस्ट करें</label><input id="f_iurl" placeholder="https://..."></div>
+    `;
+  }
+  document.getElementById('modalBg').classList.add('open');
+}
+
+function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+
+async function saveModal() {
+  if (state.view === 'hubs') {
+    const title = document.getElementById('f_title').value.trim();
+    if (!title) return alert('नाम लिखना ज़रूरी है!');
+    hubs.unshift({
+      id: 'h_' + Date.now(),
+      title,
+      short: document.getElementById('f_short').value.trim() || 'NEW',
+      color: '#7c5dfa',
+      desc: document.getElementById('f_desc').value.trim() || 'स्टडी मटेरियल',
+      cat: document.getElementById('f_cat').value.trim() || 'Study',
+      driveUrl: document.getElementById('f_drive').value.trim(),
+      booksUrl: document.getElementById('f_books').value.trim(),
+      items: []
+    });
+  } else if (state.view === 'items') {
+    const title = document.getElementById('f_ititle').value.trim();
+    const url = document.getElementById('f_iurl').value.trim();
+    if (!title || !url) return alert('नाम और लिंक दोनों भरें!');
+    const hub = hubs.find(h => h.id === state.hubId);
+    if (!hub.items) hub.items = [];
+    hub.items.unshift({
+      id: 'i_' + Date.now(),
+      title,
+      type: document.getElementById('f_itype').value,
+      url,
+      date: new Date().toLocaleDateString('hi-IN')
+    });
+  }
+  closeModal();
+  render();
+  await saveToFirebase();
+}
+
+loadFromFirebase();
+</script>
 </body>
 </html>
