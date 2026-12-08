@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>All-in-One Study Hub (Live)</title>
+<title>RWA Study Hub - Rojgar With Ankit (Live)</title>
 <style>
   :root {
     --bg: #050505;
     --card: #121215;
     --border: #27272a;
-    --accent: #7c3aed;
-    --accent-soft: rgba(124, 58, 237, 0.16);
+    --accent: #2563eb; /* RWA Signature Royal Blue */
+    --accent-soft: rgba(37, 99, 235, 0.16);
     --text: #f8fafc;
     --muted: #a1a1aa;
   }
@@ -19,7 +19,7 @@
   body.theme-emerald { --bg: #041c17; --card: #0a2e26; --border: #134e4a; --accent: #10b981; --accent-soft: rgba(16, 185, 129, 0.15); }
   body.theme-crimson { --bg: #0f070a; --card: #1c1015; --border: #3b1c26; --accent: #f43f5e; --accent-soft: rgba(244, 63, 94, 0.15); }
   body.theme-saffron { --bg: #0c0905; --card: #1a140c; --border: #382816; --accent: #f97316; --accent-soft: rgba(249, 115, 22, 0.15); }
-  body.theme-light { --bg: #f1f5f9; --card: #ffffff; --border: #cbd5e1; --accent: #4f46e5; --accent-soft: rgba(79, 70, 229, 0.12); --text: #0f172a; --muted: #475569; }
+  body.theme-light { --bg: #f1f5f9; --card: #ffffff; --border: #cbd5e1; --accent: #1d4ed8; --accent-soft: rgba(29, 78, 216, 0.12); --text: #0f172a; --muted: #475569; }
 
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
   body { background: var(--bg); color: var(--text); padding-bottom: 70px; transition: background 0.25s, color 0.25s; }
@@ -41,6 +41,7 @@
   }
   .btn-admin.active { background: #f59e0b; color: #000; border-color: #f59e0b; }
   .btn-add { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-pass { background: #1e293b; border-color: #475569; color: #fde047; }
   .btn-del { background: #ef4444; color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; border: none; }
 
   /* Theme Dots */
@@ -114,7 +115,12 @@
     overflow: hidden; border: 1px solid var(--border); margin-bottom: 12px;
   }
   .viewer-box.pdf-mode { aspect-ratio: 4/5; max-height: 75vh; }
-  .viewer-box iframe, .viewer-box video { width: 100%; height: 100%; border: none; }
+  .viewer-box iframe, .viewer-box video, .viewer-box embed { width: 100%; height: 100%; border: none; }
+  .link-card-preview {
+    width: 100%; min-height: 220px; background: var(--card);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; text-align: center; gap: 12px;
+  }
   .btn-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
   .btn-full {
     flex: 1; min-width: 140px; padding: 11px; border-radius: 10px; border: none;
@@ -143,6 +149,8 @@
     width: 100%; background: var(--bg); border: 1px solid var(--border);
     color: var(--text); padding: 9px 10px; border-radius: 8px; font-size: 14px;
   }
+  .form-group input[type="file"] { padding: 7px; cursor: pointer; }
+  .helper-text { font-size: 11px; color: #f59e0b; margin-top: 4px; }
   .empty { text-align: center; color: var(--muted); padding: 40px 10px; font-size: 14px; }
   .status-bar { text-align: center; font-size: 11px; padding: 6px; background: var(--card); color: #10b981; display: none; font-weight: 600; border-bottom: 1px solid var(--border); }
 </style>
@@ -155,13 +163,13 @@
   <div class="brand">
     <button id="backBtn" class="btn-sm" style="display:none;" onclick="goBack()">←</button>
     <div>
-      <h1 id="headerTitle">ALL-IN-ONE STUDY HUB</h1>
-      <small id="headerSub">PW • KGS • GYAN BINDU • RWA • UPSC • BPSC</small>
+      <h1 id="headerTitle">RWA STUDY HUB</h1>
+      <small id="headerSub">ROJGAR WITH ANKIT • SSC • POLICE • RAILWAY • GD</small>
     </div>
   </div>
   <div class="top-actions">
     <div class="theme-dots" title="Theme & Colour बदलें">
-      <div class="t-dot" style="background:#050505" onclick="setTheme('')" title="AMOLED Dark"></div>
+      <div class="t-dot" style="background:#2563eb" onclick="setTheme('')" title="RWA Royal Blue"></div>
       <div class="t-dot" style="background:#0f172a" onclick="setTheme('theme-slate')" title="Slate Blue"></div>
       <div class="t-dot" style="background:#064e3b" onclick="setTheme('theme-emerald')" title="Emerald Green"></div>
       <div class="t-dot" style="background:#be123c" onclick="setTheme('theme-crimson')" title="Crimson Red"></div>
@@ -169,19 +177,20 @@
       <div class="t-dot" style="background:#f8fafc" onclick="setTheme('theme-light')" title="Simple Light"></div>
     </div>
     <button id="adminAddBtn" class="btn-sm btn-add admin-only" onclick="openAddModal()">+ जोड़ें</button>
+    <button class="btn-sm btn-pass admin-only" onclick="openChangePassModal()">🔑 पासवर्ड बदलें</button>
     <button id="adminBtn" class="btn-sm btn-admin" onclick="toggleAdmin()">🔒 Admin</button>
   </div>
 </div>
 
 <div id="searchWrap" class="search-wrap">
-  <input type="text" id="searchInput" placeholder="कोई भी बैच, कोचिंग, वीडियो या PDF खोजें..." oninput="render()">
+  <input type="text" id="searchInput" placeholder="RWA बैच, क्लास, PDF, Telegram या वेबसाइट खोजें..." oninput="render()">
 </div>
 
 <div id="catBar" class="chips-bar"></div>
 
 <div id="app" class="container"></div>
 
-<!-- Add Modal -->
+<!-- Add / Password Modal -->
 <div id="modalBg" class="modal-bg">
   <div class="modal">
     <h2 id="modalTitle">नया जोड़ें</h2>
@@ -194,58 +203,40 @@
 </div>
 
 <script>
-// Firebase Realtime Database URL (All Batches के लिए '/all_batches_hubs.json')
+// Firebase Realtime Database URL (RWA Portal के लिए अलग नोड '/rwa_hubs.json')
 const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
-const ADMIN_PASS = "1234";
+let currentAdminPass = "1234"; // Firebase से लाइव अपडेट होगा
 
 const defaultHubs = [
   {
-    id: 'b_pw', short: 'PW', color: '#7c3aed',
-    title: 'Physics Wallah (PW) All Batches',
-    desc: 'Lakshya, Arjuna, Udaan & SSC/UPSC Wallah Video Lectures, Class Notes & DPP',
-    cat: 'Physics Wallah',
+    id: 'rwa_ssc', short: 'SSC', color: '#2563eb',
+    title: 'RWA SSC CGL / CHSL / CPO Target Batch',
+    desc: 'Maths, Reasoning, English, GS/GK Video Classes, Class Notes & Practice Sets',
+    cat: 'SSC Exams',
     driveUrl: 'https://drive.google.com/',
     notesUrl: 'https://drive.google.com/',
     testUrl: 'https://drive.google.com/',
     items: [
-      { id: 'i1', title: 'Physics Lecture-01 (YouTube)', type: 'youtube', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', date: 'आज' }
+      { id: 'rwa_101', title: 'SSC GS & Static GK Class-01 | Ankit Bhati Sir', type: 'youtube', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', date: 'आज' },
+      { id: 'rwa_102', title: 'Rojgar With Ankit Official Website', type: 'website', url: 'https://rojgarwithankit.co.in/', date: 'आज' },
+      { id: 'rwa_103', title: 'RWA Official Telegram Channel', type: 'telegram', url: 'https://t.me/', date: 'आज' }
     ]
   },
   {
-    id: 'b_kgs', short: 'KGS', color: '#e11d48',
-    title: 'Khan Global Studies (KGS) Batches',
-    desc: 'UPSC, BPSC, Map Class & GS Foundation by Khan Sir & Team',
-    cat: 'KGS',
+    id: 'rwa_police', short: 'GD', color: '#ea580c',
+    title: 'SSC GD / UP Police / Bihar Police Batch',
+    desc: 'Constable & SI Complete Foundation Classes, PDF Handouts & Weekly Mock Tests',
+    cat: 'Police / GD',
     driveUrl: 'https://drive.google.com/',
     notesUrl: 'https://drive.google.com/',
     testUrl: '',
     items: []
   },
   {
-    id: 'b_gb', short: 'GB', color: '#ea580c',
-    title: 'Gyan Bindu GS Academy (Patna)',
-    desc: 'Bihar Daroga (SI), BPSC, BSSC & GS Target Batch Notes & Practice Sets',
-    cat: 'Gyan Bindu',
-    driveUrl: 'https://drive.google.com/',
-    notesUrl: 'https://drive.google.com/',
-    testUrl: '',
-    items: []
-  },
-  {
-    id: 'b_rwa', short: 'RWA', color: '#2563eb',
-    title: 'Rojgar With Ankit (RWA) / SSC / Railway',
-    desc: 'SSC CHSL, CGL, RRB NTPC, UP/Bihar Police Classes & PDF Notes',
-    cat: 'SSC / Railway',
-    driveUrl: 'https://drive.google.com/',
-    notesUrl: 'https://drive.google.com/',
-    testUrl: '',
-    items: []
-  },
-  {
-    id: 'b_upsc', short: 'UPSC', color: '#059669',
-    title: 'UPSC & BPSC PYQ + Books Hub',
-    desc: 'Prelims & Mains Previous Year Papers, NCERT Books & Standard Notes',
-    cat: 'UPSC / BPSC',
+    id: 'rwa_rrb', short: 'RRB', color: '#059669',
+    title: 'Railway RRB NTPC / ALP / Group-D Batch',
+    desc: 'General Science, Maths, Reasoning & Current Affairs Complete Notes',
+    cat: 'Railway',
     driveUrl: 'https://drive.google.com/',
     notesUrl: 'https://drive.google.com/',
     testUrl: '',
@@ -254,6 +245,7 @@ const defaultHubs = [
 ];
 
 let hubs = [];
+let modalMode = 'add'; // 'add' या 'password'
 let state = { view: 'hubs', hubId: null, itemId: null, isAdmin: false, theme: '', selectedCat: 'All' };
 
 function showStatus(msg, isError = false) {
@@ -264,11 +256,20 @@ function showStatus(msg, isError = false) {
   setTimeout(() => { bar.style.display = 'none'; }, 3500);
 }
 
-// Firebase से लाइव डेटा लोड करना
+// Firebase से लाइव डेटा और Admin पासवर्ड लोड करना
 async function loadFromFirebase() {
   try {
-    document.getElementById('app').innerHTML = `<div class="empty">लाइव बैच लोड हो रहे हैं...</div>`;
-    const res = await fetch(`${FIREBASE_DB_URL}/all_batches_hubs.json`);
+    document.getElementById('app').innerHTML = `<div class="empty">RWA Live Batches लोड हो रहे हैं...</div>`;
+
+    // 1. Admin Password फेच करें
+    const passRes = await fetch(`${FIREBASE_DB_URL}/rwa_admin_pass.json`);
+    const savedPass = await passRes.json();
+    if (savedPass && typeof savedPass === 'string') {
+      currentAdminPass = savedPass;
+    }
+
+    // 2. Batches डेटा फेच करें
+    const res = await fetch(`${FIREBASE_DB_URL}/rwa_hubs.json`);
     const data = await res.json();
     if (data && Array.isArray(data)) {
       hubs = data.map(h => ({ ...h, items: h.items || [] }));
@@ -288,26 +289,25 @@ async function loadFromFirebase() {
 async function saveToFirebase() {
   try {
     showStatus("लाइव सेव हो रहा है...");
-    const res = await fetch(`${FIREBASE_DB_URL}/all_batches_hubs.json`, {
+    const res = await fetch(`${FIREBASE_DB_URL}/rwa_hubs.json`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(hubs)
     });
     if (res.ok) showStatus("✅ सभी डिवाइस पर लाइव अपडेट हो गया!");
-    else showStatus("❌ सेव नहीं हुआ (Firebase Rules चेक करें)", true);
+    else showStatus("❌ सेव नहीं हुआ (फाइल बड़ी हो सकती है या Firebase Rules चेक करें)", true);
   } catch (err) {
-    showStatus("❌ नेटवर्क एरर!", true);
+    showStatus("❌ नेटवर्क एरर या फाइल साइज बहुत बड़ा है!", true);
   }
 }
 
 function setTheme(themeClass) {
   state.theme = themeClass;
   document.body.className = (state.isAdmin ? 'is-admin ' : '') + themeClass;
-  localStorage.setItem('study_hub_theme', themeClass);
+  localStorage.setItem('rwa_hub_theme', themeClass);
 }
 
-// सेव की गई थीम लोड करें
-const savedTheme = localStorage.getItem('study_hub_theme');
+const savedTheme = localStorage.getItem('rwa_hub_theme');
 if (savedTheme !== null) setTheme(savedTheme);
 
 function toggleAdmin() {
@@ -318,8 +318,8 @@ function toggleAdmin() {
     document.getElementById('adminBtn').classList.remove('active');
     render();
   } else {
-    const pass = prompt('एडमिन पासवर्ड डालें (डिफ़ॉल्ट: 1234):');
-    if (pass === ADMIN_PASS) {
+    const pass = prompt('एडमिन पासवर्ड डालें:');
+    if (pass === currentAdminPass) {
       state.isAdmin = true;
       document.body.classList.add('is-admin');
       document.getElementById('adminBtn').innerText = '🔓 Admin ON';
@@ -329,6 +329,28 @@ function toggleAdmin() {
       alert('गलत पासवर्ड!');
     }
   }
+}
+
+// Admin Password बदलने का मोडल
+function openChangePassModal() {
+  if (!state.isAdmin) return;
+  modalMode = 'password';
+  document.getElementById('modalTitle').innerText = '🔑 Admin पासवर्ड बदलें';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="form-group">
+      <label>वर्तमान पासवर्ड (Current Password)</label>
+      <input type="password" id="p_old" placeholder="पुराना पासवर्ड डालें">
+    </div>
+    <div class="form-group">
+      <label>नया पासवर्ड (New Password)</label>
+      <input type="password" id="p_new" placeholder="नया पासवर्ड डालें (कम से कम 4 अक्षर)">
+    </div>
+    <div class="form-group">
+      <label>नया पासवर्ड दोबारा डालें (Confirm)</label>
+      <input type="password" id="p_confirm" placeholder="नया पासवर्ड दोबारा लिखें">
+    </div>
+  `;
+  document.getElementById('modalBg').classList.add('open');
 }
 
 function getYouTubeId(url) {
@@ -361,7 +383,7 @@ function render() {
   catBar.style.display = state.view === 'hubs' ? 'flex' : 'none';
 
   if (state.view === 'hubs') {
-    headerTitle.innerText = 'ALL-IN-ONE STUDY HUB';
+    headerTitle.innerText = 'RWA STUDY HUB';
     adminAddBtn.innerText = '+ नया बैच';
 
     const cats = ['All', ...new Set(hubs.map(h => h.cat || 'General'))];
@@ -380,7 +402,7 @@ function render() {
     app.innerHTML = `<div class="grid">` + list.map(h => `
       <div class="hub-card">
         <div class="hub-top" onclick="openHub('${h.id}')">
-          <div class="hub-icon" style="background:${h.color || 'var(--accent)'}">${h.short || 'ST'}</div>
+          <div class="hub-icon" style="background:${h.color || 'var(--accent)'}">${h.short || 'RWA'}</div>
           <div class="hub-info">
             <div class="hub-title">${h.title}</div>
             <div class="hub-desc">${h.desc || ''}</div>
@@ -406,16 +428,27 @@ function render() {
   else if (state.view === 'items') {
     const hub = hubs.find(h => h.id === state.hubId);
     headerTitle.innerText = hub.title;
-    adminAddBtn.innerText = '+ वीडियो/PDF जोड़ें';
+    adminAddBtn.innerText = '+ File / Link / Telegram';
 
     const list = (hub.items || []).filter(i => i.title.toLowerCase().includes(q));
     if (!list.length) {
-      app.innerHTML = `<div class="empty">इस बैच में अभी कोई फाइल नहीं है।</div>`;
+      app.innerHTML = `<div class="empty">इस बैच में अभी कोई फाइल या लिंक नहीं है।</div>`;
       return;
     }
 
+    const icons = {
+      youtube: '▶️ YouTube Video',
+      website: '🌐 Website URL',
+      telegram: '✈️ Telegram Link',
+      drive: '📁 Google Drive',
+      pdf: '📄 PDF Link',
+      mp4: '🎬 Video Link',
+      local_pdf: '📄 Uploaded PDF',
+      local_video: '🎥 Uploaded Video'
+    };
+
     app.innerHTML = list.map(i => {
-      const icon = i.type === 'youtube' ? '▶️ YouTube' : i.type === 'drive' ? '📁 Google Drive' : i.type === 'pdf' ? '📄 PDF' : '🎬 वीडियो';
+      const icon = icons[i.type] || '🔗 Study Link';
       return `
         <div class="item-card">
           <div class="item-left" onclick="openViewer('${i.id}')">
@@ -433,7 +466,7 @@ function render() {
     headerTitle.innerText = item.title;
 
     let embedHtml = '';
-    let isPdf = item.type === 'pdf' || item.type === 'drive';
+    let isLargeFrame = ['pdf', 'drive', 'local_pdf', 'website'].includes(item.type);
 
     if (item.type === 'youtube') {
       const ytId = getYouTubeId(item.url);
@@ -445,15 +478,32 @@ function render() {
     } else if (item.type === 'pdf') {
       const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(item.url)}`;
       embedHtml = `<iframe src="${viewerUrl}"></iframe>`;
+    } else if (item.type === 'local_pdf') {
+      embedHtml = `<embed src="${item.url}" type="application/pdf" />`;
+    } else if (item.type === 'website') {
+      embedHtml = `<iframe src="${item.url}" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>`;
+    } else if (item.type === 'telegram') {
+      embedHtml = `
+        <div class="link-card-preview">
+          <div style="font-size:36px;">✈️</div>
+          <div style="font-size:16px; font-weight:700;">Telegram चैनल / ग्रुप लिंक</div>
+          <div style="font-size:12px; color:var(--muted); word-break:break-all;">${item.url}</div>
+          <a class="q-btn" style="padding:10px 18px; font-size:13px; background:#0284c7;" href="${item.url}" target="_blank">✈️ Telegram में खोलें</a>
+        </div>
+      `;
     } else {
       embedHtml = `<video controls autoplay src="${item.url}"></video>`;
     }
 
+    const downloadAttr = (item.type === 'local_pdf' || item.type === 'local_video') ? `download="${item.title}"` : `target="_blank"`;
+    const openBtnLabel = item.type === 'telegram' ? '✈️ Telegram में खोलें' : '🔗 बाहर खोलें / डाउनलोड करें';
+    const openBtnColor = item.type === 'telegram' ? '#0284c7' : '#ef4444';
+
     app.innerHTML = `
-      <div class="viewer-box ${isPdf ? 'pdf-mode' : ''}">${embedHtml}</div>
+      <div class="viewer-box ${isLargeFrame ? 'pdf-mode' : ''}" style="${item.type === 'telegram' ? 'aspect-ratio:auto; background:transparent;' : ''}">${embedHtml}</div>
       <div style="font-size:16px; font-weight:700; margin-bottom:6px;">${item.title}</div>
       <div class="btn-row">
-        <a class="btn-full" style="background:#ef4444;" href="${item.url}" target="_blank">🔗 बाहर खोलें / डाउनलोड करें</a>
+        <a class="btn-full" style="background:${openBtnColor};" href="${item.url}" ${downloadAttr}>${openBtnLabel}</a>
         <button class="btn-full" style="background:var(--accent);" onclick="render()">🔄 रीलोड करें</button>
       </div>
     `;
@@ -478,7 +528,7 @@ async function deleteHub(id) {
 }
 async function deleteItem(id) {
   if (!state.isAdmin) return;
-  if (confirm('क्या आप इस फाइल को हटाना चाहते हैं?')) {
+  if (confirm('क्या आप इस फाइल या लिंक को हटाना चाहते हैं?')) {
     const hub = hubs.find(h => h.id === state.hubId);
     hub.items = (hub.items || []).filter(i => i.id !== id);
     render();
@@ -486,25 +536,44 @@ async function deleteItem(id) {
   }
 }
 
+function toggleSourceInput() {
+  const type = document.getElementById('f_itype').value;
+  const urlGroup = document.getElementById('urlInputGroup');
+  const fileGroup = document.getElementById('fileInputGroup');
+  const fileInput = document.getElementById('f_ifile');
+  const urlInput = document.getElementById('f_iurl');
+
+  if (type === 'local_pdf' || type === 'local_video') {
+    urlGroup.style.display = 'none';
+    fileGroup.style.display = 'block';
+    fileInput.accept = type === 'local_pdf' ? 'application/pdf' : 'video/*';
+  } else {
+    urlGroup.style.display = 'block';
+    fileGroup.style.display = 'none';
+    urlInput.placeholder = type === 'telegram' ? 'https://t.me/your_channel' : 'https://...';
+  }
+}
+
 function openAddModal() {
   if (!state.isAdmin) return;
+  modalMode = 'add';
   const title = document.getElementById('modalTitle');
   const body = document.getElementById('modalBody');
 
   if (state.view === 'hubs') {
-    title.innerText = 'नया बैच जोड़ें (PW / KGS / GB / RWA / Other)';
+    title.innerText = 'नया बैच जोड़ें (RWA / SSC / Police / Railway)';
     body.innerHTML = `
-      <div class="form-group"><label>बैच का नाम</label><input id="f_title" placeholder="जैसे: Lakshya JEE / Bihar Daroga / SSC CGL"></div>
-      <div class="form-group"><label>छोटा कोड (Icon पर दिखेगा)</label><input id="f_short" placeholder="जैसे: PW, KGS, GB, RWA" maxlength="5"></div>
+      <div class="form-group"><label>बैच का नाम</label><input id="f_title" placeholder="जैसे: SSC CGL / UP Police / RRB NTPC"></div>
+      <div class="form-group"><label>छोटा कोड (Icon पर दिखेगा)</label><input id="f_short" placeholder="जैसे: RWA, SSC, GD, RRB" maxlength="5"></div>
       <div class="form-group"><label>विवरण (Description)</label><input id="f_desc" placeholder="जैसे: क्लासेस, नोट्स और टेस्ट सीरीज"></div>
-      <div class="form-group"><label>कोचिंग / कैटेगरी</label><input id="f_cat" placeholder="जैसे: Physics Wallah, KGS, Gyan Bindu, UPSC"></div>
+      <div class="form-group"><label>कैटेगरी</label><input id="f_cat" placeholder="जैसे: SSC Exams, Police / GD, Railway"></div>
       <div class="form-group"><label>कार्ड का रंग चुनें</label>
         <select id="f_color">
-          <option value="#7c3aed">Purple (PW)</option>
-          <option value="#e11d48">Crimson Red (KGS)</option>
-          <option value="#ea580c">Saffron Orange (Gyan Bindu)</option>
-          <option value="#2563eb">Royal Blue (RWA / SSC)</option>
-          <option value="#059669">Emerald Green (UPSC / BPSC)</option>
+          <option value="#2563eb">RWA Royal Blue</option>
+          <option value="#ea580c">Saffron Orange</option>
+          <option value="#059669">Emerald Green</option>
+          <option value="#7c3aed">Purple</option>
+          <option value="#e11d48">Crimson Red</option>
         </select>
       </div>
       <div class="form-group"><label>Direct Drive लिंक (वैकल्पिक)</label><input id="f_drive" placeholder="https://drive.google.com/..."></div>
@@ -512,18 +581,30 @@ function openAddModal() {
       <div class="form-group"><label>Test / DPP लिंक (वैकल्पिक)</label><input id="f_test" placeholder="https://..."></div>
     `;
   } else if (state.view === 'items') {
-    title.innerText = 'नई फाइल जोड़ें (YouTube / Drive / PDF)';
+    title.innerText = 'नई File / Video / YouTube / Website / Telegram जोड़ें';
     body.innerHTML = `
-      <div class="form-group"><label>फाइल / वीडियो का नाम</label><input id="f_ititle" placeholder="जैसे: Lecture-01 या Class Notes PDF"></div>
-      <div class="form-group"><label>फाइल का प्रकार</label>
-        <select id="f_itype">
-          <option value="youtube">YouTube वीडियो (URL)</option>
-          <option value="drive">Google Drive (वीडियो या PDF लिंक)</option>
-          <option value="pdf">Direct PDF लिंक</option>
-          <option value="mp4">Direct MP4 वीडियो लिंक</option>
+      <div class="form-group"><label>फाइल / वीडियो / लिंक का नाम</label><input id="f_ititle" placeholder="जैसे: GS Class-01 या Telegram PDF"></div>
+      <div class="form-group"><label>स्रोत चुनें (Link या Direct File Upload)</label>
+        <select id="f_itype" onchange="toggleSourceInput()">
+          <option value="youtube">📺 YouTube वीडियो लिंक (URL)</option>
+          <option value="telegram">✈️ Telegram लिंक (Channel / Group URL)</option>
+          <option value="website">🌐 वेबसाइट लिंक (Website URL)</option>
+          <option value="local_pdf">📄 डायरेक्ट PDF फाइल अपलोड करें (Device से)</option>
+          <option value="local_video">🎥 डायरेक्ट Video फाइल अपलोड करें (Device से)</option>
+          <option value="drive">☁️ Google Drive (वीडियो या PDF लिंक)</option>
+          <option value="pdf">🔗 Direct PDF लिंक (URL)</option>
+          <option value="mp4">🎞️ Direct MP4 वीडियो लिंक (URL)</option>
         </select>
       </div>
-      <div class="form-group"><label>लिंक (URL) यहाँ पेस्ट करें</label><input id="f_iurl" placeholder="https://..."></div>
+      <div class="form-group" id="urlInputGroup">
+        <label>लिंक (URL) यहाँ पेस्ट करें</label>
+        <input id="f_iurl" placeholder="https://...">
+      </div>
+      <div class="form-group" id="fileInputGroup" style="display:none;">
+        <label>अपने डिवाइस से फाइल चुनें</label>
+        <input type="file" id="f_ifile">
+        <div class="helper-text">⚠️ नोट: लाइव सेव के लिए फाइल 5 MB से छोटी रखें। बड़ी वीडियो/PDF के लिए YouTube या Google Drive लिंक का उपयोग करें।</div>
+      </div>
     `;
   }
   document.getElementById('modalBg').classList.add('open');
@@ -531,33 +612,94 @@ function openAddModal() {
 
 function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
 
+function readFileAsDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
 async function saveModal() {
+  // 1. Admin पासवर्ड बदलने का लॉजिक
+  if (modalMode === 'password') {
+    const oldP = document.getElementById('p_old').value;
+    const newP = document.getElementById('p_new').value.trim();
+    const confP = document.getElementById('p_confirm').value.trim();
+
+    if (oldP !== currentAdminPass) return alert('❌ पुराना पासवर्ड गलत है!');
+    if (newP.length < 4) return alert('⚠️ नया पासवर्ड कम से कम 4 अक्षरों का होना चाहिए!');
+    if (newP !== confP) return alert('❌ दोनों नए पासवर्ड मैच नहीं कर रहे हैं!');
+
+    try {
+      showStatus("पासवर्ड अपडेट हो रहा है...");
+      const res = await fetch(`${FIREBASE_DB_URL}/rwa_admin_pass.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newP)
+      });
+      if (res.ok) {
+        currentAdminPass = newP;
+        closeModal();
+        showStatus("✅ Admin पासवर्ड सफलतापूर्वक बदल गया!");
+      } else {
+        alert("पासवर्ड सेव नहीं हो सका। Firebase Rules चेक करें।");
+      }
+    } catch (e) {
+      alert("नेटवर्क एरर!");
+    }
+    return;
+  }
+
+  // 2. नया बैच जोड़ने का लॉजिक
   if (state.view === 'hubs') {
     const title = document.getElementById('f_title').value.trim();
     if (!title) return alert('नाम लिखना ज़रूरी है!');
     hubs.unshift({
-      id: 'h_' + Date.now(),
+      id: 'rwa_' + Date.now(),
       title,
-      short: (document.getElementById('f_short').value.trim() || 'NEW').toUpperCase(),
+      short: (document.getElementById('f_short').value.trim() || 'RWA').toUpperCase(),
       color: document.getElementById('f_color').value,
-      desc: document.getElementById('f_desc').value.trim() || 'स्टडी मटेरियल',
+      desc: document.getElementById('f_desc').value.trim() || 'RWA स्टडी मटेरियल',
       cat: document.getElementById('f_cat').value.trim() || 'General',
       driveUrl: document.getElementById('f_drive').value.trim(),
       notesUrl: document.getElementById('f_notes').value.trim(),
       testUrl: document.getElementById('f_test').value.trim(),
       items: []
     });
-  } else if (state.view === 'items') {
+  }
+  // 3. नया कंटेंट (Direct File / Video / YouTube / Website / Telegram URL) जोड़ने का लॉजिक
+  else if (state.view === 'items') {
     const title = document.getElementById('f_ititle').value.trim();
-    const url = document.getElementById('f_iurl').value.trim();
-    if (!title || !url) return alert('नाम और लिंक दोनों भरें!');
+    const type = document.getElementById('f_itype').value;
+    if (!title) return alert('नाम लिखना ज़रूरी है!');
+
+    let finalUrl = '';
+
+    if (type === 'local_pdf' || type === 'local_video') {
+      const fileInput = document.getElementById('f_ifile');
+      if (!fileInput.files || !fileInput.files[0]) {
+        return alert('कृपया अपने डिवाइस से एक फाइल चुनें!');
+      }
+      const file = fileInput.files[0];
+      if (file.size > 6 * 1024 * 1024) {
+        return alert('⚠️ फाइल 6 MB से बड़ी है! कृपया छोटी फाइल चुनें या Google Drive/YouTube लिंक का उपयोग करें।');
+      }
+      showStatus("फाइल प्रोसेस हो रही है...");
+      finalUrl = await readFileAsDataURL(file);
+    } else {
+      finalUrl = document.getElementById('f_iurl').value.trim();
+      if (!finalUrl) return alert('लिंक (URL) भरना ज़रूरी है!');
+    }
+
     const hub = hubs.find(h => h.id === state.hubId);
     if (!hub.items) hub.items = [];
     hub.items.unshift({
-      id: 'i_' + Date.now(),
+      id: 'rwa_' + Date.now(),
       title,
-      type: document.getElementById('f_itype').value,
-      url,
+      type,
+      url: finalUrl,
       date: new Date().toLocaleDateString('hi-IN')
     });
   }
