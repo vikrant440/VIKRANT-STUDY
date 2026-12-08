@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bihar Board (10 & 12) + RWA Live Hub + Admin Portal</title>
+<title>Class 10 & 12 Study Portal + Live Resource Hub (PDF, YouTube, Video, Book, Telegram)</title>
 <style>
   :root {
     --outer-bg: #000000;
@@ -205,15 +205,15 @@
     background: #f59e0b;
     color: #090d16;
     border: none;
-    padding: 5px 10px;
+    padding: 6px 11px;
     border-radius: 7px;
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 5px;
   }
   .hud-btn.tg-btn {
     background: #0ea5e9;
@@ -224,7 +224,6 @@
     color: #052e16;
   }
 
-  /* Main Navigation Tabs */
   .main-nav-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -261,11 +260,9 @@
     display: block;
   }
 
-  /* Admin Only Visibility */
   .admin-only { display: none !important; }
   body.is-admin .admin-only { display: inline-flex !important; }
 
-  /* Admin Control Strip */
   .admin-panel-bar {
     background: rgba(245, 158, 11, 0.12);
     border: 1px solid #f59e0b;
@@ -279,7 +276,6 @@
     justify-content: space-between;
   }
 
-  /* Study Hub Styles */
   .lang-bar {
     display: flex;
     justify-content: center;
@@ -332,7 +328,6 @@
   .card.science { border-top-color: #10b981; }
   .card.cbse { border-top-color: #38bdf8; }
   .card.bseb { border-top-color: #f43f5e; }
-  .card.rwa { border-top-color: #f59e0b; }
   .badge {
     display: inline-block;
     background: rgba(56, 189, 248, 0.15);
@@ -357,11 +352,12 @@
     border-radius: 8px;
     font-weight: 700;
     font-size: 0.88rem;
+    border: none;
+    cursor: pointer;
   }
   .card.arts .btn { background: #f97316; color: #fff; }
   .card.science .btn { background: #10b981; color: #050505; }
   .card.bseb .btn { background: #f43f5e; color: #fff; }
-  .card.rwa .btn { background: #f59e0b; color: #090d16; }
   .btn.hindi-btn { background: #f59e0b !important; color: #050505 !important; }
   .btn.tg-card-btn { background: #0ea5e9 !important; color: #ffffff !important; }
 
@@ -407,8 +403,7 @@
   .link-hi { background: rgba(251, 146, 60, 0.15); color: #fb923c; border: 1px solid #fb923c; }
   .hidden { display: none !important; }
 
-  /* RWA Hub Styles */
-  .rwa-top-bar {
+  .res-top-bar {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 12px;
@@ -420,9 +415,9 @@
     align-items: center;
     justify-content: space-between;
   }
-  .rwa-top-bar input {
+  .res-top-bar input {
     flex: 1;
-    min-width: 220px;
+    min-width: 210px;
     background: var(--page-bg);
     border: 1px solid var(--card-border);
     color: var(--text-main);
@@ -443,7 +438,7 @@
   .hub-icon {
     width: 50px; height: 50px; border-radius: 12px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 14px; color: #fff; background: #7c5dfa;
+    font-weight: 800; font-size: 13px; color: #fff; background: #7c5dfa;
   }
   .hub-info { flex: 1; }
   .hub-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 3px; }
@@ -490,7 +485,6 @@
   .viewer-box.pdf-mode { aspect-ratio: 4/5; max-height: 75vh; }
   .viewer-box iframe, .viewer-box video { width: 100%; height: 100%; border: none; }
 
-  /* Practice Set Portal Styles */
   .controls-bar {
     background: var(--card-bg);
     padding: 14px 18px;
@@ -780,7 +774,6 @@
   }
   .report-card.visible { display: block; }
 
-  /* Modal */
   .modal-bg {
     position: fixed; inset: 0; background: rgba(0,0,0,0.78);
     display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px;
@@ -788,7 +781,7 @@
   .modal-bg.open { display: flex; }
   .modal {
     background: var(--card-bg); border: 1px solid var(--card-border);
-    border-radius: 14px; width: 100%; max-width: 450px; padding: 20px;
+    border-radius: 14px; width: 100%; max-width: 460px; padding: 20px;
     max-height: 90vh; overflow-y: auto;
   }
   .modal h2 { font-size: 1.1rem; margin-bottom: 14px; color: var(--accent); }
@@ -819,7 +812,6 @@
 <div id="statusBar" class="status-bar">लोड हो रहा है...</div>
 
 <div class="outer-shell">
-  <!-- Theme & Highlight Switcher Bar -->
   <div class="theme-toolbar no-print">
     <div class="toolbar-cluster">
       <strong>🎨 थीम (Theme):</strong>
@@ -844,11 +836,10 @@
     </div>
   </div>
 
-  <!-- Header with Live Timer, Score, Telegram & Admin Controls -->
   <header>
     <div>
-      <h1>BSEB (10 & 12) + RWA Live Hub 2026–27 — All-in-One Portal</h1>
-      <p>सभी 11 विषय (10 मॉडल सेट 2020–25 PYQ) • AI जाँच • RWA Live Batches/PDFs • Telegram • Admin Password</p>
+      <h1>Class 10 & 12 Study Portal + Live Resource Hub 2026–27</h1>
+      <p>सभी 11 विषय (10 मॉडल सेट 2020–25 PYQ) • AI जाँच • PDF, YouTube Video, Video, Book & Telegram Link Add</p>
     </div>
     <div class="exam-hud no-print">
       <div class="hud-badge" id="timerBadge">
@@ -859,7 +850,7 @@
       <div class="hud-badge">
         🏆 अंक: <span id="totalScoreDisplay">0 / 36</span>
       </div>
-      <a id="headerTelegramLink" href="https://t.me/Rojgar_with_Ankit" target="_blank" rel="noopener noreferrer" class="hud-btn tg-btn">
+      <a id="headerTelegramLink" href="https://t.me/" target="_blank" rel="noopener noreferrer" class="hud-btn tg-btn">
         ✈️ Telegram
       </a>
       <button type="button" class="hud-btn admin-btn" id="adminToggleBtn" onclick="toggleAdmin()">
@@ -868,23 +859,21 @@
     </div>
   </header>
 
-  <!-- Admin Settings Bar (Visible when Admin is ON) -->
   <div class="admin-panel-bar admin-only no-print" id="adminPanelBar">
     <div>
       <strong style="color:#fbbf24;">🛠️ Admin Controls सक्रिय:</strong>
-      <span style="font-size:0.86rem; color:var(--text-muted);">पासवर्ड बदलें, Telegram लिंक अपडेट करें, या RWA बैच/फ़ाइल जोड़ें।</span>
+      <span style="font-size:0.86rem; color:var(--text-muted);">Admin पासवर्ड बदलें, या PDF, YouTube Video, Video, Book और Telegram लिंक जोड़ें।</span>
     </div>
     <div class="control-group">
       <button type="button" class="action-btn" style="background:#f59e0b; color:#090d16;" onclick="openChangePasswordModal()">
         🔑 Admin पासवर्ड बदलें
       </button>
-      <button type="button" class="action-btn" style="background:#0ea5e9; color:#fff;" onclick="openTelegramModal()">
-        ✈️ Telegram लिंक बदलें
+      <button type="button" class="action-btn" style="background:#7c5dfa; color:#fff;" onclick="openAddResourceModal('all')">
+        ➕ PDF / YouTube / Video / Book / Telegram जोड़ें
       </button>
     </div>
   </div>
 
-  <!-- Main Navigation Tabs -->
   <div class="main-nav-tabs no-print">
     <button type="button" class="nav-tab-btn active" id="tabBtnPractice" onclick="switchMainTab('practiceView', this)">
       ✍️ 1. Class 10 & 12 Practice Sets (11 विषय • 10 सेट • AI जाँच)
@@ -892,12 +881,11 @@
     <button type="button" class="nav-tab-btn" id="tabBtnHub" onclick="switchMainTab('hubView', this)">
       📚 2. Study Hub 2026–27 (Crash Courses, Books & PYQs)
     </button>
-    <button type="button" class="nav-tab-btn" id="tabBtnRwa" onclick="switchMainTab('rwaView', this)">
-      🚀 3. RWA Live Hub (Batches, Videos, Drive & PDFs)
+    <button type="button" class="nav-tab-btn" id="tabBtnResources" onclick="switchMainTab('resourcesView', this)">
+      📂 3. PDF • YouTube Video • Video • Book • Telegram Hub
     </button>
   </div>
 
-  <!-- VIEW 1: 11 SUBJECTS 10 SETS PRACTICE PORTAL -->
   <div class="tab-view active" id="practiceView">
     <div class="controls-bar">
       <div class="control-group">
@@ -972,18 +960,17 @@
     </div>
   </div>
 
-  <!-- VIEW 2: STUDENT STUDY HUB 2026-27 -->
   <div class="tab-view" id="hubView">
     <div class="lang-bar">
       <button type="button" class="lang-btn active" onclick="filterMedium('all', this)">All Mediums (Both)</button>
       <button type="button" class="lang-btn" onclick="filterMedium('en', this)">English Medium Only</button>
       <button type="button" class="lang-btn" onclick="filterMedium('hi', this)">हिन्दी माध्यम (Hindi Medium Only)</button>
-      <a id="hubTelegramBtn" href="https://t.me/Rojgar_with_Ankit" target="_blank" rel="noopener noreferrer" class="lang-btn" style="background:#0ea5e9; color:#fff; border-color:#0ea5e9; text-decoration:none;">
-        ✈️ Join Telegram Channel
+      <a id="hubTelegramBtn" href="https://t.me/" target="_blank" rel="noopener noreferrer" class="lang-btn" style="background:#0ea5e9; color:#fff; border-color:#0ea5e9; text-decoration:none;">
+        ✈️ Join Telegram Link
       </a>
     </div>
 
-    <h2 class="section-title">1. Crash Courses & RWA Batches (2026–27)</h2>
+    <h2 class="section-title">1. Crash Courses & Resource Hub (2026–27)</h2>
     <div class="grid">
       <div class="card">
         <div>
@@ -1018,15 +1005,15 @@
         </div>
       </div>
 
-      <div class="card rwa">
+      <div class="card" style="border-top-color:#7c5dfa;">
         <div>
-          <span class="badge" style="background:rgba(245,158,11,0.18); color:#fbbf24;">RWA Study Hub</span>
-          <h3>RWA Class 10, 12 & Exam Hub</h3>
-          <p>RWA लाइव बैच, पीडीएफ नोट्स, वीडियो लेक्चर और टेलीग्राम अपडेट्स।</p>
+          <span class="badge" style="background:rgba(124,93,250,0.18); color:#c4b5fd;">PDF • YouTube • Video • Book • Telegram</span>
+          <h3>All-in-One Resource Hub</h3>
+          <p>PDF नोट्स, YouTube वीडियो, वीडियो लेक्चर, पुस्तकें और Telegram लिंक जोड़ें व खोलें।</p>
         </div>
         <div class="btn-group">
-          <button type="button" class="btn" onclick="openRwaFromHub()">RWA Hub खोलें</button>
-          <a href="https://t.me/Rojgar_with_Ankit" target="_blank" rel="noopener noreferrer" class="btn tg-card-btn hub-tg-link">Telegram</a>
+          <button type="button" class="btn" style="background:#7c5dfa; color:#fff;" onclick="openResourcesFromHub()">Resource Hub खोलें</button>
+          <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="btn tg-card-btn hub-tg-link">Telegram</a>
         </div>
       </div>
     </div>
@@ -1171,29 +1158,30 @@
     </div>
   </div>
 
-  <!-- VIEW 3: RWA LIVE HUB (CLASS 10, 12 & RWA BATCHES/FILES) -->
-  <div class="tab-view" id="rwaView">
-    <div class="rwa-top-bar">
+  <div class="tab-view" id="resourcesView">
+    <div class="res-top-bar">
       <div class="control-group" style="flex:1;">
-        <button type="button" class="action-btn" id="rwaBackBtn" style="display:none; background:#475569; color:#fff;" onclick="rwaGoBack()">← वापस</button>
-        <strong id="rwaHeaderLabel" style="color:var(--accent); font-size:1.05rem;">🚀 RWA & Class 10/12 Live Hub</strong>
+        <button type="button" class="action-btn" id="resBackBtn" style="display:none; background:#475569; color:#fff;" onclick="resGoBack()">← वापस</button>
+        <strong id="resHeaderLabel" style="color:var(--accent); font-size:1.05rem;">📂 PDF • YouTube Video • Video • Book • Telegram Hub</strong>
       </div>
       <div class="control-group" style="flex:2; justify-content:flex-end;">
-        <input type="text" id="rwaSearchInput" placeholder="RWA बैच, Class 10/12 या फाइल खोजें..." oninput="renderRwa()">
-        <a id="rwaTelegramBtn" href="https://t.me/Rojgar_with_Ankit" target="_blank" rel="noopener noreferrer" class="action-btn" style="background:#0ea5e9; color:#fff;">
-          ✈️ Telegram
-        </a>
-        <button type="button" class="action-btn admin-only" id="rwaAddBtn" style="background:#7c5dfa; color:#fff;" onclick="openRwaAddModal()">
-          + बैच/फोल्डर
+        <input type="text" id="resSearchInput" placeholder="PDF, YouTube Video, Video, Book या Telegram खोजें..." oninput="renderResources()">
+        <button type="button" class="action-btn admin-only" style="background:#0ea5e9; color:#fff;" onclick="openAddResourceModal('telegram')">
+          ✈️ + Telegram Link
+        </button>
+        <button type="button" class="action-btn admin-only" style="background:#10b981; color:#050505;" onclick="openAddResourceModal('book')">
+          📖 + Book
+        </button>
+        <button type="button" class="action-btn admin-only" style="background:#7c5dfa; color:#fff;" onclick="openAddResourceModal('all')">
+          + PDF / YouTube / Video
         </button>
       </div>
     </div>
 
-    <div id="rwaContent"></div>
+    <div id="resContent"></div>
   </div>
 </div>
 
-<!-- Universal Modal -->
 <div id="modalBg" class="modal-bg">
   <div class="modal">
     <h2 id="modalTitle">सेटिंग</h2>
@@ -1622,43 +1610,41 @@ const questionBank = {
       ],
       dirgh: [
         { q: "‘संस्कृतभाषायाः महत्वम्’ पर 10 वाक्यों में संस्कृत में निबंध लिखें। (BSEB 2020, 2023, 2025)", a: "1. संस्कृतभाषा विश्वस्य प्राचीनतमा भाषा अस्ति।\n2. इयं सर्वासां भारतीयभाषाणां जननी अस्ति।\n3. अस्याः साहित्यं विशालं समृद्धं च अस्ति।\n4. चत्वारः वेदाः उपनिषदः च अस्यामेव लिखिताः सन्ति।\n5. रामायणं महाभारतं च संस्कृतस्य श्रेष्ठौ ग्रन्थौ स्तः।\n6. संस्कृतं वैज्ञानिकदृष्ट्या अपि परिपूर्णम् अस्ति।\n7. संगणकस्य कृते इयं सर्वोत्कृष्टा भाषा मन्यते।\n8. अस्याः पठनेन संस्कारः नैतिकता च वर्धते।\n9. अस्माकं देशस्य गौरवम् अत्र निहितम् अस्ति।\n10. अतः अस्माभिः संस्कृतभाषा अवश्यं पठनीया।" },
-        { q: "अपने महाविद्यालय के प्राचार्य को निर्धन छात्र कोष से सहायता हेतु संस्कृत में आवेदन-पत्र लिखें। (BSEB 2021, 2024)", a: "सेवायाम्,\nश्रीमन्तः प्राचार्यमहोदयाः,\nपी०एल०एस० महाविद्यालयः, मसौढ़ी।\nविषयः- निर्धनछात्रकोषात् सहायतार्थं प्रार्थनापत्रम्।\nमहाशयाः,\nसविनयं निवेदनम् अस्ति यत् मम पितुः आर्थिकी स्थितिः शोचनीया अस्ति। अहं पठने अतीव कुशलः अस्मि। कृपया निर्धनछात्रकोषात् पुस्तकसहायतां प्रदाय माम् अनुगृह्णन्तु।\nभवदीयः शिष्यः, नाम- _____, कक्षा- द्वादशी।" },
+        { q: "अपने महाविद्यालय के प्राचार्य को निर्धन छात्र कोष से सहायता हेतु संस्कृत में आवेदन-पत्र लिखें। (BSEB 2021, 2024)", a: "सेवायाम्,\nश्रीमन्तः प्रधानाध्यापकमहोदयाः,\nपी०एल०एस० महाविद्यालयः, मसौढ़ी।\nविषयः- निर्धनछात्रकोषात् सहायतार्थं प्रार्थनापत्रम्।\nमहाशयाः,\nसविनयं निवेदनम् अस्ति यत् मम पितुः आर्थिकी स्थितिः शोचनीया अस्ति। अहं पठने अतीव कुशलः अस्मि। कृपया निर्धनछात्रकोषात् पुस्तकसहायतां प्रदाय माम् अनुगृह्णन्तु।\nभवदीयः शिष्यः, नाम- _____, कक्षा- द्वादशी।" },
         { q: "निम्नलिखित श्लोक का हिंदी में अनुवाद करें: 'विद्या ददाति विनयं विनयाद् याति पात्रताम्। पात्रत्वाद्धनमाप्नोति धनाद्धर्मं ततः सुखम्॥' (BSEB 2021, 2023, 2024)", a: "हिंदी अनुवाद: विद्या विनम्रता देती है, विनम्रता से योग्यता आती है, योग्यता से धन प्राप्त होता है, धन से धर्म (सत्कर्म) होता है और धर्म से सच्चा सुख प्राप्त होता है।" }
       ]
     }
   }
 };
 
-// --- Admin Password & Telegram Configuration ---
 const DEFAULT_ADMIN_PASS = "1234";
-const DEFAULT_TG_LINK = "https://t.me/Rojgar_with_Ankit";
+const DEFAULT_TG_LINK = "https://t.me/";
 
 function getAdminPassword() {
-  return localStorage.getItem("bseb_rwa_admin_pass") || DEFAULT_ADMIN_PASS;
+  return localStorage.getItem("study_portal_admin_pass") || DEFAULT_ADMIN_PASS;
 }
 function setAdminPassword(newPass) {
-  localStorage.setItem("bseb_rwa_admin_pass", newPass);
+  localStorage.setItem("study_portal_admin_pass", newPass);
 }
 function getTelegramLink() {
-  return localStorage.getItem("bseb_rwa_telegram_link") || DEFAULT_TG_LINK;
+  return localStorage.getItem("study_portal_telegram_link") || DEFAULT_TG_LINK;
 }
 function setTelegramLink(url) {
-  localStorage.setItem("bseb_rwa_telegram_link", url);
+  localStorage.setItem("study_portal_telegram_link", url);
   applyTelegramLinks();
 }
 function applyTelegramLinks() {
   const tg = getTelegramLink();
   const hLink = document.getElementById("headerTelegramLink");
   const hubBtn = document.getElementById("hubTelegramBtn");
-  const rwaBtn = document.getElementById("rwaTelegramBtn");
   if (hLink) hLink.href = tg;
   if (hubBtn) hubBtn.href = tg;
-  if (rwaBtn) rwaBtn.href = tg;
   document.querySelectorAll(".hub-tg-link").forEach(el => { el.href = tg; });
 }
 
 let isAdminLoggedIn = false;
-let modalMode = null; // 'changePass' | 'telegram' | 'rwaAdd'
+let modalMode = null;
+let addResourcePresetType = "all";
 
 function toggleAdmin() {
   if (isAdminLoggedIn) {
@@ -1667,7 +1653,7 @@ function toggleAdmin() {
     const btn = document.getElementById("adminToggleBtn");
     btn.textContent = "🔒 Admin";
     btn.classList.remove("active");
-    renderRwa();
+    renderResources();
     showStatus("Admin मोड बंद कर दिया गया है।");
   } else {
     const pass = prompt(`Admin पासवर्ड डालें (डिफ़ॉल्ट: ${DEFAULT_ADMIN_PASS}):`);
@@ -1678,8 +1664,8 @@ function toggleAdmin() {
       const btn = document.getElementById("adminToggleBtn");
       btn.textContent = "🔓 Admin ON";
       btn.classList.add("active");
-      renderRwa();
-      showStatus("✅ Admin लॉगिन सफल! अब आप पासवर्ड बदल सकते हैं और RWA बैच/फ़ाइलें जोड़ सकते हैं।");
+      renderResources();
+      showStatus("✅ Admin लॉगिन सफल! अब आप पासवर्ड बदल सकते हैं और PDF, YouTube Video, Video, Book व Telegram लिंक जोड़ सकते हैं।");
     } else {
       alert("❌ गलत Admin पासवर्ड!");
     }
@@ -1708,17 +1694,38 @@ function openChangePasswordModal() {
   document.getElementById("modalBg").classList.add("open");
 }
 
-function openTelegramModal() {
+function openAddResourceModal(presetType = "all") {
   if (!isAdminLoggedIn) return;
-  modalMode = "telegram";
-  document.getElementById("modalTitle").textContent = "✈️ Telegram चैनल / ग्रुप लिंक बदलें";
-  document.getElementById("modalSaveBtn").textContent = "Telegram लिंक सेव करें";
-  document.getElementById("modalBody").innerHTML = `
-    <div class="form-group">
-      <label>Telegram लिंक (URL)</label>
-      <input type="text" id="tgInputUrl" value="${getTelegramLink()}" placeholder="https://t.me/your_channel">
-    </div>
-  `;
+  modalMode = "addResource";
+  addResourcePresetType = presetType;
+  document.getElementById("modalSaveBtn").textContent = "सेव करें";
+
+  if (resState.view === "hubs") {
+    document.getElementById("modalTitle").textContent = "➕ नया फ़ोल्डर / श्रेणी जोड़ें (PDF, YouTube, Video, Book, Telegram)";
+    document.getElementById("modalBody").innerHTML = `
+      <div class="form-group"><label>फ़ोल्डर / बैच का नाम</label><input id="f_title" placeholder="जैसे: Class 10 Notes या Telegram Channel"></div>
+      <div class="form-group"><label>छोटा नाम (Icon पर दिखेगा)</label><input id="f_short" placeholder="जैसे: PDF, YT, BOOK, TG" maxlength="6"></div>
+      <div class="form-group"><label>विवरण (Description)</label><input id="f_desc" placeholder="जैसे: PDF, YouTube वीडियो, Book और Telegram लिंक"></div>
+      <div class="form-group"><label>कैटेगरी</label><input id="f_cat" value="Study Material"></div>
+      <div class="form-group"><label>Telegram लिंक (वैकल्पिक)</label><input id="f_tg" value="${getTelegramLink()}" placeholder="https://t.me/..."></div>
+    `;
+  } else {
+    const selectedType = presetType !== "all" ? presetType : "pdf";
+    document.getElementById("modalTitle").textContent = "➕ नया संसाधन जोड़ें (PDF, YouTube Video, Video, Book, Telegram Link)";
+    document.getElementById("modalBody").innerHTML = `
+      <div class="form-group"><label>शीर्षक / नाम</label><input id="f_ititle" placeholder="जैसे: Class 10 Science PDF या Lecture Video"></div>
+      <div class="form-group"><label>प्रकार चुनें (Type)</label>
+        <select id="f_itype">
+          <option value="pdf" ${selectedType === "pdf" ? "selected" : ""}>📄 PDF</option>
+          <option value="youtube" ${selectedType === "youtube" ? "selected" : ""}>▶️ YouTube Video</option>
+          <option value="video" ${selectedType === "video" ? "selected" : ""}>🎬 Video (MP4 / Link)</option>
+          <option value="book" ${selectedType === "book" ? "selected" : ""}>📖 Book</option>
+          <option value="telegram" ${selectedType === "telegram" ? "selected" : ""}>✈️ Telegram Link</option>
+        </select>
+      </div>
+      <div class="form-group"><label>लिंक (URL) यहाँ पेस्ट करें</label><input id="f_iurl" placeholder="https://..."></div>
+    `;
+  }
   document.getElementById("modalBg").classList.add("open");
 }
 
@@ -1745,17 +1752,8 @@ function handleModalSave() {
     setAdminPassword(next);
     closeModal();
     showStatus("✅ Admin पासवर्ड सफलतापूर्वक बदल दिया गया है!");
-  } else if (modalMode === "telegram") {
-    const url = document.getElementById("tgInputUrl").value.trim();
-    if (!url.startsWith("http")) {
-      return alert("❌ कृपया मान्य लिंक (https://t.me/...) दर्ज करें!");
-    }
-    setTelegramLink(url);
-    closeModal();
-    renderRwa();
-    showStatus("✅ Telegram लिंक अपडेट हो गया!");
-  } else if (modalMode === "rwaAdd") {
-    saveRwaModal();
+  } else if (modalMode === "addResource") {
+    saveResourceModal();
   }
 }
 
@@ -1768,7 +1766,6 @@ function showStatus(msg, isError = false) {
   window._statusTimer = setTimeout(() => { bar.style.display = "none"; }, 3500);
 }
 
-// --- Theme & Highlight Controls ---
 function setTheme(themeClass, btn) {
   const adminCls = isAdminLoggedIn ? " is-admin" : "";
   document.body.className = themeClass + adminCls;
@@ -1787,21 +1784,19 @@ function setWritingInk(inkColor) {
   document.documentElement.style.setProperty("--writing-text-color", inkColor);
 }
 
-// --- Main View Tab Switcher ---
 function switchMainTab(viewId, btn) {
   document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
   document.querySelectorAll(".nav-tab-btn").forEach(b => b.classList.remove("active"));
   document.getElementById(viewId).classList.add("active");
   if (btn) btn.classList.add("active");
-  if (viewId === "rwaView") renderRwa();
+  if (viewId === "resourcesView") renderResources();
 }
 
-function openRwaFromHub() {
-  const rwaTabBtn = document.getElementById("tabBtnRwa");
-  switchMainTab("rwaView", rwaTabBtn);
+function openResourcesFromHub() {
+  const resTabBtn = document.getElementById("tabBtnResources");
+  switchMainTab("resourcesView", resTabBtn);
 }
 
-// --- Medium Filter for Study Hub ---
 function filterMedium(medium, clickedBtn) {
   document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.remove("active"));
   if (clickedBtn) clickedBtn.classList.add("active");
@@ -1819,96 +1814,65 @@ function filterMedium(medium, clickedBtn) {
   }
 }
 
-// --- RWA & Class 10/12 Live Hub ---
-const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
-const defaultRwaHubs = [
+const defaultResourceHubs = [
   {
-    id: "rwa_10",
+    id: "hub_10",
     short: "10th",
     color: "#2563eb",
-    title: "Class 10th Board & RWA Batch",
-    desc: "कक्षा 10वीं नोट्स, PYQ, मॉडल पेपर व RWA लाइव क्लासेस",
+    title: "Class 10th Study Materials",
+    desc: "PDF नोट्स, YouTube वीडियो, वीडियो लेक्चर, Books और Telegram लिंक",
     cat: "Class 10th",
-    driveUrl: "https://drive.google.com/",
-    booksUrl: "https://bstbpc.bihar.gov.in/",
-    items: [
-      { id: "i10_1", title: "Class 10th Science & Maths Revision Lecture", type: "youtube", url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", date: "आज" }
-    ]
-  },
-  {
-    id: "rwa_12",
-    short: "12th",
-    color: "#059669",
-    title: "Class 12th Science & Arts (RWA)",
-    desc: "कक्षा 12वीं फिजिक्स, केमिस्ट्री, बायोलॉजी, हिस्ट्री, पॉलिटी व नोट्स",
-    cat: "Class 12th",
-    driveUrl: "https://drive.google.com/",
-    booksUrl: "https://ncert.nic.in/textbook.php",
+    tgUrl: "https://t.me/",
     items: []
   },
   {
-    id: "rwa_main",
-    short: "RWA",
-    color: "#d97706",
-    title: "RWA (Rojgar with Ankit) Special Hub",
-    desc: "RWA क्लासेस, प्रैक्टिस सेट, PDF नोट्स और Telegram अपडेट्स",
-    cat: "RWA Live",
-    driveUrl: "https://drive.google.com/",
-    booksUrl: "https://drive.google.com/",
+    id: "hub_12",
+    short: "12th",
+    color: "#059669",
+    title: "Class 12th Study Materials",
+    desc: "PDF नोट्स, YouTube वीडियो, वीडियो लेक्चर, Books और Telegram लिंक",
+    cat: "Class 12th",
+    tgUrl: "https://t.me/",
+    items: []
+  },
+  {
+    id: "hub_books_tg",
+    short: "LIB",
+    color: "#7c5dfa",
+    title: "Books, PDFs & Telegram Links",
+    desc: "पुस्तकें (Books), PDF फाइलें, वीडियो और Telegram चैनल/ग्रुप लिंक्स",
+    cat: "Resources",
+    tgUrl: "https://t.me/",
     items: []
   }
 ];
 
-let rwaHubs = [];
-let rwaState = { view: "hubs", hubId: null, itemId: null };
+let resourceHubs = [];
+let resState = { view: "hubs", hubId: null, itemId: null };
 
-function persistRwaLocal() {
-  try {
-    localStorage.setItem("bseb_rwa_hubs_cache", JSON.stringify(rwaHubs));
-  } catch (e) {}
-}
-
-async function loadRwaHubs() {
-  const cached = localStorage.getItem("bseb_rwa_hubs_cache");
-  if (cached) {
+function loadResourceHubs() {
+  const saved = localStorage.getItem("study_portal_resources_v1");
+  if (saved) {
     try {
-      rwaHubs = JSON.parse(cached);
-    } catch (e) {
-      rwaHubs = defaultRwaHubs;
-    }
-  } else {
-    rwaHubs = defaultRwaHubs;
-  }
-  renderRwa();
-
-  try {
-    const res = await fetch(`${FIREBASE_DB_URL}/hubs.json`);
-    if (res.ok) {
-      const data = await res.json();
-      if (data && Array.isArray(data) && data.length) {
-        rwaHubs = data.map(h => ({ ...h, items: h.items || [] }));
-        persistRwaLocal();
-        renderRwa();
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length) {
+        resourceHubs = parsed.map(h => ({ ...h, items: h.items || [] }));
+        renderResources();
+        return;
       }
-    }
-  } catch (err) {
-    // Offline fallback uses local cache/defaults cleanly
+    } catch (e) {}
   }
+  resourceHubs = defaultResourceHubs;
+  saveResourceHubs(false);
+  renderResources();
 }
 
-async function saveRwaHubs() {
-  persistRwaLocal();
+function saveResourceHubs(notify = true) {
   try {
-    showStatus("RWA डेटा सेव हो रहा है...");
-    const res = await fetch(`${FIREBASE_DB_URL}/hubs.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(rwaHubs)
-    });
-    if (res.ok) showStatus("✅ RWA हब सभी डिवाइस पर लाइव अपडेट हो गया!");
-    else showStatus("✅ लोकल रूप से सेव हुआ (Firebase Rules जाँचें)।");
-  } catch (err) {
-    showStatus("✅ लोकल स्टोरेज में सुरक्षित किया गया।");
+    localStorage.setItem("study_portal_resources_v1", JSON.stringify(resourceHubs));
+    if (notify) showStatus("✅ संसाधन (PDF / YouTube / Video / Book / Telegram) सेव हो गए!");
+  } catch (e) {
+    if (notify) showStatus("❌ स्टोरेज में सेव नहीं हो सका।", true);
   }
 }
 
@@ -1923,224 +1887,218 @@ function getDrivePreview(url) {
   return url;
 }
 
-function renderRwa() {
-  const container = document.getElementById("rwaContent");
+function getTypeLabel(type) {
+  if (type === "pdf") return "📄 PDF";
+  if (type === "youtube") return "▶️ YouTube Video";
+  if (type === "video") return "🎬 Video";
+  if (type === "book") return "📖 Book";
+  if (type === "telegram") return "✈️ Telegram Link";
+  return "🔗 Link";
+}
+
+function renderResources() {
+  const container = document.getElementById("resContent");
   if (!container) return;
-  const backBtn = document.getElementById("rwaBackBtn");
-  const headerLbl = document.getElementById("rwaHeaderLabel");
-  const addBtn = document.getElementById("rwaAddBtn");
-  const searchInp = document.getElementById("rwaSearchInput");
+  const backBtn = document.getElementById("resBackBtn");
+  const headerLbl = document.getElementById("resHeaderLabel");
+  const searchInp = document.getElementById("resSearchInput");
   const q = (searchInp ? searchInp.value : "").toLowerCase();
-  const tgUrl = getTelegramLink();
+  const defaultTg = getTelegramLink();
 
-  backBtn.style.display = rwaState.view === "hubs" ? "none" : "inline-flex";
-  searchInp.style.display = rwaState.view === "viewer" ? "none" : "inline-block";
+  backBtn.style.display = resState.view === "hubs" ? "none" : "inline-flex";
+  searchInp.style.display = resState.view === "viewer" ? "none" : "inline-block";
 
-  if (rwaState.view === "hubs") {
-    headerLbl.textContent = "🚀 RWA & Class 10/12 Live Hub";
-    addBtn.textContent = "+ बैच/फोल्डर";
+  if (resState.view === "hubs") {
+    headerLbl.textContent = "📂 PDF • YouTube Video • Video • Book • Telegram Hub";
 
-    const list = rwaHubs.filter(h =>
+    const list = resourceHubs.filter(h =>
       h.title.toLowerCase().includes(q) ||
       (h.desc || "").toLowerCase().includes(q) ||
-      (h.cat || "").toLowerCase().includes(q)
+      (h.cat || "").toLowerCase().includes(q) ||
+      (h.items || []).some(i => i.title.toLowerCase().includes(q) || (i.type || "").toLowerCase().includes(q))
     );
 
     if (!list.length) {
-      container.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:32px;">कोई बैच या फोल्डर नहीं मिला।</div>`;
+      container.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:32px;">कोई फ़ोल्डर नहीं मिला। Admin ON करके नया फ़ोल्डर जोड़ें।</div>`;
       return;
     }
 
-    container.innerHTML = `<div class="grid">` + list.map(h => `
-      <div class="hub-card">
-        <div class="hub-top" onclick="openRwaHub('${h.id}')">
-          <div class="hub-icon" style="background:${h.color || '#7c5dfa'}">${h.short || 'RWA'}</div>
-          <div class="hub-info">
-            <div class="hub-title">${h.title}</div>
-            <div class="hub-desc">${h.desc || ""}</div>
-            <div class="tags">
-              <span class="tag">${h.cat || "RWA"}</span>
-              <span class="tag tag-count">📁 ${(h.items || []).length} फाइल्स</span>
+    container.innerHTML = `<div class="grid">` + list.map(h => {
+      const tgHref = h.tgUrl || defaultTg;
+      return `
+        <div class="hub-card">
+          <div class="hub-top" onclick="openResHub('${h.id}')">
+            <div class="hub-icon" style="background:${h.color || '#7c5dfa'}">${h.short || 'HUB'}</div>
+            <div class="hub-info">
+              <div class="hub-title">${h.title}</div>
+              <div class="hub-desc">${h.desc || ""}</div>
+              <div class="tags">
+                <span class="tag">${h.cat || "Study"}</span>
+                <span class="tag tag-count">📁 ${(h.items || []).length} आइटम</span>
+              </div>
+            </div>
+            <div class="arrow-btn">›</div>
+          </div>
+          <div class="hub-footer">
+            <span>PDF • YouTube • Video • Book • TG</span>
+            <div class="quick-links">
+              <button type="button" class="q-btn" onclick="openResHub('${h.id}')">खोलें</button>
+              <a class="q-btn tg" href="${tgHref}" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+              <button type="button" class="btn-del admin-only" onclick="deleteResHub('${h.id}')">हटाएं</button>
             </div>
           </div>
-          <div class="arrow-btn">›</div>
         </div>
-        <div class="hub-footer">
-          <span>📂 RWA • Drive • Books • TG</span>
-          <div class="quick-links">
-            ${h.driveUrl ? `<a class="q-btn" href="${h.driveUrl}" target="_blank" rel="noopener noreferrer">Drive ↗</a>` : ""}
-            ${h.booksUrl ? `<a class="q-btn books" href="${h.booksUrl}" target="_blank" rel="noopener noreferrer">Books ↗</a>` : ""}
-            <a class="q-btn tg" href="${tgUrl}" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
-            <button type="button" class="btn-del admin-only" onclick="deleteRwaHub('${h.id}')">हटाएं</button>
-          </div>
-        </div>
-      </div>
-    `).join("") + `</div>`;
-  } else if (rwaState.view === "items") {
-    const hub = rwaHubs.find(h => h.id === rwaState.hubId) || rwaHubs[0];
-    if (!hub) { rwaState.view = "hubs"; return renderRwa(); }
+      `;
+    }).join("") + `</div>`;
+  } else if (resState.view === "items") {
+    const hub = resourceHubs.find(h => h.id === resState.hubId) || resourceHubs[0];
+    if (!hub) { resState.view = "hubs"; return renderResources(); }
     headerLbl.textContent = hub.title;
-    addBtn.textContent = "+ वीडियो/Drive/PDF";
 
-    const list = (hub.items || []).filter(i => i.title.toLowerCase().includes(q));
+    const list = (hub.items || []).filter(i =>
+      i.title.toLowerCase().includes(q) || (i.type || "").toLowerCase().includes(q)
+    );
     if (!list.length) {
-      container.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:32px;">इस फोल्डर में अभी कोई फाइल नहीं है। Admin ON करके नई फाइल जोड़ें।</div>`;
+      container.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:32px;">इस फ़ोल्डर में अभी कोई PDF, YouTube Video, Video, Book या Telegram Link नहीं है। Admin ON करके जोड़ें।</div>`;
       return;
     }
 
     container.innerHTML = list.map(i => {
-      const icon = i.type === "youtube" ? "▶️ YouTube" : i.type === "drive" ? "📁 Google Drive" : i.type === "pdf" ? "📄 PDF" : "🎬 वीडियो";
+      const typeBadge = getTypeLabel(i.type);
       return `
         <div class="item-card">
-          <div class="item-left" onclick="openRwaViewer('${i.id}')">
+          <div class="item-left" onclick="openResViewer('${i.id}')">
             <div class="item-title">${i.title}</div>
-            <div class="item-meta">${icon} • 📅 ${i.date || "आज"}</div>
+            <div class="item-meta">${typeBadge} • 📅 ${i.date || "आज"}</div>
           </div>
-          <button type="button" class="btn-del admin-only" onclick="deleteRwaItem('${i.id}')">हटाएं</button>
+          <div class="control-group">
+            <a class="q-btn" href="${i.url}" target="_blank" rel="noopener noreferrer">लिंक खोलें ↗</a>
+            <button type="button" class="btn-del admin-only" onclick="deleteResItem('${i.id}')">हटाएं</button>
+          </div>
         </div>
       `;
     }).join("");
-  } else if (rwaState.view === "viewer") {
-    const hub = rwaHubs.find(h => h.id === rwaState.hubId);
-    const item = (hub && hub.items || []).find(i => i.id === rwaState.itemId);
-    if (!item) { rwaState.view = "items"; return renderRwa(); }
+  } else if (resState.view === "viewer") {
+    const hub = resourceHubs.find(h => h.id === resState.hubId);
+    const item = (hub && hub.items || []).find(i => i.id === resState.itemId);
+    if (!item) { resState.view = "items"; return renderResources(); }
     headerLbl.textContent = item.title;
 
     let embedHtml = "";
-    const isPdf = item.type === "pdf" || item.type === "drive";
+    const isPdfOrBook = item.type === "pdf" || item.type === "book";
 
     if (item.type === "youtube") {
       const ytId = getYouTubeId(item.url);
       embedHtml = ytId
         ? `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allowfullscreen allow="autoplay; encrypted-media"></iframe>`
-        : `<div style="color:#fff; text-align:center; padding:40px;">लिंक खोलने के लिए नीचे बटन दबाएँ।</div>`;
-    } else if (item.type === "drive") {
-      embedHtml = `<iframe src="${getDrivePreview(item.url)}" allowfullscreen></iframe>`;
-    } else if (item.type === "pdf") {
-      const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(item.url)}`;
-      embedHtml = `<iframe src="${viewerUrl}"></iframe>`;
+        : `<div style="color:#fff; text-align:center; padding:40px;">YouTube वीडियो खोलने के लिए नीचे बटन दबाएँ।</div>`;
+    } else if (item.type === "video") {
+      const ytId = getYouTubeId(item.url);
+      if (ytId) {
+        embedHtml = `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allowfullscreen></iframe>`;
+      } else if (item.url.includes("drive.google.com")) {
+        embedHtml = `<iframe src="${getDrivePreview(item.url)}" allowfullscreen></iframe>`;
+      } else {
+        embedHtml = `<video controls autoplay src="${item.url}"></video>`;
+      }
+    } else if (item.type === "pdf" || item.type === "book") {
+      const srcUrl = item.url.includes("drive.google.com")
+        ? getDrivePreview(item.url)
+        : `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(item.url)}`;
+      embedHtml = `<iframe src="${srcUrl}"></iframe>`;
     } else {
-      embedHtml = `<video controls autoplay src="${item.url}"></video>`;
+      embedHtml = `<div style="color:#fff; text-align:center; padding:50px;">✈️ Telegram लिंक खोलने के लिए नीचे दिए गए बटन पर क्लिक करें।</div>`;
     }
 
     container.innerHTML = `
-      <div class="viewer-box ${isPdf ? "pdf-mode" : ""}">${embedHtml}</div>
-      <div style="font-size:1.05rem; font-weight:700; margin-bottom:8px;">${item.title}</div>
+      <div class="viewer-box ${isPdfOrBook ? "pdf-mode" : ""}">${embedHtml}</div>
+      <div style="font-size:1.05rem; font-weight:700; margin-bottom:8px;">${item.title} (${getTypeLabel(item.type)})</div>
       <div class="btn-row">
-        <a class="btn-full" style="background:#ef4444;" href="${item.url}" target="_blank" rel="noopener noreferrer">🔗 बाहर खोलें / डाउनलोड करें</a>
-        <a class="btn-full" style="background:#0ea5e9;" href="${tgUrl}" target="_blank" rel="noopener noreferrer">✈️ Telegram पर देखें</a>
+        <a class="btn-full" style="background:#0ea5e9;" href="${item.url}" target="_blank" rel="noopener noreferrer">🔗 सीधे लिंक खोलें</a>
+        <button type="button" class="btn-full" style="background:#475569;" onclick="resGoBack()">← सूची पर जाएँ</button>
       </div>
     `;
   }
 }
 
-function openRwaHub(id) {
-  rwaState.hubId = id;
-  rwaState.view = "items";
-  document.getElementById("rwaSearchInput").value = "";
-  renderRwa();
+function openResHub(id) {
+  resState.hubId = id;
+  resState.view = "items";
+  document.getElementById("resSearchInput").value = "";
+  renderResources();
 }
-function openRwaViewer(id) {
-  rwaState.itemId = id;
-  rwaState.view = "viewer";
-  renderRwa();
+function openResViewer(id) {
+  resState.itemId = id;
+  resState.view = "viewer";
+  renderResources();
 }
-function rwaGoBack() {
-  if (rwaState.view === "viewer") rwaState.view = "items";
-  else if (rwaState.view === "items") rwaState.view = "hubs";
-  renderRwa();
+function resGoBack() {
+  if (resState.view === "viewer") resState.view = "items";
+  else if (resState.view === "items") resState.view = "hubs";
+  renderResources();
 }
 
-async function deleteRwaHub(id) {
+function deleteResHub(id) {
   if (!isAdminLoggedIn) return;
-  if (confirm("क्या आप इस बैच/फोल्डर को हटाना चाहते हैं?")) {
-    rwaHubs = rwaHubs.filter(h => h.id !== id);
-    renderRwa();
-    await saveRwaHubs();
+  if (confirm("क्या आप इस फ़ोल्डर को हटाना चाहते हैं?")) {
+    resourceHubs = resourceHubs.filter(h => h.id !== id);
+    saveResourceHubs();
+    renderResources();
   }
 }
-async function deleteRwaItem(id) {
+function deleteResItem(id) {
   if (!isAdminLoggedIn) return;
-  if (confirm("क्या आप इस फाइल को हटाना चाहते हैं?")) {
-    const hub = rwaHubs.find(h => h.id === rwaState.hubId);
+  if (confirm("क्या आप इस आइटम को हटाना चाहते हैं?")) {
+    const hub = resourceHubs.find(h => h.id === resState.hubId);
     if (hub) hub.items = (hub.items || []).filter(i => i.id !== id);
-    renderRwa();
-    await saveRwaHubs();
+    saveResourceHubs();
+    renderResources();
   }
 }
 
-function openRwaAddModal() {
-  if (!isAdminLoggedIn) return;
-  modalMode = "rwaAdd";
-  document.getElementById("modalSaveBtn").textContent = "सेव करें (Live)";
-  const title = document.getElementById("modalTitle");
-  const body = document.getElementById("modalBody");
-
-  if (rwaState.view === "hubs") {
-    title.textContent = "नया बैच / फोल्डर जोड़ें (RWA / Class 10 / 12)";
-    body.innerHTML = `
-      <div class="form-group"><label>बैच का नाम</label><input id="f_title" placeholder="जैसे: RWA UP Police / Class 12 Physics"></div>
-      <div class="form-group"><label>छोटा नाम (Icon पर दिखेगा)</label><input id="f_short" placeholder="जैसे: RWA, 10th, 12th" maxlength="6"></div>
-      <div class="form-group"><label>विवरण (Description)</label><input id="f_desc" placeholder="जैसे: क्लासेस, PYQ और नोट्स"></div>
-      <div class="form-group"><label>कैटेगरी</label><input id="f_cat" value="RWA / Class 10-12"></div>
-      <div class="form-group"><label>Direct Drive लिंक (वैकल्पिक)</label><input id="f_drive" placeholder="https://drive.google.com/..."></div>
-      <div class="form-group"><label>Books लिंक (वैकल्पिक)</label><input id="f_books" placeholder="https://..."></div>
-    `;
-  } else {
-    title.textContent = "नई फाइल जोड़ें (YouTube / Drive / PDF)";
-    body.innerHTML = `
-      <div class="form-group"><label>फाइल / वीडियो का नाम</label><input id="f_ititle" placeholder="जैसे: RWA Lecture-01 या Class 12 नोट्स"></div>
-      <div class="form-group"><label>फाइल का प्रकार</label>
-        <select id="f_itype">
-          <option value="youtube">YouTube वीडियो (URL)</option>
-          <option value="drive">Google Drive (वीडियो या PDF लिंक)</option>
-          <option value="pdf">Direct PDF लिंक</option>
-          <option value="mp4">Direct MP4 वीडियो लिंक</option>
-        </select>
-      </div>
-      <div class="form-group"><label>लिंक (URL) यहाँ पेस्ट करें</label><input id="f_iurl" placeholder="https://..."></div>
-    `;
-  }
-  document.getElementById("modalBg").classList.add("open");
-}
-
-async function saveRwaModal() {
-  if (rwaState.view === "hubs") {
+function saveResourceModal() {
+  if (resState.view === "hubs") {
     const title = document.getElementById("f_title").value.trim();
-    if (!title) return alert("नाम लिखना ज़रूरी है!");
-    rwaHubs.unshift({
-      id: "h_" + Date.now(),
+    if (!title) return alert("फ़ोल्डर का नाम लिखना ज़रूरी है!");
+    const tgVal = document.getElementById("f_tg").value.trim();
+    if (tgVal && tgVal.startsWith("http")) {
+      setTelegramLink(tgVal);
+    }
+    resourceHubs.unshift({
+      id: "hub_" + Date.now(),
       title,
-      short: document.getElementById("f_short").value.trim() || "RWA",
-      color: "#d97706",
-      desc: document.getElementById("f_desc").value.trim() || "स्टडी मटेरियल",
-      cat: document.getElementById("f_cat").value.trim() || "RWA",
-      driveUrl: document.getElementById("f_drive").value.trim(),
-      booksUrl: document.getElementById("f_books").value.trim(),
+      short: document.getElementById("f_short").value.trim() || "NEW",
+      color: "#7c5dfa",
+      desc: document.getElementById("f_desc").value.trim() || "PDF, YouTube Video, Video, Book & Telegram Link",
+      cat: document.getElementById("f_cat").value.trim() || "Study",
+      tgUrl: tgVal || getTelegramLink(),
       items: []
     });
   } else {
     const title = document.getElementById("f_ititle").value.trim();
     const url = document.getElementById("f_iurl").value.trim();
-    if (!title || !url) return alert("नाम और लिंक दोनों भरें!");
-    const hub = rwaHubs.find(h => h.id === rwaState.hubId);
+    const type = document.getElementById("f_itype").value;
+    if (!title || !url) return alert("शीर्षक और लिंक दोनों भरें!");
+    if (type === "telegram" && url.startsWith("http")) {
+      setTelegramLink(url);
+    }
+    const hub = resourceHubs.find(h => h.id === resState.hubId);
     if (hub) {
       if (!hub.items) hub.items = [];
       hub.items.unshift({
-        id: "i_" + Date.now(),
+        id: "res_" + Date.now(),
         title,
-        type: document.getElementById("f_itype").value,
+        type,
         url,
         date: new Date().toLocaleDateString("hi-IN")
       });
     }
   }
   closeModal();
-  renderRwa();
-  await saveRwaHubs();
+  saveResourceHubs();
+  renderResources();
 }
 
-// --- Live Exam Timer ---
 let totalSeconds = 5400;
 let initialSeconds = 5400;
 let timerInterval = null;
@@ -2191,7 +2149,6 @@ function changeTimePreset() {
   resetTimer();
 }
 
-// --- Set Question Generator & Practice Portal ---
 function getSetQuestions(arr, setNum, count) {
   const n = arr.length;
   const result = [];
@@ -2540,7 +2497,7 @@ function exportAnswersHTML() {
   const blob = new Blob([document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `BSEB_RWA_All_In_One_Class${cls}_${subj}_Set${setNum}.html`;
+  a.download = `Class${cls}_${subj}_Set${setNum}_Study_Portal.html`;
   a.click();
 }
 
@@ -2550,7 +2507,7 @@ function exportAnswersHTML() {
   applyTelegramLinks();
   loadStudentMeta();
   renderPaper();
-  loadRwaHubs();
+  loadResourceHubs();
   startTimer();
 })();
 </script>
