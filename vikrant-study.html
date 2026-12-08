@@ -139,6 +139,7 @@
     .top-btn.tg-btn { background: rgba(14, 165, 233, 0.16); border-color: #0ea5e9; color: #7dd3fc; }
     .top-btn.wa-btn { background: rgba(34, 197, 94, 0.16); border-color: #22c55e; color: #86efac; }
     .top-btn.maker-btn { background: rgba(16, 185, 129, 0.16); border-color: var(--emerald); color: #6ee7b7; }
+    .top-btn.direct-btn { background: rgba(56, 189, 248, 0.18); border-color: var(--cyan); color: #bae6fd; }
     .top-btn.pass-btn { background: rgba(168, 85, 247, 0.18); border-color: var(--purple); color: #e9d5ff; }
     .top-btn.admin-btn.active { background: #f59e0b; border-color: #f59e0b; color: #000; }
 
@@ -352,7 +353,7 @@
       overflow: hidden; border: 1px solid var(--border); margin-bottom: 0.85rem;
     }
     .viewer-box.pdf-mode { aspect-ratio: 4/5; max-height: 75vh; }
-    .viewer-box iframe, .viewer-box video { width: 100%; height: 100%; border: none; }
+    .viewer-box iframe, .viewer-box video, .viewer-box img { width: 100%; height: 100%; border: none; object-fit: contain; }
 
     /* Grids */
     .exam-grid {
@@ -545,8 +546,9 @@
     .drive-input:focus { border-color: var(--cyan); }
     .add-link-btn { background: linear-gradient(90deg, var(--cyan), var(--emerald)); color: #000; border: none; padding: 0.56rem 0.9rem; border-radius: 8px; font-size: 0.82rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .file-upload-row { margin-top: 0.6rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem; padding-top: 0.6rem; border-top: 1px solid #1e293b; font-size: 0.79rem; color: var(--text-muted); }
-    .custom-file-btn { background: var(--bg-elevated); border: 1px solid #334155; color: #e2e8f0; padding: 0.38rem 0.72rem; border-radius: 7px; font-size: 0.77rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem; }
+    .custom-file-btn { background: var(--bg-elevated); border: 1px solid #334155; color: #e2e8f0; padding: 0.4rem 0.76rem; border-radius: 7px; font-size: 0.78rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem; }
     .custom-file-btn:hover { border-color: var(--emerald); color: #6ee7b7; }
+    .custom-file-btn.direct-accent { background: rgba(56, 189, 248, 0.14); border-color: var(--cyan); color: #bae6fd; }
     .del-btn { background: rgba(244,63,94,0.16); border: 1px solid rgba(244,63,94,0.38); color: #fda4af; padding: 0.2rem 0.5rem; border-radius: 6px; font-size: 0.72rem; cursor: pointer; margin-left: 0.4rem; font-weight: 700; }
     .del-btn:hover { background: rgba(244,63,94,0.32); color: #fff; }
 
@@ -654,7 +656,7 @@
     .res-card { background: #050810; padding: 0.78rem; border-radius: 8px; border: 1px solid var(--border); font-size: 0.79rem; color: var(--text-muted); }
     .res-card strong { display: block; font-size: 1.18rem; margin-top: 0.2rem; }
 
-    /* Modal for Quick File Maker, Viewer & RWA Live Admin */
+    /* Modal for Direct Add File, File Maker, Viewer & RWA Live Admin */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(0,0,0,0.84);
       display: none; align-items: center; justify-content: center; z-index: 80; padding: 14px;
@@ -680,18 +682,19 @@
 
   <div id="statusBar" class="status-bar">लोड हो रहा है...</div>
 
-  <!-- TOP MASTER BAR: BRAND + TELEGRAM + WHATSAPP + FILE MAKE + ADMIN & PASSWORD CHANGE -->
+  <!-- TOP MASTER BAR -->
   <div class="master-topbar">
     <div class="topbar-inner">
       <div class="brand-box">
         <div class="brand-logo">VS</div>
         <div>
           <span class="brand-title">VIKRANT STUDY PORTAL</span>
-          <span class="brand-sub">VIDEO • YOUTUBE • PDF • WEB URL • TELEGRAM • WHATSAPP • FILE MAKE</span>
+          <span class="brand-sub">DIRECT ADD FILE • VIDEO • YOUTUBE • PDF • TELEGRAM • WHATSAPP</span>
         </div>
       </div>
 
       <div class="topbar-actions">
+        <button class="top-btn direct-btn" onclick="openDirectAddFileModal('upsc')">📥 Direct Add File</button>
         <a class="top-btn tg-btn" id="global-tg-link" href="https://t.me/" target="_blank" rel="noopener noreferrer">✈️ Telegram</a>
         <button class="top-btn" onclick="editTelegramLink()" title="Telegram Link बदलें">✏️ TG</button>
         <a class="top-btn wa-btn" id="global-wa-link" href="https://whatsapp.com/channel/" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
@@ -724,10 +727,10 @@
       <div class="hero-card">
         <div class="hero-top">
           <h1 class="hero-title">🏛️ UPSC STUDY — GS, History Optional, Geography Optional & PYQ</h1>
-          <span class="badge">Video • YouTube • PDF • Web URL • Telegram • WhatsApp</span>
+          <span class="badge">Direct Add File • Video • YouTube • PDF • TG • WA</span>
         </div>
         <p class="short-desc">
-          <strong>UPSC सिविल सेवा परीक्षा (CSE)</strong> के लिए GS Prelims/Mains Mind Maps, <strong>History Optional</strong>, <strong>Geography Optional</strong>, 2013–2026 PYQ और हर फ़ोल्डर में <strong>Video, YouTube, PDF, Web URL, Telegram, WhatsApp व File Make</strong> सुविधा।
+          <strong>UPSC सिविल सेवा परीक्षा (CSE)</strong> के लिए GS Prelims/Mains Mind Maps, <strong>History Optional</strong>, <strong>Geography Optional</strong>, 2013–2026 PYQ और हर फ़ोल्डर में <strong>Direct Add File, Video, YouTube, PDF, Web URL, Telegram, WhatsApp व File Make</strong> सुविधा।
         </p>
 
         <div class="cta-stack">
@@ -762,7 +765,10 @@
       <div class="section-card">
         <div class="section-heading">
           <span>🎯 UPSC Mains Optional Subjects (History Optional & Geography Optional)</span>
-          <button class="q-btn q-btn-next" onclick="openFileMakerModal('upsc-opt')">🛠️ Optional File Make</button>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="q-btn q-btn-next" onclick="openDirectAddFileModal('upsc-opt')">📥 Direct Add Optional File</button>
+            <button class="q-btn q-btn-submit" onclick="openFileMakerModal('upsc-opt')">🛠️ Optional File Make</button>
+          </div>
         </div>
         <div class="exam-grid">
           <div class="stage-box prelims">
@@ -794,7 +800,7 @@
           <li class="node">
             <button class="folder-btn open" onclick="toggleFolder(this)">
               <span class="folder-left"><span class="arrow">▶</span><span>📂 UPSC History & Geography Optional Files Folder</span></span>
-              <span class="open-tag tag-purple">Optional Files + File Make</span>
+              <span class="open-tag tag-purple">Optional Files + Direct Add</span>
             </button>
             <ul class="nested active" id="list-upsc-opt">
               <li class="node"><a class="file-link" href="https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk" target="_blank"><span class="file-info">📜 History Optional Paper-I: Ancient & Medieval Notes</span><span class="open-tag tag-amber">Open Drive ↗</span></a></li>
@@ -806,16 +812,19 @@
         </ul>
       </div>
 
-      <!-- UPSC Core Study Folder + Universal Add & File Make -->
+      <!-- UPSC Core Study Folder + Universal Add & Direct Add File -->
       <div class="section-card">
         <div class="section-heading">
           <span>🗂️ UPSC Core Mind Map & All Media Folder</span>
-          <button class="q-btn q-btn-submit" onclick="openFileMakerModal('upsc')">🛠️ Create File Inside UPSC</button>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="q-btn q-btn-next" onclick="openDirectAddFileModal('upsc')">📥 Direct Add File</button>
+            <button class="q-btn q-btn-submit" onclick="openFileMakerModal('upsc')">🛠️ Create File Inside UPSC</button>
+          </div>
         </div>
         <ul class="tree">
           <li class="node">
             <button class="folder-btn open" onclick="toggleFolder(this)">
-              <span class="folder-left"><span class="arrow">▶</span><span>📂 UPSC GS Mind Maps, Video, PDF & Links</span></span>
+              <span class="folder-left"><span class="arrow">▶</span><span>📂 UPSC GS Mind Maps, Direct Files, Video, PDF & Links</span></span>
               <span class="open-tag tag-cyan">All Files + Add/Remove</span>
             </button>
             <ul class="nested active" id="list-upsc">
@@ -829,11 +838,10 @@
           </li>
         </ul>
 
-        <!-- Universal Add Box (Video + YouTube + PDF + Web URL + Telegram + WhatsApp + File Upload + File Make) -->
         <div class="readme-folder-box">
           <div class="readme-header">
-            <span class="readme-title">➕ UPSC Quick Add (Video, YouTube, PDF, Web URL, Telegram, WhatsApp) & File Make</span>
-            <span class="open-tag tag-emerald">Auto-Saved</span>
+            <span class="readme-title">➕ UPSC Quick Add (Video, YouTube, PDF, Web URL, Telegram, WhatsApp) & Direct Add File</span>
+            <span class="open-tag tag-emerald">Direct Add Ready</span>
           </div>
           <div class="upload-grid">
             <input type="text" id="title-upsc" class="drive-input" placeholder="फ़ाइल / वीडियो / लिंक का नाम" />
@@ -849,9 +857,9 @@
             <button class="add-link-btn" onclick="addDriveItem('upsc')">+ Add Link</button>
           </div>
           <div class="file-upload-row">
-            <span>📁 डिवाइस से फ़ाइल/वीडियो अपलोड करें या यहीं नई फ़ाइल बनाएं:</span>
+            <span>📁 डिवाइस से सीधे फ़ाइल जोड़ें या नई फ़ाइल बनाएं:</span>
             <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <label class="custom-file-btn">📤 Upload File/Video <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'upsc')" /></label>
+              <label class="custom-file-btn direct-accent">📥 Direct Add File <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'upsc')" /></label>
               <button class="custom-file-btn" onclick="openFileMakerModal('upsc')">🛠️ File Make (नया नोट्स बनाएं)</button>
             </div>
           </div>
@@ -878,10 +886,10 @@
       <div class="hero-card bpsc-theme">
         <div class="hero-top">
           <h1 class="hero-title bpsc-grad">📜 BPSC STUDY (बिहार लोक सेवा आयोग) — CCE & TRE Portal</h1>
-          <span class="badge" style="color:#fde68a;border-color:rgba(245,158,11,0.4);">70th / 71st BPSC + Bihar Special</span>
+          <span class="badge" style="color:#fde68a;border-color:rgba(245,158,11,0.4);">Direct Add File + Bihar Special</span>
         </div>
         <p class="short-desc">
-          <strong>BPSC (बिहार लोक सेवा आयोग)</strong> परीक्षा पैटर्न, बिहार विशेष, लाइव मॉक टेस्ट, <strong>Video, YouTube, PDF, Web URL, Telegram, WhatsApp व File Make</strong> सुविधा।
+          <strong>BPSC (बिहार लोक सेवा आयोग)</strong> परीक्षा पैटर्न, बिहार विशेष, लाइव मॉक टेस्ट, <strong>Direct Add File, Video, YouTube, PDF, Web URL, Telegram, WhatsApp व File Make</strong> सुविधा।
         </p>
         <div class="cta-stack">
           <a class="featured-portal" href="https://bpsc.bihar.gov.in/" target="_blank">
@@ -927,13 +935,16 @@
 
       <div class="section-card">
         <div class="section-heading">
-          <span>🗂️ BPSC Study Folder & File Make Manager</span>
-          <button class="q-btn q-btn-submit" onclick="openFileMakerModal('bpsc')">🛠️ Create File Inside BPSC</button>
+          <span>🗂️ BPSC Study Folder & Direct Add File Manager</span>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="q-btn q-btn-next" onclick="openDirectAddFileModal('bpsc')">📥 Direct Add File</button>
+            <button class="q-btn q-btn-submit" onclick="openFileMakerModal('bpsc')">🛠️ Create File Inside BPSC</button>
+          </div>
         </div>
         <ul class="tree">
           <li class="node">
             <button class="folder-btn open" onclick="toggleFolder(this)">
-              <span class="folder-left"><span class="arrow">▶</span><span>📂 BPSC Study Materials, Video, PDF & Links</span></span>
+              <span class="folder-left"><span class="arrow">▶</span><span>📂 BPSC Study Materials, Direct Files, Video, PDF & Links</span></span>
               <span class="open-tag tag-amber">BPSC Folder</span>
             </button>
             <ul class="nested active" id="list-bpsc">
@@ -956,9 +967,9 @@
             <button class="add-link-btn" onclick="addDriveItem('bpsc')">+ Add Link</button>
           </div>
           <div class="file-upload-row">
-            <span>📁 या डिवाइस से BPSC फ़ाइल/वीडियो अपलोड करें / नई फ़ाइल बनाएं:</span>
+            <span>📁 या डिवाइस से सीधे BPSC फ़ाइल जोड़ें / नई फ़ाइल बनाएं:</span>
             <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <label class="custom-file-btn">📤 Upload BPSC File <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'bpsc')" /></label>
+              <label class="custom-file-btn direct-accent">📥 Direct Add File <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'bpsc')" /></label>
               <button class="custom-file-btn" onclick="openFileMakerModal('bpsc')">🛠️ File Make</button>
             </div>
           </div>
@@ -970,11 +981,11 @@
     <div class="portal-view" id="portal-rwa">
       <div class="hero-card rwa-theme">
         <div class="hero-top">
-          <h1 class="hero-title rwa-grad">🔥 RWA & Live Study Hub (Video • YouTube • PDF • Web • Telegram • WhatsApp)</h1>
+          <h1 class="hero-title rwa-grad">🔥 RWA & Live Study Hub (Direct Add File • Video • YouTube • PDF • TG • WA)</h1>
           <span class="badge" style="color:#c4b5fd;border-color:rgba(139,92,246,0.4);">Live Firebase Sync + Embedded Player</span>
         </div>
         <p class="short-desc">
-          सभी बैच, <strong>Rojgar With Ankit (RWA)</strong> क्लासेस, <strong>Direct Video</strong>, <strong>YouTube Video</strong>, <strong>PDF</strong>, <strong>Web URL</strong>, <strong>Telegram</strong> व <strong>WhatsApp</strong> लिंक एक ही जगह। अंदर ही वीडियो प्लेयर और PDF व्यूअर के साथ <strong>Live Admin (+ जोड़ें / हटाएं / पासवर्ड बदलें)</strong>।
+          सभी बैच, <strong>Rojgar With Ankit (RWA)</strong> क्लासेस, <strong>Direct Add File</strong>, <strong>Direct Video</strong>, <strong>YouTube Video</strong>, <strong>PDF</strong>, <strong>Web URL</strong>, <strong>Telegram</strong> व <strong>WhatsApp</strong> लिंक एक ही जगह।
         </p>
 
         <div class="cta-stack">
@@ -994,6 +1005,7 @@
           <span id="rwa-view-title">📦 RWA & Study Batches (Live Cloud Sync)</span>
           <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
             <button id="rwa-back-btn" class="q-btn q-btn-prev" style="display:none;" onclick="rwaGoBack()">← वापस जाएं</button>
+            <button class="q-btn q-btn-prev" style="background:#0284c7;color:#fff;" onclick="openDirectAddFileModal('rwa')">📥 Direct Add File</button>
             <button class="q-btn q-btn-next" onclick="openRwaModal()">+ नया बैच / वीडियो / लिंक जोड़ें</button>
             <button class="q-btn q-btn-submit" onclick="openFileMakerModal('rwa')">🛠️ File Make</button>
           </div>
@@ -1012,18 +1024,21 @@
     <div class="portal-view" id="portal-vsnotes">
       <div class="hero-card vsnotes-theme">
         <div class="hero-top">
-          <h1 class="hero-title vs-grad">📝 VS NOTES & FILE MAKE — अपने नोट्स, PDF, HTML व प्रश्न-पत्र बनाएं</h1>
-          <span class="badge" style="color:#6ee7b7;border-color:rgba(16,185,129,0.4);">Instant File Generator + Remove Manager</span>
+          <h1 class="hero-title vs-grad">📝 VS NOTES & FILE MAKE — Direct Add File, नोट्स, PDF व HTML बनाएं</h1>
+          <span class="badge" style="color:#6ee7b7;border-color:rgba(16,185,129,0.4);">Direct File + Instant Generator + Remove</span>
         </div>
         <p class="short-desc">
-          यहाँ आप किसी भी विषय के लिए <strong>तुरंत नई फ़ाइल (File Make)</strong> बना सकते हैं, उसे अपने किसी भी फ़ोल्डर में सेव कर सकते हैं, सीधे <strong>.TXT / .HTML / .MD / Print-PDF</strong> में डाउनलोड कर सकते हैं या <strong>Remove</strong> कर सकते हैं।
+          यहाँ आप डिवाइस से सीधे कोई भी फ़ाइल (<strong>Direct Add File</strong>) जोड़ सकते हैं या नया नोट्स/फ़ाइल (<strong>File Make</strong>) बनाकर किसी भी फ़ोल्डर में सेव, डाउनलोड या <strong>Remove</strong> कर सकते हैं।
         </p>
       </div>
 
       <div class="section-card">
         <div class="section-heading">
           <span>🛠️ VS File Make Studio (नया नोट्स / फ़ाइल तैयार करें)</span>
-          <span class="open-tag tag-emerald">Auto-Save + Instant Download</span>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="q-btn q-btn-next" onclick="openDirectAddFileModal('vsnotes')">📥 Direct Add File</button>
+            <span class="open-tag tag-emerald">Auto-Save + Instant Download</span>
+          </div>
         </div>
 
         <div class="vs-editor-box">
@@ -1060,7 +1075,7 @@
 
       <div class="section-card">
         <div class="section-heading">
-          <span>📚 मेरी बनाई हुई फ़ाइलें (VS Notes Saved Files)</span>
+          <span>📚 मेरी बनाई हुई व सीधे जोड़ी गई फ़ाइलें (VS Notes Saved Files)</span>
           <span class="open-tag tag-cyan" id="vs-notes-count">0 Files</span>
         </div>
         <div class="vs-saved-grid" id="vs-saved-grid"></div>
@@ -1072,10 +1087,10 @@
       <div class="hero-card ntpc-theme">
         <div class="hero-top">
           <h1 class="hero-title ntpc-grad">🚆 RRB NTPC (रेलवे भर्ती बोर्ड) — Graduate & 10+2 Portal</h1>
-          <span class="badge" style="color:#a5b4fc;border-color:rgba(99,102,241,0.4);">CBT-1 & CBT-2 PYQ</span>
+          <span class="badge" style="color:#a5b4fc;border-color:rgba(99,102,241,0.4);">Direct Add File + CBT PYQ</span>
         </div>
         <p class="short-desc">
-          <strong>RRB NTPC</strong> CBT-1 (100 प्रश्न) एवं CBT-2 (120 प्रश्न) के लिए रेलवे सामान्य विज्ञान, गणित, तर्कशक्ति, मॉक टेस्ट और <strong>File Make</strong>।
+          <strong>RRB NTPC</strong> CBT-1 एवं CBT-2 के लिए रेलवे सामान्य विज्ञान, गणित, तर्कशक्ति, मॉक टेस्ट, <strong>Direct Add File</strong> और <strong>File Make</strong>।
         </p>
         <div class="cta-stack">
           <a class="featured-portal" href="https://www.rrbcdg.gov.in/" target="_blank">
@@ -1091,13 +1106,16 @@
 
       <div class="section-card">
         <div class="section-heading">
-          <span>🗂️ RRB NTPC Notes Folder & File Make Manager</span>
-          <button class="q-btn q-btn-submit" onclick="openFileMakerModal('ntpc')">🛠️ Create File Inside NTPC</button>
+          <span>🗂️ RRB NTPC Notes Folder & Direct Add File Manager</span>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="q-btn q-btn-next" onclick="openDirectAddFileModal('ntpc')">📥 Direct Add File</button>
+            <button class="q-btn q-btn-submit" onclick="openFileMakerModal('ntpc')">🛠️ Create File Inside NTPC</button>
+          </div>
         </div>
         <ul class="tree">
           <li class="node">
             <button class="folder-btn open" onclick="toggleFolder(this)">
-              <span class="folder-left"><span class="arrow">▶</span><span>📂 RRB NTPC Science, Maths, Video & Custom Files</span></span>
+              <span class="folder-left"><span class="arrow">▶</span><span>📂 RRB NTPC Science, Maths, Direct Files, Video & Links</span></span>
               <span class="open-tag tag-cyan">NTPC Folder</span>
             </button>
             <ul class="nested active" id="list-ntpc"></ul>
@@ -1118,9 +1136,9 @@
             <button class="add-link-btn" onclick="addDriveItem('ntpc')">+ Add Link</button>
           </div>
           <div class="file-upload-row">
-            <span>📁 या डिवाइस से RRB NTPC फ़ाइल अपलोड करें / नई फ़ाइल बनाएं:</span>
+            <span>📁 या डिवाइस से सीधे RRB NTPC फ़ाइल जोड़ें / नई फ़ाइल बनाएं:</span>
             <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <label class="custom-file-btn">📤 Upload NTPC File <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'ntpc')" /></label>
+              <label class="custom-file-btn direct-accent">📥 Direct Add File <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'ntpc')" /></label>
               <button class="custom-file-btn" onclick="openFileMakerModal('ntpc')">🛠️ File Make</button>
             </div>
           </div>
@@ -1160,13 +1178,16 @@
 
       <div class="section-card">
         <div class="section-heading">
-          <span>🗂️ CHSL Notes Folder & File Make Manager</span>
-          <button class="q-btn q-btn-submit" onclick="openFileMakerModal('chsl')">🛠️ Create File Inside CHSL</button>
+          <span>🗂️ CHSL Notes Folder & Direct Add File Manager</span>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="q-btn q-btn-next" onclick="openDirectAddFileModal('chsl')">📥 Direct Add File</button>
+            <button class="q-btn q-btn-submit" onclick="openFileMakerModal('chsl')">🛠️ Create File Inside CHSL</button>
+          </div>
         </div>
         <ul class="tree">
           <li class="node">
             <button class="folder-btn open" onclick="toggleFolder(this)">
-              <span class="folder-left"><span class="arrow">▶</span><span>📂 CHSL Subject-Wise Notes, Video & Links</span></span>
+              <span class="folder-left"><span class="arrow">▶</span><span>📂 CHSL Subject-Wise Notes, Direct Files, Video & Links</span></span>
               <span class="open-tag tag-emerald">CHSL Folder</span>
             </button>
             <ul class="nested active" id="list-chsl"></ul>
@@ -1187,9 +1208,9 @@
             <button class="add-link-btn" onclick="addDriveItem('chsl')">+ Add Link</button>
           </div>
           <div class="file-upload-row">
-            <span>📁 या डिवाइस से CHSL फ़ाइल अपलोड करें / नई फ़ाइल बनाएं:</span>
+            <span>📁 या डिवाइस से सीधे CHSL फ़ाइल जोड़ें / नई फ़ाइल बनाएं:</span>
             <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <label class="custom-file-btn">📤 Upload CHSL File <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'chsl')" /></label>
+              <label class="custom-file-btn direct-accent">📥 Direct Add File <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'chsl')" /></label>
               <button class="custom-file-btn" onclick="openFileMakerModal('chsl')">🛠️ File Make</button>
             </div>
           </div>
@@ -1229,7 +1250,7 @@
           <span class="badge" style="color:#f9a8d4;border-color:rgba(236,72,153,0.4);">Official BSEB Matric & Inter Model Sets</span>
         </div>
         <p class="short-desc">
-          बिहार विद्यालय परीक्षा समिति (BSEB) द्वारा जारी <strong>कक्षा 10वीं (Matric)</strong> एवं <strong>कक्षा 12वीं (Intermediate — Science, Arts, Commerce)</strong> के आधिकारिक मॉडल पेपर के सीधे लिंक।
+          बिहार विद्यालय परीक्षा समिति (BSEB) द्वारा जारी <strong>कक्षा 10वीं (Matric)</strong> एवं <strong>कक्षा 12वीं (Intermediate)</strong> के आधिकारिक मॉडल पेपर के सीधे लिंक व Direct Add File।
         </p>
 
         <div class="cta-stack">
@@ -1281,7 +1302,10 @@
       <div class="section-card">
         <div class="section-heading">
           <span>🎓 कक्षा 12वीं (Inter) — संकायवार Official Model Paper व Direct CBT</span>
-          <button class="q-btn q-btn-submit" onclick="openFileMakerModal('model')">🛠️ Create Model File</button>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="q-btn q-btn-next" onclick="openDirectAddFileModal('model')">📥 Direct Add File</button>
+            <button class="q-btn q-btn-submit" onclick="openFileMakerModal('model')">🛠️ Create Model File</button>
+          </div>
         </div>
         <div class="exam-grid">
           <div class="stage-box prelims">
@@ -1312,7 +1336,7 @@
 
         <div class="readme-folder-box" style="margin-top:1.1rem;">
           <div class="readme-header">
-            <span class="readme-title">📘 Model Paper Links (Video, YouTube, PDF, Web URL, Telegram, WhatsApp) & File Make</span>
+            <span class="readme-title">📘 Model Paper Links & Direct Add File</span>
             <span class="open-tag tag-rose">BSEB Model PDFs</span>
           </div>
           <ul class="tree">
@@ -1332,9 +1356,9 @@
             <button class="add-link-btn" onclick="addDriveItem('model')">+ Add Model</button>
           </div>
           <div class="file-upload-row">
-            <span>📁 या डिवाइस से Model Paper अपलोड करें / नई फ़ाइल बनाएं:</span>
+            <span>📁 या डिवाइस से सीधे Model Paper फ़ाइल जोड़ें / नई फ़ाइल बनाएं:</span>
             <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <label class="custom-file-btn">📤 Upload Model PDF <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'model')" /></label>
+              <label class="custom-file-btn direct-accent">📥 Direct Add File <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'model')" /></label>
               <button class="custom-file-btn" onclick="openFileMakerModal('model')">🛠️ File Make</button>
             </div>
           </div>
@@ -1350,13 +1374,16 @@
           <span class="badge">All Central & State Govt Exams</span>
         </div>
         <p class="short-desc">
-          <strong>SSC CGL, SSC MTS, SSC GD, Bihar Police SI (दारोगा), BSSC, IBPS Banking</strong> परीक्षाओं के आधिकारिक लिंक, Video, YouTube, PDF, Telegram, WhatsApp लिंक और नोट्स फ़ोल्डर।
+          <strong>SSC CGL, SSC MTS, SSC GD, Bihar Police SI (दारोगा), BSSC, IBPS Banking</strong> परीक्षाओं के आधिकारिक लिंक, Direct Add File, Video, YouTube, PDF, Telegram, WhatsApp लिंक और नोट्स फ़ोल्डर।
         </p>
       </div>
       <div class="section-card">
         <div class="section-heading">
-          <span>🗂️ Other Govt Exams Notes Folder & File Make Manager</span>
-          <button class="q-btn q-btn-submit" onclick="openFileMakerModal('other')">🛠️ Create File</button>
+          <span>🗂️ Other Govt Exams Notes Folder & Direct Add File Manager</span>
+          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+            <button class="q-btn q-btn-next" onclick="openDirectAddFileModal('other')">📥 Direct Add File</button>
+            <button class="q-btn q-btn-submit" onclick="openFileMakerModal('other')">🛠️ Create File</button>
+          </div>
         </div>
         <ul class="tree">
           <li class="node">
@@ -1386,9 +1413,9 @@
             <button class="add-link-btn" onclick="addDriveItem('other')">+ Add Link</button>
           </div>
           <div class="file-upload-row">
-            <span>📁 या डिवाइस से Exam फ़ाइल अपलोड करें / नई फ़ाइल बनाएं:</span>
+            <span>📁 या डिवाइस से सीधे Exam फ़ाइल जोड़ें / नई फ़ाइल बनाएं:</span>
             <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <label class="custom-file-btn">📤 Upload Exam File <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'other')" /></label>
+              <label class="custom-file-btn direct-accent">📥 Direct Add File <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'other')" /></label>
               <button class="custom-file-btn" onclick="openFileMakerModal('other')">🛠️ File Make</button>
             </div>
           </div>
@@ -1465,7 +1492,7 @@
 
   </div>
 
-  <!-- UNIVERSAL MODAL: FILE MAKE + MEDIA VIEWER + RWA LIVE ADD -->
+  <!-- UNIVERSAL MODAL -->
   <div id="universalModal" class="modal-bg">
     <div class="modal" id="universalModalBox">
       <h2 id="uModalTitle">🛠️ File Make</h2>
@@ -1525,7 +1552,7 @@
       setTimeout(() => { bar.style.display = 'none'; }, 3200);
     }
 
-    // ==================== ADMIN PASSWORD MANAGER (DEFAULT: 1234 + CHANGE PASSWORD) ====================
+    // ==================== ADMIN PASSWORD MANAGER ====================
     function getAdminPass() {
       return localStorage.getItem('vikrant_study_admin_pass') || '1234';
     }
@@ -1582,11 +1609,123 @@
       if (nestedList) nestedList.classList.toggle('active');
     }
 
-    // ==================== UNIVERSAL MEDIA & LINK FOLDER SYSTEM (VIDEO, YOUTUBE, PDF, WEB, TG, WA) ====================
+    // ==================== DIRECT ADD FILE MODAL (INSTANT DEVICE FILE ADD) ====================
+    let pendingDirectFile = null;
+
+    function openDirectAddFileModal(defaultFolder = 'upsc') {
+      pendingDirectFile = null;
+      document.getElementById('uModalTitle').innerText = '📥 Direct Add File — डिवाइस से सीधे फ़ाइल जोड़ें';
+      document.getElementById('uModalBody').innerHTML = `
+        <div class="form-group">
+          <label>फ़ाइल चुनें (PDF, Video, Image, Audio, Doc, HTML, TXT आदि)</label>
+          <input type="file" id="daf_file_input" onchange="onDirectFilePicked(event)" />
+        </div>
+        <div class="form-group">
+          <label>फ़ाइल का नाम (स्वतः भर जाएगा या बदल सकते हैं)</label>
+          <input id="daf_title" placeholder="जैसे: Polity Notes.pdf" />
+        </div>
+        <div class="form-group">
+          <label>किस फ़ोल्डर में जोड़ना है?</label>
+          <select id="daf_folder">
+            <option value="upsc" ${defaultFolder === 'upsc' ? 'selected' : ''}>🏛️ UPSC Core Study Folder</option>
+            <option value="upsc-opt" ${defaultFolder === 'upsc-opt' ? 'selected' : ''}>🎯 UPSC History & Geography Optional</option>
+            <option value="bpsc" ${defaultFolder === 'bpsc' ? 'selected' : ''}>📜 BPSC Study Folder</option>
+            <option value="rwa" ${defaultFolder === 'rwa' ? 'selected' : ''}>🔥 RWA Live Hub</option>
+            <option value="vsnotes" ${defaultFolder === 'vsnotes' ? 'selected' : ''}>📝 VS Notes & File Make</option>
+            <option value="ntpc" ${defaultFolder === 'ntpc' ? 'selected' : ''}>🚆 RRB NTPC Folder</option>
+            <option value="chsl" ${defaultFolder === 'chsl' ? 'selected' : ''}>🎯 SSC CHSL Folder</option>
+            <option value="model" ${defaultFolder === 'model' ? 'selected' : ''}>📄 10th/12th Model Papers</option>
+            <option value="other" ${defaultFolder === 'other' ? 'selected' : ''}>🇮🇳 Other Exams Folder</option>
+          </select>
+        </div>
+        <div id="daf_meta" style="font-size:0.78rem; color:#94a3b8; margin-bottom:0.65rem;"></div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button class="q-btn q-btn-submit" style="flex:1;" onclick="confirmDirectAddFile()">📥 अभी जोड़ें (Add File)</button>
+          <button class="q-btn q-btn-prev" onclick="closeUniversalModal()">बंद करें</button>
+        </div>
+      `;
+      document.getElementById('universalModal').classList.add('open');
+    }
+
+    function onDirectFilePicked(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      pendingDirectFile = file;
+      const titleInput = document.getElementById('daf_title');
+      if (titleInput && !titleInput.value.trim()) {
+        titleInput.value = file.name;
+      }
+      const sizeKb = (file.size / 1024).toFixed(1);
+      document.getElementById('daf_meta').innerText = `📄 चुनी गई फ़ाइल: ${file.name} (${sizeKb} KB | ${file.type || 'File'})`;
+    }
+
+    function confirmDirectAddFile() {
+      const titleVal = (document.getElementById('daf_title')?.value || '').trim();
+      const folder = document.getElementById('daf_folder')?.value || 'upsc';
+      if (!pendingDirectFile) {
+        alert('कृपया पहले डिवाइस से कोई फ़ाइल चुनें!');
+        return;
+      }
+      const finalTitle = titleVal || pendingDirectFile.name;
+      attachFileToFolder(pendingDirectFile, folder, finalTitle);
+      closeUniversalModal();
+    }
+
+    function attachFileToFolder(file, cat, customTitle = '') {
+      const blobUrl = URL.createObjectURL(file);
+      const isVideo = file.type.startsWith('video/');
+      const isImage = file.type.startsWith('image/');
+      const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+      const mediaType = isVideo ? 'video' : isImage ? 'image' : 'pdf';
+      const displayTitle = `${customTitle || file.name} (${(file.size / 1024).toFixed(0)} KB)`;
+
+      if (cat === 'rwa') {
+        if (rwaHubs.length > 0) {
+          rwaHubs[0].items = rwaHubs[0].items || [];
+          rwaHubs[0].items.unshift({
+            id: 'i_daf_' + Date.now(),
+            title: `📥 ${displayTitle}`,
+            type: mediaType,
+            url: blobUrl,
+            date: new Date().toLocaleDateString('hi-IN')
+          });
+          renderRwaHub();
+        }
+      } else if (cat === 'vsnotes') {
+        const vsAll = JSON.parse(localStorage.getItem('vikrant_vs_notes_all') || '[]');
+        vsAll.unshift({
+          id: 'daf_' + Date.now(),
+          title: displayTitle,
+          folder: cat,
+          format: file.name.split('.').pop() || 'file',
+          content: `[Direct Added File: ${file.name}]\nType: ${file.type || 'Unknown'}\nSize: ${(file.size / 1024).toFixed(1)} KB`,
+          blobUrl,
+          mediaType,
+          type: 'direct_file',
+          date: new Date().toLocaleDateString('hi-IN')
+        });
+        localStorage.setItem('vikrant_vs_notes_all', JSON.stringify(vsAll));
+        renderVsSavedNotes();
+      } else {
+        const listEl = document.getElementById('list-' + cat);
+        if (listEl) {
+          appendDriveLi(listEl, cat, {
+            title: `📥 ${displayTitle}`,
+            url: blobUrl,
+            type: mediaType
+          }, -1, false);
+        }
+      }
+
+      showStatus(`✅ "${displayTitle}" सीधे ${cat.toUpperCase()} में जुड़ गया!`);
+    }
+
+    // ==================== UNIVERSAL MEDIA & LINK FOLDER SYSTEM ====================
     const FOLDER_CATEGORIES = ['upsc', 'upsc-opt', 'bpsc', 'ntpc', 'chsl', 'model', 'other'];
 
     function getTypeBadge(type) {
       if (type === 'video' || type === 'mp4') return { icon: '🎬', tag: 'Play Video ▶', cls: 'tag-purple', embeddable: true };
+      if (type === 'image') return { icon: '🖼️', tag: 'View Image', cls: 'tag-cyan', embeddable: true };
       if (type === 'youtube') return { icon: '▶️', tag: 'Watch YT ▶', cls: 'tag-rose', embeddable: true };
       if (type === 'pdf' || type === 'drive') return { icon: '📄', tag: 'Open PDF', cls: 'tag-amber', embeddable: true };
       if (type === 'web') return { icon: '🌐', tag: 'Open Web ↗', cls: 'tag-cyan', embeddable: false };
@@ -1667,8 +1806,10 @@
           : `<div style="padding:2rem; text-align:center; color:#94a3b8;">YouTube वीडियो नीचे दिए गए लिंक से बाहर खोलें।</div>`;
       } else if (type === 'video' || type === 'mp4') {
         embedHtml = `<video controls autoplay src="${url}"></video>`;
+      } else if (type === 'image') {
+        embedHtml = `<img src="${url}" alt="${title}" />`;
       } else if (isPdf) {
-        const preview = url.includes('drive.google.com')
+        const preview = url.includes('drive.google.com') || url.startsWith('blob:')
           ? getDrivePreview(url)
           : `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(url)}`;
         embedHtml = `<iframe src="${preview}" allowfullscreen></iframe>`;
@@ -1677,7 +1818,7 @@
       document.getElementById('uModalBody').innerHTML = `
         <div class="viewer-box ${isPdf ? 'pdf-mode' : ''}">${embedHtml}</div>
         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-          <a class="q-btn q-btn-submit" style="text-decoration:none; flex:1; text-align:center;" href="${url}" target="_blank" rel="noopener noreferrer">🔗 नई टैब में खोलें / डाउनलोड ↗</a>
+          <a class="q-btn q-btn-submit" style="text-decoration:none; flex:1; text-align:center;" href="${url}" download="${title}" target="_blank" rel="noopener noreferrer">🔗 खोलें / डाउनलोड करें ↗</a>
           <button class="q-btn q-btn-prev" onclick="closeUniversalModal()">बंद करें</button>
         </div>
       `;
@@ -1720,16 +1861,8 @@
     function handleLocalFileUpload(event, cat) {
       const file = event.target.files[0];
       if (!file) return;
-      const blobUrl = URL.createObjectURL(file);
-      const isVideo = file.type.startsWith('video/');
-      const listEl = document.getElementById('list-' + cat);
-      appendDriveLi(listEl, cat, {
-        title: `${file.name} (Local ${isVideo ? 'Video' : 'File'})`,
-        url: blobUrl,
-        type: isVideo ? 'video' : 'pdf'
-      }, -1, false);
+      attachFileToFolder(file, cat, file.name);
       event.target.value = '';
-      showStatus(`✅ "${file.name}" अपलोड हो गया!`);
     }
 
     // ==================== FILE MAKE STUDIO & MODAL ====================
@@ -1933,7 +2066,7 @@
       countBadge.innerText = `${vsAll.length} Files`;
 
       if (!vsAll.length) {
-        grid.innerHTML = `<div style="color:#94a3b8; font-size:0.86rem; grid-column:1/-1; text-align:center; padding:1.2rem;">अभी कोई फ़ाइल नहीं बनाई गई है। ऊपर दिए गए File Make Editor से अपनी पहली फ़ाइल बनाएं!</div>`;
+        grid.innerHTML = `<div style="color:#94a3b8; font-size:0.86rem; grid-column:1/-1; text-align:center; padding:1.2rem;">अभी कोई फ़ाइल नहीं बनाई गई है। ऊपर दिए गए File Make या Direct Add File से अपनी फ़ाइल जोड़ें!</div>`;
         return;
       }
 
@@ -1942,14 +2075,14 @@
           <div>
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.4rem;">
               <strong style="font-size:0.92rem; color:#fff;">📄 ${n.title}</strong>
-              <span class="open-tag tag-emerald">${n.folder.toUpperCase()}</span>
+              <span class="open-tag tag-emerald">${(n.folder || 'VSNOTES').toUpperCase()}</span>
             </div>
             <div style="font-size:0.74rem; color:#94a3b8; margin:0.35rem 0;">📅 ${n.date} • Format: .${n.format || 'html'}</div>
             <div style="font-size:0.8rem; color:#cbd5e1; max-height:54px; overflow:hidden;">${(n.content || '').slice(0, 110)}...</div>
           </div>
           <div style="display:flex; gap:0.4rem; flex-wrap:wrap; border-top:1px solid #1e293b; padding-top:0.55rem;">
-            <button class="rwa-qbtn" onclick="openVsSavedNote(${idx})">👁️ खोलें</button>
-            <button class="rwa-qbtn books" onclick="downloadVsSavedNote(${idx})">📥 Download</button>
+            ${n.blobUrl ? `<button class="rwa-qbtn" onclick="openMediaPreviewModal('${encodeURIComponent(n.title)}', '${encodeURIComponent(n.blobUrl)}', '${n.mediaType || 'pdf'}')">👁️ देखें</button>` : `<button class="rwa-qbtn" onclick="openVsSavedNote(${idx})">👁️ खोलें</button>`}
+            ${n.blobUrl ? `<a class="rwa-qbtn books" href="${n.blobUrl}" download="${n.title}">📥 Download</a>` : `<button class="rwa-qbtn books" onclick="downloadVsSavedNote(${idx})">📥 Download</button>`}
             <button class="del-btn" onclick="deleteVsSavedNote(${idx})">✕ Remove</button>
           </div>
         </div>
@@ -1981,7 +2114,7 @@
       showStatus('🗑️ फ़ाइल हटा दी गई!');
     }
 
-    // ==================== RWA LIVE HUB (FIREBASE REALTIME SYNC + ALL MEDIA TYPES) ====================
+    // ==================== RWA LIVE HUB ====================
     const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
 
     const defaultRwaHubs = [
@@ -2086,6 +2219,7 @@
 
     function getDrivePreview(url) {
       if (!url) return '';
+      if (url.startsWith('blob:')) return url;
       const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
       if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
       return url;
@@ -2103,7 +2237,7 @@
       searchBar.style.display = rwaState.view === 'viewer' ? 'none' : 'flex';
 
       if (rwaState.view === 'hubs') {
-        titleEl.innerText = '📦 RWA & Study Batches (Video • YouTube • PDF • Web • Telegram • WhatsApp)';
+        titleEl.innerText = '📦 RWA & Study Batches (Direct Add File • Video • YouTube • PDF • TG • WA)';
         const list = rwaHubs.filter(h => h.title.toLowerCase().includes(q) || (h.desc || '').toLowerCase().includes(q));
         if (!list.length) {
           container.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:2rem;">कोई बैच नहीं मिला। "+ नया बैच / वीडियो / लिंक जोड़ें" पर क्लिक करें।</div>`;
@@ -2140,12 +2274,13 @@
         titleEl.innerText = `📂 ${hub.title}`;
         const list = (hub.items || []).filter(i => i.title.toLowerCase().includes(q));
         if (!list.length) {
-          container.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:2rem;">इस फ़ोल्डर में अभी कोई फ़ाइल नहीं है। ऊपर "+ नया बैच / वीडियो / लिंक जोड़ें" से जोड़ें।</div>`;
+          container.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:2rem;">इस फ़ोल्डर में अभी कोई फ़ाइल नहीं है। "📥 Direct Add File" या "+ नया बैच / वीडियो / लिंक जोड़ें" से जोड़ें।</div>`;
           return;
         }
         container.innerHTML = list.map(i => {
           const icon = i.type === 'youtube' ? '▶️ YouTube Video'
             : (i.type === 'video' || i.type === 'mp4') ? '🎬 Direct Video'
+            : i.type === 'image' ? '🖼️ Image File'
             : i.type === 'drive' ? '📁 Google Drive'
             : i.type === 'web' ? '🌐 Web URL'
             : i.type === 'telegram' ? '✈️ Telegram Link'
@@ -2192,11 +2327,13 @@
           embedHtml = ytId
             ? `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allowfullscreen allow="autoplay; encrypted-media"></iframe>`
             : `<div style="padding:2rem; text-align:center; color:#94a3b8;">YouTube लिंक बाहर खोलें।</div>`;
-        } else if (item.type === 'drive') {
-          embedHtml = `<iframe src="${getDrivePreview(item.url)}" allowfullscreen></iframe>`;
-        } else if (item.type === 'pdf') {
-          const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(item.url)}`;
-          embedHtml = `<iframe src="${viewerUrl}"></iframe>`;
+        } else if (item.type === 'image') {
+          embedHtml = `<img src="${item.url}" alt="${item.title}" />`;
+        } else if (item.type === 'drive' || item.type === 'pdf') {
+          const src = item.url.startsWith('blob:')
+            ? item.url
+            : (item.type === 'drive' ? getDrivePreview(item.url) : `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(item.url)}`);
+          embedHtml = `<iframe src="${src}" allowfullscreen></iframe>`;
         } else {
           embedHtml = `<video controls autoplay src="${item.url}"></video>`;
         }
@@ -2204,7 +2341,7 @@
         container.innerHTML = `
           <div class="viewer-box ${isPdf ? 'pdf-mode' : ''}">${embedHtml}</div>
           <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-            <a class="q-btn q-btn-submit" style="text-decoration:none;" href="${item.url}" target="_blank">🔗 बाहर खोलें / डाउनलोड करें ↗</a>
+            <a class="q-btn q-btn-submit" style="text-decoration:none;" href="${item.url}" download="${item.title}" target="_blank">🔗 बाहर खोलें / डाउनलोड करें ↗</a>
             <button class="q-btn q-btn-next" onclick="renderRwaHub()">🔄 रीलोड करें</button>
           </div>
         `;
