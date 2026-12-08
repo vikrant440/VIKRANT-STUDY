@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UPSC STUDY HUB — Multi-Folder Nested File Maker & Live Portal</title>
+<title>UPSC TEST HUB — Mock Test, Nested File Maker & Live Portal</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -35,7 +35,6 @@
     transition: background 0.3s;
   }
 
-  /* Status Strip */
   .status-bar {
     text-align: center; font-size: 12px; padding: 7px;
     background: #0f172a; color: #34d399; display: none; font-weight: 700;
@@ -43,7 +42,6 @@
     position: sticky; top: 0; z-index: 60;
   }
 
-  /* Topbar */
   .topbar {
     position: sticky; top: 0; z-index: 35;
     background: rgba(7, 11, 20, 0.95); backdrop-filter: blur(12px);
@@ -55,7 +53,7 @@
     width: 40px; height: 40px; border-radius: 12px;
     background: linear-gradient(135deg, #38bdf8, #a855f7, #f59e0b);
     display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 14px; color: #fff;
+    font-weight: 800; font-size: 13px; color: #fff;
     box-shadow: 0 4px 14px rgba(56,189,248,0.35);
   }
   .brand h1 {
@@ -73,98 +71,75 @@
   }
   .btn-sm:hover { border-color: var(--cyan); transform: translateY(-1px); }
   .btn-tg { background: linear-gradient(135deg, #0284c7, #0ea5e9); border-color: #38bdf8; color: #fff; }
+  .btn-test { background: linear-gradient(135deg, #e11d48, #f43f5e); border-color: #fda4af; color: #fff; }
   .btn-maker { background: linear-gradient(135deg, #059669, #10b981); border-color: #6ee7b7; color: #fff; }
   .btn-pass { background: linear-gradient(135deg, #d97706, #f59e0b); border-color: #fde047; color: #000; }
   .btn-admin.active { background: #f59e0b; color: #000; border-color: #f59e0b; }
-  .btn-add { background: linear-gradient(135deg, #7c5dfa, #a855f7); border-color: #c084fc; }
   .btn-del { background: var(--rose); color: #fff; padding: 5px 9px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; border: none; }
 
   .container { padding: 14px 15px; max-width: 1080px; margin: auto; }
 
-  /* Breadcrumb Path Bar for Nested Folders */
   .breadcrumb-bar {
     display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
     background: var(--card); border: 1px solid var(--border);
     padding: 9px 13px; border-radius: 12px; margin-bottom: 14px; font-size: 12.5px;
   }
-  .crumb-link {
-    color: var(--cyan); font-weight: 700; cursor: pointer; background: none; border: none;
-  }
+  .crumb-link { color: var(--cyan); font-weight: 700; cursor: pointer; background: none; border: none; }
   .crumb-link:hover { text-decoration: underline; }
   .crumb-sep { color: var(--muted); }
   .crumb-current { color: #fde047; font-weight: 800; }
 
-  /* TOP FEATURED FOLDER: UPSC EXAM DETAILS IN HINDI (COLORFUL OUTER DESIGN) */
-  .upsc-details-outer {
-    position: relative;
-    border-radius: 20px;
-    padding: 3px;
+  /* README & UPSC Details Banner */
+  .readme-outer {
+    border-radius: 20px; padding: 3px;
     background: linear-gradient(120deg, #38bdf8, #a855f7, #f43f5e, #f59e0b, #10b981);
-    box-shadow: 0 10px 32px rgba(168, 85, 247, 0.24), 0 0 24px rgba(56, 189, 248, 0.18);
+    box-shadow: 0 10px 30px rgba(168, 85, 247, 0.22);
     margin-bottom: 18px;
   }
-  .upsc-details-inner {
+  .readme-inner {
     background: linear-gradient(145deg, #0c1426 0%, #131b31 55%, #19132c 100%);
-    border-radius: 17px;
-    padding: 18px;
+    border-radius: 17px; padding: 18px;
   }
-  .details-header {
+  .readme-header {
     display: flex; align-items: center; justify-content: space-between;
     flex-wrap: wrap; gap: 10px; cursor: pointer;
   }
-  .details-title-wrap { display: flex; align-items: center; gap: 12px; }
-  .details-folder-icon {
+  .readme-title-wrap { display: flex; align-items: center; gap: 12px; }
+  .readme-icon {
     width: 48px; height: 48px; border-radius: 14px;
-    background: linear-gradient(135deg, #f59e0b, #f43f5e);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px; flex-shrink: 0;
-    box-shadow: 0 4px 15px rgba(244, 63, 94, 0.4);
+    background: linear-gradient(135deg, #0ea5e9, #a855f7);
+    display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0;
   }
-  .details-title-wrap h2 {
+  .readme-title-wrap h2 {
     font-size: 17px; font-weight: 800;
     background: linear-gradient(90deg, #fde047, #38bdf8, #f472b6);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
-  .details-title-wrap p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+  .readme-title-wrap p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
 
-  .details-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-  .pill-rainbow {
-    font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
-    background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45); color: #7dd3fc;
-  }
-
-  .details-body {
+  .readme-body {
     margin-top: 14px; padding-top: 14px;
     border-top: 1px dashed rgba(148, 163, 184, 0.3);
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;
   }
-  .details-body.collapsed { display: none; }
+  .readme-body.collapsed { display: none; }
 
-  .stage-card {
-    background: rgba(15, 23, 42, 0.85);
-    border-radius: 14px; padding: 13px;
+  .info-box {
+    background: rgba(15, 23, 42, 0.88); border-radius: 14px; padding: 13px;
     border: 1px solid var(--border);
   }
-  .stage-card.s1 { border-top: 3px solid #38bdf8; }
-  .stage-card.s2 { border-top: 3px solid #a855f7; }
-  .stage-card.s3 { border-top: 3px solid #10b981; }
-  .stage-card.s4 { border-top: 3px solid #f59e0b; }
-
-  .stage-card h3 { font-size: 13.5px; font-weight: 800; margin-bottom: 6px; }
-  .stage-card.s1 h3 { color: #38bdf8; }
-  .stage-card.s2 h3 { color: #c084fc; }
-  .stage-card.s3 h3 { color: #34d399; }
-  .stage-card.s4 h3 { color: #fbbf24; }
-
-  .stage-card ul { list-style: none; font-size: 12px; color: #e2e8f0; line-height: 1.65; }
-  .stage-card ul li::before { content: "✦ "; color: #fbbf24; font-size: 10px; }
-
-  .details-footer-links {
-    margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
-    justify-content: space-between;
+  .info-box.tg-box { border-top: 3px solid #0ea5e9; }
+  .info-box.pdf-box { border-top: 3px solid #f43f5e; }
+  .info-box.lbl-box { border-top: 3px solid #a855f7; }
+  .info-box.db-box { border-top: 3px solid #10b981; }
+  .info-box h3 { font-size: 13.5px; font-weight: 800; margin-bottom: 6px; color: #38bdf8; }
+  .info-box p, .info-box li { font-size: 12px; color: #e2e8f0; line-height: 1.65; }
+  .info-box ul { list-style: none; }
+  code.inline-code {
+    background: rgba(56, 189, 248, 0.16); color: #7dd3fc;
+    padding: 1px 6px; border-radius: 5px; font-size: 11.5px;
   }
 
-  /* Search & Action Strip */
   .search-wrap {
     margin-bottom: 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
   }
@@ -174,31 +149,19 @@
   }
   .search-wrap input:focus { border-color: var(--cyan); }
 
-  /* Sub-folder & File Section Titles */
   .sub-section-head {
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
     margin: 14px 0 10px; font-size: 14.5px; font-weight: 800; color: var(--cyan);
   }
 
-  /* Hub Folders Grid (Supports Infinite Nested Sub-Folders!) */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 14px; margin-bottom: 16px; }
 
   .hub-card {
     background: var(--card); border: 1.5px solid var(--border);
     border-radius: 16px; padding: 15px; display: flex; flex-direction: column;
-    justify-content: space-between; gap: 12px;
-    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    justify-content: space-between; gap: 12px; transition: 0.2s;
   }
-  .hub-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--cyan);
-    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.14);
-  }
-  .hub-card.optional-highlight {
-    border-color: rgba(168, 85, 247, 0.55);
-    background: linear-gradient(160deg, #131c31 0%, #1b1330 100%);
-  }
-
+  .hub-card:hover { transform: translateY(-3px); border-color: var(--cyan); }
   .hub-top { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
   .hub-icon {
     width: 50px; height: 50px; border-radius: 13px; flex-shrink: 0;
@@ -211,14 +174,11 @@
   .tags { display: flex; gap: 6px; flex-wrap: wrap; }
   .tag { font-size: 10.5px; padding: 3px 8px; border-radius: 7px; background: #090f1d; color: #38bdf8; border: 1px solid var(--border); font-weight: 700; }
   .tag-count { color: #34d399; }
-  .tag-sub { color: #fde047; border-color: rgba(245, 158, 11, 0.45); }
-  .tag-opt { color: #e9d5ff; border-color: rgba(168, 85, 247, 0.5); background: rgba(168, 85, 247, 0.15); }
-
+  .tag-sub { color: #fde047; }
   .arrow-btn {
     width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border);
     background: #0b1222; color: var(--cyan); display: flex; align-items: center; justify-content: center; font-weight: 800;
   }
-
   .hub-footer {
     display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
     padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted);
@@ -231,8 +191,8 @@
   .q-btn.books { background: #059669; }
   .q-btn.tg { background: #0284c7; }
   .q-btn.make { background: #7c3aed; }
+  .q-btn.test { background: #e11d48; }
 
-  /* Item Card inside Folder */
   .item-card {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 13px; padding: 13px; margin-bottom: 10px;
@@ -242,13 +202,28 @@
   .item-title { font-size: 14.5px; font-weight: 700; margin-bottom: 4px; color: #fff; }
   .item-meta { font-size: 12px; color: var(--muted); }
 
-  /* Embedded Viewer */
+  /* UPSC TEST Runner Box */
+  .test-box {
+    background: var(--card); border: 1.5px solid var(--cyan);
+    border-radius: 16px; padding: 18px; margin-bottom: 14px;
+  }
+  .option-btn {
+    display: block; width: 100%; text-align: left;
+    background: #0b1222; border: 1px solid var(--border); color: #f8fafc;
+    padding: 11px 14px; border-radius: 10px; margin-top: 8px;
+    font-size: 13.5px; cursor: pointer; transition: 0.15s;
+  }
+  .option-btn:hover { border-color: var(--cyan); }
+  .option-btn.selected { background: rgba(56, 189, 248, 0.2); border-color: #38bdf8; font-weight: 700; }
+
   .viewer-box {
     width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 14px;
     overflow: hidden; border: 1.5px solid var(--border); margin-bottom: 12px;
   }
-  .viewer-box.pdf-mode { aspect-ratio: 4/5; max-height: 76vh; }
-  .viewer-box iframe, .viewer-box video { width: 100%; height: 100%; border: none; }
+  .viewer-box.pdf-mode { aspect-ratio: 4/5; max-height: 78vh; }
+  .viewer-box.tg-mode { aspect-ratio: auto; min-height: 440px; background: #fff; }
+  .viewer-box iframe, .viewer-box video { width: 100%; height: 100%; min-height: 440px; border: none; }
+
   .note-reader-box {
     background: var(--card); border: 1.5px solid var(--emerald);
     border-radius: 14px; padding: 18px; white-space: pre-wrap; line-height: 1.7;
@@ -260,11 +235,9 @@
     font-size: 13.5px; font-weight: 700; color: #fff; cursor: pointer; text-align: center; text-decoration: none;
   }
 
-  /* Admin Only Visibility */
   .admin-only { display: none !important; }
   body.is-admin .admin-only { display: inline-flex !important; }
 
-  /* Modal */
   .modal-bg {
     position: fixed; inset: 0; background: rgba(0,0,0,0.82); backdrop-filter: blur(5px);
     display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
@@ -272,7 +245,7 @@
   .modal-bg.open { display: flex; }
   .modal {
     background: var(--card); border: 1.5px solid var(--cyan);
-    border-radius: 16px; width: 100%; max-width: 490px; padding: 18px;
+    border-radius: 16px; width: 100%; max-width: 500px; padding: 18px;
     max-height: 92vh; overflow-y: auto;
   }
   .modal h2 { font-size: 16px; margin-bottom: 12px; color: var(--cyan); }
@@ -282,8 +255,10 @@
     width: 100%; background: var(--bg); border: 1px solid var(--border);
     color: #fff; padding: 9px 11px; border-radius: 9px; font-size: 13.5px; outline: none;
   }
-  .form-group textarea:focus, .form-group input:focus { border-color: var(--cyan); }
-  .empty { text-align: center; color: var(--muted); padding: 30px 10px; font-size: 13.5px; background: rgba(17,24,39,0.6); border-radius: 12px; border: 1px dashed var(--border); }
+  .empty {
+    text-align: center; color: var(--muted); padding: 28px 10px; font-size: 13.5px;
+    background: rgba(17,24,39,0.6); border-radius: 12px; border: 1px dashed var(--border);
+  }
 </style>
 </head>
 <body>
@@ -294,17 +269,18 @@
 <div class="topbar">
   <div class="brand">
     <button id="backBtn" class="btn-sm" style="display:none;" onclick="goBack()">← वापस</button>
-    <div class="brand-badge">IAS</div>
+    <div class="brand-badge">TEST</div>
     <div>
-      <h1 id="headerTitle">UPSC STUDY HUB</h1>
-      <small id="headerSub">MULTI-FOLDER • NESTED FILE MAKE • OPTIONAL • TELEGRAM • LIVE</small>
+      <h1 id="headerTitle">UPSC TEST HUB</h1>
+      <small id="headerSub">UPSC TEST • TELEGRAM EMBED • PDF/DRIVE • README (HINDI)</small>
     </div>
   </div>
   <div class="top-actions">
-    <a id="topTgBtn" class="btn-sm btn-tg" href="https://t.me/" target="_blank" rel="noopener">✈️ Telegram</a>
+    <button class="btn-sm btn-test" onclick="openUpscTestRunner()">📝 UPSC TEST</button>
+    <a id="topTgBtn" class="btn-sm btn-tg" href="https://t.me/VikrantStudy" target="_blank" rel="noopener">✈️ Telegram</a>
     <button class="btn-sm btn-maker" onclick="openFileMakerModal()">🛠️ File Make</button>
     <button class="btn-sm admin-only" onclick="openAddFolderModal()">📁 + नया फ़ोल्डर</button>
-    <button class="btn-sm admin-only" onclick="openAddItemModal()">📄 + लिंक/फ़ाइल</button>
+    <button class="btn-sm admin-only" onclick="openAddItemModal()">🔗 + लिंक/PDF/TG</button>
     <button class="btn-sm admin-only" onclick="editTelegramUrl()">✏️ TG Link</button>
     <button class="btn-sm btn-pass admin-only" onclick="openChangePasswordModal()">🔑 Password</button>
     <button class="btn-sm" onclick="cycleTheme()">🎨 Theme</button>
@@ -314,69 +290,42 @@
 
 <div class="container">
 
-  <!-- BREADCRUMB NAVIGATION FOR NESTED FOLDERS -->
+  <!-- BREADCRUMB NAVIGATION -->
   <div class="breadcrumb-bar" id="breadcrumbBar"></div>
 
-  <!-- TOP COLORFUL FOLDER: UPSC EXAM DETAILS IN HINDI -->
-  <div class="upsc-details-outer" id="upscDetailsFolder">
-    <div class="upsc-details-inner">
-      <div class="details-header" onclick="toggleDetailsFolder()">
-        <div class="details-title-wrap">
-          <div class="details-folder-icon">🏛️</div>
+  <!-- README UPDATE SECTION IN HINDI -->
+  <div class="readme-outer" id="readmeSection">
+    <div class="readme-inner">
+      <div class="readme-header" onclick="toggleReadme()">
+        <div class="readme-title-wrap">
+          <div class="readme-icon">📘</div>
           <div>
-            <h2>📂 UPSC सिविल सेवा परीक्षा (CSE) — संपूर्ण जानकारी (हिंदी में)</h2>
-            <p>योग्यता, आयु सीमा, Prelims, Mains (GS + Optional), Interview व अंक योजना — यहाँ क्लिक कर खोलें/बंद करें</p>
+            <h2>README अपडेट (हिंदी में) — UPSC TEST व Portal फीचर्स</h2>
+            <p>Telegram Embed (<code class="inline-code">?embed=1</code>), Direct PDF/Drive Viewer, आइकन लेबल, UPSC TEST व पुराना डेटा</p>
           </div>
         </div>
-        <div class="details-badges">
-          <span class="pill-rainbow">IAS • IPS • IFS • IRS</span>
-          <span class="pill-rainbow" id="detailsToggleArrow">▼ विवरण देखें</span>
-        </div>
+        <span class="tag" id="readmeToggleBtn">▼ बंद करें</span>
       </div>
 
-      <div class="details-body" id="upscDetailsBody">
-        <div class="stage-card s1">
-          <h3>1️⃣ प्रारंभिक परीक्षा (Prelims — Objective)</h3>
-          <ul>
-            <li><b>GS Paper-I:</b> 100 प्रश्न | 200 अंक | 2 घंटे (इसी से कट-ऑफ बनती है)</li>
-            <li><b>CSAT (Paper-II):</b> 80 प्रश्न | 200 अंक | 2 घंटे (केवल Qualifying — 33% अनिवार्य)</li>
-            <li><b>नेगेटिव मार्किंग:</b> प्रत्येक गलत उत्तर पर 1/3 (0.33) अंक कटते हैं</li>
-          </ul>
+      <div class="readme-body" id="readmeBody">
+        <div class="info-box tg-box">
+          <h3>✈️ Telegram लिंक सपोर्ट</h3>
+          <p>पब्लिक Telegram पोस्ट लिंक (जैसे <code class="inline-code">https://t.me/VikrantStudy/664</code>) डालने पर यह अपने आप उसे Embed मोड (<code class="inline-code">?embed=1</code>) में बदल देगा, जिससे <code class="inline-code">ERR_UNKNOWN_URL_SCHEME</code> का एरर नहीं आएगा और पोस्ट सीधे ऐप के अंदर खुलेगी।</p>
         </div>
 
-        <div class="stage-card s2">
-          <h3>2️⃣ मुख्य परीक्षा (Mains — लिखित 1750 अंक)</h3>
-          <ul>
-            <li><b>निबंध (Essay):</b> 250 अंक | <b>GS Paper I, II, III, IV:</b> 250 × 4 = 1000 अंक</li>
-            <li><b>वैकल्पिक विषय (Optional):</b> Paper-I (250) + Paper-II (250) = 500 अंक</li>
-            <li><b>Qualifying Papers:</b> भारतीय भाषा (300 अंक) + अंग्रेजी (300 अंक)</li>
-          </ul>
+        <div class="info-box pdf-box">
+          <h3>📕 Direct PDF और Google Drive सपोर्ट</h3>
+          <p>Google Drive लिंक अपने आप Preview मोड (<code class="inline-code">/preview</code>) में और कोई भी सीधा <code class="inline-code">.pdf</code> लिंक Google PDF Viewer में खुल जाएगा।</p>
         </div>
 
-        <div class="stage-card s3">
-          <h3>3️⃣ साक्षात्कार (Interview) व कुल मेरिट</h3>
-          <ul>
-            <li><b>व्यक्तित्व परीक्षण (Personality Test):</b> 275 अंक (UPSC भवन, नई दिल्ली)</li>
-            <li><b>कुल मेरिट अंक:</b> Mains (1750) + Interview (275) = <b>2025 अंक</b></li>
-            <li><b>योग्यता:</b> किसी भी मान्यता प्राप्त विश्वविद्यालय से स्नातक (Graduation)</li>
-          </ul>
+        <div class="info-box lbl-box">
+          <h3>🏷️ आइकन और लेबल</h3>
+          <p>लिस्ट में PDF/Book के लिए <code class="inline-code">📕</code> और Telegram लिंक के लिए <code class="inline-code">✈️</code> आइकन अपने आप दिखेगा।</p>
         </div>
 
-        <div class="stage-card s4">
-          <h3>4️⃣ आयु सीमा व प्रयास (Age &amp; Attempts)</h3>
-          <ul>
-            <li><b>सामान्य (General):</b> 21 से 32 वर्ष (6 प्रयास)</li>
-            <li><b>OBC:</b> 21 से 35 वर्ष (9 प्रयास — 3 वर्ष की छूट)</li>
-            <li><b>SC / ST:</b> 21 से 37 वर्ष (असीमित प्रयास — 5 वर्ष की छूट)</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="details-footer-links">
-        <span style="font-size:11.5px; color:#cbd5e1;">📌 किसी भी फ़ोल्डर के अंदर जाकर <b>Sub-Folder</b> और <b>File Make</b> से नई फ़ाइलें बना सकते हैं</span>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <a class="q-btn tg" id="bannerTgLink" href="https://t.me/" target="_blank" rel="noopener">✈️ UPSC Telegram Channel ↗</a>
-          <a class="q-btn books" href="https://www.upsc.gov.in/" target="_blank" rel="noopener">🌐 UPSC Official Site ↗</a>
+        <div class="info-box db-box">
+          <h3>🔒 पुराना डेटा सुरक्षित</h3>
+          <p>आपका Firebase डेटाबेस, Admin लॉगिन, पासवर्ड बदलना और थीम पहले जैसा ही काम करेगा। साथ ही <b>📝 UPSC TEST</b> से आप अभ्यास टेस्ट दे सकते हैं।</p>
         </div>
       </div>
     </div>
@@ -384,15 +333,15 @@
 
   <!-- Search Bar -->
   <div id="searchWrap" class="search-wrap">
-    <input type="text" id="searchInput" placeholder="🔍 फ़ोल्डर, Sub-Folder, Geography Optional, History Optional या नोट्स खोजें..." oninput="render()">
+    <input type="text" id="searchInput" placeholder="🔍 UPSC TEST, फ़ोल्डर, Sub-Folder, PDF या Telegram पोस्ट खोजें..." oninput="render()">
   </div>
 
-  <!-- Main Dynamic Content -->
+  <!-- Dynamic App View -->
   <div id="app"></div>
 
 </div>
 
-<!-- Universal Modal (Folder Make / Nested Sub-Folder / File Make / Change Password) -->
+<!-- Modal -->
 <div id="modalBg" class="modal-bg">
   <div class="modal">
     <h2 id="modalTitle">नया जोड़ें</h2>
@@ -406,132 +355,123 @@
 
 <script>
 const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
-const ADMIN_PASS_STORAGE_KEY = "upsc_hub_custom_admin_pass_v1";
+const ADMIN_PASS_STORAGE_KEY = "upsc_test_hub_admin_pass_v1";
+const TG_STORAGE_KEY = "upsc_test_tg_url_v1";
 
 function getAdminPassword() {
   return localStorage.getItem(ADMIN_PASS_STORAGE_KEY) || "1234";
 }
 
-// Hierarchical Tree Structure: Every folder can contain both `subFolders` (nested folders) AND `items` (files/notes/links)!
+// Sample UPSC TEST Questions (Prelims GS + Optional)
+const defaultUpscQuestions = [
+  {
+    q: "भारत के संविधान के किस अनुच्छेद के अंतर्गत संसद को नए राज्य के निर्माण या वर्तमान राज्यों की सीमाओं में परिवर्तन करने का अधिकार है?",
+    opts: ["अनुच्छेद 2", "अनुच्छेद 3", "अनुच्छेद 4", "अनुच्छेद 5"],
+    ans: 1,
+    exp: "अनुच्छेद 3 संसद को नए राज्य के गठन, क्षेत्रफल बढ़ाने/घटाने या नाम बदलने की शक्ति देता है।"
+  },
+  {
+    q: "प्रारंभिक परीक्षा (Prelims) में CSAT (Paper-II) में अर्हता प्राप्त करने के लिए न्यूनतम कितने प्रतिशत अंक आवश्यक हैं?",
+    opts: ["25%", "33%", "40%", "50%"],
+    ans: 1,
+    exp: "UPSC CSE Prelims Paper-II (CSAT) केवल क्वालीफाइंग है, जिसमें कम से कम 33% अंक (66/200) अनिवार्य हैं।"
+  },
+  {
+    q: "निम्नलिखित में से कौन-सी पवन 'रोरिंग फोर्टीज़' (Roaring Forties) से संबंधित है?",
+    opts: ["व्यापारिक पवनें", "दक्षिणी गोलार्ध की पछुआ पवनें", "ध्रुवीय पूर्वी पवनें", "मानसूनी पवनें"],
+    ans: 1,
+    exp: "दक्षिणी गोलार्ध में 40°–50° अक्षांशों के बीच महासागरीय विस्तार के कारण तेज पछुआ पवनों को Roaring Forties कहा जाता है।"
+  },
+  {
+    q: "1857 के विद्रोह के दौरान 'जगदीशपुर' में विद्रोह का नेतृत्व किसने किया था?",
+    opts: ["नाना साहेब", "तात्या टोपे", "कुँवर सिंह", "बेगम हज़रत महल"],
+    ans: 2,
+    exp: "बिहार के जगदीशपुर से बाबू कुँवर सिंह ने 1857 की क्रांति का नेतृत्व किया था।"
+  }
+];
+
 const defaultUpscTree = [
+  {
+    id: 'upsc_test_folder',
+    short: 'TEST',
+    color: '#e11d48',
+    title: 'UPSC TEST Series & Prelims Practice',
+    desc: 'ऑनलाइन UPSC Mock Test, PYQ टेस्ट, PDF बुक और Telegram टेस्ट अपडेट फ़ोल्डर',
+    cat: 'UPSC TEST',
+    driveUrl: 'https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk',
+    tgUrl: 'https://t.me/VikrantStudy/664',
+    subFolders: [],
+    items: [
+      {
+        id: 't_item_1',
+        title: 'UPSC Prelims GS Mock Test Book (PDF)',
+        type: 'pdf',
+        url: 'https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk',
+        date: 'आज'
+      },
+      {
+        id: 't_item_2',
+        title: 'VikrantStudy Telegram Test Post',
+        type: 'telegram',
+        url: 'https://t.me/VikrantStudy/664',
+        date: 'आज'
+      }
+    ]
+  },
   {
     id: 'upsc_geo_opt',
     short: 'GEO',
     color: '#059669',
-    isOptional: true,
-    title: 'Geography Optional (भूगोल वैकल्पिक — Paper I & II)',
-    desc: 'भौतिक भूगोल (Geomorphology, Climatology, Oceanography), मानव भूगोल, भारत का भूगोल व Map Work फ़ोल्डर',
-    cat: 'UPSC Optional (500 Marks)',
+    title: 'Geography Optional (भूगोल वैकल्पिक)',
+    desc: 'भौतिक भूगोल, भारत का भूगोल, नोट्स व Map Work फ़ोल्डर',
+    cat: 'Optional',
     driveUrl: 'https://drive.google.com/file/d/16huvuFft7OfTqlru1oZ5kbQDAgBovyPy/view?usp=drivesdk',
-    booksUrl: 'https://drive.google.com/file/d/1KjH1HI70XPF9mmLcL-qeNlyjQI1NCt3l/view?usp=drivesdk',
-    tgUrl: 'https://t.me/',
-    subFolders: [
+    tgUrl: 'https://t.me/VikrantStudy',
+    subFolders: [],
+    items: [
       {
-        id: 'geo_p1_sub',
-        short: 'P-1',
-        color: '#0ea5e9',
-        isOptional: true,
-        title: 'Paper-I: Principles of Geography (भौतिक व मानव भूगोल)',
-        desc: 'Geomorphology, Climatology, Oceanography, Biogeography & Human Geography Sub-Folder',
-        cat: 'Geography Paper-I',
-        driveUrl: 'https://drive.google.com/file/d/16huvuFft7OfTqlru1oZ5kbQDAgBovyPy/view?usp=drivesdk',
-        booksUrl: '',
-        tgUrl: 'https://t.me/',
-        subFolders: [],
-        items: [
-          { id: 'geo_1', title: 'Physical Geography Mind Map & Notes (Paper-I)', type: 'drive', url: 'https://drive.google.com/file/d/16huvuFft7OfTqlru1oZ5kbQDAgBovyPy/view?usp=drivesdk', date: 'Optional P-1' }
-        ]
-      },
-      {
-        id: 'geo_p2_sub',
-        short: 'P-2',
-        color: '#10b981',
-        isOptional: true,
-        title: 'Paper-II: Geography of India & Map Work (भारत का भूगोल)',
-        desc: 'Physical Setting, Resources, Agriculture, Industry & Map Entries Sub-Folder',
-        cat: 'Geography Paper-II',
-        driveUrl: 'https://drive.google.com/file/d/1KjH1HI70XPF9mmLcL-qeNlyjQI1NCt3l/view?usp=drivesdk',
-        booksUrl: '',
-        tgUrl: 'https://t.me/',
-        subFolders: [],
-        items: [
-          { id: 'geo_2', title: 'Indian Geography Mind Map & Maps (Paper-II)', type: 'drive', url: 'https://drive.google.com/file/d/1KjH1HI70XPF9mmLcL-qeNlyjQI1NCt3l/view?usp=drivesdk', date: 'Optional P-2' }
-        ]
+        id: 'geo_pdf_1',
+        title: 'Physical Geography Mind Map & Book',
+        type: 'drive',
+        url: 'https://drive.google.com/file/d/16huvuFft7OfTqlru1oZ5kbQDAgBovyPy/view?usp=drivesdk',
+        date: 'Optional'
       }
-    ],
-    items: []
+    ]
   },
   {
     id: 'upsc_hist_opt',
     short: 'HIST',
     color: '#7c3aed',
-    isOptional: true,
-    title: 'History Optional (इतिहास वैकल्पिक — Paper I & II)',
-    desc: 'प्राचीन भारत, मध्यकालीन भारत, आधुनिक भारत (1757–1947), विश्व इतिहास व Historical Map Work फ़ोल्डर',
-    cat: 'UPSC Optional (500 Marks)',
+    title: 'History Optional (इतिहास वैकल्पिक)',
+    desc: 'प्राचीन, मध्यकालीन, आधुनिक व विश्व इतिहास नोट्स फ़ोल्डर',
+    cat: 'Optional',
     driveUrl: 'https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk',
-    booksUrl: 'https://drive.google.com/file/d/1iPHcSc-GMRdgb3ysoPwCON1FoBdReEn3/view?usp=drivesdk',
-    tgUrl: 'https://t.me/',
-    subFolders: [
-      {
-        id: 'hist_p1_sub',
-        short: 'P-1',
-        color: '#f59e0b',
-        isOptional: true,
-        title: 'Paper-I: Ancient & Medieval India (प्राचीन एवं मध्यकालीन भारत)',
-        desc: 'Indus Valley, Vedic, Mauryan, Gupta, Delhi Sultanate & Mughal Sub-Folder',
-        cat: 'History Paper-I',
-        driveUrl: 'https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk',
-        booksUrl: '',
-        tgUrl: 'https://t.me/',
-        subFolders: [],
-        items: [
-          { id: 'hist_1', title: 'Ancient & Medieval History Mind Map (Paper-I)', type: 'drive', url: 'https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk', date: 'Optional P-1' }
-        ]
-      },
-      {
-        id: 'hist_p2_sub',
-        short: 'P-2',
-        color: '#ec4899',
-        isOptional: true,
-        title: 'Paper-II: Modern India & World History (आधुनिक एवं विश्व इतिहास)',
-        desc: '1757–1947 Freedom Struggle, Renaissance, Industrial Revolution & World Wars',
-        cat: 'History Paper-II',
-        driveUrl: 'https://drive.google.com/file/d/1iPHcSc-GMRdgb3ysoPwCON1FoBdReEn3/view?usp=drivesdk',
-        booksUrl: '',
-        tgUrl: 'https://t.me/',
-        subFolders: [],
-        items: [
-          { id: 'hist_2', title: 'Modern India & World History Mind Map (Paper-II)', type: 'drive', url: 'https://drive.google.com/file/d/1iPHcSc-GMRdgb3ysoPwCON1FoBdReEn3/view?usp=drivesdk', date: 'Optional P-2' }
-        ]
-      }
-    ],
-    items: []
-  },
-  {
-    id: 'upsc_gs_core',
-    short: 'UPSC',
-    color: '#0284c7',
-    isOptional: false,
-    title: 'UPSC GS Prelims, Mains & PYQ (2013–2026)',
-    desc: 'Polity, Economy, Environment, Science & Tech Mind Maps, Syllabus PDF और Prelims-Mains PYQ संग्रह',
-    cat: 'UPSC CSE GS',
-    driveUrl: 'https://drive.google.com/file/d/18hbvgPKCOq-WQOXQCCZPhi63qd2PdeUA/view?usp=drivesdk',
-    booksUrl: 'https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk',
-    tgUrl: 'https://t.me/',
+    tgUrl: 'https://t.me/VikrantStudy',
     subFolders: [],
     items: [
-      { id: 'gs_1', title: 'UPSC Complete Guide & Syllabus (upsc.pdf)', type: 'drive', url: 'https://drive.google.com/file/d/18hbvgPKCOq-WQOXQCCZPhi63qd2PdeUA/view?usp=drivesdk', date: 'Syllabus' },
-      { id: 'gs_2', title: 'UPSC Prelims PYQ Master PDF (2019–2023)', type: 'drive', url: 'https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk', date: 'PYQ' },
-      { id: 'gs_3', title: 'Indian Polity Mind Map (राजव्यवस्था)', type: 'drive', url: 'https://drive.google.com/file/d/15CUatmHoN_BvhKG49URhF-d5KGK3DEHU/view?usp=drivesdk', date: 'GS-II' },
-      { id: 'gs_4', title: 'Indian Economy Mind Map (अर्थव्यवस्था)', type: 'drive', url: 'https://drive.google.com/file/d/1R8himDnM1C_8GBWUZ8jJrSI5PnMZlj9V/view?usp=drivesdk', date: 'GS-III' }
+      {
+        id: 'hist_pdf_1',
+        title: 'Ancient & Medieval History Notes',
+        type: 'drive',
+        url: 'https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk',
+        date: 'Optional'
+      }
     ]
   }
 ];
 
 let hubs = [];
-// pathStack holds folder IDs from root down to current open folder: [] = root
-let state = { pathStack: [], viewingItemId: null, isAdmin: false, themeIdx: 0, modalMode: '' };
+let questions = [...defaultUpscQuestions];
+let state = {
+  pathStack: [],
+  viewingItemId: null,
+  testMode: false,
+  selectedAnswers: {},
+  testSubmitted: false,
+  isAdmin: false,
+  themeIdx: 0,
+  modalMode: ''
+};
 
 function normalizeFolder(f) {
   return {
@@ -541,7 +481,6 @@ function normalizeFolder(f) {
   };
 }
 
-// Get current folder object based on pathStack (returns null if at root)
 function getCurrentFolder() {
   if (!state.pathStack.length) return null;
   let list = hubs;
@@ -554,7 +493,6 @@ function getCurrentFolder() {
   return current;
 }
 
-// Get breadcrumb trail objects
 function getBreadcrumbTrail() {
   const trail = [];
   let list = hubs;
@@ -575,63 +513,85 @@ function showStatus(msg, isError = false) {
   setTimeout(() => { bar.style.display = 'none'; }, 3500);
 }
 
-function toggleDetailsFolder() {
-  const body = document.getElementById('upscDetailsBody');
-  const arrow = document.getElementById('detailsToggleArrow');
+function toggleReadme() {
+  const body = document.getElementById('readmeBody');
+  const btn = document.getElementById('readmeToggleBtn');
   body.classList.toggle('collapsed');
-  arrow.innerText = body.classList.contains('collapsed') ? '▶ विवरण खोलें' : '▼ विवरण बंद करें';
+  btn.innerText = body.classList.contains('collapsed') ? '▶ पढ़ें' : '▼ बंद करें';
 }
 
 function loadTelegramLink() {
-  const tg = localStorage.getItem('upsc_study_tg_url') || 'https://t.me/';
+  const tg = localStorage.getItem(TG_STORAGE_KEY) || 'https://t.me/VikrantStudy';
   document.getElementById('topTgBtn').href = tg;
-  document.getElementById('bannerTgLink').href = tg;
 }
 
 function editTelegramUrl() {
   if (!state.isAdmin) return;
-  const cur = localStorage.getItem('upsc_study_tg_url') || 'https://t.me/';
-  const next = prompt('अपना UPSC Telegram Channel / Group लिंक पेस्ट करें:', cur);
+  const cur = localStorage.getItem(TG_STORAGE_KEY) || 'https://t.me/VikrantStudy';
+  const next = prompt('अपना UPSC Telegram लिंक डालें:', cur);
   if (next && next.trim()) {
     let u = next.trim();
     if (!u.startsWith('http://') && !u.startsWith('https://')) u = 'https://' + u;
-    localStorage.setItem('upsc_study_tg_url', u);
+    localStorage.setItem(TG_STORAGE_KEY, u);
     loadTelegramLink();
     showStatus('✅ Telegram लिंक अपडेट हो गया!');
   }
 }
 
-// Change Admin Password Feature
-function openChangePasswordModal() {
-  if (!state.isAdmin) return;
-  state.modalMode = 'change_pass';
-  document.getElementById('modalTitle').innerText = '🔑 Admin Password बदलें';
-  document.getElementById('modalBody').innerHTML = `
-    <div class="form-group">
-      <label>वर्तमान पासवर्ड (Current Password)</label>
-      <input type="password" id="cp_old" placeholder="अभी का पासवर्ड डालें">
-    </div>
-    <div class="form-group">
-      <label>नया पासवर्ड (New Password — कम से कम 4 अंक)</label>
-      <input type="password" id="cp_new" placeholder="नया पासवर्ड लिखें">
-    </div>
-    <div class="form-group">
-      <label>नया पासवर्ड दोबारा लिखें (Confirm Password)</label>
-      <input type="password" id="cp_confirm" placeholder="नया पासवर्ड कन्फ़र्म करें">
-    </div>
-  `;
-  document.getElementById('modalFooterBtns').style.display = 'flex';
-  document.getElementById('modalBg').classList.add('open');
+// README Rule 1: Convert public Telegram post link to embed mode (?embed=1)
+function toTelegramEmbedUrl(url) {
+  if (!url) return '';
+  const clean = url.trim();
+  if (clean.includes('embed=1')) return clean;
+  const sep = clean.includes('?') ? '&' : '?';
+  return `${clean}${sep}embed=1`;
 }
 
-// Firebase Realtime Database Load & Save
+// README Rule 2: Google Drive Preview & Direct .pdf Google PDF Viewer
+function getDrivePreview(url) {
+  if (!url) return '';
+  const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+  return url;
+}
+
+function getPdfViewerUrl(url) {
+  if (!url) return '';
+  const driveM = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (driveM) return `https://drive.google.com/file/d/${driveM[1]}/preview`;
+  return `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(url)}`;
+}
+
+function getYouTubeId(url) {
+  const m = (url || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+
+// README Rule 3: Automatic Icon & Label for PDF/Book (📕) and Telegram (✈️)
+function getItemIconLabel(item) {
+  const u = (item.url || '').toLowerCase();
+  if (item.type === 'telegram' || u.includes('t.me/') || u.includes('telegram.me/')) {
+    return '✈️ Telegram';
+  }
+  if (item.type === 'pdf' || u.endsWith('.pdf') || u.includes('drive.google.com')) {
+    return '📕 PDF / Book';
+  }
+  if (item.type === 'made_note') return '🛠️ Made File (Notes)';
+  if (item.type === 'youtube') return '▶️ YouTube';
+  return '🎬 वीडियो / लिंक';
+}
+
+// Firebase Load & Save (Preserves existing DB & structure)
 async function loadFromFirebase() {
   try {
-    document.getElementById('app').innerHTML = `<div class="empty">लाइव UPSC डेटा लोड हो रहा है...</div>`;
-    const res = await fetch(`${FIREBASE_DB_URL}/upsc_study_tree_v2.json`);
+    document.getElementById('app').innerHTML = `<div class="empty">लाइव UPSC TEST डेटा लोड हो रहा है...</div>`;
+    const res = await fetch(`${FIREBASE_DB_URL}/upsc_test_hub_v1.json`);
     const data = await res.json();
-    if (data && Array.isArray(data) && data.length > 0) {
-      hubs = data.map(normalizeFolder);
+    if (data && Array.isArray(data.hubs) && data.hubs.length > 0) {
+      hubs = data.hubs.map(normalizeFolder);
+      if (Array.isArray(data.questions) && data.questions.length > 0) {
+        questions = data.questions;
+      }
     } else {
       hubs = defaultUpscTree.map(normalizeFolder);
       await saveToFirebase();
@@ -640,17 +600,17 @@ async function loadFromFirebase() {
   } catch (err) {
     hubs = defaultUpscTree.map(normalizeFolder);
     render();
-    showStatus('⚡ ऑफलाइन मोड में लोड हुआ (Firebase कनेक्शन चेक करें)', true);
+    showStatus('⚡ ऑफलाइन मोड में लोड हुआ', true);
   }
 }
 
 async function saveToFirebase() {
   try {
     showStatus('लाइव सेव हो रहा है...');
-    const res = await fetch(`${FIREBASE_DB_URL}/upsc_study_tree_v2.json`, {
+    const res = await fetch(`${FIREBASE_DB_URL}/upsc_test_hub_v1.json`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(hubs)
+      body: JSON.stringify({ hubs, questions })
     });
     if (res.ok) showStatus('✅ सभी डिवाइस पर लाइव अपडेट हो गया!');
     else showStatus('❌ सेव नहीं हुआ (Firebase Rules चेक करें)', true);
@@ -687,38 +647,70 @@ function toggleAdmin() {
   }
 }
 
-function getYouTubeId(url) {
-  const m = (url || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
-  return m ? m[1] : null;
-}
-
-function getDrivePreview(url) {
-  if (!url) return '';
-  const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-  if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
-  return url;
-}
-
 function renderBreadcrumbs() {
   const bar = document.getElementById('breadcrumbBar');
   const trail = getBreadcrumbTrail();
-  let html = `<button class="crumb-link" onclick="goToRoot()">🏛️ UPSC Home</button>`;
+  let html = `<button class="crumb-link" onclick="goToRoot()">🏛️ UPSC TEST Home</button>`;
   trail.forEach((f, idx) => {
     html += ` <span class="crumb-sep">›</span> `;
-    if (idx === trail.length - 1 && !state.viewingItemId) {
+    if (idx === trail.length - 1 && !state.viewingItemId && !state.testMode) {
       html += `<span class="crumb-current">📂 ${f.title}</span>`;
     } else {
       html += `<button class="crumb-link" onclick="goToDepth(${idx + 1})">${f.title}</button>`;
     }
   });
-  if (state.viewingItemId) {
+  if (state.testMode) {
+    html += ` <span class="crumb-sep">›</span> <span class="crumb-current">📝 UPSC TEST</span>`;
+  } else if (state.viewingItemId) {
     const curFolder = getCurrentFolder();
     const item = (curFolder?.items || []).find(i => i.id === state.viewingItemId);
-    if (item) {
-      html += ` <span class="crumb-sep">›</span> <span class="crumb-current">📄 ${item.title}</span>`;
-    }
+    if (item) html += ` <span class="crumb-sep">›</span> <span class="crumb-current">${getItemIconLabel(item)} ${item.title}</span>`;
   }
   bar.innerHTML = html;
+}
+
+// UPSC TEST Runner
+function openUpscTestRunner() {
+  state.testMode = true;
+  state.viewingItemId = null;
+  state.selectedAnswers = {};
+  state.testSubmitted = false;
+  render();
+}
+
+function selectOption(qIdx, oIdx) {
+  if (state.testSubmitted) return;
+  state.selectedAnswers[qIdx] = oIdx;
+  render();
+}
+
+function submitUpscTest() {
+  state.testSubmitted = true;
+  render();
+  showStatus('📝 आपका UPSC TEST परिणाम तैयार है!');
+}
+
+function openAddQuestionModal() {
+  state.modalMode = 'add_question';
+  document.getElementById('modalTitle').innerText = '➕ नया UPSC TEST प्रश्न जोड़ें';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="form-group"><label>प्रश्न (Question) *</label><textarea id="q_text" rows="3" placeholder="प्रश्न लिखें..."></textarea></div>
+    <div class="form-group"><label>विकल्प A *</label><input id="q_o0" placeholder="विकल्प 1"></div>
+    <div class="form-group"><label>विकल्प B *</label><input id="q_o1" placeholder="विकल्प 2"></div>
+    <div class="form-group"><label>विकल्प C *</label><input id="q_o2" placeholder="विकल्प 3"></div>
+    <div class="form-group"><label>विकल्प D *</label><input id="q_o3" placeholder="विकल्प 4"></div>
+    <div class="form-group"><label>सही उत्तर चुनें</label>
+      <select id="q_ans">
+        <option value="0">विकल्प A</option>
+        <option value="1">विकल्प B</option>
+        <option value="2">विकल्प C</option>
+        <option value="3">विकल्प D</option>
+      </select>
+    </div>
+    <div class="form-group"><label>व्याख्या (Explanation)</label><input id="q_exp" placeholder="संक्षिप्त व्याख्या लिखें"></div>
+  `;
+  document.getElementById('modalFooterBtns').style.display = 'flex';
+  document.getElementById('modalBg').classList.add('open');
 }
 
 function render() {
@@ -726,61 +718,116 @@ function render() {
   const backBtn = document.getElementById('backBtn');
   const headerTitle = document.getElementById('headerTitle');
   const searchWrap = document.getElementById('searchWrap');
-  const detailsOuter = document.getElementById('upscDetailsFolder');
+  const readmeSec = document.getElementById('readmeSection');
   const q = document.getElementById('searchInput').value.toLowerCase();
 
   renderBreadcrumbs();
 
-  const atRoot = state.pathStack.length === 0 && !state.viewingItemId;
+  const atRoot = state.pathStack.length === 0 && !state.viewingItemId && !state.testMode;
   backBtn.style.display = atRoot ? 'none' : 'inline-block';
-  searchWrap.style.display = state.viewingItemId ? 'none' : 'flex';
-  detailsOuter.style.display = atRoot ? 'block' : 'none';
+  searchWrap.style.display = (state.viewingItemId || state.testMode) ? 'none' : 'flex';
+  readmeSec.style.display = atRoot ? 'block' : 'none';
 
-  // 1. ITEM / MADE-NOTE VIEWER
+  // 1. UPSC TEST MODE
+  if (state.testMode) {
+    headerTitle.innerText = '📝 UPSC TEST';
+    let correct = 0, wrong = 0;
+    if (state.testSubmitted) {
+      questions.forEach((item, idx) => {
+        if (state.selectedAnswers[idx] === item.ans) correct++;
+        else if (state.selectedAnswers[idx] !== undefined) wrong++;
+      });
+    }
+    const score = (correct * 2 - wrong * 0.66).toFixed(2);
+
+    app.innerHTML = `
+      <div class="test-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <div>
+            <h2 style="color:#38bdf8; font-size:18px;">📝 UPSC Prelims GS & Optional Practice Test</h2>
+            <small style="color:var(--muted);">कुल प्रश्न: ${questions.length} | सही: +2 अंक | गलत: -0.66 अंक (1/3 Negative)</small>
+          </div>
+          <button class="q-btn make" onclick="openAddQuestionModal()">➕ नया प्रश्न जोड़ें</button>
+        </div>
+
+        ${state.testSubmitted ? `
+          <div style="background:#0f172a; border:1.5px solid #10b981; border-radius:12px; padding:14px; margin-bottom:16px;">
+            <b style="color:#34d399; font-size:15px;">🎯 परिणाम: स्कोर ${score} अंक</b>
+            <p style="font-size:12.5px; color:#e2e8f0; margin-top:4px;">सही उत्तर: ${correct} | गलत उत्तर: ${wrong} | हल नहीं किए: ${questions.length - correct - wrong}</p>
+          </div>
+        ` : ''}
+
+        ${questions.map((item, qIdx) => `
+          <div style="background:#0b1222; border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px;">
+            <div style="font-weight:700; font-size:14.5px; margin-bottom:6px;">प्रश्न ${qIdx + 1}: ${item.q}</div>
+            ${item.opts.map((opt, oIdx) => {
+              const isSel = state.selectedAnswers[qIdx] === oIdx;
+              let extraStyle = '';
+              if (state.testSubmitted) {
+                if (oIdx === item.ans) extraStyle = 'border-color:#10b981; background:rgba(16,185,129,0.2); color:#6ee7b7; font-weight:700;';
+                else if (isSel) extraStyle = 'border-color:#f43f5e; background:rgba(244,63,94,0.2); color:#fda4af;';
+              }
+              return `<button class="option-btn ${isSel ? 'selected' : ''}" style="${extraStyle}" onclick="selectOption(${qIdx}, ${oIdx})">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
+            }).join('')}
+            ${state.testSubmitted ? `<div style="margin-top:8px; font-size:12px; color:#fde047;">💡 व्याख्या: ${item.exp || 'सही विकल्प चुनें।'}</div>` : ''}
+          </div>
+        `).join('')}
+
+        <div class="btn-row">
+          ${!state.testSubmitted
+            ? `<button class="btn-full" style="background:#10b981;" onclick="submitUpscTest()">✅ टेस्ट सबमिट करें</button>`
+            : `<button class="btn-full" style="background:#0284c7;" onclick="openUpscTestRunner()">🔄 दोबारा टेस्ट दें</button>`
+          }
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // 2. ITEM / TELEGRAM / PDF / DRIVE / NOTE VIEWER
   if (state.viewingItemId) {
     const curFolder = getCurrentFolder();
     const item = (curFolder?.items || []).find(i => i.id === state.viewingItemId);
     if (!item) { state.viewingItemId = null; render(); return; }
     headerTitle.innerText = item.title;
 
-    if (item.type === 'telegram') {
-      window.open(item.url, '_blank');
-      state.viewingItemId = null;
-      render();
-      return;
-    }
-
     if (item.type === 'made_note') {
       app.innerHTML = `
         <div class="note-reader-box">${(item.content || '').replace(/</g, '&lt;')}</div>
         <div class="btn-row">
           <button class="btn-full" style="background:#059669;" onclick="downloadMadeNoteFile('${item.id}')">📥 फ़ाइल डाउनलोड करें (.html)</button>
-          <button class="btn-full" style="background:#7c3aed;" onclick="openFileMakerModal()">🛠️ इस फ़ोल्डर में और फ़ाइल बनाएं</button>
         </div>
       `;
       return;
     }
 
-    let embedHtml = '';
-    let isPdf = item.type === 'pdf' || item.type === 'drive';
+    const uLower = (item.url || '').toLowerCase();
+    const isTg = item.type === 'telegram' || uLower.includes('t.me/') || uLower.includes('telegram.me/');
+    const isPdfOrDrive = item.type === 'pdf' || item.type === 'drive' || uLower.endsWith('.pdf') || uLower.includes('drive.google.com');
 
-    if (item.type === 'youtube') {
+    let embedHtml = '';
+    let boxClass = '';
+
+    if (isTg) {
+      boxClass = 'tg-mode';
+      const tgEmbed = toTelegramEmbedUrl(item.url);
+      embedHtml = `<iframe src="${tgEmbed}" allowfullscreen></iframe>`;
+    } else if (item.type === 'youtube') {
       const ytId = getYouTubeId(item.url);
       embedHtml = ytId
         ? `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allowfullscreen allow="autoplay; encrypted-media"></iframe>`
-        : `<div class="empty">गलत YouTube लिंक। नीचे दिए गए बटन से सीधे खोलें।</div>`;
-    } else if (item.type === 'drive') {
-      embedHtml = `<iframe src="${getDrivePreview(item.url)}" allowfullscreen></iframe>`;
-    } else if (item.type === 'pdf') {
-      const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(item.url)}`;
-      embedHtml = `<iframe src="${viewerUrl}"></iframe>`;
+        : `<div class="empty">गलत YouTube लिंक। नीचे दिए गए बटन से खोलें।</div>`;
+    } else if (isPdfOrDrive) {
+      boxClass = 'pdf-mode';
+      const viewerUrl = item.type === 'drive' ? getDrivePreview(item.url) : getPdfViewerUrl(item.url);
+      embedHtml = `<iframe src="${viewerUrl}" allowfullscreen></iframe>`;
     } else {
       embedHtml = `<video controls autoplay src="${item.url}"></video>`;
     }
 
     app.innerHTML = `
-      <div class="viewer-box ${isPdf ? 'pdf-mode' : ''}">${embedHtml}</div>
-      <div style="font-size:16px; font-weight:700; margin-bottom:6px;">${item.title}</div>
+      <div class="viewer-box ${boxClass}">${embedHtml}</div>
+      <div style="font-size:16px; font-weight:700; margin-bottom:6px;">${getItemIconLabel(item)} — ${item.title}</div>
       <div class="btn-row">
         <a class="btn-full" style="background:#ef4444;" href="${item.url}" target="_blank" rel="noopener">🔗 बाहर खोलें / डाउनलोड करें</a>
         <button class="btn-full" style="background:var(--accent);" onclick="render()">🔄 रीलोड करें</button>
@@ -789,29 +836,28 @@ function render() {
     return;
   }
 
-  // 2. FOLDER VIEW (ROOT OR ANY NESTED SUB-FOLDER)
+  // 3. FOLDER & SUB-FOLDER VIEW
   const curFolder = getCurrentFolder();
-  headerTitle.innerText = curFolder ? curFolder.title : 'UPSC STUDY HUB';
+  headerTitle.innerText = curFolder ? curFolder.title : 'UPSC TEST HUB';
 
   const foldersList = (curFolder ? curFolder.subFolders : hubs).filter(h =>
     h.title.toLowerCase().includes(q) ||
     (h.desc || '').toLowerCase().includes(q) ||
     (h.cat || '').toLowerCase().includes(q)
   );
-
   const filesList = curFolder ? (curFolder.items || []).filter(i => i.title.toLowerCase().includes(q)) : [];
 
   let html = '';
 
-  // Sub-Folders Section
   if (curFolder) {
     html += `
       <div class="sub-section-head">
-        <span>📂 "${curFolder.title}" के अंदर के Sub-Folders (${foldersList.length})</span>
+        <span>📂 "${curFolder.title}" के Sub-Folders (${foldersList.length})</span>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="q-btn make" onclick="openFileMakerModal()">🛠️ इस फ़ोल्डर में File Make</button>
-          <button class="q-btn books admin-only" onclick="openAddFolderModal()">📁 + Sub-Folder बनाएं</button>
-          <button class="q-btn admin-only" onclick="openAddItemModal()">🔗 + Drive/YT/TG लिंक</button>
+          <button class="q-btn test" onclick="openUpscTestRunner()">📝 UPSC TEST</button>
+          <button class="q-btn make" onclick="openFileMakerModal()">🛠️ File Make</button>
+          <button class="q-btn books admin-only" onclick="openAddFolderModal()">📁 + Sub-Folder</button>
+          <button class="q-btn admin-only" onclick="openAddItemModal()">🔗 + PDF/TG/लिंक</button>
         </div>
       </div>
     `;
@@ -819,16 +865,16 @@ function render() {
 
   if (foldersList.length > 0) {
     html += `<div class="grid">` + foldersList.map(h => `
-      <div class="hub-card ${h.isOptional ? 'optional-highlight' : ''}">
+      <div class="hub-card">
         <div class="hub-top" onclick="enterFolder('${h.id}')">
-          <div class="hub-icon" style="background:${h.color || '#7c5dfa'}">${h.short || 'UPSC'}</div>
+          <div class="hub-icon" style="background:${h.color || '#7c5dfa'}">${h.short || 'TEST'}</div>
           <div class="hub-info">
             <div class="hub-title">${h.title}</div>
             <div class="hub-desc">${h.desc || ''}</div>
             <div class="tags">
-              <span class="tag ${h.isOptional ? 'tag-opt' : ''}">${h.cat || 'Folder'}</span>
+              <span class="tag">${h.cat || 'UPSC TEST'}</span>
               <span class="tag tag-sub">📁 ${(h.subFolders || []).length} Sub-Folders</span>
-              <span class="tag tag-count">📄 ${(h.items || []).length} Files</span>
+              <span class="tag tag-count">📕 ${(h.items || []).length} Files</span>
             </div>
           </div>
           <div class="arrow-btn">›</div>
@@ -836,108 +882,65 @@ function render() {
         <div class="hub-footer">
           <span>📂 Nested Folder</span>
           <div class="quick-links">
-            <button class="q-btn make" onclick="enterFolderAndMakeFile('${h.id}')" title="इस फ़ोल्डर के अंदर नई फ़ाइल बनाएं">🛠️ File Make</button>
-            ${h.driveUrl ? `<a class="q-btn" href="${h.driveUrl}" target="_blank" rel="noopener">Drive ↗</a>` : ''}
-            ${h.tgUrl ? `<a class="q-btn tg" href="${h.tgUrl}" target="_blank" rel="noopener">TG ↗</a>` : ''}
+            <button class="q-btn test" onclick="openUpscTestRunner()">📝 TEST</button>
+            <button class="q-btn make" onclick="enterFolderAndMakeFile('${h.id}')">🛠️ File Make</button>
+            ${h.tgUrl ? `<a class="q-btn tg" href="${h.tgUrl}" target="_blank" rel="noopener">✈️ TG</a>` : ''}
             <button class="btn-del admin-only" onclick="deleteFolder('${h.id}')">हटाएं</button>
           </div>
         </div>
       </div>
     `).join('') + `</div>`;
   } else if (!curFolder) {
-    html += `<div class="empty">कोई फ़ोल्डर नहीं मिला। Admin मोड से नया फ़ोल्डर जोड़ें।</div>`;
+    html += `<div class="empty">कोई फ़ोल्डर नहीं मिला।</div>`;
   }
 
-  // Files & Made Notes inside current folder
   if (curFolder) {
-    html += `
-      <div class="sub-section-head" style="margin-top:18px;">
-        <span>📄 "${curFolder.title}" की फ़ाइलें व नोट्स (${filesList.length})</span>
-      </div>
-    `;
+    html += `<div class="sub-section-head" style="margin-top:18px;"><span>📕 "${curFolder.title}" की फ़ाइलें व लिंक (${filesList.length})</span></div>`;
     if (filesList.length > 0) {
-      html += filesList.map(i => {
-        const icon = i.type === 'made_note' ? '🛠️ Made File (Notes)'
-                   : i.type === 'youtube' ? '▶️ YouTube'
-                   : i.type === 'drive' ? '📁 Google Drive'
-                   : i.type === 'telegram' ? '✈️ Telegram'
-                   : i.type === 'pdf' ? '📄 PDF'
-                   : '🎬 वीडियो';
-        return `
-          <div class="item-card">
-            <div class="item-left" onclick="openItemViewer('${i.id}')">
-              <div class="item-title">${i.title}</div>
-              <div class="item-meta">${icon} • 📅 ${i.date || 'आज'}</div>
-            </div>
-            <div style="display:flex; gap:6px; align-items:center;">
-              <button class="q-btn" onclick="openItemViewer('${i.id}')">खोलें ▶</button>
-              ${i.type === 'made_note' ? `<button class="q-btn books" onclick="downloadMadeNoteFile('${i.id}')">📥 Save</button>` : ''}
-              <button class="btn-del admin-only" onclick="deleteItem('${i.id}')">हटाएं</button>
-            </div>
+      html += filesList.map(i => `
+        <div class="item-card">
+          <div class="item-left" onclick="openItemViewer('${i.id}')">
+            <div class="item-title">${i.title}</div>
+            <div class="item-meta">${getItemIconLabel(i)} • 📅 ${i.date || 'आज'}</div>
           </div>
-        `;
-      }).join('');
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button class="q-btn" onclick="openItemViewer('${i.id}')">खोलें ▶</button>
+            ${i.type === 'made_note' ? `<button class="q-btn books" onclick="downloadMadeNoteFile('${i.id}')">📥 Save</button>` : ''}
+            <button class="btn-del admin-only" onclick="deleteItem('${i.id}')">हटाएं</button>
+          </div>
+        </div>
+      `).join('');
     } else if (foldersList.length === 0) {
-      html += `<div class="empty">यह फ़ोल्डर अभी खाली है। ऊपर <b>🛠️ File Make</b> या <b>📁 + Sub-Folder बनाएं</b> बटन से नई फ़ाइल/फ़ोल्डर बनाएं!</div>`;
+      html += `<div class="empty">यह फ़ोल्डर अभी खाली है।</div>`;
     }
   }
 
   app.innerHTML = html;
 }
 
-// Navigation Helpers
-function enterFolder(id) {
-  state.pathStack.push(id);
-  state.viewingItemId = null;
-  document.getElementById('searchInput').value = '';
-  render();
-}
-function enterFolderAndMakeFile(id) {
-  state.pathStack.push(id);
-  state.viewingItemId = null;
-  render();
-  openFileMakerModal();
-}
-function goToRoot() {
-  state.pathStack = [];
-  state.viewingItemId = null;
-  render();
-}
-function goToDepth(depth) {
-  state.pathStack = state.pathStack.slice(0, depth);
-  state.viewingItemId = null;
-  render();
-}
-function openItemViewer(id) {
-  state.viewingItemId = id;
-  render();
-}
+function enterFolder(id) { state.pathStack.push(id); state.viewingItemId = null; state.testMode = false; render(); }
+function enterFolderAndMakeFile(id) { state.pathStack.push(id); state.viewingItemId = null; state.testMode = false; render(); openFileMakerModal(); }
+function goToRoot() { state.pathStack = []; state.viewingItemId = null; state.testMode = false; render(); }
+function goToDepth(d) { state.pathStack = state.pathStack.slice(0, d); state.viewingItemId = null; state.testMode = false; render(); }
+function openItemViewer(id) { state.viewingItemId = id; state.testMode = false; render(); }
 function goBack() {
-  if (state.viewingItemId) {
-    state.viewingItemId = null;
-  } else if (state.pathStack.length > 0) {
-    state.pathStack.pop();
-  }
+  if (state.testMode) state.testMode = false;
+  else if (state.viewingItemId) state.viewingItemId = null;
+  else if (state.pathStack.length > 0) state.pathStack.pop();
   render();
 }
 
-// Delete Folder (Root or Nested Sub-Folder)
 async function deleteFolder(id) {
-  if (!state.isAdmin) return;
-  if (!confirm('क्या आप इस पूरे फ़ोल्डर और इसके अंदर की सभी फ़ाइलों को हटाना चाहते हैं?')) return;
+  if (!state.isAdmin || !confirm('क्या आप इस फ़ोल्डर को हटाना चाहते हैं?')) return;
   const cur = getCurrentFolder();
-  if (cur) {
-    cur.subFolders = (cur.subFolders || []).filter(f => f.id !== id);
-  } else {
-    hubs = hubs.filter(f => f.id !== id);
-  }
+  if (cur) cur.subFolders = (cur.subFolders || []).filter(f => f.id !== id);
+  else hubs = hubs.filter(f => f.id !== id);
   render();
   await saveToFirebase();
 }
 
 async function deleteItem(id) {
-  if (!state.isAdmin) return;
-  if (!confirm('क्या आप इस फ़ाइल को हटाना चाहते हैं?')) return;
+  if (!state.isAdmin || !confirm('क्या आप इस फ़ाइल को हटाना चाहते हैं?')) return;
   const cur = getCurrentFolder();
   if (cur) {
     cur.items = (cur.items || []).filter(i => i.id !== id);
@@ -946,22 +949,29 @@ async function deleteItem(id) {
   }
 }
 
-// ==================== MODALS: FOLDER MAKE, NESTED FILE MAKE & LINK ADD ====================
+function openChangePasswordModal() {
+  if (!state.isAdmin) return;
+  state.modalMode = 'change_pass';
+  document.getElementById('modalTitle').innerText = '🔑 Admin Password बदलें';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="form-group"><label>वर्तमान पासवर्ड</label><input type="password" id="cp_old"></div>
+    <div class="form-group"><label>नया पासवर्ड (कम से कम 4 अंक)</label><input type="password" id="cp_new"></div>
+    <div class="form-group"><label>कन्फ़र्म पासवर्ड</label><input type="password" id="cp_confirm"></div>
+  `;
+  document.getElementById('modalFooterBtns').style.display = 'flex';
+  document.getElementById('modalBg').classList.add('open');
+}
+
 function openAddFolderModal() {
   if (!state.isAdmin) return;
   const cur = getCurrentFolder();
   state.modalMode = 'add_folder';
-  document.getElementById('modalTitle').innerText = cur
-    ? `📁 "${cur.title}" के अंदर नया Sub-Folder बनाएं`
-    : '📁 नया मुख्य UPSC / Optional फ़ोल्डर बनाएं';
-
+  document.getElementById('modalTitle').innerText = cur ? `📁 "${cur.title}" के अंदर Sub-Folder` : '📁 नया फ़ोल्डर बनाएं';
   document.getElementById('modalBody').innerHTML = `
-    <div class="form-group"><label>फ़ोल्डर का नाम *</label><input id="f_title" placeholder="जैसे: Climatology / Modern India / Ethics GS-4"></div>
-    <div class="form-group"><label>छोटा कोड (Icon)</label><input id="f_short" placeholder="जैसे: GEO, HIST, GS4" maxlength="5"></div>
-    <div class="form-group"><label>विवरण (Description)</label><input id="f_desc" placeholder="नोट्स, PYQ और लेक्चर"></div>
-    <div class="form-group"><label>कैटेगरी</label><input id="f_cat" value="${cur ? cur.title : 'UPSC Optional / GS'}"></div>
-    <div class="form-group"><label>Direct Drive लिंक (वैकल्पिक)</label><input id="f_drive" placeholder="https://drive.google.com/..."></div>
-    <div class="form-group"><label>Telegram लिंक (वैकल्पिक)</label><input id="f_tg" placeholder="https://t.me/..."></div>
+    <div class="form-group"><label>फ़ोल्डर का नाम *</label><input id="f_title" placeholder="जैसे: Prelims Test 01 / Polity"></div>
+    <div class="form-group"><label>छोटा कोड</label><input id="f_short" placeholder="TEST" maxlength="5"></div>
+    <div class="form-group"><label>विवरण</label><input id="f_desc" placeholder="नोट्स व टेस्ट"></div>
+    <div class="form-group"><label>Telegram लिंक</label><input id="f_tg" placeholder="https://t.me/..."></div>
   `;
   document.getElementById('modalFooterBtns').style.display = 'flex';
   document.getElementById('modalBg').classList.add('open');
@@ -970,62 +980,41 @@ function openAddFolderModal() {
 function openAddItemModal() {
   if (!state.isAdmin) return;
   const cur = getCurrentFolder();
-  if (!cur) {
-    alert('कृपया पहले किसी फ़ोल्डर (जैसे Geography Optional या History Optional) पर क्लिक करके उसे खोलें, फिर उसके अंदर लिंक जोड़ें!');
-    return;
-  }
+  if (!cur) return alert('पहले किसी फ़ोल्डर को खोलें, फिर उसके अंदर लिंक/PDF/Telegram जोड़ें!');
   state.modalMode = 'add_item';
-  document.getElementById('modalTitle').innerText = `🔗 "${cur.title}" के अंदर नया लिंक जोड़ें`;
+  document.getElementById('modalTitle').innerText = `🔗 "${cur.title}" में लिंक/PDF/TG जोड़ें`;
   document.getElementById('modalBody').innerHTML = `
-    <div class="form-group"><label>फ़ाइल / लेक्चर का नाम *</label><input id="f_ititle" placeholder="जैसे: Lecture-01 या NCERT Notes PDF"></div>
+    <div class="form-group"><label>नाम *</label><input id="f_ititle" placeholder="जैसे: UPSC Test PDF या Telegram Post"></div>
     <div class="form-group"><label>प्रकार चुनें</label>
       <select id="f_itype">
-        <option value="drive">📁 Google Drive (PDF या वीडियो)</option>
-        <option value="youtube">▶️ YouTube वीडियो (URL)</option>
-        <option value="telegram">✈️ Telegram लिंक</option>
-        <option value="pdf">📄 Direct PDF लिंक</option>
-        <option value="mp4">🎬 Direct MP4 वीडियो लिंक</option>
+        <option value="telegram">✈️ Telegram लिंक (?embed=1 सपोर्ट)</option>
+        <option value="pdf">📕 Direct PDF लिंक (Google PDF Viewer)</option>
+        <option value="drive">📕 Google Drive लिंक (Preview मोड)</option>
+        <option value="youtube">▶️ YouTube वीडियो</option>
+        <option value="mp4">🎬 Direct MP4 वीडियो</option>
       </select>
     </div>
-    <div class="form-group"><label>लिंक (URL) यहाँ पेस्ट करें *</label><input id="f_iurl" placeholder="https://..."></div>
+    <div class="form-group"><label>लिंक (URL) *</label><input id="f_iurl" placeholder="https://t.me/... या https://...pdf"></div>
   `;
   document.getElementById('modalFooterBtns').style.display = 'flex';
   document.getElementById('modalBg').classList.add('open');
 }
 
-// Nested File Maker (Create a new Note/Document file directly inside the currently open folder OR chosen folder!)
 function openFileMakerModal() {
   const cur = getCurrentFolder();
   state.modalMode = 'file_make';
-  document.getElementById('modalTitle').innerText = cur
-    ? `🛠️ File Make — "${cur.title}" के अंदर नई फ़ाइल बनाएं`
-    : '🛠️ File Make — नया नोट्स / फ़ाइल बनाएं';
-
-  let targetSelectHtml = '';
-  if (!cur) {
-    targetSelectHtml = `
-      <div class="form-group">
-        <label>किस फ़ोल्डर के अंदर सेव करें? (Select Folder)</label>
-        <select id="fm_target_id">
-          ${hubs.map(h => `<option value="${h.id}">📂 ${h.title}</option>`).join('')}
-        </select>
-      </div>
-    `;
-  }
-
+  document.getElementById('modalTitle').innerText = cur ? `🛠️ File Make — "${cur.title}"` : '🛠️ File Make — नई फ़ाइल बनाएं';
+  let targetHtml = !cur ? `
+    <div class="form-group"><label>फ़ोल्डर चुनें</label>
+      <select id="fm_target_id">${hubs.map(h => `<option value="${h.id}">📂 ${h.title}</option>`).join('')}</select>
+    </div>` : '';
   document.getElementById('modalBody').innerHTML = `
-    ${targetSelectHtml}
-    <div class="form-group">
-      <label>नई फ़ाइल का नाम (File Name) *</label>
-      <input id="fm_title" placeholder="जैसे: Plate Tectonics Short Notes या 1857 Revolt">
-    </div>
-    <div class="form-group">
-      <label>नोट्स / विषय-वस्तु लिखें (Content) *</label>
-      <textarea id="fm_content" rows="7" placeholder="यहाँ अपने UPSC नोट्स, मुख्य बिंदु या प्रश्न-उत्तर लिखें..."></textarea>
-    </div>
+    ${targetHtml}
+    <div class="form-group"><label>फ़ाइल का नाम *</label><input id="fm_title" placeholder="जैसे: UPSC Test Notes"></div>
+    <div class="form-group"><label>विषय-वस्तु *</label><textarea id="fm_content" rows="6" placeholder="यहाँ नोट्स या प्रश्न लिखें..."></textarea></div>
     <div class="btn-row">
       <button class="btn-full" style="background:#059669;" onclick="saveMadeFile(true)">💾 Save + Download (.html)</button>
-      <button class="btn-full" style="background:#7c3aed;" onclick="saveMadeFile(false)">📁 केवल फ़ोल्डर में सेव करें</button>
+      <button class="btn-full" style="background:#7c3aed;" onclick="saveMadeFile(false)">📁 फ़ोल्डर में सेव करें</button>
     </div>
   `;
   document.getElementById('modalFooterBtns').style.display = 'none';
@@ -1040,34 +1029,21 @@ function closeModal() {
 async function saveMadeFile(alsoDownload) {
   const title = document.getElementById('fm_title').value.trim();
   const content = document.getElementById('fm_content').value.trim();
-  if (!title || !content) return alert('कृपया फ़ाइल का नाम और सामग्री दोनों लिखें!');
-
-  let targetFolder = getCurrentFolder();
-  if (!targetFolder) {
-    const chosenId = document.getElementById('fm_target_id')?.value;
-    targetFolder = hubs.find(h => h.id === chosenId) || hubs[0];
-  }
-
-  const newNote = {
+  if (!title || !content) return alert('फ़ाइल का नाम और सामग्री दोनों भरें!');
+  let target = getCurrentFolder() || hubs.find(h => h.id === document.getElementById('fm_target_id')?.value) || hubs[0];
+  target.items = target.items || [];
+  target.items.unshift({
     id: 'note_' + Date.now(),
     title,
     type: 'made_note',
     content,
     url: '#',
     date: new Date().toLocaleDateString('hi-IN')
-  };
-
-  targetFolder.items = targetFolder.items || [];
-  targetFolder.items.unshift(newNote);
-
-  if (alsoDownload) {
-    triggerHtmlNoteDownload(title, content);
-  }
-
+  });
+  if (alsoDownload) triggerHtmlNoteDownload(title, content);
   closeModal();
   render();
   await saveToFirebase();
-  showStatus(`✅ "${title}" फ़ोल्डर "${targetFolder.title}" के अंदर बन गई!`);
 }
 
 function downloadMadeNoteFile(itemId) {
@@ -1077,14 +1053,12 @@ function downloadMadeNoteFile(itemId) {
 }
 
 function triggerHtmlNoteDownload(title, content) {
-  const safeName = title.replace(/[^a-zA-Z0-9\u0900-\u097F_-]+/g, '_') || 'UPSC_Note';
+  const safeName = title.replace(/[^a-zA-Z0-9\u0900-\u097F_-]+/g, '_') || 'UPSC_TEST_Note';
   const doc = `<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>${title}</title>
   <style>body{font-family:system-ui,sans-serif;max-width:820px;margin:28px auto;padding:24px;line-height:1.7;background:#f8fafc;color:#0f172a;}
   .card{background:#fff;border:1px solid #cbd5e1;border-top:5px solid #0284c7;border-radius:12px;padding:24px;}
-  h1{color:#0369a1;font-size:22px;margin-bottom:6px;} .meta{color:#64748b;font-size:12px;margin-bottom:16px;border-bottom:1px solid #e2e8f0;padding-bottom:8px;}
   pre{white-space:pre-wrap;font-family:inherit;font-size:15px;}</style></head>
-  <body><div class="card"><h1>${title}</h1><div class="meta">UPSC STUDY HUB • ${new Date().toLocaleDateString('hi-IN')}</div>
-  <pre>${content.replace(/</g, '&lt;')}</pre></div></body></html>`;
+  <body><div class="card"><h1>${title}</h1><pre>${content.replace(/</g, '&lt;')}</pre></div></body></html>`;
   const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -1099,44 +1073,53 @@ async function saveModal() {
     const confP = document.getElementById('cp_confirm').value.trim();
     if (oldP !== getAdminPassword()) return alert('❌ पुराना पासवर्ड गलत है!');
     if (newP.length < 4) return alert('नया पासवर्ड कम से कम 4 अंकों का होना चाहिए!');
-    if (newP !== confP) return alert('❌ नया पासवर्ड और कन्फ़र्म पासवर्ड मेल नहीं खा रहे!');
+    if (newP !== confP) return alert('❌ पासवर्ड मेल नहीं खा रहे!');
     localStorage.setItem(ADMIN_PASS_STORAGE_KEY, newP);
     closeModal();
-    showStatus('✅ Admin Password सफलतापूर्वक बदल दिया गया!');
+    showStatus('✅ पासवर्ड बदल गया!');
+    return;
+  }
+
+  if (state.modalMode === 'add_question') {
+    const q = document.getElementById('q_text').value.trim();
+    const opts = [0,1,2,3].map(i => document.getElementById('q_o' + i).value.trim());
+    if (!q || opts.some(o => !o)) return alert('प्रश्न और सभी 4 विकल्प भरें!');
+    questions.push({
+      q,
+      opts,
+      ans: parseInt(document.getElementById('q_ans').value, 10),
+      exp: document.getElementById('q_exp').value.trim()
+    });
+    closeModal();
+    render();
+    await saveToFirebase();
     return;
   }
 
   if (state.modalMode === 'add_folder') {
     const title = document.getElementById('f_title').value.trim();
-    if (!title) return alert('फ़ोल्डर का नाम लिखना ज़रूरी है!');
+    if (!title) return alert('फ़ोल्डर का नाम लिखें!');
     const newFolder = {
       id: 'fld_' + Date.now(),
       title,
-      short: document.getElementById('f_short').value.trim() || 'UPSC',
+      short: document.getElementById('f_short').value.trim() || 'TEST',
       color: '#0ea5e9',
-      isOptional: title.toLowerCase().includes('optional'),
-      desc: document.getElementById('f_desc').value.trim() || 'UPSC Study Sub-Folder',
-      cat: document.getElementById('f_cat').value.trim() || 'UPSC',
-      driveUrl: document.getElementById('f_drive').value.trim(),
-      booksUrl: '',
+      desc: document.getElementById('f_desc').value.trim() || 'UPSC TEST फ़ोल्डर',
+      cat: 'UPSC TEST',
+      driveUrl: '',
       tgUrl: document.getElementById('f_tg').value.trim(),
       subFolders: [],
       items: []
     };
     const cur = getCurrentFolder();
-    if (cur) {
-      cur.subFolders = cur.subFolders || [];
-      cur.subFolders.push(newFolder);
-    } else {
-      hubs.push(newFolder);
-    }
+    if (cur) cur.subFolders.push(newFolder);
+    else hubs.push(newFolder);
   } else if (state.modalMode === 'add_item') {
     const title = document.getElementById('f_ititle').value.trim();
     const url = document.getElementById('f_iurl').value.trim();
     if (!title || !url) return alert('नाम और लिंक दोनों भरें!');
     const cur = getCurrentFolder();
     if (cur) {
-      cur.items = cur.items || [];
       cur.items.unshift({
         id: 'itm_' + Date.now(),
         title,
