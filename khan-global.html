@@ -10,7 +10,7 @@
     --card: #111827;
     --card-hover: #182235;
     --border: #1e293b;
-    --accent: #e11d48; /* KGS Signature Crimson Red */
+    --accent: #e11d48;
     --accent-light: #fb7185;
     --gold: #f59e0b;
     --blue: #2563eb;
@@ -53,6 +53,7 @@
   .btn-sm:hover { border-color: var(--accent-light); }
   .btn-admin.active { background: var(--gold); color: #000; border-color: var(--gold); }
   .btn-add { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-pass { background: #1e293b; border-color: #475569; color: #fde047; }
   .btn-del { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--red); color: #fca5a5; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
   .btn-del:hover { background: var(--red); color: #fff; }
 
@@ -146,7 +147,7 @@
     overflow: hidden; border: 1px solid var(--border); margin-bottom: 14px;
   }
   .viewer-box.pdf-mode { aspect-ratio: 4/5; max-height: 76vh; }
-  .viewer-box iframe, .viewer-box video { width: 100%; height: 100%; border: none; }
+  .viewer-box iframe, .viewer-box video, .viewer-box embed { width: 100%; height: 100%; border: none; }
   .btn-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
   .btn-full {
     flex: 1; min-width: 140px; padding: 11px; border-radius: 10px; border: none;
@@ -175,7 +176,9 @@
     width: 100%; background: var(--bg); border: 1px solid var(--border);
     color: #fff; padding: 9px 11px; border-radius: 8px; font-size: 13px; outline: none;
   }
+  .form-group input[type="file"] { padding: 7px; cursor: pointer; }
   .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+  .helper-text { font-size: 11px; color: #fbbf24; margin-top: 4px; }
   .empty { text-align: center; color: var(--muted); padding: 45px 15px; font-size: 14px; }
   .status-bar { text-align: center; font-size: 11px; padding: 6px; background: #4c0519; color: #fda4af; display: none; font-weight: 700; }
 </style>
@@ -196,34 +199,34 @@
   <div class="top-actions">
     <button class="btn-sm" onclick="cycleTheme()">🎨 Theme</button>
     <button id="adminAddBtn" class="btn-sm btn-add admin-only" onclick="openAddModal()">+ जोड़ें</button>
+    <button class="btn-sm btn-pass admin-only" onclick="openChangePassModal()">🔑 पासवर्ड बदलें</button>
     <button id="adminBtn" class="btn-sm btn-admin" onclick="toggleAdmin()">🔒 Admin</button>
   </div>
 </div>
 
 <div id="searchWrap" class="search-wrap">
-  <input type="text" id="searchInput" placeholder="KGS बैच, Khan Sir क्लास, नोट्स या टेस्ट खोजें..." oninput="render()">
+  <input type="text" id="searchInput" placeholder="KGS बैच, Khan Sir क्लास, नोट्स, वेबसाइट या टेस्ट खोजें..." oninput="render()">
 </div>
 
 <div id="catBar" class="chips-bar"></div>
 
 <div id="app" class="container"></div>
 
-<!-- Add Modal -->
+<!-- Add / Settings Modal -->
 <div id="modalBg" class="modal-bg">
   <div class="modal">
     <h2 id="modalTitle">नया जोड़ें</h2>
     <div id="modalBody"></div>
     <div class="btn-row">
       <button class="btn-full" style="background:#334155;" onclick="closeModal()">रद्द करें</button>
-      <button class="btn-full" style="background:var(--accent);" onclick="saveModal()">सेव करें (Live)</button>
+      <button class="btn-full" id="modalSaveBtn" style="background:var(--accent);" onclick="saveModal()">सेव करें (Live)</button>
     </div>
   </div>
 </div>
 
 <script>
-// Firebase Realtime Database URL (KGS Portal के लिए अलग नोड '/kgs_hubs.json')
 const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
-const ADMIN_PASS = "1234";
+let currentAdminPass = "1234"; // Firebase से अपडेट होगा
 
 const defaultHubs = [
   {
@@ -236,8 +239,7 @@ const defaultHubs = [
     testUrl: 'https://drive.google.com/',
     items: [
       { id: 'k_101', title: 'Indian Map & Atlas Class-01 | Khan Sir', subject: 'Geography / Map', kind: 'Video Class', type: 'youtube', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', date: 'आज' },
-      { id: 'k_102', title: 'Indian Polity Class Notes & Handouts (PDF)', subject: 'Polity', kind: 'Class Notes', type: 'drive', url: 'https://drive.google.com/', date: 'आज' },
-      { id: 'k_103', title: 'UPSC Prelims GS Mock Test-01 with Explanation', subject: 'Current Affairs', kind: 'Test / PYQ', type: 'drive', url: 'https://drive.google.com/', date: 'आज' }
+      { id: 'k_102', title: 'Khan Global Studies Official Website', subject: 'Current Affairs', kind: 'Website Link', type: 'website', url: 'https://khanglobalstudies.com/', date: 'आज' }
     ]
   },
   {
@@ -259,20 +261,11 @@ const defaultHubs = [
     notesUrl: 'https://drive.google.com/',
     testUrl: '',
     items: []
-  },
-  {
-    id: 'kgs_b4', short: 'BIHAR', color: '#d97706',
-    title: 'Bihar Daroga / BSSC / Police Target Batch',
-    desc: 'Bihar State Exams Complete Classes, Practice Sets & Daily Current Affairs PDF',
-    cat: 'BPSC / Bihar Exams',
-    driveUrl: 'https://drive.google.com/',
-    notesUrl: 'https://drive.google.com/',
-    testUrl: '',
-    items: []
   }
 ];
 
 let hubs = [];
+let modalMode = 'add'; // 'add' या 'password'
 let state = {
   view: 'hubs',
   hubId: null,
@@ -292,10 +285,19 @@ function showStatus(msg, isError = false) {
   setTimeout(() => { bar.style.display = 'none'; }, 3500);
 }
 
-// Firebase से KGS डेटा लोड करना
+// Firebase से डेटा और Admin पासवर्ड लोड करना
 async function loadFromFirebase() {
   try {
     document.getElementById('app').innerHTML = `<div class="empty">KGS Live Batches लोड हो रहे हैं...</div>`;
+    
+    // 1. Admin Password फेच करें
+    const passRes = await fetch(`${FIREBASE_DB_URL}/kgs_admin_pass.json`);
+    const savedPass = await passRes.json();
+    if (savedPass && typeof savedPass === 'string') {
+      currentAdminPass = savedPass;
+    }
+
+    // 2. Batches डेटा फेच करें
     const res = await fetch(`${FIREBASE_DB_URL}/kgs_hubs.json`);
     const data = await res.json();
     if (data && Array.isArray(data)) {
@@ -322,9 +324,9 @@ async function saveToFirebase() {
       body: JSON.stringify(hubs)
     });
     if (res.ok) showStatus("✅ सभी डिवाइस पर लाइव अपडेट हो गया!");
-    else showStatus("❌ सेव नहीं हुआ (Firebase Rules चेक करें)", true);
+    else showStatus("❌ सेव नहीं हुआ (फाइल बड़ी हो सकती है या Firebase Rules चेक करें)", true);
   } catch (err) {
-    showStatus("❌ नेटवर्क एरर!", true);
+    showStatus("❌ नेटवर्क एरर या फाइल साइज बहुत बड़ा है!", true);
   }
 }
 
@@ -342,8 +344,8 @@ function toggleAdmin() {
     document.getElementById('adminBtn').classList.remove('active');
     render();
   } else {
-    const pass = prompt('KGS एडमिन पासवर्ड डालें (डिफ़ॉल्ट: 1234):');
-    if (pass === ADMIN_PASS) {
+    const pass = prompt('KGS एडमिन पासवर्ड डालें:');
+    if (pass === currentAdminPass) {
       state.isAdmin = true;
       document.body.classList.add('is-admin');
       document.getElementById('adminBtn').innerText = '🔓 Admin ON';
@@ -355,10 +357,33 @@ function toggleAdmin() {
   }
 }
 
+// Admin Password बदलने का मोडल
+function openChangePassModal() {
+  if (!state.isAdmin) return;
+  modalMode = 'password';
+  document.getElementById('modalTitle').innerText = '🔑 Admin पासवर्ड बदलें';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="form-group">
+      <label>वर्तमान पासवर्ड (Current Password)</label>
+      <input type="password" id="p_old" placeholder="पुराना पासवर्ड डालें">
+    </div>
+    <div class="form-group">
+      <label>नया पासवर्ड (New Password)</label>
+      <input type="password" id="p_new" placeholder="नया पासवर्ड डालें (कम से कम 4 अक्षर)">
+    </div>
+    <div class="form-group">
+      <label>नया पासवर्ड दोबारा डालें (Confirm)</label>
+      <input type="password" id="p_confirm" placeholder="नया पासवर्ड दोबारा लिखें">
+    </div>
+  `;
+  document.getElementById('modalBg').classList.add('open');
+}
+
 function getYouTubeId(url) {
   const m = (url || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
   return m ? m[1] : null;
 }
+
 function getDrivePreview(url) {
   if (!url) return '';
   const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
@@ -366,15 +391,8 @@ function getDrivePreview(url) {
   return url;
 }
 
-function setCategory(cat) {
-  state.selectedCat = cat;
-  render();
-}
-
-function setSubject(sub) {
-  state.selectedSubject = sub;
-  render();
-}
+function setCategory(cat) { state.selectedCat = cat; render(); }
+function setSubject(sub) { state.selectedSubject = sub; render(); }
 
 function render() {
   const app = document.getElementById('app');
@@ -393,7 +411,6 @@ function render() {
     headerTitle.innerHTML = 'KHAN <span>GLOBAL</span> STUDIES';
     adminAddBtn.innerText = '+ KGS बैच जोड़ें';
 
-    // Category Chips
     const categories = ['All', ...new Set(hubs.map(h => h.cat || 'General'))];
     catBar.innerHTML = categories.map(c => `
       <div class="chip ${state.selectedCat === c ? 'active' : ''}" onclick="setCategory('${c}')">${c}</div>
@@ -436,7 +453,7 @@ function render() {
   else if (state.view === 'items') {
     const hub = hubs.find(h => h.id === state.hubId);
     headerTitle.innerText = hub.title;
-    adminAddBtn.innerText = '+ Class / Notes / Test';
+    adminAddBtn.innerText = '+ File / Video / Link';
 
     const items = hub.items || [];
     const subjects = ['All', 'History', 'Polity', 'Geography / Map', 'Economics', 'Science', 'Bihar Special', 'Current Affairs', 'Other'];
@@ -451,13 +468,23 @@ function render() {
     });
 
     if (!list.length) {
-      app.innerHTML = subTabsHtml + `<div class="empty">इस विषय में अभी कोई क्लास, नोट्स या टेस्ट नहीं है।</div>`;
+      app.innerHTML = subTabsHtml + `<div class="empty">इस विषय में अभी कोई क्लास, फाइल या लिंक नहीं है।</div>`;
       return;
     }
 
+    const typeLabels = {
+      youtube: 'YouTube Video',
+      website: 'Website URL',
+      drive: 'Google Drive',
+      pdf: 'PDF Link',
+      mp4: 'Video Link',
+      local_pdf: 'Uploaded PDF',
+      local_video: 'Uploaded Video'
+    };
+
     app.innerHTML = subTabsHtml + list.map(i => {
-      const badgeIcon = i.kind === 'Test / PYQ' ? '📝' : i.kind === 'Class Notes' ? '📒' : '🎬';
-      const typeLabel = i.type === 'youtube' ? 'YouTube Class' : i.type === 'drive' ? 'Google Drive' : i.type === 'pdf' ? 'PDF Notes' : 'Direct Video';
+      const badgeIcon = i.type === 'website' ? '🌐' : i.kind === 'Test / PYQ' ? '📝' : (i.kind === 'Class Notes' || i.type === 'local_pdf' || i.type === 'pdf') ? '📒' : '🎬';
+      const typeLabel = typeLabels[i.type] || 'Study Link';
       return `
         <div class="item-card">
           <div class="item-left" onclick="openViewer('${i.id}')">
@@ -466,7 +493,7 @@ function render() {
               <div class="item-title">${i.title}</div>
               <div class="item-meta">
                 <span class="sub-pill">${i.subject || 'GS'}</span>
-                <span style="color:#fb7185; font-weight:600;">${i.kind || 'Video Class'}</span>
+                <span style="color:#fb7185; font-weight:600;">${i.kind || 'Content'}</span>
                 <span>• ${typeLabel}</span>
                 <span>• 📅 ${i.date || 'आज'}</span>
               </div>
@@ -483,7 +510,7 @@ function render() {
     headerTitle.innerText = item.title;
 
     let embedHtml = '';
-    let isPdf = item.type === 'pdf' || item.type === 'drive';
+    let isLargeFrame = ['pdf', 'drive', 'local_pdf', 'website'].includes(item.type);
 
     if (item.type === 'youtube') {
       const ytId = getYouTubeId(item.url);
@@ -495,17 +522,24 @@ function render() {
     } else if (item.type === 'pdf') {
       const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(item.url)}`;
       embedHtml = `<iframe src="${viewerUrl}"></iframe>`;
+    } else if (item.type === 'local_pdf') {
+      embedHtml = `<embed src="${item.url}" type="application/pdf" />`;
+    } else if (item.type === 'website') {
+      embedHtml = `<iframe src="${item.url}" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>`;
     } else {
+      // mp4 और local_video दोनों के लिए
       embedHtml = `<video controls autoplay src="${item.url}"></video>`;
     }
 
+    const downloadAttr = (item.type === 'local_pdf' || item.type === 'local_video') ? `download="${item.title}"` : `target="_blank"`;
+
     app.innerHTML = `
-      <div class="viewer-box ${isPdf ? 'pdf-mode' : ''}">${embedHtml}</div>
+      <div class="viewer-box ${isLargeFrame ? 'pdf-mode' : ''}">${embedHtml}</div>
       <div style="font-size:16px; font-weight:700; margin-bottom:4px;">${item.title}</div>
       <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">विषय: ${item.subject || 'GS'} • प्रकार: ${item.kind || 'Content'}</div>
       <div class="btn-row">
-        <a class="btn-full" style="background:#2563eb;" href="${item.url}" target="_blank">🔗 बाहर खोलें / PDF डाउनलोड करें</a>
-        <button class="btn-full" style="background:var(--accent);" onclick="render()">🔄 प्लेयर रीलोड करें</button>
+        <a class="btn-full" style="background:#2563eb;" href="${item.url}" ${downloadAttr}>🔗 बाहर खोलें / डाउनलोड करें</a>
+        <button class="btn-full" style="background:var(--accent);" onclick="render()">🔄 रीलोड करें</button>
       </div>
     `;
   }
@@ -535,7 +569,7 @@ async function deleteHub(id) {
 }
 async function deleteItem(id) {
   if (!state.isAdmin) return;
-  if (confirm('क्या आप इस क्लास/फाइल को हटाना चाहते हैं?')) {
+  if (confirm('क्या आप इस फाइल/लिंक को हटाना चाहते हैं?')) {
     const hub = hubs.find(h => h.id === state.hubId);
     hub.items = (hub.items || []).filter(i => i.id !== id);
     render();
@@ -543,8 +577,25 @@ async function deleteItem(id) {
   }
 }
 
+function toggleSourceInput() {
+  const type = document.getElementById('f_itype').value;
+  const urlGroup = document.getElementById('urlInputGroup');
+  const fileGroup = document.getElementById('fileInputGroup');
+  const fileInput = document.getElementById('f_ifile');
+
+  if (type === 'local_pdf' || type === 'local_video') {
+    urlGroup.style.display = 'none';
+    fileGroup.style.display = 'block';
+    fileInput.accept = type === 'local_pdf' ? 'application/pdf' : 'video/*';
+  } else {
+    urlGroup.style.display = 'block';
+    fileGroup.style.display = 'none';
+  }
+}
+
 function openAddModal() {
   if (!state.isAdmin) return;
+  modalMode = 'add';
   const title = document.getElementById('modalTitle');
   const body = document.getElementById('modalBody');
 
@@ -567,7 +618,7 @@ function openAddModal() {
       <div class="form-group"><label>Test / PYQ फोल्डर लिंक (वैकल्पिक)</label><input id="f_test" placeholder="https://drive.google.com/..."></div>
     `;
   } else if (state.view === 'items') {
-    title.innerText = 'नई Class / Notes / Test जोड़ें';
+    title.innerText = 'नई File / Video / Website लिंक जोड़ें';
     body.innerHTML = `
       <div class="form-group"><label>टाइटल (नाम)</label><input id="f_ititle" placeholder="जैसे: Indian Map Class-01 या Polity Notes"></div>
       <div class="form-group"><label>विषय (Subject)</label>
@@ -586,18 +637,30 @@ function openAddModal() {
         <select id="f_ikind">
           <option value="Video Class">🎬 Video Class</option>
           <option value="Class Notes">📒 Class Notes (PDF)</option>
+          <option value="Website Link">🌐 Website / Quiz Link</option>
           <option value="Test / PYQ">📝 Test Series / PYQ</option>
         </select>
       </div>
-      <div class="form-group"><label>लिंक का प्रकार (Source)</label>
-        <select id="f_itype">
-          <option value="youtube">YouTube वीडियो (URL)</option>
-          <option value="drive">Google Drive (वीडियो या PDF लिंक)</option>
-          <option value="pdf">Direct PDF लिंक</option>
-          <option value="mp4">Direct MP4 वीडियो लिंक</option>
+      <div class="form-group"><label>स्रोत चुनें (Link या Direct File Upload)</label>
+        <select id="f_itype" onchange="toggleSourceInput()">
+          <option value="youtube">📺 YouTube वीडियो लिंक (URL)</option>
+          <option value="website">🌐 वेबसाइट लिंक (Website URL)</option>
+          <option value="local_pdf">📄 डायरेक्ट PDF फाइल अपलोड करें (Device से)</option>
+          <option value="local_video">🎥 डायरेक्ट Video फाइल अपलोड करें (Device से)</option>
+          <option value="drive">☁️ Google Drive (वीडियो या PDF लिंक)</option>
+          <option value="pdf">🔗 Direct PDF लिंक (URL)</option>
+          <option value="mp4">🎞️ Direct MP4 वीडियो लिंक (URL)</option>
         </select>
       </div>
-      <div class="form-group"><label>लिंक (URL) यहाँ पेस्ट करें</label><input id="f_iurl" placeholder="https://..."></div>
+      <div class="form-group" id="urlInputGroup">
+        <label>लिंक (URL) यहाँ पेस्ट करें</label>
+        <input id="f_iurl" placeholder="https://...">
+      </div>
+      <div class="form-group" id="fileInputGroup" style="display:none;">
+        <label>अपने डिवाइस से फाइल चुनें</label>
+        <input type="file" id="f_ifile">
+        <div class="helper-text">⚠️ नोट: लाइव सेव के लिए फाइल 5 MB से छोटी रखें। बड़ी वीडियो/PDF के लिए YouTube या Google Drive लिंक का उपयोग करें।</div>
+      </div>
     `;
   }
   document.getElementById('modalBg').classList.add('open');
@@ -605,7 +668,48 @@ function openAddModal() {
 
 function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
 
+// फाइल को Base64 डेटा में बदलने का फंक्शन
+function readFileAsDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
 async function saveModal() {
+  // 1. यदि पासवर्ड बदलने का मोड है
+  if (modalMode === 'password') {
+    const oldP = document.getElementById('p_old').value;
+    const newP = document.getElementById('p_new').value.trim();
+    const confP = document.getElementById('p_confirm').value.trim();
+
+    if (oldP !== currentAdminPass) return alert('❌ पुराना पासवर्ड गलत है!');
+    if (newP.length < 4) return alert('⚠️ नया पासवर्ड कम से कम 4 अक्षरों का होना चाहिए!');
+    if (newP !== confP) return alert('❌ दोनों नए पासवर्ड मैच नहीं कर रहे हैं!');
+
+    try {
+      showStatus("पासवर्ड अपडेट हो रहा है...");
+      const res = await fetch(`${FIREBASE_DB_URL}/kgs_admin_pass.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(newP)
+      });
+      if (res.ok) {
+        currentAdminPass = newP;
+        closeModal();
+        showStatus("✅ Admin पासवर्ड सफलतापूर्वक बदल गया!");
+      } else {
+        alert("पासवर्ड सेव नहीं हो सका। Firebase Rules चेक करें।");
+      }
+    } catch (e) {
+      alert("नेटवर्क एरर!");
+    }
+    return;
+  }
+
+  // 2. नया बैच जोड़ने का मोड
   if (state.view === 'hubs') {
     const title = document.getElementById('f_title').value.trim();
     if (!title) return alert('बैच का नाम लिखना ज़रूरी है!');
@@ -621,10 +725,31 @@ async function saveModal() {
       testUrl: document.getElementById('f_test').value.trim(),
       items: []
     });
-  } else if (state.view === 'items') {
+  } 
+  // 3. नया कंटेंट (File / Video / Link) जोड़ने का मोड
+  else if (state.view === 'items') {
     const title = document.getElementById('f_ititle').value.trim();
-    const url = document.getElementById('f_iurl').value.trim();
-    if (!title || !url) return alert('टाइटल और लिंक दोनों भरें!');
+    const type = document.getElementById('f_itype').value;
+    if (!title) return alert('टाइटल लिखना ज़रूरी है!');
+
+    let finalUrl = '';
+
+    if (type === 'local_pdf' || type === 'local_video') {
+      const fileInput = document.getElementById('f_ifile');
+      if (!fileInput.files || !fileInput.files[0]) {
+        return alert('कृपया अपने डिवाइस से एक फाइल चुनें!');
+      }
+      const file = fileInput.files[0];
+      if (file.size > 6 * 1024 * 1024) {
+        return alert('⚠️ फाइल 6 MB से बड़ी है! कृपया छोटी फाइल चुनें या Google Drive/YouTube लिंक का उपयोग करें।');
+      }
+      showStatus("फाइल प्रोसेस हो रही है...");
+      finalUrl = await readFileAsDataURL(file);
+    } else {
+      finalUrl = document.getElementById('f_iurl').value.trim();
+      if (!finalUrl) return alert('लिंक (URL) भरना ज़रूरी है!');
+    }
+
     const hub = hubs.find(h => h.id === state.hubId);
     if (!hub.items) hub.items = [];
     hub.items.unshift({
@@ -632,11 +757,12 @@ async function saveModal() {
       title,
       subject: document.getElementById('f_isubject').value,
       kind: document.getElementById('f_ikind').value,
-      type: document.getElementById('f_itype').value,
-      url,
+      type,
+      url: finalUrl,
       date: new Date().toLocaleDateString('hi-IN')
     });
   }
+
   closeModal();
   render();
   await saveToFirebase();
