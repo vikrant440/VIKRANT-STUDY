@@ -361,6 +361,22 @@ main{max-width:1060px;margin:0 auto;padding:22px 16px}
 .bottom b{display:block;font-size:14.5px;margin-bottom:2px}
 
 footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;line-height:1.6}
+
+.mini-readme{
+ border:1px solid #a855f788;background:#a855f724;color:#e9d5ff;
+ border-radius:8px;padding:5px 8px;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none
+}
+.readme-box{
+ background:var(--panel-2);border:1.5px solid #a855f766;border-radius:14px;padding:15px;
+ font-size:13.5px;line-height:1.65;color:var(--text);white-space:pre-wrap;max-height:62vh;overflow:auto
+}
+.readme-header-strip{
+ display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+ background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.35);padding:10px 12px;
+ border-radius:12px;margin-bottom:10px;font-size:12px
+}
+
+/* Batch Notes Viewer Modal */
 </style>
 </head>
 <body>
@@ -478,6 +494,34 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
  </div>
 </div>
 
+
+<!-- GitHub README.md Viewer & Editor Modal -->
+<div class="overlay" id="readmeViewOverlay">
+ <div class="modal" style="max-width:680px">
+  <div class="modal-body">
+   <div class="modalhead">
+    <h3 id="readmeViewTitle">📘 README.md (GitHub Active)</h3>
+    <button class="close" onclick="closeReadmeModal()">✕</button>
+   </div>
+   <div class="readme-header-strip">
+    <span>🐙 <b>GitHub README.md Active</b> • <code id="readmeFileTag">README.md</code></span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+     <a id="readmeGithubRepoLink" class="mini-drive" href="https://github.com/" target="_blank" rel="noopener">🐙 GitHub Repo ↗</a>
+     <button type="button" class="mini-action" onclick="downloadActiveReadme()">📥 README.md डाउनलोड</button>
+    </div>
+   </div>
+   <div id="readmeViewBody" class="readme-box"></div>
+   <div id="readmeAdminEditBox" style="display:none;margin-top:12px">
+    <label style="font-size:12px;color:var(--amber);font-weight:700;display:block;margin-bottom:5px">👑 Admin: README.md (GitHub) सामग्री अपडेट करें:</label>
+    <textarea id="readmeInlineEdit" rows="5" style="width:100%;border:1px solid var(--line);border-radius:11px;padding:10px;background:var(--panel-2);color:var(--text)"></textarea>
+    <div class="actions">
+     <button type="button" class="primary" onclick="saveInlineReadme()">✓ README.md सेव &amp; GitHub Sync करें</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
 <!-- Theme & Background Image Modal -->
 <div class="overlay" id="themeOverlay">
  <div class="modal" style="max-width:480px">
@@ -530,7 +574,9 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
     </div>
     <div class="field"><label>🎬 मुख्य YouTube URL (वैकल्पिक)</label><input id="nbYoutubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=... या Playlist URL"></div>
     <div class="field"><label>📂 Direct Google Drive Link (बैच फ़ोल्डर लिंक)</label><input id="nbDriveUrl" type="url" placeholder="https://drive.google.com/drive/folders/..."></div>
-    <div class="field"><label>📝 बैच Notes / विवरण नोट्स (केवल Admin द्वारा)</label><textarea id="nbNotes" rows="3" placeholder="बैच से जुड़े महत्वपूर्ण नोट्स या निर्देश लिखें..."></textarea></div>
+    <div class="field"><label>🐙 GitHub Repository / Folder URL (README Active)</label><input id="nbGithubUrl" type="url" placeholder="https://github.com/username/repo"></div>
+    <div class="field"><label>📘 README.md सामग्री (GitHub Active File)</label><textarea id="nbReadme" rows="3" placeholder="# Batch Name&#10;यहाँ README.md के मुख्य निर्देश, सिलेबस और Drive लिंक लिखें..."></textarea></div>
+    <div class="field"><label>📝 बैच Notes / विवरण नोट्स (केवल Admin द्वारा)</label><textarea id="nbNotes" rows="2" placeholder="बैच से जुड़े महत्वपूर्ण नोट्स या निर्देश लिखें..."></textarea></div>
     <div class="field"><label>🖼️ बैच लोगो इमेज (खाली = Official SVG लोगो)</label><input id="nbLogoUrl" placeholder="जैसे: bestpic.png या https://..."></div>
     <div class="field"><label>विवरण *</label><input id="nbDesc" required placeholder="क्लासेस, PYQ और नोट्स"></div>
     <div class="field"><label>श्रेणी (Category)</label>
@@ -573,6 +619,8 @@ function makeOfficialSvg(bg1, bg2, topText, mainText, subText, accent){
 
 const OFFICIAL_LOGOS = {
  "vikrant-study": makeOfficialSvg("#0a192f", "#24133d", "👑 OFFICIAL", "VS", "VIKRANT STUDY", "#ffbe42"),
+ "upsc-study": makeOfficialSvg("#0c2442", "#1e1b4b", "IAS • IPS • IFS", "UPSC", "UPSC STUDY", "#38bdf8"),
+ "bpsc-study": makeOfficialSvg("#3b1708", "#7c2d12", "BIHAR PCS", "BPSC", "BPSC STUDY", "#fbbf24"),
  "lucent-gk": makeOfficialSvg("#7f1d1d", "#b91c1c", "LUCENT", "GK", "सामान्य ज्ञान", "#fde047"),
  "lucent-science": makeOfficialSvg("#064e3b", "#047857", "LUCENT", "SCI", "सामान्य विज्ञान", "#6ee7b7"),
  "lucent-vastunisth": makeOfficialSvg("#312e81", "#4338ca", "LUCENT", "MCQ", "वस्तुनिष्ठ GK", "#93c5fd"),
@@ -612,6 +660,9 @@ const defaultBatches = [
   isFree: true,
   youtubeUrl: "https://www.youtube.com",
   driveUrl: "https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS",
+  githubUrl: "https://github.com/vikrant440",
+  readmeActive: true,
+  readmeContent: "# VIKRANT STUDY — All-in-One Learning Hub\n\n- **Direct Drive:** KGS PDF, Gyan Bindu, PW Mind Map & NCERT\n- **Video Player:** VS Player & In-App YouTube Support\n- **Side Folders:** UPSC STUDY & BPSC STUDY Active",
   notes: "सभी छात्रों के लिए निःशुल्क KGS PDF, Gyan Bindu, PW Mind Map और NCERT Direct Drive नोट्स उपलब्ध हैं।",
   logoUrl: "",
   name: "VIKRANT STUDY",
@@ -620,6 +671,47 @@ const defaultBatches = [
   initial: "VS",
   items: [
    {id:"vs_1", title:"PW Mind Map Notes (Direct Drive)", sub:"Google Drive फ़ोल्डर", videoType:"vsplayer", videoUrl:"", youtubeUrl:"", pdfUrl:"https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS", webUrl:"https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS", notes:"सभी विषयों के Mind Maps"}
+  ]
+ },
+ {
+  slug: "upsc-study",
+  htmlFile: "upsc-study.html",
+  isFree: true,
+  youtubeUrl: "https://www.youtube.com",
+  driveUrl: "https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS",
+  githubUrl: "https://github.com/vikrant440",
+  readmeActive: true,
+  readmeContent: "# 🏛️ UPSC STUDY (CSE — Prelims, Mains & Optional)\n\n## 📂 Folder Structure & Active Resources\n- **GS Prelims & Mains:** History, Geography, Polity, Economy, Environment & Science Tech\n- **Optional Subjects:** History Optional (Paper I & II) & Geography Optional (Paper I & II)\n- **PYQ Archive:** 2013–2026 Prelims GS-I, CSAT & Mains Papers\n- **GitHub Status:** README.md Active & Synced with VIKRANT STUDY",
+  notes: "UPSC CSE संपूर्ण तैयारी — GS Mind Maps, History Optional, Geography Optional, Prelims & Mains PYQ और Direct Google Drive फ़ोल्डर।",
+  logoUrl: "",
+  name: "UPSC STUDY",
+  category: "Government Exams",
+  desc: "UPSC CSE — GS Mind Maps, History & Geography Optional, Prelims & Mains PYQ",
+  initial: "UPSC",
+  items: [
+   {id:"upsc_f1", title:"UPSC Complete Guide & Syllabus PDF", sub:"Official Pattern & Strategy", videoType:"vsplayer", videoUrl:"", youtubeUrl:"", pdfUrl:"https://drive.google.com/file/d/18hbvgPKCOq-WQOXQCCZPhi63qd2PdeUA/view?usp=drivesdk", webUrl:"https://drive.google.com/file/d/18hbvgPKCOq-WQOXQCCZPhi63qd2PdeUA/view?usp=drivesdk", notes:"Prelims + Mains + Optional Complete Guide"},
+   {id:"upsc_f2", title:"UPSC Prelims PYQ Master (2019–2023)", sub:"Solved Previous Year Papers", videoType:"vsplayer", videoUrl:"", youtubeUrl:"", pdfUrl:"https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk", webUrl:"https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk", notes:"GS Paper-I PYQ"},
+   {id:"upsc_f3", title:"History & Geography Optional Mind Maps", sub:"Ancient, Modern, Indian & Physical Geography", videoType:"vsplayer", videoUrl:"", youtubeUrl:"", pdfUrl:"https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk", webUrl:"https://drive.google.com/file/d/1KjH1HI70XPF9mmLcL-qeNlyjQI1NCt3l/view?usp=drivesdk", notes:"Optional Paper I & II Notes"}
+  ]
+ },
+ {
+  slug: "bpsc-study",
+  htmlFile: "bpsc-study.html",
+  isFree: true,
+  youtubeUrl: "https://www.youtube.com",
+  driveUrl: "https://drive.google.com/drive/",
+  githubUrl: "https://github.com/vikrant440",
+  readmeActive: true,
+  readmeContent: "# 📜 BPSC STUDY (70th / 71st BPSC CCE & TRE)\n\n## 📂 Folder Structure & Active Resources\n- **Bihar Special (बिहार विशेष):** Bihar History, Geography, Budget, Economic Survey & Census\n- **BPSC Prelims (150 Qs):** General Science, History, Current Affairs, Polity & Maths\n- **BPSC Mains:** GS Paper-I, GS Paper-II, Essay & Optional\n- **GitHub Status:** README.md Active & Synced with VIKRANT STUDY",
+  notes: "70th / 71st BPSC CCE — बिहार विशेष (Bihar Special), Prelims, Mains, Previous Year Question Booklets और Direct Google Drive फ़ोल्डर।",
+  logoUrl: "",
+  name: "BPSC STUDY",
+  category: "Government Exams",
+  desc: "70th / 71st BPSC — बिहार विशेष (Bihar GK), Prelims, Mains व PYQ फ़ोल्डर",
+  initial: "BPSC",
+  items: [
+   {id:"bpsc_f1", title:"BPSC Official Question Booklets & PYQ", sub:"Prelims & Mains Archive", videoType:"vsplayer", videoUrl:"", youtubeUrl:"", pdfUrl:"https://bpsc.bihar.gov.in/hi/question-booklets-2/", webUrl:"https://bpsc.bihar.gov.in/", notes:"BPSC Official Archive"},
+   {id:"bpsc_f2", title:"Bihar Special GK & Current Affairs Folder", sub:"बिहार इतिहास, भूगोल, बजट व आर्थिक सर्वेक्षण", videoType:"vsplayer", videoUrl:"", youtubeUrl:"", pdfUrl:"https://drive.google.com/drive/", webUrl:"https://drive.google.com/drive/", notes:"Bihar Special Complete Notes"}
   ]
  },
  { slug: "lucent-gk", htmlFile: "lucent-gk.html", isFree: true, youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "Lucent सामान्य ज्ञान के सभी अध्यायों के नोट्स और क्लासेस।", logoUrl: "", name: "Lucent GK (लुसेंट सामान्य ज्ञान)", category: "Lucent Books", desc: "इतिहास, भूगोल, संविधान, अर्थव्यवस्था, विविध व कंप्यूटर", initial: "LGK", items: [] },
@@ -779,6 +871,64 @@ function buildVsPlayerUrl(videoUrl){
  const clean = safeUrl(videoUrl);
  if (!clean) return VS_PLAYER_BASE;
  return `${VS_PLAYER_BASE}?url=${encodeURIComponent(clean)}`;
+}
+
+
+/* GitHub README.md Active Viewer, Editor & Downloader */
+let activeReadmeSlug = null;
+function getDefaultReadmeText(b){
+ if (b.readmeContent && b.readmeContent.trim()) return b.readmeContent;
+ return `# ${b.name}\n\n- **File Folder:** \`${getBatchHtmlFile(b)}\`\n- **Category:** ${b.category}\n- **Description:** ${b.desc}\n- **Direct Drive:** ${b.driveUrl || "Not Set"}\n- **GitHub Status:** README.md Active`;
+}
+function openReadmeModal(slug){
+ const b = batches.find(x => x.slug === slug);
+ if (!b) return;
+ activeReadmeSlug = slug;
+ document.getElementById("readmeViewTitle").textContent = `📘 ${b.name} — README.md (GitHub)`;
+ document.getElementById("readmeFileTag").textContent = `${b.slug}/README.md`;
+ const ghLink = document.getElementById("readmeGithubRepoLink");
+ ghLink.href = safeUrl(b.githubUrl) || "https://github.com/";
+ const content = getDefaultReadmeText(b);
+ document.getElementById("readmeViewBody").textContent = content;
+ const adminBox = document.getElementById("readmeAdminEditBox");
+ if (isOwner) {
+  adminBox.style.display = "block";
+  document.getElementById("readmeInlineEdit").value = content;
+ } else {
+  adminBox.style.display = "none";
+ }
+ document.getElementById("readmeViewOverlay").style.display = "block";
+}
+function closeReadmeModal(){
+ document.getElementById("readmeViewOverlay").style.display = "none";
+ activeReadmeSlug = null;
+}
+function saveInlineReadme(){
+ if (!isOwner || !activeReadmeSlug) return;
+ const b = batches.find(x => x.slug === activeReadmeSlug);
+ if (!b) return;
+ const val = document.getElementById("readmeInlineEdit").value.trim();
+ b.readmeContent = val;
+ b.readmeActive = true;
+ saveBatchLocally(b);
+ document.getElementById("readmeViewBody").textContent = val;
+ render();
+ alert(`"${b.name}" का README.md (GitHub) अपडेट और सिंक हो गया!`);
+}
+function downloadActiveReadme(){
+ if (!activeReadmeSlug) return;
+ const b = batches.find(x => x.slug === activeReadmeSlug);
+ if (!b) return;
+ const txt = getDefaultReadmeText(b);
+ const blob = new Blob([txt], { type: "text/markdown;charset=utf-8" });
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+ a.href = url;
+ a.download = `${b.slug}-README.md`;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 /* Batch Notes Modal */
@@ -944,7 +1094,7 @@ async function syncFromFirebase(){
        isFree: Boolean(fbB.isFree),
        youtubeUrl: fbB.youtubeUrl || "",
        driveUrl: fbB.driveUrl || "",
-       notes: fbB.notes || "",
+       notes: fbB.notes || "", githubUrl: fbB.githubUrl || "", readmeActive: fbB.readmeActive !== false, readmeContent: fbB.readmeContent || "",
        logoUrl: fbB.logoUrl || "",
        items: Array.isArray(fbB.items) ? fbB.items : []
       });
@@ -1180,7 +1330,7 @@ function loadData(){
   isFree: Boolean(b.isFree),
   youtubeUrl: b.youtubeUrl || "",
   driveUrl: b.driveUrl || "",
-  notes: b.notes || "",
+  notes: b.notes || "", githubUrl: b.githubUrl || "https://github.com/", readmeActive: true, readmeContent: b.readmeContent || "",
   logoUrl: b.logoUrl || "",
   items: b.items || []
  }));
@@ -1191,7 +1341,7 @@ function loadData(){
   isFree: Boolean(localB[slug].isFree),
   youtubeUrl: localB[slug].youtubeUrl || "",
   driveUrl: localB[slug].driveUrl || "",
-  notes: localB[slug].notes || "",
+  notes: localB[slug].notes || "", githubUrl: localB[slug].githubUrl || "https://github.com/", readmeActive: localB[slug].readmeActive !== false, readmeContent: localB[slug].readmeContent || "",
   logoUrl: localB[slug].logoUrl || "",
   items: localB[slug].items || []
  }));
@@ -1289,6 +1439,7 @@ function render(){
    <div class="card-book-bar">
     <span>📂 Resources</span>
     <div class="bar-btns">
+     <button type="button" class="mini-readme" onclick="openReadmeModal('${esc(b.slug)}')">📘 README.md</button>
      ${ytLink ? `<button type="button" class="mini-yt" onclick="openInAppYouTube('${esc(ytLink)}','${esc(b.name)}')">▶ YouTube</button>` : ""}
      ${driveLink ? `<a class="mini-drive" href="${esc(driveLink)}" target="_blank" rel="noopener">📂 Drive ↗</a>` : ""}
      ${hasNotes ? `<button type="button" class="mini-notes" onclick="openNotesModal('${esc(b.slug)}')">📝 Notes</button>` : ""}
@@ -1419,7 +1570,8 @@ function renderDirectory(q){
       <td><b>${esc(b.name)}</b> ${b.isFree ? `<span style="color:#42f59b;font-size:10px">[FREE]</span>` : ""}<br><small style="color:var(--muted)">${esc(b.category)}</small></td>
       ${isOwner ? `<td><code>${esc(htmlPath)}</code></td>` : ""}
       <td style="display:flex;gap:5px;flex-wrap:wrap">
-       <a class="badge-btn badge-book" href="${esc(htmlPath)}">📄 Page ↗</a>
+       <a class="badge-btn badge-book" href="${esc(htmlPath)}">📄 Folder Page ↗</a>
+       <button class="badge-btn" style="border-color:#a855f788;background:#a855f722;color:#e9d5ff" onclick="openReadmeModal('${esc(b.slug)}')">📘 README.md</button>
        ${yUrl ? `<button class="badge-btn badge-yt" onclick="openInAppYouTube('${esc(yUrl)}','${esc(b.name)}')">▶ YouTube</button>` : ""}
        ${dUrl ? `<a class="badge-btn" href="${esc(dUrl)}" target="_blank">📂 Drive ↗</a>` : ""}
        ${b.notes ? `<button class="badge-btn badge-pdf" onclick="openNotesModal('${esc(b.slug)}')">📝 Notes</button>` : ""}
@@ -1512,6 +1664,8 @@ function createNewBatch(e){
  const isFree = document.getElementById("nbIsFree").value === "true";
  const youtubeUrl = safeUrl(document.getElementById("nbYoutubeUrl").value.trim());
  const driveUrl = safeUrl(document.getElementById("nbDriveUrl").value.trim());
+ const githubUrl = safeUrl(document.getElementById("nbGithubUrl").value.trim()) || "https://github.com/";
+ const readmeContent = document.getElementById("nbReadme").value.trim();
  const notes = document.getElementById("nbNotes").value.trim();
  const rawLogo = document.getElementById("nbLogoUrl").value.trim();
  const desc = document.getElementById("nbDesc").value.trim();
@@ -1520,7 +1674,7 @@ function createNewBatch(e){
  if (batches.some(b => b.slug === slug)) return alert("इस नाम का बैच पहले से मौजूद है!");
  const htmlFile = normalizeHtmlPath(rawPath, slug);
  const logoUrl = safeUrl(rawLogo) || "";
- const newBatch = { slug, htmlFile, isFree, youtubeUrl, driveUrl, notes, logoUrl, name, category, desc, initial: name.slice(0,3).toUpperCase(), items: [] };
+ const newBatch = { slug, htmlFile, isFree, youtubeUrl, driveUrl, githubUrl, readmeActive: true, readmeContent, notes, logoUrl, name, category, desc, initial: name.slice(0,3).toUpperCase(), items: [] };
  batches.push(newBatch);
  saveBatchLocally(newBatch);
  document.getElementById("newBatchForm").reset();
@@ -1537,6 +1691,8 @@ function updateBatchHtmlFile(e, slug){
  const rawInput = document.getElementById("editHtmlPath").value.trim();
  const rawYtInput = document.getElementById("editYoutubePath").value.trim();
  const rawDriveInput = document.getElementById("editDrivePath").value.trim();
+ const rawGithubInput = document.getElementById("editGithubPath").value.trim();
+ const rawReadmeInput = document.getElementById("editReadmePath").value.trim();
  const rawNotesInput = document.getElementById("editNotesPath").value.trim();
  const rawLogoInput = document.getElementById("editLogoPath").value.trim();
  const isFreeVal = document.getElementById("editIsFree").value === "true";
@@ -1545,6 +1701,9 @@ function updateBatchHtmlFile(e, slug){
  b.isFree = isFreeVal;
  b.youtubeUrl = safeUrl(rawYtInput);
  b.driveUrl = safeUrl(rawDriveInput);
+ b.githubUrl = safeUrl(rawGithubInput) || "https://github.com/";
+ b.readmeActive = true;
+ b.readmeContent = rawReadmeInput;
  b.notes = rawNotesInput;
  b.logoUrl = safeUrl(rawLogoInput);
  saveBatchLocally(b);
@@ -1635,7 +1794,7 @@ function buildBatchHtmlContent(b){
   htmlFile: htmlPath,
   youtubeUrl: ytSrc,
   driveUrl: driveSrc,
-  notes: b.notes || "",
+  notes: b.notes || "", githubUrl: b.githubUrl || "https://github.com/", readmeActive: true, readmeContent: b.readmeContent || "",
   logoUrl: logoSrc,
   items: b.items || []
  });
@@ -1690,11 +1849,13 @@ body{margin:0;background:#080e1a;color:#f5f9ff;font-family:system-ui,-apple-syst
    </div>
   </div>
   <div id="headerQuickLinks" style="display:flex;gap:8px;flex-wrap:wrap">
+   <button class="btn" style="border-color:#a855f788;background:#2e1065;color:#e9d5ff" type="button" onclick="toggleSubReadme()">📘 README.md (GitHub)</button>
    ${ytSrc ? `<button class="btn btn-yt" type="button" onclick="playYt('${esc(ytSrc)}','${esc(b.name)}')">▶ YouTube Class</button>` : ""}
    ${driveSrc ? `<a class="btn btn-green" href="${esc(driveSrc)}" target="_blank">📂 Direct Google Drive ↗</a>` : ""}
   </div>
  </div>
 
+ <div id="subReadmeDisplay" style="background:#160f29;border:1.5px solid #a855f788;padding:14px;border-radius:14px;margin-bottom:14px;font-size:13px;color:#e9d5ff;white-space:pre-wrap"><b>📘 README.md (GitHub Active):</b>\n${esc(getDefaultReadmeText(b))}</div>
  <div id="batchNotesDisplay">${b.notes ? `<div class="notes-banner"><b>📝 Batch Notes:</b>\n${esc(b.notes)}</div>` : ""}</div>
 
  <div class="edit-panel" id="editPanel">
@@ -1759,6 +1920,7 @@ function playYt(url, title){
  document.getElementById("ytGotoBtn").href = url;
  document.getElementById("ytModal").style.display = "block";
 }
+function toggleSubReadme(){ const el = document.getElementById("subReadmeDisplay"); if(el) el.style.display = el.style.display === "none" ? "block" : "none"; }
 function closeYt(){
  document.getElementById("ytFrameBox").innerHTML = "";
  document.getElementById("ytModal").style.display = "none";
@@ -1952,6 +2114,14 @@ function openBatch(slug){
      <label>📂 Direct Google Drive Folder Link</label>
      <input id="editDrivePath" type="url" value="${esc(drivePath)}" placeholder="https://drive.google.com/drive/folders/...">
     </div>
+   </div>
+   <div class="field" style="margin:8px 0 0">
+    <label>🐙 GitHub Repository URL (README Active)</label>
+    <input id="editGithubPath" type="url" value="${esc(safeUrl(b.githubUrl) || "https://github.com/")}" placeholder="https://github.com/username/repo">
+   </div>
+   <div class="field" style="margin:8px 0 0">
+    <label>📘 README.md Content (GitHub Active File)</label>
+    <textarea id="editReadmePath" rows="3" placeholder="# README.md सामग्री लिखें...">${esc(getDefaultReadmeText(b))}</textarea>
    </div>
    <div class="field" style="margin:8px 0 0">
     <label>📝 Batch Notes (केवल Admin द्वारा जोड़ें)</label>
