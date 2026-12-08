@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PW Books & PDF Library - Physics Wallah (Live)</title>
+<title>PW Books, PDF & Telegram Library - Physics Wallah (Live)</title>
 <style>
   :root {
     --bg: #050505;
@@ -13,6 +13,7 @@
     --accent-light: #a78bfa;
     --green: #10b981;
     --blue: #2563eb;
+    --tg: #0088cc;
     --red: #ef4444;
     --text: #f8fafc;
     --muted: #a1a1aa;
@@ -104,8 +105,9 @@
     text-decoration: none; color: #fff; background: var(--blue); border: none;
   }
   .q-btn.books { background: #059669; }
+  .q-btn.tg { background: var(--tg); }
 
-  /* Book / PDF Item Card */
+  /* Book / PDF / Telegram Item Card */
   .item-card {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
@@ -166,8 +168,8 @@
     <button id="backBtn" class="btn-sm" style="display:none;" onclick="goBack()">←</button>
     <div class="pw-badge">PW</div>
     <div>
-      <h1 id="headerTitle">PW BOOKS & PDF LIBRARY</h1>
-      <small id="headerSub">MODULES • HANDBOOKS • PYQ BOOKS • DRIVE FOLDERS</small>
+      <h1 id="headerTitle">PW BOOKS, PDF & TELEGRAM LIBRARY</h1>
+      <small id="headerSub">MODULES • HANDBOOKS • DRIVE FOLDERS • TELEGRAM</small>
     </div>
   </div>
   <div class="top-actions">
@@ -183,7 +185,7 @@
 </div>
 
 <div id="searchWrap" class="search-wrap">
-  <input type="text" id="searchInput" placeholder="PW बुक, मॉड्यूल, हैंडबुक या फोल्डर खोजें..." oninput="render()">
+  <input type="text" id="searchInput" placeholder="PW बुक, मॉड्यूल, हैंडबुक या Telegram लिंक खोजें..." oninput="render()">
 </div>
 
 <div id="catBar" class="chips-bar"></div>
@@ -203,7 +205,7 @@
 </div>
 
 <script>
-// Firebase Realtime Database URL (PW Books के लिए अलग नोड '/pw_books_hubs.json')
+// Firebase Realtime Database URL (PW Books & Telegram के लिए '/pw_books_hubs.json')
 const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
 const ADMIN_PASS = "1234";
 
@@ -215,9 +217,11 @@ const defaultHubs = [
     cat: 'JEE Books',
     driveUrl: 'https://drive.google.com/',
     booksUrl: 'https://drive.google.com/',
+    tgUrl: 'https://t.me/',
     items: [
       { id: 'bk_1', title: 'PW Physics Formula Handbook (PDF)', type: 'drive', url: 'https://drive.google.com/', date: 'आज' },
-      { id: 'bk_2', title: 'Organic Chemistry Reaction Book (PDF)', type: 'pdf', url: 'https://drive.google.com/', date: 'आज' }
+      { id: 'bk_2', title: 'Organic Chemistry Reaction Book (PDF)', type: 'pdf', url: 'https://drive.google.com/', date: 'आज' },
+      { id: 'bk_3', title: 'PW JEE Telegram Channel (Books & Notes)', type: 'telegram', url: 'https://t.me/', date: 'आज' }
     ]
   },
   {
@@ -227,6 +231,7 @@ const defaultHubs = [
     cat: 'NEET Books',
     driveUrl: 'https://drive.google.com/',
     booksUrl: 'https://drive.google.com/',
+    tgUrl: 'https://t.me/',
     items: []
   },
   {
@@ -236,6 +241,7 @@ const defaultHubs = [
     cat: 'Govt Exams',
     driveUrl: 'https://drive.google.com/',
     booksUrl: 'https://drive.google.com/',
+    tgUrl: 'https://t.me/',
     items: []
   },
   {
@@ -245,6 +251,7 @@ const defaultHubs = [
     cat: 'UPSC / BPSC',
     driveUrl: 'https://drive.google.com/',
     booksUrl: 'https://drive.google.com/',
+    tgUrl: 'https://t.me/',
     items: []
   }
 ];
@@ -263,7 +270,7 @@ function showStatus(msg, isError = false) {
 // Firebase से PW Books डेटा लोड करना
 async function loadFromFirebase() {
   try {
-    document.getElementById('app').innerHTML = `<div class="empty">PW Books व फोल्डर लोड हो रहे हैं...</div>`;
+    document.getElementById('app').innerHTML = `<div class="empty">PW Books, PDF व Telegram फोल्डर लोड हो रहे हैं...</div>`;
     const res = await fetch(`${FIREBASE_DB_URL}/pw_books_hubs.json`);
     const data = await res.json();
     if (data && Array.isArray(data)) {
@@ -337,6 +344,19 @@ function setCategory(cat) {
   render();
 }
 
+function openItem(id) {
+  const hub = hubs.find(h => h.id === state.hubId);
+  const item = (hub.items || []).find(i => i.id === id);
+  if (!item) return;
+  if (item.type === 'telegram') {
+    window.open(item.url, '_blank', 'noopener,noreferrer');
+    return;
+  }
+  state.itemId = id;
+  state.view = 'viewer';
+  render();
+}
+
 function render() {
   const app = document.getElementById('app');
   const backBtn = document.getElementById('backBtn');
@@ -351,7 +371,7 @@ function render() {
   catBar.style.display = state.view === 'hubs' ? 'flex' : 'none';
 
   if (state.view === 'hubs') {
-    headerTitle.innerText = 'PW BOOKS & PDF LIBRARY';
+    headerTitle.innerText = 'PW BOOKS, PDF & TELEGRAM LIBRARY';
     adminAddBtn.innerText = '+ Book फोल्डर';
 
     const cats = ['All', ...new Set(hubs.map(h => h.cat || 'Books'))];
@@ -382,10 +402,11 @@ function render() {
           <div class="arrow-btn">›</div>
         </div>
         <div class="hub-footer">
-          <span>📁 Direct Drive & Books</span>
+          <span>📁 Drive • Books • TG</span>
           <div class="quick-links">
-            ${h.driveUrl ? `<a class="q-btn" href="${h.driveUrl}" target="_blank">Drive Folder ↗</a>` : ''}
-            ${h.booksUrl ? `<a class="q-btn books" href="${h.booksUrl}" target="_blank">All Books ↗</a>` : ''}
+            ${h.driveUrl ? `<a class="q-btn" href="${h.driveUrl}" target="_blank" rel="noopener">Drive ↗</a>` : ''}
+            ${h.booksUrl ? `<a class="q-btn books" href="${h.booksUrl}" target="_blank" rel="noopener">Books ↗</a>` : ''}
+            ${h.tgUrl ? `<a class="q-btn tg" href="${h.tgUrl}" target="_blank" rel="noopener">Telegram ↗</a>` : ''}
             <button class="btn-del admin-only" onclick="deleteHub('${h.id}')">हटाएं</button>
           </div>
         </div>
@@ -395,20 +416,23 @@ function render() {
   else if (state.view === 'items') {
     const hub = hubs.find(h => h.id === state.hubId);
     headerTitle.innerText = hub.title;
-    adminAddBtn.innerText = '+ Book / PDF जोड़ें';
+    adminAddBtn.innerText = '+ Book / PDF / Telegram';
 
     const list = (hub.items || []).filter(i => i.title.toLowerCase().includes(q));
     if (!list.length) {
-      app.innerHTML = `<div class="empty">इस फोल्डर में अभी कोई Book या PDF नहीं है। ऊपर "+ Book / PDF जोड़ें" से जोड़ें।</div>`;
+      app.innerHTML = `<div class="empty">इस फोल्डर में अभी कोई Book, PDF या Telegram लिंक नहीं है। ऊपर "+ Book / PDF / Telegram" से जोड़ें।</div>`;
       return;
     }
 
     app.innerHTML = list.map(i => {
-      const label = i.type === 'drive' ? '📁 Google Drive Book/Folder' : '📕 Direct PDF Book';
+      const iconEmoji = i.type === 'telegram' ? '✈️' : i.type === 'drive' ? '📁' : '📕';
+      const label = i.type === 'telegram' ? '✈️ Telegram Channel / Group'
+                  : i.type === 'drive' ? '📁 Google Drive Book/Folder'
+                  : '📕 Direct PDF Book';
       return `
         <div class="item-card">
-          <div class="item-left" onclick="openViewer('${i.id}')">
-            <div class="book-icon">${i.type === 'drive' ? '📁' : '📕'}</div>
+          <div class="item-left" onclick="openItem('${i.id}')">
+            <div class="book-icon">${iconEmoji}</div>
             <div>
               <div class="item-title">${i.title}</div>
               <div class="item-meta">${label} • 📅 ${i.date || 'आज'}</div>
@@ -436,7 +460,7 @@ function render() {
       <div class="viewer-box">${embedHtml}</div>
       <div style="font-size:16px; font-weight:700; margin-bottom:6px;">${item.title}</div>
       <div class="btn-row">
-        <a class="btn-full" style="background:#059669;" href="${item.url}" target="_blank">📥 Drive / PDF में खोलें व डाउनलोड करें</a>
+        <a class="btn-full" style="background:#059669;" href="${item.url}" target="_blank" rel="noopener">📥 Drive / PDF में खोलें व डाउनलोड करें</a>
         <button class="btn-full" style="background:var(--accent);" onclick="render()">🔄 रीडर रीलोड करें</button>
       </div>
     `;
@@ -444,7 +468,6 @@ function render() {
 }
 
 function openHub(id) { state.hubId = id; state.view = 'items'; document.getElementById('searchInput').value = ''; render(); }
-function openViewer(id) { state.itemId = id; state.view = 'viewer'; render(); }
 function goBack() {
   if (state.view === 'viewer') state.view = 'items';
   else if (state.view === 'items') state.view = 'hubs';
@@ -461,7 +484,7 @@ async function deleteHub(id) {
 }
 async function deleteItem(id) {
   if (!state.isAdmin) return;
-  if (confirm('क्या आप इस Book / PDF को हटाना चाहते हैं?')) {
+  if (confirm('क्या आप इस Book / PDF / Telegram लिंक को हटाना चाहते हैं?')) {
     const hub = hubs.find(h => h.id === state.hubId);
     hub.items = (hub.items || []).filter(i => i.id !== id);
     render();
@@ -483,18 +506,20 @@ function openAddModal() {
       <div class="form-group"><label>कैटेगरी</label><input id="f_cat" value="PW Books"></div>
       <div class="form-group"><label>Google Drive फोल्डर लिंक (वैकल्पिक)</label><input id="f_drive" placeholder="https://drive.google.com/drive/folders/..."></div>
       <div class="form-group"><label>Direct Books लिंक (वैकल्पिक)</label><input id="f_books" placeholder="https://drive.google.com/..."></div>
+      <div class="form-group"><label>Telegram लिंक (वैकल्पिक)</label><input id="f_tg" placeholder="https://t.me/..."></div>
     `;
   } else if (state.view === 'items') {
-    title.innerText = 'नई Book / PDF / Drive लिंक जोड़ें';
+    title.innerText = 'नई Book / PDF / Drive / Telegram लिंक जोड़ें';
     body.innerHTML = `
-      <div class="form-group"><label>Book / PDF का नाम</label><input id="f_ititle" placeholder="जैसे: Physics Med Easy या Polity Book PDF"></div>
+      <div class="form-group"><label>Book / PDF / Telegram का नाम</label><input id="f_ititle" placeholder="जैसे: Physics Med Easy या PW Telegram Channel"></div>
       <div class="form-group"><label>लिंक का प्रकार</label>
         <select id="f_itype">
-          <option value="drive">Google Drive (Book PDF या Folder लिंक)</option>
-          <option value="pdf">Direct PDF लिंक</option>
+          <option value="drive">📁 Google Drive (Book PDF या Folder लिंक)</option>
+          <option value="pdf">📕 Direct PDF लिंक</option>
+          <option value="telegram">✈️ Telegram लिंक (t.me/...)</option>
         </select>
       </div>
-      <div class="form-group"><label>Book / Drive लिंक (URL) पेस्ट करें</label><input id="f_iurl" placeholder="https://drive.google.com/..."></div>
+      <div class="form-group"><label>Book / Drive / Telegram लिंक (URL) पेस्ट करें</label><input id="f_iurl" placeholder="https://..."></div>
     `;
   }
   document.getElementById('modalBg').classList.add('open');
@@ -515,12 +540,13 @@ async function saveModal() {
       cat: document.getElementById('f_cat').value.trim() || 'PW Books',
       driveUrl: document.getElementById('f_drive').value.trim(),
       booksUrl: document.getElementById('f_books').value.trim(),
+      tgUrl: document.getElementById('f_tg').value.trim(),
       items: []
     });
   } else if (state.view === 'items') {
     const title = document.getElementById('f_ititle').value.trim();
     const url = document.getElementById('f_iurl').value.trim();
-    if (!title || !url) return alert('Book का नाम और लिंक दोनों भरें!');
+    if (!title || !url) return alert('नाम और लिंक दोनों भरें!');
     const hub = hubs.find(h => h.id === state.hubId);
     if (!hub.items) hub.items = [];
     hub.items.unshift({
