@@ -39,7 +39,6 @@
       min-height: 100vh;
     }
 
-    /* Live Sync Status Strip */
     .status-bar {
       width: 100%;
       text-align: center;
@@ -53,7 +52,6 @@
       z-index: 60;
     }
 
-    /* Top Master Header Bar */
     .master-topbar {
       width: 100%;
       background: rgba(5, 8, 16, 0.96);
@@ -69,12 +67,12 @@
 
     .topbar-inner {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
 
     .brand-box {
@@ -98,7 +96,7 @@
     }
 
     .brand-title {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 800;
       letter-spacing: 0.3px;
       background: linear-gradient(90deg, #38bdf8, #c084fc);
@@ -107,7 +105,7 @@
     }
 
     .brand-sub {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
       display: block;
     }
@@ -116,7 +114,7 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.42rem;
     }
 
     .top-btn {
@@ -137,20 +135,19 @@
     .top-btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
     .top-btn.tg-btn { background: rgba(14, 165, 233, 0.16); border-color: #0ea5e9; color: #7dd3fc; }
     .top-btn.maker-btn { background: rgba(16, 185, 129, 0.16); border-color: var(--emerald); color: #6ee7b7; }
-    .top-btn.readme-btn { background: rgba(168, 85, 247, 0.16); border-color: var(--purple); color: #e9d5ff; }
-    .top-btn.html-dl-btn { background: rgba(245, 158, 11, 0.16); border-color: var(--amber); color: #fde68a; }
+    .top-btn.gh-btn { background: rgba(168, 85, 247, 0.16); border-color: var(--purple); color: #e9d5ff; }
+    .top-btn.backup-btn { background: rgba(245, 158, 11, 0.16); border-color: var(--amber); color: #fde68a; }
     .top-btn.admin-btn.active { background: #f59e0b; border-color: #f59e0b; color: #000; }
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1140px;
       padding: 1.1rem 0.9rem 0;
       display: flex;
       flex-direction: column;
       gap: 1.3rem;
     }
 
-    /* Master 10-Tab Portal Switcher Bar */
     .exam-switcher {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
@@ -193,7 +190,6 @@
     .portal-view { display: none; flex-direction: column; gap: 1.35rem; }
     .portal-view.active { display: flex; }
 
-    /* Hero Card */
     .hero-card {
       background: linear-gradient(145deg, #0d1322 0%, #050810 100%);
       border: 1px solid var(--border);
@@ -221,7 +217,7 @@
     }
 
     .hero-title {
-      font-size: 1.38rem;
+      font-size: 1.35rem;
       font-weight: 800;
       background: linear-gradient(90deg, #38bdf8, #a855f7, #f43f5e);
       -webkit-background-clip: text;
@@ -282,7 +278,6 @@
     .amber-pill { background: var(--amber); color: #000; }
     .tg-pill { background: #0ea5e9; color: #000; }
 
-    /* Section Card */
     .section-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -302,7 +297,6 @@
       color: var(--text-main);
     }
 
-    /* RWA Live Hub Cards */
     .rwa-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -341,8 +335,8 @@
     }
     .rwa-qbtn.books { background: #059669; }
     .rwa-qbtn.tg { background: #0284c7; }
+    .rwa-qbtn.edit { background: #d97706; color: #000; }
 
-    /* Embedded Viewer Box */
     .viewer-box {
       width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px;
       overflow: hidden; border: 1px solid var(--border); margin-bottom: 0.85rem;
@@ -350,7 +344,6 @@
     .viewer-box.pdf-mode { aspect-ratio: 4/5; max-height: 75vh; }
     .viewer-box iframe, .viewer-box video, .viewer-box img { width: 100%; height: 100%; border: none; object-fit: contain; }
 
-    /* Grids */
     .exam-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
@@ -377,7 +370,6 @@
     .stage-list { list-style: none; font-size: 0.84rem; color: #cbd5e1; line-height: 1.62; }
     .stage-list li::before { content: "• "; color: var(--text-muted); }
 
-    /* Mock Test Set Cards Grid */
     .sets-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
@@ -434,7 +426,6 @@
     }
     .btn-dl-set:hover { border-color: var(--emerald); }
 
-    /* Subject Selector Grid for Bihar Board 12th */
     .subj-pills-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
@@ -461,7 +452,6 @@
       color: #fff;
     }
 
-    /* Folder Tree & Custom Direct Drive Link + File Maker + Pic + README Box */
     ul.tree, ul.nested { list-style: none; }
     ul.nested {
       margin-left: 1.1rem;
@@ -471,7 +461,7 @@
       margin-top: 0.45rem;
     }
     ul.nested.active { display: block; }
-    .node { margin: 0.42rem 0; }
+    .node { margin: 0.45rem 0; }
 
     .folder-btn {
       width: 100%;
@@ -498,6 +488,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       text-decoration: none;
       color: var(--text-main);
       background: #05080f;
@@ -506,25 +497,33 @@
       border-radius: 10px;
       font-size: 0.88rem;
       gap: 0.5rem;
-      flex-wrap: wrap;
       transition: all 0.2s;
     }
     .file-link:hover { background: var(--bg-hover); border-color: var(--cyan); }
-    .file-info { display: flex; align-items: center; gap: 0.52rem; flex-wrap: wrap; }
-    .thumb-mini { width: 34px; height: 34px; object-fit: cover; border-radius: 6px; border: 1px solid #334155; }
+    .file-info { display: flex; align-items: center; gap: 0.52rem; flex: 1; min-width: 180px; }
+    .file-thumb {
+      width: 38px;
+      height: 38px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid #334155;
+      flex-shrink: 0;
+    }
 
     .open-tag {
       font-size: 0.72rem;
       font-weight: 600;
-      padding: 0.18rem 0.5rem;
+      padding: 0.2rem 0.52rem;
       border-radius: 6px;
       white-space: nowrap;
+      border: none;
+      cursor: pointer;
     }
-    .tag-amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; }
-    .tag-emerald { background: rgba(16, 185, 129, 0.15); color: #34d399; }
-    .tag-cyan { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
-    .tag-purple { background: rgba(168, 85, 247, 0.15); color: #c084fc; }
-    .tag-rose { background: rgba(244, 63, 94, 0.15); color: #fda4af; }
+    .tag-amber { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
+    .tag-emerald { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+    .tag-cyan { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+    .tag-purple { background: rgba(168, 85, 247, 0.16); color: #c084fc; }
+    .tag-rose { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
 
     .readme-folder-box {
       margin-top: 0.85rem;
@@ -535,19 +534,53 @@
     }
     .readme-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.65rem; }
     .readme-title { font-size: 0.9rem; font-weight: 700; color: var(--cyan); display: flex; align-items: center; gap: 0.45rem; }
-    .upload-grid { display: grid; grid-template-columns: 1.1fr 1.5fr 0.9fr auto; gap: 0.48rem; align-items: center; }
-    @media (max-width: 780px) { .upload-grid { grid-template-columns: 1fr; } }
+    .upload-grid { display: grid; grid-template-columns: 1.1fr 1.5fr 0.9fr auto auto; gap: 0.45rem; align-items: center; }
+    @media (max-width: 860px) { .upload-grid { grid-template-columns: 1fr; } }
     .drive-input { background: #05080f; border: 1px solid #334155; color: var(--text-main); padding: 0.54rem 0.72rem; border-radius: 8px; font-size: 0.83rem; outline: none; width: 100%; }
     .drive-input:focus { border-color: var(--cyan); }
-    .add-link-btn { background: linear-gradient(90deg, var(--cyan), var(--emerald)); color: #000; border: none; padding: 0.56rem 0.9rem; border-radius: 8px; font-size: 0.82rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
-    .file-upload-row { margin-top: 0.65rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem; padding-top: 0.65rem; border-top: 1px solid #1e293b; font-size: 0.79rem; color: var(--text-muted); }
+    .add-link-btn { background: linear-gradient(90deg, var(--cyan), var(--emerald)); color: #000; border: none; padding: 0.56rem 0.85rem; border-radius: 8px; font-size: 0.81rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .test-link-btn { background: rgba(56, 189, 248, 0.18); border: 1px solid var(--cyan); color: #7dd3fc; padding: 0.54rem 0.78rem; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .file-upload-row { margin-top: 0.6rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.55rem; padding-top: 0.6rem; border-top: 1px solid #1e293b; font-size: 0.79rem; color: var(--text-muted); }
     .custom-file-btn { background: var(--bg-elevated); border: 1px solid #334155; color: #e2e8f0; padding: 0.38rem 0.72rem; border-radius: 7px; font-size: 0.77rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem; }
     .custom-file-btn:hover { border-color: var(--emerald); color: #6ee7b7; }
-    .custom-file-btn.pic-btn:hover { border-color: var(--cyan); color: #7dd3fc; }
-    .custom-file-btn.rm-btn:hover { border-color: var(--purple); color: #e9d5ff; }
-    .del-btn { background: rgba(244,63,94,0.15); border: 1px solid rgba(244,63,94,0.35); color: #fda4af; padding: 0.18rem 0.48rem; border-radius: 6px; font-size: 0.72rem; cursor: pointer; margin-left: 0.4rem; }
+    .del-btn { background: rgba(244,63,94,0.15); border: 1px solid rgba(244,63,94,0.35); color: #fda4af; padding: 0.18rem 0.48rem; border-radius: 6px; font-size: 0.72rem; cursor: pointer; }
+    .edit-btn { background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.4); color: #fcd34d; padding: 0.18rem 0.48rem; border-radius: 6px; font-size: 0.72rem; cursor: pointer; }
 
-    /* VS Notes & File Maker Editor */
+    .drive-test-result {
+      margin-top: 0.65rem;
+      background: #05080f;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 0.75rem;
+      display: none;
+      font-size: 0.8rem;
+    }
+
+    .pic-gallery-strip {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 0.7rem;
+    }
+    .pic-card-mini {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.45rem;
+      width: 120px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.7rem;
+    }
+    .pic-card-mini img {
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
     .vs-editor-box {
       background: #05080f;
       border: 1px solid #334155;
@@ -590,14 +623,12 @@
       gap: 0.6rem;
     }
 
-    /* Controls & Tabs */
     .controls-bar { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
     .search-input { background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-main); padding: 0.52rem 0.88rem; border-radius: 8px; font-size: 0.86rem; width: 220px; outline: none; }
     .filter-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .tab-btn { background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-muted); padding: 0.42rem 0.78rem; border-radius: 8px; font-size: 0.79rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
     .tab-btn.active, .tab-btn:hover { background: rgba(168, 85, 247, 0.22); border-color: var(--purple); color: #fff; }
 
-    /* UPSC Year Cards */
     .years-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 0.92rem; }
     .year-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 14px; padding: 1.05rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.78rem; }
     .year-card.accent-cyan { border-top: 3px solid var(--cyan); }
@@ -613,7 +644,6 @@
     .paper-btn:hover { border-color: var(--cyan); }
     .link-arrow { color: var(--cyan); font-size: 0.75rem; }
 
-    /* Online Test Arena Styles */
     .quiz-header-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 1rem; }
     .timer-pill { background: #050810; border: 1.5px solid var(--cyan); color: var(--cyan); padding: 0.44rem 0.98rem; border-radius: 999px; font-size: 0.9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
     .timer-pill.danger { border-color: var(--rose); color: var(--rose); background: rgba(244,63,94,0.12); }
@@ -651,18 +681,17 @@
     .res-card { background: #050810; padding: 0.78rem; border-radius: 8px; border: 1px solid var(--border); font-size: 0.79rem; color: var(--text-muted); }
     .res-card strong { display: block; font-size: 1.18rem; margin-top: 0.2rem; }
 
-    /* Modal */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.82);
+      position: fixed; inset: 0; background: rgba(0,0,0,0.84);
       display: none; align-items: center; justify-content: center; z-index: 80; padding: 14px;
     }
     .modal-bg.open { display: flex; }
     .modal {
       background: var(--bg-card); border: 1px solid #334155;
-      border-radius: 15px; width: 100%; max-width: 540px; padding: 1.25rem;
+      border-radius: 15px; width: 100%; max-width: 640px; padding: 1.25rem;
       max-height: 92vh; overflow-y: auto;
     }
-    .modal h2 { font-size: 1.05rem; margin-bottom: 0.85rem; color: var(--cyan); }
+    .modal h2 { font-size: 1.08rem; margin-bottom: 0.85rem; color: var(--cyan); }
     .form-group { margin-bottom: 0.75rem; }
     .form-group label { display: block; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.3rem; }
     .form-group input, .form-group select, .form-group textarea {
@@ -684,27 +713,20 @@
         <div class="brand-logo">VS</div>
         <div>
           <span class="brand-title">VIKRANT STUDY PORTAL</span>
-          <span class="brand-sub">NO DATA LOSS • DIRECT PIC UPLOAD • DIRECT README • HTML EXPORT</span>
+          <span class="brand-sub">NO DATA LOSS • DRIVE TEST • FILE EDIT • DIRECT PIC • GITHUB README</span>
         </div>
       </div>
 
       <div class="topbar-actions">
         <a class="top-btn tg-btn" id="global-tg-link" href="https://t.me/" target="_blank" rel="noopener noreferrer">✈️ Telegram</a>
-        <a class="top-btn" id="global-wa-link" href="https://wa.me/" target="_blank" rel="noopener noreferrer">🟢 WhatsApp</a>
-        <button class="top-btn" onclick="editWhatsAppLink()">✏️ WhatsApp लिंक</button>
-        <button class="top-btn" onclick="editTelegramLink()" title="Telegram Link बदलें">✏️ TG Link</button>
-        <label class="top-btn" title="किसी भी फ़ाइल/नोट्स में सीधे तस्वीर अपलोड करें">🖼️ Direct Pic <input type="file" accept="image/*" style="display:none;" onchange="handleDirectPicUpload(event, 'vsnotes')" /></label>
-        <button class="top-btn readme-btn" onclick="openDirectReadmeModal('vsnotes')">📘 Direct README</button>
+        <button class="top-btn" onclick="editTelegramLink()" title="Telegram Link बदलें">✏️ TG</button>
         <button class="top-btn maker-btn" onclick="openFileMakerModal('vsnotes')">🛠️ File Make</button>
-        <button class="top-btn html-dl-btn" onclick="downloadUpdatedHtmlFile()">⬇️ HTML File बदलें/डाउनलोड</button>
-        <button class="top-btn" onclick="exportAllDataBackup()" title="पूरा डेटा JSON बैकअप सेव करें">💾 Backup</button>
-        <label class="top-btn" title="पुराना डेटा JSON बैकअप रिस्टोर करें">♻️ Restore <input type="file" accept=".json,application/json" style="display:none;" onchange="importAllDataBackup(event)" /></label>
+        <button class="top-btn gh-btn" onclick="openGithubReadmeModal()">🐙 GitHub README</button>
+        <button class="top-btn backup-btn" onclick="openBackupRestoreModal()">🛡️ Backup / Restore</button>
         <button class="top-btn admin-btn" id="adminBtn" onclick="toggleAdmin()">🔒 Live Admin</button>
-        <button class="top-btn admin-only" onclick="changeAdminPassword()">🔑 पासवर्ड बदलें</button>
       </div>
     </div>
   </div>
-  <div style="width:100%;max-width:1120px;padding:8px 14px;color:#7dd3fc;font-size:.82rem;font-weight:700;">📌 विद्यार्थी: <span id="studentTopName">सभी विद्यार्थी</span> | शीर्ष फ़ाइल: <span id="studentTopFile">अभी कोई फ़ाइल नहीं</span> | <span id="storageSafeBadge" style="color:#34d399;">🛡️ No Data Loss Auto-Save Active</span></div>
 
   <div class="container">
 
@@ -727,10 +749,10 @@
       <div class="hero-card">
         <div class="hero-top">
           <h1 class="hero-title">🏛️ UPSC STUDY — GS, History Optional, Geography Optional & PYQ</h1>
-          <span class="badge">Direct Pic + Direct README + No Data Loss</span>
+          <span class="badge">Complete Study + Optional Folders + File Make</span>
         </div>
         <p class="short-desc">
-          <strong>UPSC सिविल सेवा परीक्षा (CSE)</strong> के लिए GS Prelims/Mains Mind Maps, <strong>History Optional (इतिहास वैकल्पिक)</strong>, <strong>Geography Optional (भूगोल वैकल्पिक)</strong>, 2013–2026 PYQ और हर फ़ोल्डर के अंदर <strong>Direct Pic Upload + Direct README + File Make</strong> सुविधा।
+          <strong>UPSC सिविल सेवा परीक्षा (CSE)</strong> के लिए GS Prelims/Mains Mind Maps, <strong>History Optional (इतिहास वैकल्पिक)</strong>, <strong>Geography Optional (भूगोल वैकल्पिक)</strong>, 2013–2026 PYQ और हर फ़ोल्डर के अंदर <strong>Direct Drive Test + Edit + Pic Add + File Make</strong> सुविधा।
         </p>
 
         <div class="cta-stack">
@@ -761,10 +783,7 @@
       <div class="section-card">
         <div class="section-heading">
           <span>🎯 UPSC Mains Optional Subjects (History Optional & Geography Optional)</span>
-          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            <button class="q-btn q-btn-skip" onclick="openDirectReadmeModal('upsc-opt')">📘 Direct README</button>
-            <button class="q-btn q-btn-next" onclick="openFileMakerModal('upsc-opt')">🛠️ Optional File Make</button>
-          </div>
+          <button class="q-btn q-btn-next" onclick="openFileMakerModal('upsc-opt')">🛠️ Optional File Make</button>
         </div>
         <div class="exam-grid">
           <div class="stage-box prelims">
@@ -796,7 +815,7 @@
           <li class="node">
             <button class="folder-btn open" onclick="toggleFolder(this)">
               <span class="folder-left"><span class="arrow">▶</span><span>📂 UPSC History & Geography Optional Files Folder</span></span>
-              <span class="open-tag tag-purple">Optional Files + Pic + README</span>
+              <span class="open-tag tag-purple">Optional Files + File Make</span>
             </button>
             <ul class="nested active" id="list-upsc-opt">
               <li class="node"><a class="file-link" href="https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk" target="_blank"><span class="file-info">📜 History Optional Paper-I: Ancient & Medieval Notes</span><span class="open-tag tag-amber">Open Drive ↗</span></a></li>
@@ -809,61 +828,7 @@
       </div>
 
       <!-- UPSC Core Study Folder -->
-      <div class="section-card">
-        <div class="section-heading">
-          <span>🗂️ UPSC Core Mind Map & All Files Folder</span>
-          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            <button class="q-btn q-btn-skip" onclick="openDirectReadmeModal('upsc')">📘 Direct README</button>
-            <button class="q-btn q-btn-submit" onclick="openFileMakerModal('upsc')">🛠️ Create File Inside UPSC</button>
-          </div>
-        </div>
-        <ul class="tree">
-          <li class="node">
-            <button class="folder-btn open" onclick="toggleFolder(this)">
-              <span class="folder-left"><span class="arrow">▶</span><span>📂 UPSC GS Mind Maps, Pics, README & Custom Files</span></span>
-              <span class="open-tag tag-cyan">All Files + Pic + README</span>
-            </button>
-            <ul class="nested active" id="list-upsc">
-              <li class="node"><a class="file-link" href="https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk" target="_blank"><span class="file-info">📜 Ancient History Mind Map (प्राचीन इतिहास)</span><span class="open-tag tag-amber">Open Drive ↗</span></a></li>
-              <li class="node"><a class="file-link" href="https://drive.google.com/file/d/1iPHcSc-GMRdgb3ysoPwCON1FoBdReEn3/view?usp=drivesdk" target="_blank"><span class="file-info">🇮🇳 Modern Indian History Mind Map (आधुनिक भारत)</span><span class="open-tag tag-amber">Open Drive ↗</span></a></li>
-              <li class="node"><a class="file-link" href="https://drive.google.com/file/d/1KjH1HI70XPF9mmLcL-qeNlyjQI1NCt3l/view?usp=drivesdk" target="_blank"><span class="file-info">🗺️ Indian Geography Mind Map (भारत का भूगोल)</span><span class="open-tag tag-emerald">Open Drive ↗</span></a></li>
-              <li class="node"><a class="file-link" href="https://drive.google.com/file/d/16huvuFft7OfTqlru1oZ5kbQDAgBovyPy/view?usp=drivesdk" target="_blank"><span class="file-info">🌍 Physical Geography Mind Map (भौतिक भूगोल)</span><span class="open-tag tag-emerald">Open Drive ↗</span></a></li>
-              <li class="node"><a class="file-link" href="https://drive.google.com/file/d/1R8himDnM1C_8GBWUZ8jJrSI5PnMZlj9V/view?usp=drivesdk" target="_blank"><span class="file-info">📊 Economy Mind Map (अर्थव्यवस्था)</span><span class="open-tag tag-cyan">Open Drive ↗</span></a></li>
-              <li class="node"><a class="file-link" href="https://drive.google.com/file/d/15CUatmHoN_BvhKG49URhF-d5KGK3DEHU/view?usp=drivesdk" target="_blank"><span class="file-info">⚖️ Polity Mind Map (राजव्यवस्था)</span><span class="open-tag tag-purple">Open Drive ↗</span></a></li>
-            </ul>
-          </li>
-        </ul>
-
-        <div class="readme-folder-box">
-          <div class="readme-header">
-            <span class="readme-title">➕ UPSC Quick Add, Direct Pic Upload & Direct README</span>
-            <span class="open-tag tag-emerald">No Data Loss</span>
-          </div>
-          <div class="upload-grid">
-            <input type="text" id="title-upsc" class="drive-input" placeholder="फ़ाइल / लेक्चर / तस्वीर का नाम" />
-            <input type="url" id="url-upsc" class="drive-input" placeholder="Google Drive / YouTube / Telegram लिंक पेस्ट करें" />
-            <select id="type-upsc" class="drive-input">
-              <option value="drive">📁 Google Drive</option>
-              <option value="youtube">▶️ YouTube Video</option>
-              <option value="video">🎬 वीडियो लिंक</option>
-              <option value="telegram">✈️ Telegram Link</option>
-              <option value="whatsapp">🟢 WhatsApp लिंक</option>
-              <option value="pdf">📄 PDF Link</option>
-              <option value="pic">🖼️ Image / Pic URL</option>
-            </select>
-            <button class="add-link-btn" onclick="addDriveItem('upsc')">+ Add Link</button>
-          </div>
-          <div class="file-upload-row">
-            <span>📁 फ़ाइल, तस्वीर या README सीधे जोड़ें:</span>
-            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <label class="custom-file-btn pic-btn">🖼️ Direct Pic Upload <input type="file" accept="image/*" style="display:none;" onchange="handleDirectPicUpload(event, 'upsc')" /></label>
-              <label class="custom-file-btn">📤 Upload File <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'upsc')" /></label>
-              <button class="custom-file-btn rm-btn" onclick="openDirectReadmeModal('upsc')">📘 Direct README</button>
-              <button class="custom-file-btn" onclick="openFileMakerModal('upsc')">🛠️ File Make</button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="section-card" id="folder-card-upsc"></div>
 
       <div class="section-card" id="pyq-archive">
         <h2 class="section-heading">📚 UPSC All-Year PYQ (2013–2026)</h2>
@@ -888,7 +853,7 @@
           <span class="badge" style="color:#fde68a;border-color:rgba(245,158,11,0.4);">70th / 71st BPSC + Bihar Special</span>
         </div>
         <p class="short-desc">
-          <strong>BPSC (बिहार लोक सेवा आयोग)</strong> परीक्षा पैटर्न, बिहार विशेष (History, Geography, Economy, Polity), <strong>BPSC Mains & Optional</strong>, लाइव मॉक टेस्ट, <strong>Direct Pic Upload</strong> और <strong>Direct README</strong>।
+          <strong>BPSC (बिहार लोक सेवा आयोग)</strong> परीक्षा पैटर्न, बिहार विशेष (History, Geography, Economy, Polity), <strong>BPSC Mains & Optional</strong>, लाइव मॉक टेस्ट, Direct Drive Test, Pic Add और <strong>File Make</strong> सुविधा।
         </p>
         <div class="cta-stack">
           <a class="featured-portal" href="https://bpsc.bihar.gov.in/" target="_blank">
@@ -932,51 +897,7 @@
         </div>
       </div>
 
-      <div class="section-card">
-        <div class="section-heading">
-          <span>🗂️ BPSC Study Folder, Pic Upload & Direct README</span>
-          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            <button class="q-btn q-btn-skip" onclick="openDirectReadmeModal('bpsc')">📘 Direct README</button>
-            <button class="q-btn q-btn-submit" onclick="openFileMakerModal('bpsc')">🛠️ Create File Inside BPSC</button>
-          </div>
-        </div>
-        <ul class="tree">
-          <li class="node">
-            <button class="folder-btn open" onclick="toggleFolder(this)">
-              <span class="folder-left"><span class="arrow">▶</span><span>📂 BPSC Study Materials, Bihar Special & Custom Files</span></span>
-              <span class="open-tag tag-amber">BPSC Folder</span>
-            </button>
-            <ul class="nested active" id="list-bpsc">
-              <li class="node"><a class="file-link" href="https://bpsc.bihar.gov.in/" target="_blank"><span class="file-info">📄 BPSC Official Question Bank & Syllabus Archive</span><span class="open-tag tag-amber">Open Official ↗</span></a></li>
-            </ul>
-          </li>
-        </ul>
-        <div class="readme-folder-box">
-          <div class="upload-grid">
-            <input type="text" id="title-bpsc" class="drive-input" placeholder="नोट्स का नाम (जैसे: Bihar Special GK PDF)" />
-            <input type="url" id="url-bpsc" class="drive-input" placeholder="Google Drive / YouTube / Telegram लिंक" />
-            <select id="type-bpsc" class="drive-input">
-              <option value="drive">📁 Google Drive</option>
-              <option value="youtube">▶️ YouTube Video</option>
-              <option value="video">🎬 वीडियो लिंक</option>
-              <option value="telegram">✈️ Telegram Link</option>
-              <option value="whatsapp">🟢 WhatsApp लिंक</option>
-              <option value="pdf">📄 PDF Link</option>
-              <option value="pic">🖼️ Image / Pic URL</option>
-            </select>
-            <button class="add-link-btn" onclick="addDriveItem('bpsc')">+ Add Link</button>
-          </div>
-          <div class="file-upload-row">
-            <span>📁 तस्वीर, फ़ाइल या README सीधे जोड़ें:</span>
-            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <label class="custom-file-btn pic-btn">🖼️ Direct Pic Upload <input type="file" accept="image/*" style="display:none;" onchange="handleDirectPicUpload(event, 'bpsc')" /></label>
-              <label class="custom-file-btn">📤 Upload BPSC File <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'bpsc')" /></label>
-              <button class="custom-file-btn rm-btn" onclick="openDirectReadmeModal('bpsc')">📘 Direct README</button>
-              <button class="custom-file-btn" onclick="openFileMakerModal('bpsc')">🛠️ File Make</button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="section-card" id="folder-card-bpsc"></div>
     </div>
 
     <!-- ==================== 3. PORTAL: RWA LIVE HUB ==================== -->
@@ -984,10 +905,10 @@
       <div class="hero-card rwa-theme">
         <div class="hero-top">
           <h1 class="hero-title rwa-grad">🔥 RWA & Live Study Hub (Direct Drive • Books • Video • PDF • Telegram)</h1>
-          <span class="badge" style="color:#c4b5fd;border-color:rgba(139,92,246,0.4);">Live Firebase Sync + Pic + README</span>
+          <span class="badge" style="color:#c4b5fd;border-color:rgba(139,92,246,0.4);">Live Firebase Sync + Safe Local Backup</span>
         </div>
         <p class="short-desc">
-          सभी बैच, <strong>Rojgar With Ankit (RWA)</strong> क्लासेस, <strong>Direct Google Drive</strong>, <strong>Books PDF</strong>, <strong>YouTube Video</strong>, तस्वीर और <strong>Telegram Channel</strong> लिंक एक ही जगह।
+          सभी बैच, <strong>Rojgar With Ankit (RWA)</strong> क्लासेस, <strong>Direct Google Drive</strong>, <strong>Books PDF</strong>, <strong>YouTube Video</strong>, और <strong>Telegram Channel</strong> लिंक एक ही जगह। Edit, Pic Add और No-Data-Loss सुरक्षा के साथ।
         </p>
 
         <div class="cta-stack">
@@ -1004,14 +925,13 @@
           <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
             <button id="rwa-back-btn" class="q-btn q-btn-prev" style="display:none;" onclick="rwaGoBack()">← वापस जाएं</button>
             <button class="q-btn q-btn-next" onclick="openRwaModal()">+ नया बैच / फ़ाइल जोड़ें</button>
-            <button class="q-btn q-btn-skip" onclick="openDirectReadmeModal('rwa')">📘 Direct README</button>
             <button class="q-btn q-btn-submit" onclick="openFileMakerModal('rwa')">🛠️ File Make</button>
           </div>
         </div>
 
         <div class="controls-bar" id="rwa-search-bar">
           <input type="text" id="rwaSearchInput" class="search-input" style="width:100%; max-width:420px;" placeholder="🔍 बैच, RWA क्लास, परीक्षा या फ़ाइल खोजें..." oninput="renderRwaHub()" />
-          <span class="open-tag tag-purple" id="rwa-sync-badge">☁️ Firebase Live + Local Safe</span>
+          <span class="open-tag tag-purple" id="rwa-sync-badge">☁️ Firebase + Auto-Backup</span>
         </div>
 
         <div id="rwa-app-container"></div>
@@ -1022,20 +942,20 @@
     <div class="portal-view" id="portal-vsnotes">
       <div class="hero-card vsnotes-theme">
         <div class="hero-top">
-          <h1 class="hero-title vs-grad">📝 VS NOTES, DIRECT PIC, DIRECT README & FILE MAKE</h1>
-          <span class="badge" style="color:#6ee7b7;border-color:rgba(16,185,129,0.4);">Instant File + Pic + README + HTML Export</span>
+          <h1 class="hero-title vs-grad">📝 VS NOTES & FILE MAKE — अपने नोट्स, PDF, HTML व README बनाएं</h1>
+          <span class="badge" style="color:#6ee7b7;border-color:rgba(16,185,129,0.4);">Instant File Generator + Edit + Pic Add</span>
         </div>
         <p class="short-desc">
-          यहाँ आप किसी भी विषय के लिए <strong>तुरंत नई फ़ाइल (File Make)</strong>, <strong>Direct Pic Upload</strong>, और <strong>Direct README</strong> बना सकते हैं, उसे किसी भी फ़ोल्डर में सेव कर सकते हैं और सीधे <strong>.TXT / .HTML / README.md / Print-PDF</strong> में डाउनलोड कर सकते हैं।
+          यहाँ आप किसी भी विषय के लिए <strong>तुरंत नई फ़ाइल (File Make)</strong> बना सकते हैं, उसे एडिट कर सकते हैं, डायरेक्ट फोटो/पिक जोड़ सकते हैं, किसी भी फ़ोल्डर में सेव कर सकते हैं और <strong>.TXT / .HTML / .MD / Print-PDF</strong> में डाउनलोड कर सकते हैं।
         </p>
       </div>
 
       <div class="section-card">
         <div class="section-heading">
-          <span>🛠️ VS File Make & Direct README Studio</span>
-          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            <label class="custom-file-btn pic-btn">🖼️ Direct Pic Upload <input type="file" accept="image/*" style="display:none;" onchange="handleDirectPicUpload(event, 'vsnotes')" /></label>
-            <button class="custom-file-btn rm-btn" onclick="openDirectReadmeModal('vsnotes')">📘 Direct README</button>
+          <span>🛠️ VS File Make Studio (नया नोट्स / फ़ाइल तैयार करें)</span>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            <label class="custom-file-btn">🖼️ Direct Pic Add <input type="file" accept="image/*" style="display:none;" onchange="insertPicIntoVsEditor(event)" /></label>
+            <button class="custom-file-btn" onclick="openGithubReadmeModal()">🐙 GitHub README Make</button>
           </div>
         </div>
 
@@ -1058,23 +978,23 @@
             </select>
           </div>
 
-          <textarea id="vs-file-content" class="vs-textarea" placeholder="यहाँ अपने नोट्स, प्रश्न-उत्तर, README विवरण, सूत्र (Formulas) या मुख्य बिंदु लिखें या पेस्ट करें..."></textarea>
+          <textarea id="vs-file-content" class="vs-textarea" placeholder="यहाँ अपने नोट्स, प्रश्न-उत्तर, सूत्र या मुख्य बिंदु लिखें या '🖼️ Direct Pic Add' से फोटो जोड़ें..."></textarea>
+          <div id="vs-editor-pics" class="pic-gallery-strip"></div>
 
           <div class="vs-toolbar">
             <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
               <button class="q-btn q-btn-submit" onclick="createAndSaveVsFile(true)">💾 फ़ोल्डर में सेव करें + डाउनलोड करें</button>
               <button class="q-btn q-btn-next" onclick="createAndSaveVsFile(false)">📁 केवल फ़ोल्डर में सेव करें</button>
-              <button class="q-btn q-btn-skip" onclick="downloadReadmeFromEditor()">📘 Direct README.md Download</button>
               <button class="q-btn q-btn-prev" onclick="printVsEditorAsPdf()">🖨️ Print / Save as PDF</button>
             </div>
-            <button class="q-btn q-btn-prev" onclick="clearVsEditor()">🧹 साफ़ करें</button>
+            <button class="q-btn q-btn-skip" onclick="clearVsEditor()">🧹 साफ़ करें</button>
           </div>
         </div>
       </div>
 
       <div class="section-card">
         <div class="section-heading">
-          <span>📚 मेरी बनाई हुई फ़ाइलें व तस्वीरें (VS Notes Saved Files)</span>
+          <span>📚 मेरी बनाई हुई फ़ाइलें (VS Notes Saved Files — Edit / Pic / Download)</span>
           <span class="open-tag tag-cyan" id="vs-notes-count">0 Files</span>
         </div>
         <div class="vs-saved-grid" id="vs-saved-grid"></div>
@@ -1089,7 +1009,7 @@
           <span class="badge" style="color:#a5b4fc;border-color:rgba(99,102,241,0.4);">CBT-1 & CBT-2 PYQ</span>
         </div>
         <p class="short-desc">
-          <strong>RRB NTPC</strong> CBT-1 (100 प्रश्न) एवं CBT-2 (120 प्रश्न) के लिए रेलवे सामान्य विज्ञान, गणित, तर्कशक्ति, मॉक टेस्ट, <strong>Direct Pic Upload</strong> और <strong>Direct README</strong>।
+          <strong>RRB NTPC</strong> CBT-1 (100 प्रश्न) एवं CBT-2 (120 प्रश्न) के लिए रेलवे सामान्य विज्ञान, गणित, तर्कशक्ति, मॉक टेस्ट और <strong>File Make</strong>।
         </p>
         <div class="cta-stack">
           <a class="featured-portal" href="https://www.rrbcdg.gov.in/" target="_blank">
@@ -1102,50 +1022,7 @@
           </a>
         </div>
       </div>
-
-      <div class="section-card">
-        <div class="section-heading">
-          <span>🗂️ RRB NTPC Notes Folder, Pic & Direct README</span>
-          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            <button class="q-btn q-btn-skip" onclick="openDirectReadmeModal('ntpc')">📘 Direct README</button>
-            <button class="q-btn q-btn-submit" onclick="openFileMakerModal('ntpc')">🛠️ Create File Inside NTPC</button>
-          </div>
-        </div>
-        <ul class="tree">
-          <li class="node">
-            <button class="folder-btn open" onclick="toggleFolder(this)">
-              <span class="folder-left"><span class="arrow">▶</span><span>📂 RRB NTPC Science, Maths & Custom Files</span></span>
-              <span class="open-tag tag-cyan">NTPC Folder</span>
-            </button>
-            <ul class="nested active" id="list-ntpc"></ul>
-          </li>
-        </ul>
-        <div class="readme-folder-box">
-          <div class="upload-grid">
-            <input type="text" id="title-ntpc" class="drive-input" placeholder="नोट्स का नाम (जैसे: RRB NTPC General Science PDF)" />
-            <input type="url" id="url-ntpc" class="drive-input" placeholder="Google Drive / YouTube / Telegram लिंक" />
-            <select id="type-ntpc" class="drive-input">
-              <option value="drive">📁 Google Drive</option>
-              <option value="youtube">▶️ YouTube Video</option>
-              <option value="video">🎬 वीडियो लिंक</option>
-              <option value="telegram">✈️ Telegram Link</option>
-              <option value="whatsapp">🟢 WhatsApp लिंक</option>
-              <option value="pdf">📄 PDF Link</option>
-              <option value="pic">🖼️ Image / Pic URL</option>
-            </select>
-            <button class="add-link-btn" onclick="addDriveItem('ntpc')">+ Add Link</button>
-          </div>
-          <div class="file-upload-row">
-            <span>📁 तस्वीर, फ़ाइल या README सीधे जोड़ें:</span>
-            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <label class="custom-file-btn pic-btn">🖼️ Direct Pic Upload <input type="file" accept="image/*" style="display:none;" onchange="handleDirectPicUpload(event, 'ntpc')" /></label>
-              <label class="custom-file-btn">📤 Upload NTPC File <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'ntpc')" /></label>
-              <button class="custom-file-btn rm-btn" onclick="openDirectReadmeModal('ntpc')">📘 Direct README</button>
-              <button class="custom-file-btn" onclick="openFileMakerModal('ntpc')">🛠️ File Make</button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="section-card" id="folder-card-ntpc"></div>
     </div>
 
     <!-- ==================== 6. PORTAL: SSC CHSL ==================== -->
@@ -1178,49 +1055,7 @@
         <div class="sets-grid" id="chsl-sets-grid"></div>
       </div>
 
-      <div class="section-card">
-        <div class="section-heading">
-          <span>🗂️ CHSL Notes Folder, Pic & Direct README</span>
-          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            <button class="q-btn q-btn-skip" onclick="openDirectReadmeModal('chsl')">📘 Direct README</button>
-            <button class="q-btn q-btn-submit" onclick="openFileMakerModal('chsl')">🛠️ Create File Inside CHSL</button>
-          </div>
-        </div>
-        <ul class="tree">
-          <li class="node">
-            <button class="folder-btn open" onclick="toggleFolder(this)">
-              <span class="folder-left"><span class="arrow">▶</span><span>📂 CHSL Subject-Wise Notes & Drive Links</span></span>
-              <span class="open-tag tag-emerald">CHSL Folder</span>
-            </button>
-            <ul class="nested active" id="list-chsl"></ul>
-          </li>
-        </ul>
-        <div class="readme-folder-box">
-          <div class="upload-grid">
-            <input type="text" id="title-chsl" class="drive-input" placeholder="नोट्स का नाम (जैसे: SSC CHSL Maths Formula PDF)" />
-            <input type="url" id="url-chsl" class="drive-input" placeholder="Google Drive / YouTube / Telegram लिंक" />
-            <select id="type-chsl" class="drive-input">
-              <option value="drive">📁 Google Drive</option>
-              <option value="youtube">▶️ YouTube Video</option>
-              <option value="video">🎬 वीडियो लिंक</option>
-              <option value="telegram">✈️ Telegram Link</option>
-              <option value="whatsapp">🟢 WhatsApp लिंक</option>
-              <option value="pdf">📄 PDF Link</option>
-              <option value="pic">🖼️ Image / Pic URL</option>
-            </select>
-            <button class="add-link-btn" onclick="addDriveItem('chsl')">+ Add Link</button>
-          </div>
-          <div class="file-upload-row">
-            <span>📁 तस्वीर, फ़ाइल या README सीधे जोड़ें:</span>
-            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <label class="custom-file-btn pic-btn">🖼️ Direct Pic Upload <input type="file" accept="image/*" style="display:none;" onchange="handleDirectPicUpload(event, 'chsl')" /></label>
-              <label class="custom-file-btn">📤 Upload CHSL File <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'chsl')" /></label>
-              <button class="custom-file-btn rm-btn" onclick="openDirectReadmeModal('chsl')">📘 Direct README</button>
-              <button class="custom-file-btn" onclick="openFileMakerModal('chsl')">🛠️ File Make</button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="section-card" id="folder-card-chsl"></div>
     </div>
 
     <!-- ==================== 7. PORTAL: BIHAR BOARD CLASS 12th ==================== -->
@@ -1247,7 +1082,7 @@
       </div>
     </div>
 
-    <!-- ==================== 8. PORTAL: CLASS 10th & 12th OFFICIAL MODEL PAPERS ==================== -->
+    <!-- ==================== 8. PORTAL: CLASS 10th & 12th MODEL PAPERS ==================== -->
     <div class="portal-view" id="portal-model">
       <div class="hero-card model-theme">
         <div class="hero-top">
@@ -1307,10 +1142,7 @@
       <div class="section-card">
         <div class="section-heading">
           <span>🎓 कक्षा 12वीं (Inter) — संकायवार Official Model Paper व Direct CBT</span>
-          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            <button class="q-btn q-btn-skip" onclick="openDirectReadmeModal('model')">📘 Direct README</button>
-            <button class="q-btn q-btn-submit" onclick="openFileMakerModal('model')">🛠️ Create Model File</button>
-          </div>
+          <button class="q-btn q-btn-submit" onclick="openFileMakerModal('model')">🛠️ Create Model File</button>
         </div>
         <div class="exam-grid">
           <div class="stage-box prelims">
@@ -1339,36 +1171,7 @@
           </div>
         </div>
 
-        <div class="readme-folder-box" style="margin-top:1.1rem;">
-          <div class="readme-header">
-            <span class="readme-title">📘 Model Paper Drive Links, Pic & Direct README</span>
-            <span class="open-tag tag-rose">BSEB Model PDFs</span>
-          </div>
-          <ul class="tree">
-            <li class="node"><ul class="nested active" id="list-model" style="margin-left:0;border:none;padding-left:0;"></ul></li>
-          </ul>
-          <div class="upload-grid">
-            <input type="text" id="title-model" class="drive-input" placeholder="मॉडल पेपर का नाम (जैसे: Class 12 Physics Official Model Paper)" />
-            <input type="url" id="url-model" class="drive-input" placeholder="Google Drive / Telegram PDF Link पेस्ट करें" />
-            <select id="type-model" class="drive-input">
-              <option value="drive">📁 Google Drive</option>
-              <option value="telegram">✈️ Telegram Link</option>
-              <option value="whatsapp">🟢 WhatsApp लिंक</option>
-              <option value="pdf">📄 PDF Link</option>
-              <option value="pic">🖼️ Image / Pic URL</option>
-            </select>
-            <button class="add-link-btn" onclick="addDriveItem('model')">+ Add Model</button>
-          </div>
-          <div class="file-upload-row">
-            <span>📁 तस्वीर, फ़ाइल या README सीधे जोड़ें:</span>
-            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <label class="custom-file-btn pic-btn">🖼️ Direct Pic Upload <input type="file" accept="image/*" style="display:none;" onchange="handleDirectPicUpload(event, 'model')" /></label>
-              <label class="custom-file-btn">📤 Upload Model PDF <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'model')" /></label>
-              <button class="custom-file-btn rm-btn" onclick="openDirectReadmeModal('model')">📘 Direct README</button>
-              <button class="custom-file-btn" onclick="openFileMakerModal('model')">🛠️ File Make</button>
-            </div>
-          </div>
-        </div>
+        <div id="folder-card-model-inner"></div>
       </div>
     </div>
 
@@ -1380,56 +1183,10 @@
           <span class="badge">All Central & State Govt Exams</span>
         </div>
         <p class="short-desc">
-          <strong>SSC CGL, SSC MTS, SSC GD, Bihar Police SI (दारोगा), BSSC, IBPS Banking</strong> परीक्षाओं के आधिकारिक लिंक, Telegram लिंक, Direct Pic Upload, Direct README और Google Drive नोट्स फ़ोल्डर।
+          <strong>SSC CGL, SSC MTS, SSC GD, Bihar Police SI (दारोगा), BSSC, IBPS Banking</strong> परीक्षाओं के आधिकारिक लिंक, Telegram लिंक और Google Drive नोट्स फ़ोल्डर।
         </p>
       </div>
-      <div class="section-card">
-        <div class="section-heading">
-          <span>🗂️ Other Govt Exams Notes Folder, Pic & Direct README</span>
-          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            <button class="q-btn q-btn-skip" onclick="openDirectReadmeModal('other')">📘 Direct README</button>
-            <button class="q-btn q-btn-submit" onclick="openFileMakerModal('other')">🛠️ Create File</button>
-          </div>
-        </div>
-        <ul class="tree">
-          <li class="node">
-            <button class="folder-btn open" onclick="toggleFolder(this)">
-              <span class="folder-left"><span class="arrow">▶</span><span>📂 All Other Govt Exams Study & Official Links</span></span>
-              <span class="open-tag tag-purple">Multi-Exam</span>
-            </button>
-            <ul class="nested active" id="list-other">
-              <li class="node"><a class="file-link" href="https://ssc.gov.in/" target="_blank"><span class="file-info">🌐 SSC Official Portal (CGL, CHSL, MTS, GD)</span><span class="open-tag tag-cyan">Open SSC ↗</span></a></li>
-              <li class="node"><a class="file-link" href="https://bpssc.bihar.gov.in/" target="_blank"><span class="file-info">🚓 BPSSC Bihar Police Sub-Inspector (दारोगा)</span><span class="open-tag tag-amber">Open BPSSC ↗</span></a></li>
-              <li class="node"><a class="file-link" href="https://www.ibps.in/" target="_blank"><span class="file-info">🏦 IBPS Banking Exams Portal</span><span class="open-tag tag-emerald">Open IBPS ↗</span></a></li>
-            </ul>
-          </li>
-        </ul>
-        <div class="readme-folder-box">
-          <div class="upload-grid">
-            <input type="text" id="title-other" class="drive-input" placeholder="नोट्स का नाम (जैसे: Bihar Daroga Practice Set PDF)" />
-            <input type="url" id="url-other" class="drive-input" placeholder="Google Drive / Telegram Link पेस्ट करें" />
-            <select id="type-other" class="drive-input">
-              <option value="drive">📁 Google Drive</option>
-              <option value="youtube">▶️ YouTube Video</option>
-              <option value="video">🎬 वीडियो लिंक</option>
-              <option value="telegram">✈️ Telegram Link</option>
-              <option value="whatsapp">🟢 WhatsApp लिंक</option>
-              <option value="pdf">📄 PDF Link</option>
-              <option value="pic">🖼️ Image / Pic URL</option>
-            </select>
-            <button class="add-link-btn" onclick="addDriveItem('other')">+ Add Link</button>
-          </div>
-          <div class="file-upload-row">
-            <span>📁 तस्वीर, फ़ाइल या README सीधे जोड़ें:</span>
-            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <label class="custom-file-btn pic-btn">🖼️ Direct Pic Upload <input type="file" accept="image/*" style="display:none;" onchange="handleDirectPicUpload(event, 'other')" /></label>
-              <label class="custom-file-btn">📤 Upload Exam File <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'other')" /></label>
-              <button class="custom-file-btn rm-btn" onclick="openDirectReadmeModal('other')">📘 Direct README</button>
-              <button class="custom-file-btn" onclick="openFileMakerModal('other')">🛠️ File Make</button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="section-card" id="folder-card-other"></div>
     </div>
 
     <!-- ==================== 10. PORTAL: LIVE CBT ARENA ==================== -->
@@ -1504,13 +1261,131 @@
   <!-- UNIVERSAL MODAL -->
   <div id="universalModal" class="modal-bg">
     <div class="modal" id="universalModalBox">
-      <h2 id="uModalTitle">🛠️ File Make</h2>
+      <h2 id="uModalTitle">🛠️ Modal</h2>
       <div id="uModalBody"></div>
     </div>
   </div>
 
   <script>
-    // ==================== GLOBAL TELEGRAM & WHATSAPP MANAGER ====================
+    // ==================== NO-DATA-LOSS STORAGE & SNAPSHOT ENGINE ====================
+    const SNAPSHOT_KEY = 'vikrant_study_master_snapshot_v2';
+
+    function showStatus(msg, isError = false) {
+      const bar = document.getElementById('statusBar');
+      bar.innerText = msg;
+      bar.style.color = isError ? '#f87171' : '#34d399';
+      bar.style.display = 'block';
+      clearTimeout(showStatus._t);
+      showStatus._t = setTimeout(() => { bar.style.display = 'none'; }, 3500);
+    }
+
+    function saveMasterSnapshot() {
+      try {
+        const snap = {
+          savedAt: new Date().toISOString(),
+          tgLink: localStorage.getItem('vikrant_study_tg_link') || 'https://t.me/',
+          vsNotes: JSON.parse(localStorage.getItem('vikrant_vs_notes_all') || '[]'),
+          folders: {},
+          pics: JSON.parse(localStorage.getItem('vikrant_study_pics_all') || '[]'),
+          rwaHubs: rwaHubs || []
+        };
+        ['upsc', 'upsc-opt', 'bpsc', 'ntpc', 'chsl', 'model', 'other'].forEach(cat => {
+          snap.folders[cat] = JSON.parse(localStorage.getItem('study_hub_links_' + cat) || '[]');
+        });
+        localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(snap));
+      } catch (e) {
+        // Ignore quota errors if very large base64 image added
+      }
+    }
+
+    function restoreFromSnapshotIfEmpty() {
+      try {
+        const raw = localStorage.getItem(SNAPSHOT_KEY);
+        if (!raw) return;
+        const snap = JSON.parse(raw);
+        if (!localStorage.getItem('vikrant_vs_notes_all') && Array.isArray(snap.vsNotes)) {
+          localStorage.setItem('vikrant_vs_notes_all', JSON.stringify(snap.vsNotes));
+        }
+        if (snap.folders) {
+          Object.keys(snap.folders).forEach(cat => {
+            if (!localStorage.getItem('study_hub_links_' + cat) && Array.isArray(snap.folders[cat])) {
+              localStorage.setItem('study_hub_links_' + cat, JSON.stringify(snap.folders[cat]));
+            }
+          });
+        }
+        if (!localStorage.getItem('vikrant_study_pics_all') && Array.isArray(snap.pics)) {
+          localStorage.setItem('vikrant_study_pics_all', JSON.stringify(snap.pics));
+        }
+      } catch (e) {}
+    }
+
+    function exportAllDataJson() {
+      saveMasterSnapshot();
+      const raw = localStorage.getItem(SNAPSHOT_KEY) || '{}';
+      const blob = new Blob([raw], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Vikrant_Study_Full_Backup_${new Date().toISOString().slice(0,10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showStatus('🛡️ पूरा डेटा JSON बैकअप डाउनलोड हो गया!');
+    }
+
+    function importAllDataJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const snap = JSON.parse(reader.result);
+          if (snap.tgLink) localStorage.setItem('vikrant_study_tg_link', snap.tgLink);
+          if (Array.isArray(snap.vsNotes)) localStorage.setItem('vikrant_vs_notes_all', JSON.stringify(snap.vsNotes));
+          if (Array.isArray(snap.pics)) localStorage.setItem('vikrant_study_pics_all', JSON.stringify(snap.pics));
+          if (snap.folders) {
+            Object.keys(snap.folders).forEach(cat => {
+              localStorage.setItem('study_hub_links_' + cat, JSON.stringify(snap.folders[cat] || []));
+            });
+          }
+          if (Array.isArray(snap.rwaHubs) && snap.rwaHubs.length) {
+            rwaHubs = snap.rwaHubs;
+            renderRwaHub();
+          }
+          loadTelegramLink();
+          rebuildAllFolderLists();
+          renderVsSavedNotes();
+          renderAllFolderPicStrips();
+          saveMasterSnapshot();
+          showStatus('✅ बैकअप सफलतापूर्वक रीस्टोर हो गया — कोई डेटा लॉस नहीं हुआ!');
+        } catch (err) {
+          alert('अमान्य JSON बैकअप फ़ाइल!');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function openBackupRestoreModal() {
+      document.getElementById('uModalTitle').innerText = '🛡️ No Data Loss — Backup & Restore Manager';
+      document.getElementById('uModalBody').innerHTML = `
+        <p style="font-size:0.84rem; color:#cbd5e1; line-height:1.55; margin-bottom:0.9rem;">
+          आपका सभी डेटा (Folders, Drive Links, VS Notes, Direct Pics, Telegram Link) ब्राउज़र में ऑटो-सेव रहता है। सुरक्षित रखने के लिए नीचे से <strong>Full JSON Backup</strong> डाउनलोड करें या किसी भी डिवाइस से <strong>Restore</strong> करें।
+        </p>
+        <div style="display:flex; flex-direction:column; gap:0.6rem;">
+          <button class="q-btn q-btn-submit" onclick="exportAllDataJson()">📥 Download Full JSON Backup (.json)</button>
+          <label class="q-btn q-btn-next" style="text-align:center; cursor:pointer;">
+            📤 Restore Backup from JSON File
+            <input type="file" accept=".json,application/json" style="display:none;" onchange="importAllDataJson(event); closeUniversalModal();" />
+          </label>
+          <button class="q-btn q-btn-prev" onclick="closeUniversalModal()">बंद करें</button>
+        </div>
+      `;
+      document.getElementById('universalModal').classList.add('open');
+    }
+
+    // ==================== GLOBAL TELEGRAM LINK MANAGER ====================
     function loadTelegramLink() {
       const savedTg = localStorage.getItem('vikrant_study_tg_link') || 'https://t.me/';
       document.getElementById('global-tg-link').href = savedTg;
@@ -1528,129 +1403,9 @@
         if (!url.startsWith('http://') && !url.startsWith('https://')) url = 'https://' + url;
         localStorage.setItem('vikrant_study_tg_link', url);
         loadTelegramLink();
+        saveMasterSnapshot();
         showStatus('✅ Telegram लिंक अपडेट हो गया!');
       }
-    }
-
-    function editWhatsAppLink() {
-      const current = localStorage.getItem('vikrant_study_whatsapp_link') || 'https://wa.me/';
-      const next = prompt('अपना WhatsApp नंबर/लिंक डालें (उदाहरण: https://wa.me/91XXXXXXXXXX):', current);
-      if (next && next.trim()) {
-        let url = next.trim();
-        if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
-        try { new URL(url); } catch(e) { alert('कृपया सही URL डालें।'); return; }
-        localStorage.setItem('vikrant_study_whatsapp_link', url);
-        document.getElementById('global-wa-link').href = url;
-        showStatus('✅ WhatsApp लिंक अपडेट हो गया!');
-      }
-    }
-    function loadWhatsAppLink() {
-      const el = document.getElementById('global-wa-link');
-      if (el) el.href = localStorage.getItem('vikrant_study_whatsapp_link') || 'https://wa.me/';
-    }
-
-    function showStatus(msg, isError = false) {
-      const bar = document.getElementById('statusBar');
-      bar.innerText = msg;
-      bar.style.color = isError ? '#f87171' : '#34d399';
-      bar.style.display = 'block';
-      setTimeout(() => { bar.style.display = 'none'; }, 3200);
-    }
-
-    // ==================== NO DATA LOSS: BACKUP, RESTORE & DOWNLOAD UPDATED HTML ====================
-    function collectAllPortalData() {
-      const folders = {};
-      ['upsc', 'upsc-opt', 'bpsc', 'ntpc', 'chsl', 'model', 'other'].forEach(cat => {
-        folders[cat] = JSON.parse(localStorage.getItem('study_hub_links_' + cat) || '[]');
-      });
-      return {
-        exportedAt: new Date().toISOString(),
-        tgLink: localStorage.getItem('vikrant_study_tg_link') || '',
-        waLink: localStorage.getItem('vikrant_study_whatsapp_link') || '',
-        vsNotes: JSON.parse(localStorage.getItem('vikrant_vs_notes_all') || '[]'),
-        folders,
-        rwaHubs
-      };
-    }
-
-    function exportAllDataBackup() {
-      const payload = JSON.stringify(collectAllPortalData(), null, 2);
-      const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Vikrant_Study_Backup_${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showStatus('💾 पूरा बैकअप JSON फ़ाइल डाउनलोड हो गया (No Data Loss)!');
-    }
-
-    function importAllDataBackup(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(reader.result);
-          if (data.tgLink) localStorage.setItem('vikrant_study_tg_link', data.tgLink);
-          if (data.waLink) localStorage.setItem('vikrant_study_whatsapp_link', data.waLink);
-
-          if (Array.isArray(data.vsNotes)) {
-            const existingVs = JSON.parse(localStorage.getItem('vikrant_vs_notes_all') || '[]');
-            const seenIds = new Set(existingVs.map(x => x.id));
-            const mergedVs = [...existingVs];
-            data.vsNotes.forEach(item => {
-              if (!item.id || !seenIds.has(item.id)) mergedVs.unshift(item);
-            });
-            localStorage.setItem('vikrant_vs_notes_all', JSON.stringify(mergedVs));
-          }
-
-          if (data.folders && typeof data.folders === 'object') {
-            Object.keys(data.folders).forEach(cat => {
-              const key = 'study_hub_links_' + cat;
-              const existing = JSON.parse(localStorage.getItem(key) || '[]');
-              const existingUrls = new Set(existing.map(x => (x.title || '') + '::' + (x.url || '')));
-              const merged = [...existing];
-              (data.folders[cat] || []).forEach(item => {
-                const sig = (item.title || '') + '::' + (item.url || '');
-                if (!existingUrls.has(sig)) merged.push(item);
-              });
-              localStorage.setItem(key, JSON.stringify(merged));
-            });
-          }
-
-          if (Array.isArray(data.rwaHubs) && data.rwaHubs.length > 0) {
-            rwaHubs = data.rwaHubs;
-            renderRwaHub();
-          }
-
-          loadTelegramLink();
-          loadWhatsAppLink();
-          reloadAllFolderLists();
-          renderVsSavedNotes();
-          showStatus('♻️ बैकअप डेटा बिना नुकसान के रिस्टोर हो गया!');
-        } catch (e) {
-          alert('अमान्य बैकअप फ़ाइल। कृपया सही .json बैकअप चुनें।');
-        }
-      };
-      reader.readAsText(file);
-      event.target.value = '';
-    }
-
-    function downloadUpdatedHtmlFile() {
-      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'vikrant-study-updated.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showStatus('⬇️ अपडेटेड HTML फ़ाइल (vikrant-study-updated.html) डाउनलोड हो गई!');
     }
 
     // ==================== MASTER 10-PORTAL SWITCHER ====================
@@ -1684,79 +1439,308 @@
       if (nestedList) nestedList.classList.toggle('active');
     }
 
-    // ==================== UNIVERSAL FOLDER LINK + DIRECT PIC + DIRECT README + FILE MAKER ====================
+    function closeUniversalModal() {
+      document.getElementById('universalModal').classList.remove('open');
+    }
+
+    // ==================== DIRECT GOOGLE DRIVE LINK CONVERTER & TESTER ====================
+    function normalizeDriveUrl(rawUrl) {
+      const url = (rawUrl || '').trim();
+      if (!url) return { original: '', previewUrl: '', directDownloadUrl: '', fileId: '', isDrive: false, isFolder: false };
+
+      const fileMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      const folderMatch = url.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+
+      if (folderMatch) {
+        return {
+          original: url,
+          previewUrl: `https://drive.google.com/embeddedfolderview?id=${folderMatch[1]}#grid`,
+          directDownloadUrl: url,
+          fileId: folderMatch[1],
+          isDrive: true,
+          isFolder: true
+        };
+      }
+
+      if (fileMatch) {
+        const id = fileMatch[1];
+        return {
+          original: url,
+          previewUrl: `https://drive.google.com/file/d/${id}/preview`,
+          directDownloadUrl: `https://drive.google.com/uc?export=download&id=${id}`,
+          fileId: id,
+          isDrive: true,
+          isFolder: false
+        };
+      }
+
+      return {
+        original: url,
+        previewUrl: url,
+        directDownloadUrl: url,
+        fileId: '',
+        isDrive: url.includes('drive.google.com'),
+        isFolder: false
+      };
+    }
+
+    function testDriveLinkInline(cat) {
+      const urlInput = document.getElementById('url-' + cat);
+      const resBox = document.getElementById('drive-test-box-' + cat);
+      if (!urlInput || !resBox) return;
+
+      let raw = urlInput.value.trim();
+      if (!raw) {
+        alert('पहले Google Drive या कोई लिंक पेस्ट करें!');
+        return;
+      }
+      if (!raw.startsWith('http://') && !raw.startsWith('https://')) raw = 'https://' + raw;
+      urlInput.value = raw;
+
+      const info = normalizeDriveUrl(raw);
+      resBox.style.display = 'block';
+      resBox.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.55rem;">
+          <strong style="color:#38bdf8;">🔍 Direct Drive Link Test Report</strong>
+          <span class="open-tag ${info.isDrive ? 'tag-emerald' : 'tag-amber'}">${info.isDrive ? (info.isFolder ? 'Drive Folder Detected' : 'Drive File ID: ' + info.fileId) : 'Standard URL'}</span>
+        </div>
+        <div style="color:#cbd5e1; line-height:1.5; margin-bottom:0.55rem;">
+          <div><strong>Preview URL:</strong> <span style="color:#7dd3fc; word-break:break-all;">${info.previewUrl}</span></div>
+          <div><strong>Direct / View URL:</strong> <span style="color:#6ee7b7; word-break:break-all;">${info.directDownloadUrl}</span></div>
+        </div>
+        <div style="width:100%; height:220px; background:#000; border:1px solid #1e293b; border-radius:8px; overflow:hidden; margin-bottom:0.55rem;">
+          <iframe src="${info.previewUrl}" style="width:100%; height:100%; border:none;" allowfullscreen></iframe>
+        </div>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          <a class="rwa-qbtn" href="${info.directDownloadUrl}" target="_blank">🔗 Test Direct Link in New Tab ↗</a>
+          <button class="rwa-qbtn books" onclick="useTestedDriveUrl('${cat}', '${encodeURIComponent(info.directDownloadUrl)}')">✅ Use Direct Link</button>
+          <button class="del-btn" onclick="document.getElementById('drive-test-box-${cat}').style.display='none'">बंद करें</button>
+        </div>
+      `;
+      showStatus('🔍 Drive लिंक का लाइव प्रीव्यू टेस्ट चलाया गया!');
+    }
+
+    function useTestedDriveUrl(cat, encodedUrl) {
+      const urlInput = document.getElementById('url-' + cat);
+      if (urlInput) {
+        urlInput.value = decodeURIComponent(encodedUrl);
+        showStatus('✅ Direct Drive लिंक इनपुट में सेट हो गया!');
+      }
+    }
+
+    // ==================== FOLDER ITEMS + EDIT + DIRECT PIC + DRIVE TEST ====================
     const FOLDER_CATEGORIES = ['upsc', 'upsc-opt', 'bpsc', 'ntpc', 'chsl', 'model', 'other'];
 
+    const DEFAULT_FOLDER_ITEMS = {
+      'upsc': [
+        { title: '📜 Ancient History Mind Map (प्राचीन इतिहास)', url: 'https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk', type: 'drive', locked: true },
+        { title: '🇮🇳 Modern Indian History Mind Map (आधुनिक भारत)', url: 'https://drive.google.com/file/d/1iPHcSc-GMRdgb3ysoPwCON1FoBdReEn3/view?usp=drivesdk', type: 'drive', locked: true },
+        { title: '🗺️ Indian Geography Mind Map (भारत का भूगोल)', url: 'https://drive.google.com/file/d/1KjH1HI70XPF9mmLcL-qeNlyjQI1NCt3l/view?usp=drivesdk', type: 'drive', locked: true },
+        { title: '🌍 Physical Geography Mind Map (भौतिक भूगोल)', url: 'https://drive.google.com/file/d/16huvuFft7OfTqlru1oZ5kbQDAgBovyPy/view?usp=drivesdk', type: 'drive', locked: true },
+        { title: '📊 Economy Mind Map (अर्थव्यवस्था)', url: 'https://drive.google.com/file/d/1R8himDnM1C_8GBWUZ8jJrSI5PnMZlj9V/view?usp=drivesdk', type: 'drive', locked: true },
+        { title: '⚖️ Polity Mind Map (राजव्यवस्था)', url: 'https://drive.google.com/file/d/15CUatmHoN_BvhKG49URhF-d5KGK3DEHU/view?usp=drivesdk', type: 'drive', locked: true }
+      ],
+      'bpsc': [
+        { title: '📄 BPSC Official Question Bank & Syllabus Archive', url: 'https://bpsc.bihar.gov.in/', type: 'pdf', locked: true }
+      ],
+      'ntpc': [],
+      'chsl': [],
+      'model': [],
+      'other': [
+        { title: '🌐 SSC Official Portal (CGL, CHSL, MTS, GD)', url: 'https://ssc.gov.in/', type: 'drive', locked: true },
+        { title: '🚓 BPSSC Bihar Police Sub-Inspector (दारोगा)', url: 'https://bpssc.bihar.gov.in/', type: 'drive', locked: true },
+        { title: '🏦 IBPS Banking Exams Portal', url: 'https://www.ibps.in/', type: 'drive', locked: true }
+      ]
+    };
+
+    function renderFolderManagerCards() {
+      const configs = [
+        { id: 'folder-card-upsc', cat: 'upsc', title: '🗂️ UPSC Core Mind Map, Direct Drive Test, Pic Add & File Make', folderLabel: '📂 UPSC GS Mind Maps & Custom Files', badge: 'All Files + Edit + Pic' },
+        { id: 'folder-card-bpsc', cat: 'bpsc', title: '🗂️ BPSC Study Folder, Direct Drive Test, Pic Add & File Make', folderLabel: '📂 BPSC Study Materials, Bihar Special & Custom Files', badge: 'BPSC Folder' },
+        { id: 'folder-card-ntpc', cat: 'ntpc', title: '🗂️ RRB NTPC Notes Folder, Direct Drive Test, Pic Add & File Make', folderLabel: '📂 RRB NTPC Science, Maths & Custom Files', badge: 'NTPC Folder' },
+        { id: 'folder-card-chsl', cat: 'chsl', title: '🗂️ CHSL Notes Folder, Direct Drive Test, Pic Add & File Make', folderLabel: '📂 CHSL Subject-Wise Notes & Drive Links', badge: 'CHSL Folder' },
+        { id: 'folder-card-other', cat: 'other', title: '🗂️ Other Govt Exams Folder, Direct Drive Test, Pic Add & File Make', folderLabel: '📂 All Other Govt Exams Study & Official Links', badge: 'Multi-Exam' }
+      ];
+
+      configs.forEach(cfg => {
+        const el = document.getElementById(cfg.id);
+        if (!el) return;
+        el.innerHTML = `
+          <div class="section-heading">
+            <span>${cfg.title}</span>
+            <button class="q-btn q-btn-submit" onclick="openFileMakerModal('${cfg.cat}')">🛠️ Create File Inside</button>
+          </div>
+          <ul class="tree">
+            <li class="node">
+              <button class="folder-btn open" onclick="toggleFolder(this)">
+                <span class="folder-left"><span class="arrow">▶</span><span>${cfg.folderLabel}</span></span>
+                <span class="open-tag tag-cyan">${cfg.badge}</span>
+              </button>
+              <ul class="nested active" id="list-${cfg.cat}"></ul>
+            </li>
+          </ul>
+          <div class="readme-folder-box">
+            <div class="readme-header">
+              <span class="readme-title">➕ Quick Add • Direct Drive Test • Edit • Direct Pic</span>
+              <span class="open-tag tag-emerald">No Data Loss</span>
+            </div>
+            <div class="upload-grid">
+              <input type="text" id="title-${cfg.cat}" class="drive-input" placeholder="फ़ाइल / लेक्चर / पिक का नाम" />
+              <input type="url" id="url-${cfg.cat}" class="drive-input" placeholder="Google Drive / YouTube / Telegram / Image लिंक" />
+              <select id="type-${cfg.cat}" class="drive-input">
+                <option value="drive">📁 Google Drive</option>
+                <option value="image">🖼️ Direct Image / Pic</option>
+                <option value="youtube">▶️ YouTube Video</option>
+                <option value="telegram">✈️ Telegram Link</option>
+                <option value="pdf">📄 PDF Link</option>
+              </select>
+              <button class="test-link-btn" onclick="testDriveLinkInline('${cfg.cat}')">🔍 Drive Test</button>
+              <button class="add-link-btn" onclick="addDriveItem('${cfg.cat}')">+ Add</button>
+            </div>
+            <div id="drive-test-box-${cfg.cat}" class="drive-test-result"></div>
+            <div class="file-upload-row">
+              <span>🖼️ सीधे फोटो/पिक जोड़ें या फ़ाइल अपलोड करें / नई फ़ाइल बनाएं:</span>
+              <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                <label class="custom-file-btn">🖼️ Direct Pic Add <input type="file" accept="image/*" style="display:none;" onchange="handleDirectPicAdd(event, '${cfg.cat}')" /></label>
+                <label class="custom-file-btn">📤 Upload File <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, '${cfg.cat}')" /></label>
+                <button class="custom-file-btn" onclick="openFileMakerModal('${cfg.cat}')">🛠️ File Make</button>
+              </div>
+            </div>
+            <div id="pics-strip-${cfg.cat}" class="pic-gallery-strip"></div>
+          </div>
+        `;
+      });
+
+      const modelInner = document.getElementById('folder-card-model-inner');
+      if (modelInner) {
+        modelInner.innerHTML = `
+          <div class="readme-folder-box" style="margin-top:1.1rem;">
+            <div class="readme-header">
+              <span class="readme-title">📘 Model Paper Drive Links, Direct Drive Test, Pic Add & File Make</span>
+              <span class="open-tag tag-rose">BSEB Model PDFs</span>
+            </div>
+            <ul class="tree">
+              <li class="node"><ul class="nested active" id="list-model" style="margin-left:0;border:none;padding-left:0;"></ul></li>
+            </ul>
+            <div class="upload-grid">
+              <input type="text" id="title-model" class="drive-input" placeholder="मॉडल पेपर का नाम" />
+              <input type="url" id="url-model" class="drive-input" placeholder="Google Drive / Telegram / PDF लिंक" />
+              <select id="type-model" class="drive-input">
+                <option value="drive">📁 Google Drive</option>
+                <option value="image">🖼️ Direct Image / Pic</option>
+                <option value="telegram">✈️ Telegram Link</option>
+                <option value="pdf">📄 PDF Link</option>
+              </select>
+              <button class="test-link-btn" onclick="testDriveLinkInline('model')">🔍 Drive Test</button>
+              <button class="add-link-btn" onclick="addDriveItem('model')">+ Add</button>
+            </div>
+            <div id="drive-test-box-model" class="drive-test-result"></div>
+            <div class="file-upload-row">
+              <span>🖼️ सीधे पिक जोड़ें या Model PDF अपलोड करें / नई फ़ाइल बनाएं:</span>
+              <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                <label class="custom-file-btn">🖼️ Direct Pic Add <input type="file" accept="image/*" style="display:none;" onchange="handleDirectPicAdd(event, 'model')" /></label>
+                <label class="custom-file-btn">📤 Upload PDF <input type="file" style="display:none;" onchange="handleLocalFileUpload(event, 'model')" /></label>
+                <button class="custom-file-btn" onclick="openFileMakerModal('model')">🛠️ File Make</button>
+              </div>
+            </div>
+            <div id="pics-strip-model" class="pic-gallery-strip"></div>
+          </div>
+        `;
+      }
+    }
+
     function getTypeBadge(type) {
+      if (type === 'image') return { icon: '🖼️', tag: 'View Pic', cls: 'tag-emerald' };
       if (type === 'youtube') return { icon: '▶️', tag: 'YouTube ↗', cls: 'tag-rose' };
-      if (type === 'video') return { icon: '🎬', tag: 'Video ↗', cls: 'tag-rose' };
-      if (type === 'whatsapp') return { icon: '🟢', tag: 'WhatsApp ↗', cls: 'tag-emerald' };
-      if (type === 'pic') return { icon: '🖼️', tag: 'तस्वीर देखें', cls: 'tag-cyan' };
-      if (type === 'readme') return { icon: '📘', tag: 'README खोलें', cls: 'tag-purple' };
-      if (type === 'upload') return { icon: '📤', tag: 'फ़ाइल खोलें ↗', cls: 'tag-emerald' };
       if (type === 'telegram') return { icon: '✈️', tag: 'Telegram ↗', cls: 'tag-cyan' };
       if (type === 'pdf') return { icon: '📄', tag: 'PDF ↗', cls: 'tag-amber' };
       if (type === 'made') return { icon: '🛠️', tag: 'Open Note', cls: 'tag-emerald' };
       return { icon: '📁', tag: 'Open Drive ↗', cls: 'tag-cyan' };
     }
 
-    function reloadAllFolderLists() {
+    function rebuildAllFolderLists() {
       FOLDER_CATEGORIES.forEach(cat => {
         const listEl = document.getElementById('list-' + cat);
         if (!listEl) return;
-        listEl.querySelectorAll('.custom-saved-node').forEach(n => n.remove());
+
+        // Preserve static HTML items for upsc-opt
+        if (cat === 'upsc-opt') {
+          Array.from(listEl.querySelectorAll('.custom-saved-node')).forEach(n => n.remove());
+        } else {
+          listEl.innerHTML = '';
+          (DEFAULT_FOLDER_ITEMS[cat] || []).forEach(def => {
+            const badge = getTypeBadge(def.type || 'drive');
+            const li = document.createElement('li');
+            li.className = 'node';
+            li.innerHTML = `
+              <a class="file-link" href="${def.url}" target="_blank" rel="noopener noreferrer">
+                <span class="file-info">${badge.icon} ${def.title}</span>
+                <span class="open-tag ${badge.cls}">${badge.tag}</span>
+              </a>
+            `;
+            listEl.appendChild(li);
+          });
+        }
+
         const saved = JSON.parse(localStorage.getItem('study_hub_links_' + cat) || '[]');
-        saved.forEach((item, idx) => appendDriveLi(listEl, cat, item, idx, true));
+        saved.forEach((item, idx) => appendDriveLi(listEl, cat, item, idx));
       });
     }
 
-    function loadSavedDriveLinks() {
-      reloadAllFolderLists();
-    }
-
-    function appendDriveLi(listEl, cat, item, idx, isSaved) {
+    function appendDriveLi(listEl, cat, item, idx) {
       const badge = getTypeBadge(item.type || 'drive');
       const li = document.createElement('li');
       li.className = 'node custom-saved-node';
 
-      const thumbHtml = (item.type === 'pic' && item.url && (item.url.startsWith('data:image') || item.url.startsWith('http')))
-        ? `<img src="${item.url}" alt="${item.title}" class="thumb-mini" />`
+      const thumbHtml = item.imageData
+        ? `<img class="file-thumb" src="${item.imageData}" alt="${item.title}" onclick="viewImageInModal('${encodeURIComponent(item.title)}', '${encodeURIComponent(item.imageData)}')" />`
         : '';
 
-      if (item.type === 'made' || item.type === 'readme') {
+      if (item.type === 'made') {
         li.innerHTML = `
           <div class="file-link" style="border-color: rgba(16, 185, 129, 0.4);">
-            <a href="#" onclick="viewMadeNoteInModal('${cat}', ${idx}); return false;" style="text-decoration:none; color:inherit; display:flex; align-items:center; gap:0.55rem; flex:1;">
+            <div class="file-info" style="cursor:pointer;" onclick="viewMadeNoteInModal('${cat}', ${idx})">
+              ${thumbHtml}
               <span>${badge.icon} ${item.title}</span>
-            </a>
-            <div style="display:flex; align-items:center; gap:0.35rem;">
-              <button class="open-tag tag-emerald" style="border:none; cursor:pointer;" onclick="viewMadeNoteInModal('${cat}', ${idx})">पढ़ें</button>
-              <button class="open-tag tag-cyan" style="border:none; cursor:pointer;" onclick="downloadMadeNote('${cat}', ${idx})">📥 Download</button>
-              ${isSaved ? `<button class="del-btn" onclick="deleteDriveItem('${cat}', ${idx}, this)" title="हटाएं">✕</button>` : ''}
+            </div>
+            <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+              <button class="open-tag tag-emerald" onclick="viewMadeNoteInModal('${cat}', ${idx})">पढ़ें</button>
+              <button class="edit-btn" onclick="openEditFolderItemModal('${cat}', ${idx})">✏️ Edit</button>
+              <button class="open-tag tag-cyan" onclick="downloadMadeNote('${cat}', ${idx})">📥 Download</button>
+              <button class="del-btn" onclick="deleteDriveItem('${cat}', ${idx})" title="हटाएं">✕</button>
             </div>
           </div>
         `;
-      } else if (item.type === 'pic') {
+      } else if (item.type === 'image' && item.imageData) {
         li.innerHTML = `
-          <div class="file-link" style="border-color: rgba(56, 189, 248, 0.45);">
-            <a href="#" onclick="viewPicInModal('${cat}', ${idx}); return false;" style="text-decoration:none; color:inherit; display:flex; align-items:center; gap:0.55rem; flex:1;">
-              ${thumbHtml}<span>${badge.icon} ${item.title}</span>
-            </a>
-            <div style="display:flex; align-items:center; gap:0.35rem;">
-              <button class="open-tag tag-cyan" style="border:none; cursor:pointer;" onclick="viewPicInModal('${cat}', ${idx})">${badge.tag}</button>
-              ${isSaved ? `<button class="del-btn" onclick="deleteDriveItem('${cat}', ${idx}, this)" title="हटाएं">✕</button>` : ''}
+          <div class="file-link" style="border-color: rgba(16, 185, 129, 0.4);">
+            <div class="file-info" style="cursor:pointer;" onclick="viewImageInModal('${encodeURIComponent(item.title)}', '${encodeURIComponent(item.imageData)}')">
+              ${thumbHtml}
+              <span>${badge.icon} ${item.title}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+              <button class="open-tag tag-emerald" onclick="viewImageInModal('${encodeURIComponent(item.title)}', '${encodeURIComponent(item.imageData)}')">🖼️ देखें</button>
+              <button class="edit-btn" onclick="openEditFolderItemModal('${cat}', ${idx})">✏️ Edit</button>
+              <button class="del-btn" onclick="deleteDriveItem('${cat}', ${idx})" title="हटाएं">✕</button>
             </div>
           </div>
         `;
       } else {
+        const targetHref = item.url || '#';
+        const isImgUrl = item.type === 'image';
         li.innerHTML = `
           <div class="file-link" style="border-color: rgba(56, 189, 248, 0.35);">
-            <a href="${item.url}" target="_blank" rel="noopener noreferrer" style="text-decoration:none; color:inherit; display:flex; align-items:center; gap:0.55rem; flex:1;">
+            <a href="${targetHref}" ${isImgUrl ? `onclick="viewImageInModal('${encodeURIComponent(item.title)}', '${encodeURIComponent(targetHref)}'); return false;"` : 'target="_blank" rel="noopener noreferrer"'} style="text-decoration:none; color:inherit; display:flex; align-items:center; gap:0.55rem; flex:1;">
+              ${thumbHtml}
               <span>${badge.icon} ${item.title}</span>
             </a>
-            <div style="display:flex; align-items:center;">
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="open-tag ${badge.cls}" style="text-decoration:none;">${badge.tag}</a>
-              ${isSaved ? `<button class="del-btn" onclick="deleteDriveItem('${cat}', ${idx}, this)" title="हटाएं">✕</button>` : ''}
+            <div style="display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap;">
+              ${isImgUrl
+                ? `<button class="open-tag tag-emerald" onclick="viewImageInModal('${encodeURIComponent(item.title)}', '${encodeURIComponent(targetHref)}')">🖼️ देखें</button>`
+                : `<a href="${targetHref}" target="_blank" rel="noopener noreferrer" class="open-tag ${badge.cls}" style="text-decoration:none;">${badge.tag}</a>`
+              }
+              <button class="edit-btn" onclick="openEditFolderItemModal('${cat}', ${idx})">✏️ Edit</button>
+              <button class="del-btn" onclick="deleteDriveItem('${cat}', ${idx})" title="हटाएं">✕</button>
             </div>
           </div>
         `;
@@ -1774,350 +1758,215 @@
 
       if (!title || !url) { alert('कृपया फ़ाइल का नाम और लिंक दोनों भरें।'); return; }
       if (!url.startsWith('http://') && !url.startsWith('https://')) url = 'https://' + url;
-      try { const parsed = new URL(url); if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error(); } catch(e) { alert('कृपया सही http/https लिंक डालें।'); return; }
 
       const key = 'study_hub_links_' + cat;
       const saved = JSON.parse(localStorage.getItem(key) || '[]');
-      const newItem = { title, url, type, date: new Date().toLocaleDateString('hi-IN') };
-      saved.push(newItem);
+      saved.push({ title, url, type, date: new Date().toLocaleDateString('hi-IN') });
       localStorage.setItem(key, JSON.stringify(saved));
+      saveMasterSnapshot();
 
-      reloadAllFolderLists();
+      rebuildAllFolderLists();
       titleInput.value = '';
       urlInput.value = '';
       showStatus(`✅ "${title}" सफलतापूर्वक जुड़ गया!`);
     }
 
-    function deleteDriveItem(cat, idx, btnEl) {
+    function openEditFolderItemModal(cat, idx) {
       const key = 'study_hub_links_' + cat;
-      if (!confirm('क्या आप इस फ़ाइल/लिंक को हटाना चाहते हैं?')) return;
+      const saved = JSON.parse(localStorage.getItem(key) || '[]');
+      const item = saved[idx];
+      if (!item) return;
+
+      document.getElementById('uModalTitle').innerText = '✏️ File Edit — विवरण बदलें';
+      document.getElementById('uModalBody').innerHTML = `
+        <div class="form-group">
+          <label>फ़ाइल / आइटम का नाम</label>
+          <input id="edit_item_title" value="${(item.title || '').replace(/"/g, '&quot;')}" />
+        </div>
+        ${item.type !== 'made' ? `
+          <div class="form-group">
+            <label>लिंक (URL)</label>
+            <input id="edit_item_url" value="${(item.url || '').replace(/"/g, '&quot;')}" />
+          </div>
+        ` : `
+          <div class="form-group">
+            <label>नोट्स सामग्री (Content)</label>
+            <textarea id="edit_item_content" rows="8">${(item.content || '').replace(/</g, '&lt;')}</textarea>
+          </div>
+        `}
+        <div style="display:flex; gap:0.5rem; margin-top:0.8rem;">
+          <button class="q-btn q-btn-submit" style="flex:1;" onclick="saveEditedFolderItem('${cat}', ${idx})">💾 बदलाव सेव करें</button>
+          <button class="q-btn q-btn-prev" onclick="closeUniversalModal()">रद्द करें</button>
+        </div>
+      `;
+      document.getElementById('universalModal').classList.add('open');
+    }
+
+    function saveEditedFolderItem(cat, idx) {
+      const key = 'study_hub_links_' + cat;
+      const saved = JSON.parse(localStorage.getItem(key) || '[]');
+      const item = saved[idx];
+      if (!item) return;
+
+      const newTitle = document.getElementById('edit_item_title').value.trim();
+      if (!newTitle) { alert('नाम खाली नहीं हो सकता!'); return; }
+      item.title = newTitle;
+
+      if (item.type === 'made') {
+        const cEl = document.getElementById('edit_item_content');
+        if (cEl) item.content = cEl.value;
+      } else {
+        const uEl = document.getElementById('edit_item_url');
+        if (uEl) {
+          let u = uEl.value.trim();
+          if (u && !u.startsWith('http://') && !u.startsWith('https://') && !u.startsWith('data:')) u = 'https://' + u;
+          item.url = u;
+        }
+      }
+
+      saved[idx] = item;
+      localStorage.setItem(key, JSON.stringify(saved));
+      saveMasterSnapshot();
+      rebuildAllFolderLists();
+      closeUniversalModal();
+      showStatus('✅ फ़ाइल सफलतापूर्वक अपडेट हो गई!');
+    }
+
+    function deleteDriveItem(cat, idx) {
+      if (!confirm('क्या आप इस फ़ाइल को हटाना चाहते हैं?')) return;
+      const key = 'study_hub_links_' + cat;
       const saved = JSON.parse(localStorage.getItem(key) || '[]');
       saved.splice(idx, 1);
       localStorage.setItem(key, JSON.stringify(saved));
-      const li = btnEl.closest('li');
-      if (li) li.remove();
+      saveMasterSnapshot();
+      rebuildAllFolderLists();
+      showStatus('🗑️ आइटम हटा दिया गया।');
     }
 
     function handleLocalFileUpload(event, cat) {
       const file = event.target.files[0];
       if (!file) return;
-      if (file.type && file.type.startsWith('image/')) {
-        handleDirectPicUpload(event, cat);
+      if (file.type.startsWith('image/')) {
+        handleDirectPicAdd(event, cat);
         return;
       }
-      if (file.size > 2 * 1024 * 1024) { alert('ब्राउज़र में सुरक्षित रखने के लिए 2 MB तक की फ़ाइल चुनें। बड़ी फ़ाइल के लिए Drive लिंक जोड़ें।'); event.target.value = ''; return; }
+      const blobUrl = URL.createObjectURL(file);
+      const listEl = document.getElementById('list-' + cat);
+      appendDriveLi(listEl, cat, { title: `${file.name} (Local File)`, url: blobUrl, type: 'pdf' }, -1);
+      event.target.value = '';
+      showStatus(`✅ "${file.name}" जुड़ गया!`);
+    }
+
+    // ==================== DIRECT PIC ADD (ALL FILES & FOLDERS) ====================
+    function handleDirectPicAdd(event, cat) {
+      const file = event.target.files[0];
+      if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
-        const title = prompt('इस फ़ाइल का नाम लिखें:', file.name) || file.name;
+        const dataUrl = reader.result;
+        const picObj = {
+          id: 'pic_' + Date.now(),
+          cat,
+          title: file.name,
+          dataUrl,
+          date: new Date().toLocaleDateString('hi-IN')
+        };
+
+        const allPics = JSON.parse(localStorage.getItem('vikrant_study_pics_all') || '[]');
+        allPics.unshift(picObj);
+        localStorage.setItem('vikrant_study_pics_all', JSON.stringify(allPics));
+
         const key = 'study_hub_links_' + cat;
         const saved = JSON.parse(localStorage.getItem(key) || '[]');
-        const item = { title, url: reader.result, type: 'upload', date: new Date().toLocaleDateString('hi-IN'), dataUrl: true };
-        saved.push(item); localStorage.setItem(key, JSON.stringify(saved));
-        reloadAllFolderLists();
-        showStatus(`✅ "${title}" फ़ाइल सेव हो गई!`);
+        saved.push({
+          title: `🖼️ ${file.name}`,
+          url: dataUrl,
+          imageData: dataUrl,
+          type: 'image',
+          date: picObj.date
+        });
+        localStorage.setItem(key, JSON.stringify(saved));
+        saveMasterSnapshot();
+
+        rebuildAllFolderLists();
+        renderAllFolderPicStrips();
+        showStatus(`🖼️ "${file.name}" सीधे जुड़ गया!`);
       };
       reader.readAsDataURL(file);
       event.target.value = '';
     }
 
-    // ==================== DIRECT PIC UPLOAD (ALL FILES & FOLDERS) ====================
-    function compressImageToDataUrl(file, maxWidth = 1000, quality = 0.78) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            let w = img.width;
-            let h = img.height;
-            if (w > maxWidth) {
-              h = Math.round((h * maxWidth) / w);
-              w = maxWidth;
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject;
-          img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+    function renderAllFolderPicStrips() {
+      const allPics = JSON.parse(localStorage.getItem('vikrant_study_pics_all') || '[]');
+      FOLDER_CATEGORIES.forEach(cat => {
+        const strip = document.getElementById('pics-strip-' + cat);
+        if (!strip) return;
+        const catPics = allPics.filter(p => p.cat === cat);
+        if (!catPics.length) {
+          strip.innerHTML = '';
+          return;
+        }
+        strip.innerHTML = catPics.map(p => `
+          <div class="pic-card-mini">
+            <img src="${p.dataUrl}" alt="${p.title}" onclick="viewImageInModal('${encodeURIComponent(p.title)}', '${encodeURIComponent(p.dataUrl)}')" />
+            <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#e2e8f0;">${p.title}</div>
+          </div>
+        `).join('');
       });
     }
 
-    async function handleDirectPicUpload(event, targetFolder = 'vsnotes') {
-      const file = event.target.files[0];
-      if (!file) return;
-      if (!file.type.startsWith('image/')) {
-        alert('कृपया कोई तस्वीर (JPG, PNG, WEBP) चुनें।');
-        event.target.value = '';
-        return;
-      }
-
-      try {
-        showStatus('🖼️ तस्वीर प्रोसेस और सेव हो रही है...');
-        const picDataUrl = await compressImageToDataUrl(file, 1000, 0.78);
-        const customName = prompt('इस तस्वीर का नाम लिखें:', file.name.replace(/\.[^/.]+$/, '')) || file.name;
-
-        const picObj = {
-          id: 'pic_' + Date.now(),
-          title: customName,
-          url: picDataUrl,
-          type: 'pic',
-          folder: targetFolder,
-          date: new Date().toLocaleDateString('hi-IN')
-        };
-
-        // Save in VS Notes master list
-        const vsAll = JSON.parse(localStorage.getItem('vikrant_vs_notes_all') || '[]');
-        vsAll.unshift({
-          ...picObj,
-          content: `[Direct Uploaded Image: ${customName}]`
-        });
-        localStorage.setItem('vikrant_vs_notes_all', JSON.stringify(vsAll));
-        renderVsSavedNotes();
-
-        // Save in target folder if applicable
-        if (FOLDER_CATEGORIES.includes(targetFolder)) {
-          const key = 'study_hub_links_' + targetFolder;
-          const saved = JSON.parse(localStorage.getItem(key) || '[]');
-          saved.push(picObj);
-          localStorage.setItem(key, JSON.stringify(saved));
-          reloadAllFolderLists();
-        } else if (targetFolder === 'rwa' && rwaHubs.length > 0) {
-          rwaHubs[0].items = rwaHubs[0].items || [];
-          rwaHubs[0].items.unshift({
-            id: picObj.id,
-            title: `🖼️ ${customName}`,
-            type: 'pic',
-            url: picDataUrl,
-            date: picObj.date
-          });
-          renderRwaHub();
-          saveRwaToFirebase();
-        }
-
-        const sf = document.getElementById('studentTopFile');
-        if (sf) sf.textContent = `🖼️ ${customName}`;
-        showStatus(`✅ तस्वीर "${customName}" सीधे अपलोड और सेव हो गई!`);
-      } catch (err) {
-        alert('तस्वीर अपलोड करने में समस्या आई।');
-      }
-      event.target.value = '';
-    }
-
-    function viewPicInModal(cat, idx) {
-      const saved = JSON.parse(localStorage.getItem('study_hub_links_' + cat) || '[]');
-      const item = saved[idx];
-      if (!item) return;
-      document.getElementById('uModalTitle').innerText = `🖼️ ${item.title}`;
+    function viewImageInModal(encTitle, encSrc) {
+      const title = decodeURIComponent(encTitle);
+      const src = decodeURIComponent(encSrc);
+      document.getElementById('uModalTitle').innerText = `🖼️ ${title}`;
       document.getElementById('uModalBody').innerHTML = `
-        <div style="background:#050810; border:1px solid #1e293b; border-radius:10px; padding:0.75rem; text-align:center;">
-          <img src="${item.url}" alt="${item.title}" style="max-width:100%; max-height:60vh; border-radius:8px; object-fit:contain;" />
+        <div style="background:#000; border:1px solid #334155; border-radius:10px; padding:0.5rem; text-align:center;">
+          <img src="${src}" alt="${title}" style="max-width:100%; max-height:62vh; border-radius:8px; object-fit:contain;" />
         </div>
         <div style="display:flex; gap:0.5rem; margin-top:0.8rem;">
-          <a class="q-btn q-btn-next" style="flex:1; text-align:center; text-decoration:none;" href="${item.url}" download="${item.title}.jpg">📥 तस्वीर डाउनलोड करें</a>
+          <a class="q-btn q-btn-submit" style="text-decoration:none; flex:1; text-align:center;" href="${src}" download="${title}">📥 Image Download</a>
           <button class="q-btn q-btn-prev" onclick="closeUniversalModal()">बंद करें</button>
         </div>
       `;
       document.getElementById('universalModal').classList.add('open');
-    }
-
-    // ==================== DIRECT README FILE ADD & DOWNLOAD ====================
-    function buildReadmeContent(folderName, projectTitle, notesSummary, customItems) {
-      const lines = [
-        `# ${projectTitle || 'VIKRANT STUDY PORTAL'}`,
-        ``,
-        `> **Section / Folder:** \`${folderName}\` | **Last Updated:** ${new Date().toLocaleString('hi-IN')}`,
-        ``,
-        `## 📌 Overview`,
-        notesSummary || `यह फ़ाइल Vikrant Study Portal के \`${folderName}\` सेक्शन के लिए तैयार की गई direct README फ़ाइल है।`,
-        ``,
-        `## 📂 Saved Items in \`${folderName}\` (${customItems.length})`
-      ];
-
-      if (customItems.length === 0) {
-        lines.push(`- अभी इस फ़ोल्डर में कोई अतिरिक्त कस्टम आइटम नहीं जोड़ा गया है।`);
-      } else {
-        customItems.forEach((it, i) => {
-          const linkPart = it.url && it.url.startsWith('http') ? ` — [Open Link](${it.url})` : ` (${it.type || 'file'})`;
-          lines.push(`${i + 1}. **${it.title}**${linkPart}`);
-        });
-      }
-
-      lines.push(
-        ``,
-        `## 🛡️ Data Safety & Features`,
-        `- **No Data Loss:** LocalStorage auto-save + JSON Backup/Restore + HTML Export enabled.`,
-        `- **Direct Pic Upload:** Any image can be uploaded directly into folders or VS Notes.`,
-        `- **Live CBT & PYQ:** SSC CHSL (20 Sets), Bihar Board 12th (100 Sets), UPSC & BPSC modules included.`
-      );
-
-      return lines.join('\n');
-    }
-
-    function openDirectReadmeModal(targetFolder = 'vsnotes') {
-      const existingList = FOLDER_CATEGORIES.includes(targetFolder)
-        ? JSON.parse(localStorage.getItem('study_hub_links_' + targetFolder) || '[]')
-        : JSON.parse(localStorage.getItem('vikrant_vs_notes_all') || '[]');
-
-      const defaultReadme = buildReadmeContent(
-        targetFolder,
-        `Vikrant Study — ${targetFolder.toUpperCase()} README`,
-        `इस सेक्शन (${targetFolder}) के स्टडी नोट्स, लिंक और फ़ाइलों का विवरण।`,
-        existingList
-      );
-
-      document.getElementById('uModalTitle').innerText = '📘 Direct README File Add & Download';
-      document.getElementById('uModalBody').innerHTML = `
-        <div class="form-group">
-          <label>README फ़ाइल का शीर्षक</label>
-          <input id="rm_title" value="README.md (${targetFolder.toUpperCase()})" />
-        </div>
-        <div class="form-group">
-          <label>किस फ़ोल्डर में जोड़ें?</label>
-          <select id="rm_folder">
-            <option value="vsnotes" ${targetFolder === 'vsnotes' ? 'selected' : ''}>📝 VS Notes & File Make</option>
-            <option value="upsc" ${targetFolder === 'upsc' ? 'selected' : ''}>🏛️ UPSC Core Study Folder</option>
-            <option value="upsc-opt" ${targetFolder === 'upsc-opt' ? 'selected' : ''}>🎯 UPSC Optional Folder</option>
-            <option value="bpsc" ${targetFolder === 'bpsc' ? 'selected' : ''}>📜 BPSC Study Folder</option>
-            <option value="rwa" ${targetFolder === 'rwa' ? 'selected' : ''}>🔥 RWA Live Hub</option>
-            <option value="ntpc" ${targetFolder === 'ntpc' ? 'selected' : ''}>🚆 RRB NTPC Folder</option>
-            <option value="chsl" ${targetFolder === 'chsl' ? 'selected' : ''}>🎯 SSC CHSL Folder</option>
-            <option value="model" ${targetFolder === 'model' ? 'selected' : ''}>📄 Model Papers Folder</option>
-            <option value="other" ${targetFolder === 'other' ? 'selected' : ''}>🇮🇳 Other Exams Folder</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>README सामग्री (Markdown)</label>
-          <textarea id="rm_content" rows="9">${defaultReadme}</textarea>
-        </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.8rem;">
-          <button class="q-btn q-btn-submit" style="flex:1;" onclick="saveAndDownloadDirectReadme(true)">📘 फ़ोल्डर में जोड़ें + README.md डाउनलोड करें</button>
-          <button class="q-btn q-btn-next" onclick="saveAndDownloadDirectReadme(false)">📁 केवल फ़ोल्डर में जोड़ें</button>
-          <button class="q-btn q-btn-prev" onclick="closeUniversalModal()">बंद करें</button>
-        </div>
-      `;
-      document.getElementById('universalModal').classList.add('open');
-    }
-
-    function saveAndDownloadDirectReadme(alsoDownload) {
-      const title = document.getElementById('rm_title').value.trim() || 'README.md';
-      const folder = document.getElementById('rm_folder').value;
-      const content = document.getElementById('rm_content').value.trim();
-      if (!content) { alert('कृपया README सामग्री लिखें।'); return; }
-
-      const readmeObj = {
-        id: 'readme_' + Date.now(),
-        title,
-        folder,
-        format: 'md',
-        content,
-        type: 'readme',
-        date: new Date().toLocaleDateString('hi-IN')
-      };
-
-      const vsAll = JSON.parse(localStorage.getItem('vikrant_vs_notes_all') || '[]');
-      vsAll.unshift(readmeObj);
-      localStorage.setItem('vikrant_vs_notes_all', JSON.stringify(vsAll));
-      renderVsSavedNotes();
-
-      if (FOLDER_CATEGORIES.includes(folder)) {
-        const key = 'study_hub_links_' + folder;
-        const saved = JSON.parse(localStorage.getItem(key) || '[]');
-        saved.push(readmeObj);
-        localStorage.setItem(key, JSON.stringify(saved));
-        reloadAllFolderLists();
-      } else if (folder === 'rwa' && rwaHubs.length > 0) {
-        rwaHubs[0].items = rwaHubs[0].items || [];
-        rwaHubs[0].items.unshift({
-          id: readmeObj.id,
-          title: `📘 ${title}`,
-          type: 'note',
-          content,
-          url: '#',
-          date: readmeObj.date
-        });
-        renderRwaHub();
-        saveRwaToFirebase();
-      }
-
-      if (alsoDownload) {
-        const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'README.md';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }
-
-      closeUniversalModal();
-      showStatus(`📘 Direct README "${title}" जुड़ गया!`);
-    }
-
-    function downloadReadmeFromEditor() {
-      const title = document.getElementById('vs-file-title').value.trim() || 'Vikrant Study Portal';
-      const content = document.getElementById('vs-file-content').value.trim();
-      const md = `# ${title}\n\n${content || 'Vikrant Study Portal README'}\n`;
-      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'README.md';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showStatus('📘 README.md डाउनलोड हो गया!');
     }
 
     // ==================== FILE MAKE STUDIO & MODAL ====================
     function openFileMakerModal(defaultFolder = 'vsnotes') {
       const titleEl = document.getElementById('uModalTitle');
       const bodyEl = document.getElementById('uModalBody');
-      titleEl.innerText = '🛠️ File Make — नया नोट्स / PDF / HTML फ़ाइल बनाएं';
+      titleEl.innerText = '🛠️ File Make — नया नोट्स / HTML / TXT फ़ाइल बनाएं';
 
-      const folderOptions = `
-        <option value="vsnotes" ${defaultFolder === 'vsnotes' ? 'selected' : ''}>📝 VS Notes & File Make</option>
-        <option value="upsc" ${defaultFolder === 'upsc' ? 'selected' : ''}>🏛️ UPSC Core Study Folder</option>
-        <option value="upsc-opt" ${defaultFolder === 'upsc-opt' || defaultFolder === 'upsc-hist-opt' || defaultFolder === 'upsc-geo-opt' ? 'selected' : ''}>🎯 UPSC History & Geography Optional</option>
-        <option value="bpsc" ${defaultFolder === 'bpsc' ? 'selected' : ''}>📜 BPSC Study Folder</option>
-        <option value="rwa" ${defaultFolder === 'rwa' ? 'selected' : ''}>🔥 RWA Live Hub</option>
-        <option value="ntpc" ${defaultFolder === 'ntpc' ? 'selected' : ''}>🚆 RRB NTPC Folder</option>
-        <option value="chsl" ${defaultFolder === 'chsl' ? 'selected' : ''}>🎯 SSC CHSL Folder</option>
-        <option value="model" ${defaultFolder === 'model' ? 'selected' : ''}>📄 10th/12th Model Papers</option>
-        <option value="other" ${defaultFolder === 'other' ? 'selected' : ''}>🇮🇳 Other Exams Folder</option>
-      `;
-
+      const selCat = (defaultFolder === 'upsc-hist-opt' || defaultFolder === 'upsc-geo-opt') ? 'upsc-opt' : defaultFolder;
       let preTitle = '';
       if (defaultFolder === 'upsc-hist-opt') preTitle = 'UPSC History Optional Notes - ';
       if (defaultFolder === 'upsc-geo-opt') preTitle = 'UPSC Geography Optional Notes - ';
 
       bodyEl.innerHTML = `
         <div class="form-group">
-          <label>विद्यार्थी का नाम (Student Name)</label>
-          <input id="fm_student" placeholder="विद्यार्थी का नाम लिखें" />
-        </div>
-        <div class="form-group">
           <label>फ़ाइल का नाम (File Name)</label>
           <input id="fm_title" value="${preTitle}" placeholder="जैसे: UPSC History Optional Paper-1 Notes" />
         </div>
         <div class="form-group">
           <label>किस फ़ोल्डर में सेव करें? (Target Folder)</label>
-          <select id="fm_folder">${folderOptions}</select>
+          <select id="fm_folder">
+            <option value="vsnotes" ${selCat === 'vsnotes' ? 'selected' : ''}>📝 VS Notes & File Make</option>
+            <option value="upsc" ${selCat === 'upsc' ? 'selected' : ''}>🏛️ UPSC Core Study Folder</option>
+            <option value="upsc-opt" ${selCat === 'upsc-opt' ? 'selected' : ''}>🎯 UPSC History & Geography Optional</option>
+            <option value="bpsc" ${selCat === 'bpsc' ? 'selected' : ''}>📜 BPSC Study Folder</option>
+            <option value="rwa" ${selCat === 'rwa' ? 'selected' : ''}>🔥 RWA Live Hub</option>
+            <option value="ntpc" ${selCat === 'ntpc' ? 'selected' : ''}>🚆 RRB NTPC Folder</option>
+            <option value="chsl" ${selCat === 'chsl' ? 'selected' : ''}>🎯 SSC CHSL Folder</option>
+            <option value="model" ${selCat === 'model' ? 'selected' : ''}>📄 10th/12th Model Papers</option>
+            <option value="other" ${selCat === 'other' ? 'selected' : ''}>🇮🇳 Other Exams Folder</option>
+          </select>
         </div>
         <div class="form-group">
           <label>डाउनलोड फ़ॉर्मेट</label>
           <select id="fm_format">
-            <option value="html">🌐 Styled Web / Print PDF File (.html)</option>
+            <option value="html">🌐 Styled Web / Print File (.html)</option>
             <option value="txt">📄 Text File (.txt)</option>
-            <option value="md">📘 Markdown / README (.md)</option>
+            <option value="md">📘 Markdown File (.md)</option>
           </select>
         </div>
         <div class="form-group">
@@ -2133,14 +1982,9 @@
       document.getElementById('universalModal').classList.add('open');
     }
 
-    function closeUniversalModal() {
-      document.getElementById('universalModal').classList.remove('open');
-    }
-
     function triggerStyledDownload(title, content, format = 'html') {
       const safeName = title.replace(/[^a-zA-Z0-9\u0900-\u097F_-]+/g, '_') || 'Vikrant_Study_Note';
       let blob;
-      let ext = format;
 
       if (format === 'html') {
         const htmlDoc = `<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>${title}</title>
@@ -2159,7 +2003,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${safeName}.${ext}`;
+      a.download = `${safeName}.${format}`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -2171,24 +2015,22 @@
       const folder = document.getElementById('fm_folder').value;
       const format = document.getElementById('fm_format').value;
       const content = document.getElementById('fm_content').value.trim();
-      const student = (document.getElementById('fm_student')?.value || '').trim();
 
       if (!title || !content) {
         alert('कृपया फ़ाइल का नाम और सामग्री दोनों लिखें!');
         return;
       }
 
-      persistMadeNote(folder, title, content, format, student);
+      persistMadeNote(folder, title, content, format);
       if (alsoDownload) triggerStyledDownload(title, content, format);
       closeUniversalModal();
       showStatus(`✅ "${title}" फ़ाइल बन गई और सेव हो गई!`);
     }
 
-    function persistMadeNote(folder, title, content, format, student = '') {
+    function persistMadeNote(folder, title, content, format) {
       const noteObj = {
         id: 'vs_' + Date.now(),
         title,
-        student,
         folder,
         format,
         content,
@@ -2201,17 +2043,12 @@
       localStorage.setItem('vikrant_vs_notes_all', JSON.stringify(vsAll));
       renderVsSavedNotes();
 
-      const sn = document.getElementById('studentTopName');
-      const sf = document.getElementById('studentTopFile');
-      if (sn) sn.textContent = student || 'सभी विद्यार्थी';
-      if (sf) sf.textContent = title;
-
       if (FOLDER_CATEGORIES.includes(folder)) {
         const key = 'study_hub_links_' + folder;
         const saved = JSON.parse(localStorage.getItem(key) || '[]');
         saved.push(noteObj);
         localStorage.setItem(key, JSON.stringify(saved));
-        reloadAllFolderLists();
+        rebuildAllFolderLists();
       } else if (folder === 'rwa') {
         if (rwaHubs.length > 0) {
           rwaHubs[0].items = rwaHubs[0].items || [];
@@ -2227,6 +2064,7 @@
           renderRwaHub();
         }
       }
+      saveMasterSnapshot();
     }
 
     function viewMadeNoteInModal(cat, idx) {
@@ -2251,7 +2089,123 @@
       triggerStyledDownload(item.title, item.content || '', item.format || 'html');
     }
 
-    // VS Notes Dedicated Studio Functions
+    // ==================== GITHUB README.MD GENERATOR MODAL ====================
+    function openGithubReadmeModal() {
+      const vsCount = JSON.parse(localStorage.getItem('vikrant_vs_notes_all') || '[]').length;
+      const defaultReadme = `# VIKRANT STUDY PORTAL
+
+An all-in-one study hub for **UPSC**, **BPSC**, **RWA Live Classes**, **SSC CHSL**, **RRB NTPC**, **BSEB Class 10th & 12th**, **Live CBT Mock Tests**, and **VS Notes & File Maker**.
+
+## ✨ Key Features
+- **No Data Loss**: Automatic local state snapshot + full JSON Backup & Restore.
+- **Direct Drive Link Tester**: Instant preview & direct link helper for Google Drive files and folders.
+- **File Edit & File Make Studio**: Create, edit, print/save as PDF, or download \`.html\`, \`.txt\`, and \`.md\` notes.
+- **Direct Picture / Image Add**: Attach images directly into folders and notes with instant preview.
+- **Live CBT Mock Test Arena**: Timed tests with negative marking, skip tracker, and downloadable answer papers.
+
+## 📂 Study Modules
+- **UPSC CSE**: GS Prelims/Mains, History Optional, Geography Optional & 2013–2026 PYQs.
+- **BPSC**: Bihar Special GK, Prelims & Mains resources.
+- **RWA & Live Hub**: Batches, video/PDF/Drive links & Telegram integration.
+- **Saved VS Notes**: ${vsCount} custom notes created.
+
+## 🚀 Usage
+Open \`vikrant-study.html\` directly in any modern web browser — no build step required.`;
+
+      document.getElementById('uModalTitle').innerText = '🐙 GitHub README.md Maker & Editor';
+      document.getElementById('uModalBody').innerHTML = `
+        <div class="upload-grid" style="grid-template-columns: 1fr 1fr; margin-bottom:0.65rem;">
+          <input id="gh_repo_name" class="drive-input" value="vikrant-study-portal" placeholder="Repository Name" />
+          <input id="gh_tagline" class="drive-input" value="All-in-One Study Hub, CBT Arena & File Maker" placeholder="Short Tagline" />
+        </div>
+        <div class="form-group">
+          <label>README.md सामग्री (Edit freely)</label>
+          <textarea id="gh_readme_text" rows="11" style="font-family:monospace; font-size:0.82rem; line-height:1.5;">${defaultReadme}</textarea>
+        </div>
+        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+          <button class="q-btn q-btn-submit" onclick="downloadReadmeMd()">📥 Download README.md</button>
+          <button class="q-btn q-btn-next" onclick="copyReadmeMd()">📋 Copy Markdown</button>
+          <button class="q-btn q-btn-skip" onclick="saveReadmeToVsNotes()">💾 Save to VS Notes</button>
+          <button class="q-btn q-btn-prev" onclick="closeUniversalModal()">बंद करें</button>
+        </div>
+      `;
+      document.getElementById('universalModal').classList.add('open');
+    }
+
+    function getCurrentReadmeText() {
+      const repo = (document.getElementById('gh_repo_name')?.value || '').trim();
+      const tag = (document.getElementById('gh_tagline')?.value || '').trim();
+      let txt = document.getElementById('gh_readme_text')?.value || '';
+      if (repo && !txt.startsWith(`# ${repo.toUpperCase()}`)) {
+        txt = `# ${repo}\n\n> ${tag}\n\n` + txt.replace(/^# .*\n+/, '');
+      }
+      return txt;
+    }
+
+    function downloadReadmeMd() {
+      const txt = getCurrentReadmeText();
+      const blob = new Blob([txt], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'README.md';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showStatus('🐙 GitHub README.md डाउनलोड हो गया!');
+    }
+
+    function copyReadmeMd() {
+      const txt = getCurrentReadmeText();
+      navigator.clipboard?.writeText(txt).then(() => {
+        showStatus('📋 README.md कॉपी हो गया!');
+      }).catch(() => {
+        alert('कॉपी करने के लिए टेक्स्ट चुनकर Ctrl+C दबाएं।');
+      });
+    }
+
+    function saveReadmeToVsNotes() {
+      const txt = getCurrentReadmeText();
+      persistMadeNote('vsnotes', 'GitHub README.md', txt, 'md');
+      closeUniversalModal();
+      showStatus('💾 README.md VS Notes में सेव हो गया!');
+    }
+
+    // ==================== VS NOTES DEDICATED STUDIO ====================
+    let pendingVsPics = [];
+
+    function insertPicIntoVsEditor(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingVsPics.push({ name: file.name, dataUrl: reader.result });
+        renderPendingVsPics();
+        const ta = document.getElementById('vs-file-content');
+        if (ta) {
+          ta.value += (ta.value ? '\n\n' : '') + `[Attached Pic: ${file.name}]`;
+        }
+        showStatus(`🖼️ "${file.name}" नोट्स एडिटर में जुड़ गया!`);
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function renderPendingVsPics() {
+      const strip = document.getElementById('vs-editor-pics');
+      if (!strip) return;
+      strip.innerHTML = pendingVsPics.map((p, i) => `
+        <div class="pic-card-mini">
+          <img src="${p.dataUrl}" alt="${p.name}" onclick="viewImageInModal('${encodeURIComponent(p.name)}', '${encodeURIComponent(p.dataUrl)}')" />
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${p.name}</span>
+            <button class="del-btn" style="padding:0 4px;" onclick="pendingVsPics.splice(${i},1); renderPendingVsPics();">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
     function createAndSaveVsFile(alsoDownload) {
       const title = document.getElementById('vs-file-title').value.trim();
       const folder = document.getElementById('vs-target-folder').value;
@@ -2265,12 +2219,16 @@
 
       persistMadeNote(folder, title, content, format);
       if (alsoDownload) triggerStyledDownload(title, content, format);
+      pendingVsPics = [];
+      renderPendingVsPics();
       showStatus(`✅ "${title}" VS Notes में सेव हो गया!`);
     }
 
     function clearVsEditor() {
       document.getElementById('vs-file-title').value = '';
       document.getElementById('vs-file-content').value = '';
+      pendingVsPics = [];
+      renderPendingVsPics();
     }
 
     function printVsEditorAsPdf() {
@@ -2290,46 +2248,37 @@
       countBadge.innerText = `${vsAll.length} Files`;
 
       if (!vsAll.length) {
-        grid.innerHTML = `<div style="color:#94a3b8; font-size:0.86rem; grid-column:1/-1; text-align:center; padding:1.2rem;">अभी कोई फ़ाइल नहीं बनाई गई है। ऊपर दिए गए File Make Editor से अपनी पहली फ़ाइल बनाएं या Direct Pic अपलोड करें!</div>`;
+        grid.innerHTML = `<div style="color:#94a3b8; font-size:0.86rem; grid-column:1/-1; text-align:center; padding:1.2rem;">अभी कोई फ़ाइल नहीं बनाई गई है। ऊपर दिए गए File Make Editor से अपनी पहली फ़ाइल बनाएं!</div>`;
         return;
       }
 
-      grid.innerHTML = vsAll.map((n, idx) => {
-        const isPic = n.type === 'pic' && n.url;
-        return `
-          <div class="vs-note-card">
-            <div>
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.4rem;">
-                <strong style="font-size:0.92rem; color:#fff;">${isPic ? '🖼️' : n.type === 'readme' ? '📘' : '📄'} ${n.title}</strong>
-                <span class="open-tag tag-emerald">${(n.folder || 'vsnotes').toUpperCase()}</span>
-              </div>
-              <div style="font-size:0.74rem; color:#94a3b8; margin:0.35rem 0;">👤 विद्यार्थी: ${n.student || 'सभी विद्यार्थी'} • 📅 ${n.date} • ${isPic ? 'Image' : 'Format: .' + (n.format || 'html')}</div>
-              ${isPic
-                ? `<img src="${n.url}" alt="${n.title}" style="width:100%; height:110px; object-fit:cover; border-radius:8px; border:1px solid #1e293b; margin-top:0.25rem;" />`
-                : `<div style="font-size:0.8rem; color:#cbd5e1; max-height:54px; overflow:hidden;">${(n.content || '').slice(0, 110)}...</div>`
-              }
+      grid.innerHTML = vsAll.map((n, idx) => `
+        <div class="vs-note-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.4rem;">
+              <strong style="font-size:0.92rem; color:#fff;">📄 ${n.title}</strong>
+              <span class="open-tag tag-emerald">${(n.folder || 'vsnotes').toUpperCase()}</span>
             </div>
-            <div style="display:flex; gap:0.4rem; flex-wrap:wrap; border-top:1px solid #1e293b; padding-top:0.55rem;">
-              ${isPic
-                ? `<a class="rwa-qbtn" style="text-decoration:none;" href="${n.url}" download="${n.title}.jpg">📥 Pic Download</a>`
-                : `<button class="rwa-qbtn" onclick="openVsSavedNote(${idx})">👁️ खोलें</button><button class="rwa-qbtn books" onclick="downloadVsSavedNote(${idx})">📥 Download</button>`
-              }
-              <button class="del-btn" onclick="deleteVsSavedNote(${idx})">हटाएं</button>
-            </div>
+            <div style="font-size:0.74rem; color:#94a3b8; margin:0.35rem 0;">📅 ${n.date || 'आज'} • Format: .${n.format || 'html'}</div>
+            <div style="font-size:0.8rem; color:#cbd5e1; max-height:54px; overflow:hidden;">${(n.content || '').slice(0, 110)}...</div>
           </div>
-        `;
-      }).join('');
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap; border-top:1px solid #1e293b; padding-top:0.55rem;">
+            <button class="rwa-qbtn" onclick="openVsSavedNote(${idx})">✏️ Edit / खोलें</button>
+            <button class="rwa-qbtn books" onclick="downloadVsSavedNote(${idx})">📥 Download</button>
+            <button class="del-btn" onclick="deleteVsSavedNote(${idx})">हटाएं</button>
+          </div>
+        </div>
+      `).join('');
     }
 
     function openVsSavedNote(idx) {
       const vsAll = JSON.parse(localStorage.getItem('vikrant_vs_notes_all') || '[]');
       const n = vsAll[idx];
       if (!n) return;
+      switchPortal('vsnotes');
       document.getElementById('vs-file-title').value = n.title;
       document.getElementById('vs-file-content').value = n.content;
-      switchPortal('vsnotes');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      showStatus('📝 फ़ाइल एडिटर में लोड हो गई है!');
+      showStatus('📝 फ़ाइल एडिटर में लोड हो गई है — एडिट करके सेव करें!');
     }
 
     function downloadVsSavedNote(idx) {
@@ -2339,28 +2288,17 @@
     }
 
     function deleteVsSavedNote(idx) {
-      if (!confirm('क्या आप यह नोट्स फ़ाइल हटाना चाहते हैं?')) return;
+      if (!confirm('क्या आप इस नोट को हटाना चाहते हैं?')) return;
       const vsAll = JSON.parse(localStorage.getItem('vikrant_vs_notes_all') || '[]');
       vsAll.splice(idx, 1);
       localStorage.setItem('vikrant_vs_notes_all', JSON.stringify(vsAll));
+      saveMasterSnapshot();
       renderVsSavedNotes();
     }
 
     // ==================== RWA LIVE HUB ====================
     const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
-    const DEFAULT_ADMIN_PASS = '1234';
-    const getAdminPass = () => localStorage.getItem('vikrant_admin_password') || DEFAULT_ADMIN_PASS;
-    function changeAdminPassword() {
-      if (!rwaState.isAdmin) { alert('पहले Admin लॉगिन करें।'); return; }
-      const oldPass = prompt('वर्तमान Admin पासवर्ड डालें:');
-      if (oldPass !== getAdminPass()) { alert('वर्तमान पासवर्ड गलत है।'); return; }
-      const next = prompt('नया पासवर्ड (कम-से-कम 6 अक्षर) डालें:');
-      if (!next || next.trim().length < 6) { alert('पासवर्ड कम-से-कम 6 अक्षर का होना चाहिए।'); return; }
-      const confirmPass = prompt('नया पासवर्ड दोबारा डालें:');
-      if (confirmPass !== next) { alert('दोनों पासवर्ड मेल नहीं खाते।'); return; }
-      localStorage.setItem('vikrant_admin_password', next.trim());
-      showStatus('✅ Admin पासवर्ड इस ब्राउज़र में बदल गया।');
-    }
+    const ADMIN_PASS = "1234";
 
     const defaultRwaHubs = [
       {
@@ -2409,7 +2347,7 @@
         renderRwaHub();
       } else {
         const pass = prompt('Live Admin पासवर्ड डालें (डिफ़ॉल्ट: 1234):');
-        if (pass === getAdminPass()) {
+        if (pass === ADMIN_PASS) {
           rwaState.isAdmin = true;
           document.body.classList.add('is-admin');
           document.getElementById('adminBtn').innerText = '🔓 Admin ON';
@@ -2423,46 +2361,44 @@
     }
 
     async function loadRwaFromFirebase() {
+      const snap = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || 'null');
       try {
         const res = await fetch(`${FIREBASE_DB_URL}/hubs.json`);
         const data = await res.json();
         if (data && Array.isArray(data) && data.length > 0) {
           rwaHubs = data.map(h => ({ ...h, items: h.items || [] }));
+        } else if (snap && Array.isArray(snap.rwaHubs) && snap.rwaHubs.length > 0) {
+          rwaHubs = snap.rwaHubs;
         } else {
           rwaHubs = defaultRwaHubs;
         }
+        saveMasterSnapshot();
         renderRwaHub();
       } catch (err) {
-        rwaHubs = defaultRwaHubs;
+        rwaHubs = (snap && Array.isArray(snap.rwaHubs) && snap.rwaHubs.length > 0) ? snap.rwaHubs : defaultRwaHubs;
         renderRwaHub();
       }
     }
 
     async function saveRwaToFirebase() {
+      saveMasterSnapshot();
       try {
-        showStatus('☁️ Firebase पर लाइव सेव हो रहा है...');
+        showStatus('☁️ Firebase + Local Backup पर सेव हो रहा है...');
         const res = await fetch(`${FIREBASE_DB_URL}/hubs.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(rwaHubs)
         });
         if (res.ok) showStatus('✅ सभी डिवाइस पर लाइव अपडेट हो गया!');
-        else showStatus('⚠️ लोकल सेव हुआ (Firebase Rules चेक करें)', true);
+        else showStatus('✅ लोकल बैकअप में सुरक्षित (No Data Loss)', false);
       } catch (err) {
-        showStatus('⚠️ ऑफलाइन मोड में सेव हुआ', true);
+        showStatus('✅ ऑफलाइन बैकअप में सुरक्षित (No Data Loss)', false);
       }
     }
 
     function getYouTubeId(url) {
       const m = (url || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       return m ? m[1] : null;
-    }
-
-    function getDrivePreview(url) {
-      if (!url) return '';
-      const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-      if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
-      return url;
     }
 
     function renderRwaHub() {
@@ -2477,7 +2413,7 @@
       searchBar.style.display = rwaState.view === 'viewer' ? 'none' : 'flex';
 
       if (rwaState.view === 'hubs') {
-        titleEl.innerText = '📦 RWA & Study Batches (Direct Drive • Books • Telegram • Live)';
+        titleEl.innerText = '📦 RWA & Study Batches (Direct Drive • Books • Telegram • Edit)';
         const list = rwaHubs.filter(h => h.title.toLowerCase().includes(q) || (h.desc || '').toLowerCase().includes(q));
         if (!list.length) {
           container.innerHTML = `<div style="text-align:center; color:#94a3b8; padding:2rem;">कोई बैच नहीं मिला। "+ नया बैच / फ़ाइल जोड़ें" पर क्लिक करें।</div>`;
@@ -2502,6 +2438,7 @@
                 ${h.driveUrl ? `<a class="rwa-qbtn" href="${h.driveUrl}" target="_blank">Drive ↗</a>` : ''}
                 ${h.booksUrl ? `<a class="rwa-qbtn books" href="${h.booksUrl}" target="_blank">Books ↗</a>` : ''}
                 ${h.tgUrl ? `<a class="rwa-qbtn tg" href="${h.tgUrl}" target="_blank">Telegram ↗</a>` : ''}
+                <button class="rwa-qbtn edit" onclick="openEditRwaBatchModal('${h.id}')">✏️ Edit</button>
                 <button class="del-btn admin-only" onclick="deleteRwaBatch('${h.id}')">हटाएं</button>
               </div>
             </div>
@@ -2517,15 +2454,19 @@
           return;
         }
         container.innerHTML = list.map(i => {
-          const icon = i.type === 'youtube' ? '▶️ YouTube' : i.type === 'drive' ? '📁 Google Drive' : i.type === 'telegram' ? '✈️ Telegram' : i.type === 'pic' ? '🖼️ Image' : i.type === 'note' ? '🛠️ Made Note' : '📄 PDF';
+          const icon = i.type === 'youtube' ? '▶️ YouTube' : i.type === 'drive' ? '📁 Google Drive' : i.type === 'image' ? '🖼️ Picture' : i.type === 'telegram' ? '✈️ Telegram' : i.type === 'note' ? '🛠️ Made Note' : '📄 PDF';
           return `
             <div class="file-link" style="margin-bottom:0.55rem;">
-              <div style="flex:1; cursor:pointer;" onclick="openRwaViewer('${i.id}')">
-                <div style="font-weight:700; font-size:0.92rem;">${i.title}</div>
-                <div style="font-size:0.75rem; color:#94a3b8; margin-top:0.18rem;">${icon} • 📅 ${i.date || 'आज'}</div>
+              <div style="flex:1; cursor:pointer; display:flex; align-items:center; gap:0.6rem;" onclick="openRwaViewer('${i.id}')">
+                ${i.imageData ? `<img class="file-thumb" src="${i.imageData}" alt="${i.title}" />` : ''}
+                <div>
+                  <div style="font-weight:700; font-size:0.92rem;">${i.title}</div>
+                  <div style="font-size:0.75rem; color:#94a3b8; margin-top:0.18rem;">${icon} • 📅 ${i.date || 'आज'}</div>
+                </div>
               </div>
               <div style="display:flex; gap:0.4rem; align-items:center;">
-                <button class="open-tag tag-cyan" style="border:none; cursor:pointer;" onclick="openRwaViewer('${i.id}')">खोलें ▶</button>
+                <button class="open-tag tag-cyan" onclick="openRwaViewer('${i.id}')">खोलें ▶</button>
+                <button class="edit-btn" onclick="openEditRwaItemModal('${i.id}')">✏️ Edit</button>
                 <button class="del-btn admin-only" onclick="deleteRwaItem('${i.id}')">हटाएं</button>
               </div>
             </div>
@@ -2551,12 +2492,11 @@
           return;
         }
 
-        if (item.type === 'pic') {
+        if (item.type === 'image') {
+          const imgSrc = item.imageData || item.url;
           container.innerHTML = `
-            <div class="viewer-box"><img src="${item.url}" alt="${item.title}" /></div>
-            <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
-              <a class="q-btn q-btn-submit" style="text-decoration:none;" href="${item.url}" download="${item.title}.jpg">📥 तस्वीर डाउनलोड करें</a>
-            </div>
+            <div class="viewer-box"><img src="${imgSrc}" alt="${item.title}" /></div>
+            <a class="q-btn q-btn-submit" style="text-decoration:none;" href="${imgSrc}" download="${item.title}">📥 Image Download</a>
           `;
           return;
         }
@@ -2569,7 +2509,8 @@
             ? `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allowfullscreen allow="autoplay; encrypted-media"></iframe>`
             : `<div style="padding:2rem; text-align:center; color:#94a3b8;">YouTube लिंक बाहर खोलें।</div>`;
         } else if (item.type === 'drive') {
-          embedHtml = `<iframe src="${getDrivePreview(item.url)}" allowfullscreen></iframe>`;
+          const dInfo = normalizeDriveUrl(item.url);
+          embedHtml = `<iframe src="${dInfo.previewUrl}" allowfullscreen></iframe>`;
         } else if (item.type === 'pdf') {
           const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(item.url)}`;
           embedHtml = `<iframe src="${viewerUrl}"></iframe>`;
@@ -2612,12 +2553,68 @@
       }
     }
 
+    function openEditRwaBatchModal(id) {
+      const hub = rwaHubs.find(h => h.id === id);
+      if (!hub) return;
+      document.getElementById('uModalTitle').innerText = '✏️ RWA Batch Edit';
+      document.getElementById('uModalBody').innerHTML = `
+        <div class="form-group"><label>बैच का नाम</label><input id="er_title" value="${(hub.title || '').replace(/"/g, '&quot;')}"></div>
+        <div class="form-group"><label>विवरण</label><input id="er_desc" value="${(hub.desc || '').replace(/"/g, '&quot;')}"></div>
+        <div class="form-group"><label>Direct Drive लिंक</label><input id="er_drive" value="${(hub.driveUrl || '').replace(/"/g, '&quot;')}"></div>
+        <div class="form-group"><label>Telegram लिंक</label><input id="er_tg" value="${(hub.tgUrl || '').replace(/"/g, '&quot;')}"></div>
+        <div style="display:flex; gap:0.5rem; margin-top:0.8rem;">
+          <button class="q-btn q-btn-submit" style="flex:1;" onclick="saveEditRwaBatch('${id}')">💾 सेव करें</button>
+          <button class="q-btn q-btn-prev" onclick="closeUniversalModal()">रद्द करें</button>
+        </div>
+      `;
+      document.getElementById('universalModal').classList.add('open');
+    }
+
+    async function saveEditRwaBatch(id) {
+      const hub = rwaHubs.find(h => h.id === id);
+      if (!hub) return;
+      hub.title = document.getElementById('er_title').value.trim() || hub.title;
+      hub.desc = document.getElementById('er_desc').value.trim();
+      hub.driveUrl = document.getElementById('er_drive').value.trim();
+      hub.tgUrl = document.getElementById('er_tg').value.trim();
+      closeUniversalModal();
+      renderRwaHub();
+      await saveRwaToFirebase();
+    }
+
+    function openEditRwaItemModal(itemId) {
+      const hub = rwaHubs.find(h => h.id === rwaState.hubId);
+      const item = (hub?.items || []).find(i => i.id === itemId);
+      if (!item) return;
+      document.getElementById('uModalTitle').innerText = '✏️ RWA File Edit';
+      document.getElementById('uModalBody').innerHTML = `
+        <div class="form-group"><label>नाम</label><input id="eri_title" value="${(item.title || '').replace(/"/g, '&quot;')}"></div>
+        <div class="form-group"><label>लिंक (URL)</label><input id="eri_url" value="${(item.url || '').replace(/"/g, '&quot;')}"></div>
+        <div style="display:flex; gap:0.5rem; margin-top:0.8rem;">
+          <button class="q-btn q-btn-submit" style="flex:1;" onclick="saveEditRwaItem('${itemId}')">💾 सेव करें</button>
+          <button class="q-btn q-btn-prev" onclick="closeUniversalModal()">रद्द करें</button>
+        </div>
+      `;
+      document.getElementById('universalModal').classList.add('open');
+    }
+
+    async function saveEditRwaItem(itemId) {
+      const hub = rwaHubs.find(h => h.id === rwaState.hubId);
+      const item = (hub?.items || []).find(i => i.id === itemId);
+      if (!item) return;
+      item.title = document.getElementById('eri_title').value.trim() || item.title;
+      item.url = document.getElementById('eri_url').value.trim() || item.url;
+      closeUniversalModal();
+      renderRwaHub();
+      await saveRwaToFirebase();
+    }
+
     function openRwaModal() {
       const titleEl = document.getElementById('uModalTitle');
       const bodyEl = document.getElementById('uModalBody');
 
       if (rwaState.view === 'hubs') {
-        titleEl.innerText = '🔥 नया RWA / Study बैच जोड़ें (Live)';
+        titleEl.innerText = '🔥 नया RWA / Study बैच जोड़ें';
         bodyEl.innerHTML = `
           <div class="form-group"><label>बैच का नाम</label><input id="rwa_f_title" placeholder="जैसे: RWA SSC GD / UP Police Batch"></div>
           <div class="form-group"><label>छोटा कोड (Icon)</label><input id="rwa_f_short" placeholder="जैसे: RWA, GD, UPSC" maxlength="5"></div>
@@ -2626,26 +2623,26 @@
           <div class="form-group"><label>Books लिंक</label><input id="rwa_f_books" placeholder="https://..."></div>
           <div class="form-group"><label>Telegram लिंक</label><input id="rwa_f_tg" placeholder="https://t.me/..."></div>
           <div style="display:flex; gap:0.5rem; margin-top:0.8rem;">
-            <button class="q-btn q-btn-submit" style="flex:1;" onclick="saveRwaModal()">सेव करें (Live)</button>
+            <button class="q-btn q-btn-submit" style="flex:1;" onclick="saveRwaModal()">सेव करें</button>
             <button class="q-btn q-btn-prev" onclick="closeUniversalModal()">रद्द करें</button>
           </div>
         `;
       } else {
-        titleEl.innerText = '➕ नई क्लास / Drive / PDF / Telegram जोड़ें';
+        titleEl.innerText = '➕ नई क्लास / Drive / Pic / Telegram जोड़ें';
         bodyEl.innerHTML = `
-          <div class="form-group"><label>फ़ाइल / वीडियो का नाम</label><input id="rwa_f_ititle" placeholder="जैसे: Naveen Sir GK Class-01"></div>
+          <div class="form-group"><label>फ़ाइल / वीडियो / पिक का नाम</label><input id="rwa_f_ititle" placeholder="जैसे: Naveen Sir GK Class-01"></div>
           <div class="form-group"><label>प्रकार चुनें</label>
             <select id="rwa_f_itype">
               <option value="youtube">▶️ YouTube वीडियो</option>
               <option value="drive">📁 Google Drive (वीडियो या PDF)</option>
+              <option value="image">🖼️ Picture / Image लिंक</option>
               <option value="telegram">✈️ Telegram लिंक</option>
               <option value="pdf">📄 Direct PDF लिंक</option>
-              <option value="mp4">🎬 Direct MP4 लिंक</option>
             </select>
           </div>
           <div class="form-group"><label>लिंक (URL) पेस्ट करें</label><input id="rwa_f_iurl" placeholder="https://..."></div>
           <div style="display:flex; gap:0.5rem; margin-top:0.8rem;">
-            <button class="q-btn q-btn-submit" style="flex:1;" onclick="saveRwaModal()">सेव करें (Live)</button>
+            <button class="q-btn q-btn-submit" style="flex:1;" onclick="saveRwaModal()">सेव करें</button>
             <button class="q-btn q-btn-prev" onclick="closeUniversalModal()">रद्द करें</button>
           </div>
         `;
@@ -2690,7 +2687,7 @@
       await saveRwaToFirebase();
     }
 
-    // ==================== UPSC PYQ ARCHIVE DATA ====================
+    // ==================== UPSC PYQ ARCHIVE ====================
     const upscFactoryUrl = "https://upscfactory.in/resources/upsc-previous-year-papers/?utm_source=chatgpt.com";
     const pyqData = [
       { year: "2026", era: "recent", tag: "Latest", accent: "accent-rose", gsLink: upscFactoryUrl, csatLink: upscFactoryUrl, mainsLink: "https://www.drishtiias.com/free-downloads/previous-year-papers" },
@@ -2764,26 +2761,15 @@
       { q: "पानीपत का द्वितीय युद्ध 1556 में किनके बीच लड़ा गया था?", opts: ["अकबर और हेमू", "बाबर और इब्राहिम लोदी", "मराठा और अब्दाली", "हुमायूँ और शेरशाह"], ans: 0, exp: "1556 में अकबर और हेमू के बीच हुआ था।" },
       { q: "रक्त का थक्का जमने के लिए कौन-सा विटामिन आवश्यक है?", opts: ["विटामिन K", "विटामिन C", "विटामिन A", "विटामिन B12"], ans: 0, exp: "विटामिन K रक्त का थक्का जमाने में सहायक है।" },
       { q: "भारतीय रिजर्व बैंक (RBI) की स्थापना किस वर्ष हुई थी?", opts: ["1935", "1949", "1950", "1921"], ans: 0, exp: "1 अप्रैल 1935 को RBI की स्थापना हुई थी।" },
-      { q: "मनुष्य के शरीर की सबसे बड़ी ग्रंथि कौन-सी है?", opts: ["यकृत (Liver)", "अग्न्याशय", "थायरॉइड", "पीयूष ग्रंथि"], ans: 0, exp: "यकृत मानव शरीर की सबसे बड़ी ग्रंथि है।" },
-      { q: "ध्वनि की तीव्रता मापने की इकाई क्या है?", opts: ["डेसीबल (dB)", "हर्ट्ज़", "पास्कल", "लक्स"], ans: 0, exp: "ध्वनि की तीव्रता डेसीबल में मापी जाती है।" },
-      { q: "भारत में GST कब लागू किया गया था?", opts: ["1 जुलाई 2017", "1 अप्रैल 2017", "8 नवंबर 2016", "1 जनवरी 2018"], ans: 0, exp: "1 जुलाई 2017 को GST लागू हुआ।" },
-      { q: "वायुमंडल की किस परत में ओजोन परत पाई जाती है?", opts: ["समताप मंडल", "क्षोभ मंडल", "मध्य मंडल", "आयन मंडल"], ans: 0, exp: "समताप मंडल (Stratosphere) में ओजोन परत स्थित है।" },
-      { q: "काजीरंगा राष्ट्रीय उद्यान किस राज्य में स्थित है?", opts: ["असम", "पश्चिम बंगाल", "उत्तराखंड", "कर्नाटक"], ans: 0, exp: "असम का काजीरंगा एक सींग वाले गैंडे के लिए प्रसिद्ध है।" },
-      { q: "कुचिपुड़ी किस राज्य का शास्त्रीय नृत्य है?", opts: ["आंध्र प्रदेश", "केरल", "तमिलनाडु", "ओडिशा"], ans: 0, exp: "कुचिपुड़ी आंध्र प्रदेश का शास्त्रीय नृत्य है।" },
-      { q: "सूर्य के प्रकाश को पृथ्वी तक पहुँचने में लगभग कितना समय लगता है?", opts: ["8 मिनट 20 सेकंड", "4 मिनट 10 सेकंड", "12 मिनट", "2 मिनट"], ans: 0, exp: "लगभग 8 मिनट 20 सेकंड (500 सेकंड) लगता है।" }
+      { q: "मनुष्य के शरीर की सबसे बड़ी ग्रंथि कौन-सी है?", opts: ["यकृत (Liver)", "अग्न्याशय", "थायरॉइड", "पीयूष ग्रंथि"], ans: 0, exp: "यकृत मानव शरीर की सबसे बड़ी ग्रंथि है।" }
     ];
 
     const CHSL_HINDI_ENG_POOL = [
       { q: "'कमल' का पर्यायवाची शब्द नहीं है:", opts: ["जलद", "सरोज", "पंकज", "अरविंद"], ans: 0, exp: "'जलद' बादल का पर्यायवाची है।" },
       { q: "'उत्कर्ष' का विलोम शब्द क्या है?", opts: ["अपकर्ष", "निष्कर्ष", "परामर्श", "आकर्ष"], ans: 0, exp: "'उत्कर्ष' का विलोम 'अपकर्ष' होता है।" },
       { q: "'जो सब कुछ जानता हो' के लिए एक शब्द:", opts: ["सर्वज्ञ", "अल्पज्ञ", "मर्मज्ञ", "कृतज्ञ"], ans: 0, exp: "सब कुछ जानने वाला 'सर्वज्ञ' कहलाता है।" },
-      { q: "शुद्ध वर्तनी चुनिए:", opts: ["कवयित्री", "कवियित्री", "कविइत्री", "कवयत्री"], ans: 0, exp: "शुद्ध रूप 'कवयित्री' है।" },
-      { q: "'यथाशक्ति' में कौन-सा समास है?", opts: ["अव्ययीभाव समास", "तत्पुरुष समास", "द्वंद्व समास", "बहुव्रीहि समास"], ans: 0, exp: "यथाशक्ति में अव्ययीभाव समास है।" },
       { q: "Synonym of 'ABANDON':", opts: ["Forsake", "Keep", "Adopt", "Support"], ans: 0, exp: "Abandon का अर्थ त्यागना (Forsake) है।" },
-      { q: "Antonym of 'OPTIMISTIC':", opts: ["Pessimistic", "Hopeful", "Cheerful", "Bright"], ans: 0, exp: "Optimistic का विलोम Pessimistic है।" },
-      { q: "Idiom: 'A piece of cake' means:", opts: ["Very easy task", "Difficult work", "Sweet dish", "Small part"], ans: 0, exp: "बहुत आसान कार्य।" },
-      { q: "One-word: 'A person who loves books':", opts: ["Bibliophile", "Philanthropist", "Optimist", "Pacifist"], ans: 0, exp: "Bibliophile पुस्तक प्रेमी को कहते हैं।" },
-      { q: "Select the correctly spelt word:", opts: ["Accommodation", "Accomodation", "Acommodation", "Accommadation"], ans: 0, exp: "Accommodation सही वर्तनी है।" }
+      { q: "Antonym of 'OPTIMISTIC':", opts: ["Pessimistic", "Hopeful", "Cheerful", "Bright"], ans: 0, exp: "Optimistic का विलोम Pessimistic है।" }
     ];
 
     function buildChslSet(setIdx) {
@@ -2862,7 +2848,7 @@
           </div>
           <div class="set-actions">
             <button class="btn-start-set" onclick="launchCustomQuiz('CHSL', ${i})">▶ टेस्ट शुरू करें</button>
-            <button class="btn-dl-set" onclick="downloadPaperTxt('CHSL', ${i})" title="Google Drive के लिए डाउनलोड करें">📥 पेपर</button>
+            <button class="btn-dl-set" onclick="downloadPaperTxt('CHSL', ${i})">📥 पेपर</button>
           </div>
         `;
         grid.appendChild(card);
@@ -2875,7 +2861,6 @@
       renderChslSetsGrid(mode);
     }
 
-    // --- BIHAR BOARD CLASS 12th ALL 10 SUBJECTS x 10 SETS ---
     const BSEB_SUBJECTS = [
       { key: "history", name: "इतिहास (History)", stream: "Arts", icon: "🏛️" },
       { key: "geography", name: "भूगोल (Geography)", stream: "Arts", icon: "🌍" },
@@ -2893,41 +2878,31 @@
       history: [
         { q: "हड़प्पा सभ्यता की खोज वर्ष 1921 में किसने की थी?", opts: ["दयाराम साहनी", "रखालदास बनर्जी", "जॉन मार्शल", "आर.एस. बिष्ट"], ans: 0, exp: "1921 में दयाराम साहनी ने हड़प्पा की खोज की थी।" },
         { q: "मोहनजोदड़ो किस नदी के किनारे स्थित है?", opts: ["सिंधु नदी", "रावी नदी", "सतलज नदी", "घग्गर नदी"], ans: 0, exp: "मोहनजोदड़ो सिंधु नदी के तट पर स्थित है।" },
-        { q: "इंडिका (Indica) पुस्तक की रचना किसने की थी?", opts: ["मेगस्थनीज", "कौटिल्य", "अल-बरूनी", "फाह्यान"], ans: 0, exp: "मेगस्थनीज ने चंद्रगुप्त मौर्य के दरबार में 'इंडिका' लिखी।" },
-        { q: "गौतम बुद्ध को ज्ञान की प्राप्ति कहाँ हुई थी?", opts: ["बोधगया", "सारनाथ", "लुम्बिनी", "कुशीनगर"], ans: 0, exp: "निरंजना नदी के किनारे बोधगया में ज्ञान प्राप्त हुआ।" },
-        { q: "अकबरनामा की रचना किसने की थी?", opts: ["अबुल फजल", "अमीर खुसरो", "बदायूँनी", "फैजी"], ans: 0, exp: "अबुल फजल ने अकबरनामा लिखा था।" },
         { q: "1857 की क्रांति बिहार के जगदीशपुर से किसने नेतृत्व की थी?", opts: ["वीर कुँवर सिंह", "पीर अली", "मंगल पांडे", "तात्या टोपे"], ans: 0, exp: "बाबू वीर कुँवर सिंह ने जगदीशपुर से नेतृत्व किया।" }
       ],
       geography: [
-        { q: "2011 की जनगणना के अनुसार भारत का सबसे अधिक जनसंख्या घनत्व वाला राज्य कौन-सा है?", opts: ["बिहार", "पश्चिम बंगाल", "केरल", "उत्तर प्रदेश"], ans: 0, exp: "बिहार का जनसंख्या घनत्व सर्वाधिक (1106 व्यक्ति/वर्ग किमी) है।" },
-        { q: "बोकारो इस्पात संयंत्र किस राज्य में स्थित है?", opts: ["झारखंड", "छत्तीसगढ़", "ओडिशा", "पश्चिम बंगाल"], ans: 0, exp: "बोकारो स्टील प्लांट झारखंड में स्थित है।" },
-        { q: "पनामा नहर किन दो महासागरों को जोड़ती है?", opts: ["प्रशांत और अटलांटिक महासागर", "हिंद और प्रशांत महासागर", "लाल और भूमध्य सागर", "आर्कटिक और अटलांटिक"], ans: 0, exp: "प्रशांत महासागर को अटलांटिक महासागर से जोड़ती है।" },
-        { q: "भारत का सबसे लंबा राष्ट्रीय राजमार्ग कौन-सा है?", opts: ["NH-44", "NH-2", "NH-7", "NH-19"], ans: 0, exp: "NH-44 भारत का सबसे लंबा राष्ट्रीय राजमार्ग है।" }
+        { q: "2011 की जनगणना के अनुसार भारत का सबसे अधिक जनसंख्या घनत्व वाला राज्य कौन-सा है?", opts: ["बिहार", "पश्चिम बंगाल", "केरल", "उत्तर प्रदेश"], ans: 0, exp: "बिहार का जनसंख्या घनत्व सर्वाधिक है।" },
+        { q: "बोकारो इस्पात संयंत्र किस राज्य में स्थित है?", opts: ["झारखंड", "छत्तीसगढ़", "ओडिशा", "पश्चिम बंगाल"], ans: 0, exp: "बोकारो स्टील प्लांट झारखंड में स्थित है।" }
       ],
       polity: [
         { q: "भारतीय संविधान को बनने में कुल कितना समय लगा था?", opts: ["2 वर्ष 11 माह 18 दिन", "2 वर्ष 10 माह 12 दिन", "3 वर्ष 1 माह 10 दिन", "1 वर्ष 11 माह 18 दिन"], ans: 0, exp: "2 वर्ष, 11 माह और 18 दिन का समय लगा था।" },
-        { q: "संपूर्ण क्रांति (Total Revolution) का नारा किसने दिया था?", opts: ["जयप्रकाश नारायण", "राममनोहर लोहिया", "इंदिरा गांधी", "मोरारजी देसाई"], ans: 0, exp: "1974 में पटना से लोकनायक जयप्रकाश नारायण ने संपूर्ण क्रांति का नारा दिया।" },
-        { q: "संयुक्त राष्ट्र संघ (UNO) की स्थापना कब हुई थी?", opts: ["24 अक्टूबर 1945", "10 दिसंबर 1948", "1 जनवरी 1945", "15 अगस्त 1947"], ans: 0, exp: "24 अक्टूबर 1945 को UNO की स्थापना हुई।" }
+        { q: "संपूर्ण क्रांति (Total Revolution) का नारा किसने दिया था?", opts: ["जयप्रकाश नारायण", "राममनोहर लोहिया", "इंदिरा गांधी", "मोरारजी देसाई"], ans: 0, exp: "जयप्रकाश नारायण ने संपूर्ण क्रांति का नारा दिया।" }
       ],
       physics: [
         { q: "विद्युत आवेश का SI मात्रक क्या होता है?", opts: ["कूलॉम (Coulomb)", "एम्पियर", "वोल्ट", "फैराडे"], ans: 0, exp: "विद्युत आवेश का SI मात्रक कूलॉम है।" },
-        { q: "निर्वात में प्रकाश की चाल कितनी होती है?", opts: ["3 × 10⁸ m/s", "3 × 10⁶ m/s", "3 × 10¹⁰ m/s", "2.25 × 10⁸ m/s"], ans: 0, exp: "निर्वात में प्रकाश की चाल 3 × 10⁸ m/s होती है।" },
-        { q: "लेंस की क्षमता का SI मात्रक क्या है?", opts: ["डायोप्टर (Dioptre)", "मीटर", "हर्ट्ज़", "ल्यूमेन"], ans: 0, exp: "लेंस की क्षमता का SI मात्रक डायोप्टर है।" }
+        { q: "निर्वात में प्रकाश की चाल कितनी होती है?", opts: ["3 × 10⁸ m/s", "3 × 10⁶ m/s", "3 × 10¹⁰ m/s", "2.25 × 10⁸ m/s"], ans: 0, exp: "निर्वात में प्रकाश की चाल 3 × 10⁸ m/s होती है।" }
       ],
       chemistry: [
         { q: "शुद्ध जल की मोलरता (Molarity) कितनी होती है?", opts: ["55.55 M", "18 M", "50 M", "100 M"], ans: 0, exp: "1000 / 18 = 55.55 M होती है।" },
-        { q: "पॉलीथीन किसका बहुलक है?", opts: ["एथीन (Ethene)", "मीथेन", "एसिटिलीन", "बेंजीन"], ans: 0, exp: "पॉलीथीन एथीन का बहुलक है।" },
-        { q: "हेबर विधि द्वारा किस गैस का निर्माण किया जाता है?", opts: ["अमोनिया (NH₃)", "सल्फ्यूरिक अम्ल", "नाइट्रिक अम्ल", "क्लोरीन"], ans: 0, exp: "हेबर विधि से अमोनिया (NH₃) बनाई जाती है।" }
+        { q: "पॉलीथीन किसका बहुलक है?", opts: ["एथीन (Ethene)", "मीथेन", "एसिटिलीन", "बेंजीन"], ans: 0, exp: "पॉलीथीन एथीन का बहुलक है।" }
       ],
       biology: [
         { q: "आनुवंशिकी (Genetics) के जनक किसे कहा जाता है?", opts: ["ग्रेगर जॉन मेंडल", "चार्ल्स डार्विन", "वाटसन एवं क्रिक", "ह्यूगो डी व्रीज"], ans: 0, exp: "ग्रेगर जॉन मेंडल को आनुवंशिकी का जनक कहते हैं।" },
-        { q: "DNA से RNA बनने की प्रक्रिया को क्या कहते हैं?", opts: ["अनुलेखन (Transcription)", "अनुवाद (Translation)", "प्रतिकृतियन", "उत्परिवर्तन"], ans: 0, exp: "DNA से mRNA बनना अनुलेखन (Transcription) कहलाता है।" },
-        { q: "दूध से दही बनाने में कौन-सा जीवाणु सहायक होता है?", opts: ["लैक्टोबैसिलस", "राइजोबियम", "ई. कोलाई", "एजोटोबैक्टर"], ans: 0, exp: "लैक्टोबैसिलस जीवाणु सहायक होता है।" }
+        { q: "DNA से RNA बनने की प्रक्रिया को क्या कहते हैं?", opts: ["अनुलेखन (Transcription)", "अनुवाद (Translation)", "प्रतिकृतियन", "उत्परिवर्तन"], ans: 0, exp: "DNA से mRNA बनना अनुलेखन कहलाता है।" }
       ],
       math: [
         { q: "∫ (1 / x) dx का मान क्या होगा?", opts: ["log |x| + C", "x² / 2 + C", "-1 / x² + C", "eˣ + C"], ans: 0, exp: "∫ (1/x) dx = log |x| + C होता है।" },
-        { q: "d/dx (sin x) का अवकलज क्या होता है?", opts: ["cos x", "-cos x", "tan x", "sec² x"], ans: 0, exp: "sin x का अवकलन cos x होता है।" },
-        { q: "सदिश î · î का मान कितना होता है?", opts: ["1", "0", "-1", "î"], ans: 0, exp: "î · î = 1 होता है।" }
+        { q: "d/dx (sin x) का अवकलज क्या होता है?", opts: ["cos x", "-cos x", "tan x", "sec² x"], ans: 0, exp: "sin x का अवकलन cos x होता है।" }
       ],
       hindi: [
         { q: "'बातचीत' शीर्षक निबंध के निबंधकार कौन हैं?", opts: ["बालकृष्ण भट्ट", "चंद्रधर शर्मा गुलेरी", "रामधारी सिंह दिनकर", "जयप्रकाश नारायण"], ans: 0, exp: "बालकृष्ण भट्ट 'बातचीत' निबंध के लेखक हैं।" },
@@ -2952,7 +2927,6 @@
       const pool = BSEB_PYQ_BANK[subKey];
       const subObj = BSEB_SUBJECTS[subIdx];
       const list = [];
-
       for (let i = 1; i <= 50; i++) {
         const yr = BSEB_YEARS[(setIdx + i) % BSEB_YEARS.length];
         const raw = pool[(setIdx * 3 + i) % pool.length];
@@ -2960,10 +2934,7 @@
         list.push({
           examLabel: `BSEB 12th ${subObj.name} • Set-${String(setIdx + 1).padStart(2, '0')}`,
           subjLabel: `${yr} PYQ`,
-          q: raw.q,
-          opts,
-          ans: cIdx,
-          exp: raw.exp
+          q: raw.q, opts, ans: cIdx, exp: raw.exp
         });
       }
       return list;
@@ -3016,7 +2987,7 @@
           </div>
           <div class="set-actions">
             <button class="btn-start-set" onclick="launchCustomQuiz('BSEB12', ${i}, '${subKey}')">▶ टेस्ट शुरू करें</button>
-            <button class="btn-dl-set" onclick="downloadPaperTxt('BSEB12', ${i}, '${subKey}')" title="Google Drive के लिए डाउनलोड करें">📥 पेपर</button>
+            <button class="btn-dl-set" onclick="downloadPaperTxt('BSEB12', ${i}, '${subKey}')">📥 पेपर</button>
           </div>
         `;
         grid.appendChild(card);
@@ -3027,56 +2998,33 @@
       BPSC: [
         { examLabel: "BPSC CCE • Bihar Special", subjLabel: "बिहार विशेष (Bihar GK)", q: "1917 के चंपारण सत्याग्रह में महात्मा गांधी को बिहार आने का निमंत्रण किसने दिया था?", opts: ["डॉ. राजेंद्र प्रसाद", "राजकुमार शुक्ल", "अनुग्रह नारायण सिन्हा", "जयप्रकाश नारायण"], ans: 1, exp: "पंडित राजकुमार शुक्ल के आग्रह पर गांधीजी चंपारण आए थे।" },
         { examLabel: "BPSC CCE • Bihar Special", subjLabel: "बिहार इतिहास", q: "नालंदा विश्वविद्यालय की स्थापना किस गुप्त शासक ने की थी?", opts: ["समुद्रगुप्त", "चंद्रगुप्त द्वितीय", "कुमारगुप्त प्रथम", "स्कंदगुप्त"], ans: 2, exp: "कुमारगुप्त प्रथम ने नालंदा विश्वविद्यालय की स्थापना की थी।" },
-        { examLabel: "BPSC CCE • Bihar Special", subjLabel: "बिहार राजव्यवस्था", q: "बिहार में विधानसभा सीटों की कुल संख्या कितनी है?", opts: ["240", "243", "245", "75"], ans: 1, exp: "बिहार विधानसभा में 243 सीटें हैं।" },
-        { examLabel: "BPSC CCE • Bihar Special", subjLabel: "बिहार भूगोल", q: "बिहार में 'कांवर झील' (रामसर स्थल) किस जिले में स्थित है?", opts: ["दरभंगा", "बेगूसराय", "भागलपुर", "मुंगेर"], ans: 1, exp: "कांवर झील बेगूसराय जिले में स्थित है।" },
-        { examLabel: "BPSC CCE • Bihar Special", subjLabel: "बिहार इतिहास", q: "1857 की क्रांति में बिहार (जगदीशपुर) का नेतृत्व किसने किया था?", opts: ["नाना साहेब", "बाबू कुंवर सिंह", "तात्या टोपे", "मंगल पांडे"], ans: 1, exp: "आरा के जगदीशपुर से बाबू कुंवर सिंह ने नेतृत्व किया।" }
+        { examLabel: "BPSC CCE • Bihar Special", subjLabel: "बिहार राजव्यवस्था", q: "बिहार में विधानसभा सीटों की कुल संख्या कितनी है?", opts: ["240", "243", "245", "75"], ans: 1, exp: "बिहार विधानसभा में 243 सीटें हैं।" }
       ],
       NTPC: [
         { examLabel: "RRB NTPC • CBT-1/2", subjLabel: "रेलवे विज्ञान", q: "विद्युत धारा (Electric Current) का SI मात्रक क्या है?", opts: ["वोल्ट", "ओम", "एम्पियर (Ampere)", "वाट"], ans: 2, exp: "विद्युत धारा का SI मात्रक एम्पियर है।" },
-        { examLabel: "RRB NTPC • CBT-1/2", subjLabel: "रेलवे सामान्य ज्ञान", q: "भारतीय रेलवे का राष्ट्रीयकरण किस वर्ष किया गया था?", opts: ["1947", "1950", "1951", "1955"], ans: 2, exp: "1951 में भारतीय रेलवे का राष्ट्रीयकरण हुआ था।" },
-        { examLabel: "RRB NTPC • CBT-1/2", subjLabel: "रेलवे विज्ञान", q: "लाफिंग गैस (Laughing Gas) का रासायनिक सूत्र क्या है?", opts: ["NO₂", "N₂O", "CO₂", "SO₂"], ans: 1, exp: "नाइट्रस ऑक्साइड (N₂O) को लाफिंग गैस कहते हैं।" }
+        { examLabel: "RRB NTPC • CBT-1/2", subjLabel: "रेलवे सामान्य ज्ञान", q: "भारतीय रेलवे का राष्ट्रीयकरण किस वर्ष किया गया था?", opts: ["1947", "1950", "1951", "1955"], ans: 2, exp: "1951 में भारतीय रेलवे का राष्ट्रीयकरण हुआ था।" }
       ]
     };
 
-    // ==================== LIVE CBT ARENA ENGINE ====================
     let currentArenaConfig = { mode: 'CHSL', setIdx: 0, subKey: 'history', posMark: 2.0, negMark: 0.50, durationSec: 3600, title: '' };
-    let mActiveList = [];
-    let mIdx = 0;
-    let mState = [];
-    let mTimerId = null;
-    let mTotalSecs = 3600;
-    let mLeftSecs = 3600;
+    let mActiveList = [], mIdx = 0, mState = [], mTimerId = null, mTotalSecs = 3600, mLeftSecs = 3600;
 
     function launchCustomQuiz(mode, setIdx = 0, subKey = 'history') {
       if (mode === 'CHSL') {
         mActiveList = buildChslSet(setIdx);
-        currentArenaConfig = {
-          mode: 'CHSL', setIdx, subKey: '',
-          posMark: 2.0, negMark: 0.50, durationSec: 60 * 60,
-          title: `SSC CHSL (10+2) मॉक टेस्ट सेट - ${String(setIdx + 1).padStart(2, '0')} (100 Qs)`
-        };
+        currentArenaConfig = { mode: 'CHSL', setIdx, subKey: '', posMark: 2.0, negMark: 0.50, durationSec: 3600, title: `SSC CHSL (10+2) मॉक टेस्ट सेट - ${String(setIdx + 1).padStart(2, '0')} (100 Qs)` };
       } else if (mode === 'BSEB12') {
         const subObj = BSEB_SUBJECTS.find(s => s.key === subKey);
         mActiveList = buildBsebSet(subKey, setIdx);
-        currentArenaConfig = {
-          mode: 'BSEB12', setIdx, subKey,
-          posMark: 1.0, negMark: 0.0, durationSec: 45 * 60,
-          title: `Bihar Board 12th ${subObj.name} — सेट ${String(setIdx + 1).padStart(2, '0')} (50 Qs)`
-        };
-      } else if (mode === 'BPSC' || mode === 'NTPC') {
+        currentArenaConfig = { mode: 'BSEB12', setIdx, subKey, posMark: 1.0, negMark: 0.0, durationSec: 2700, title: `Bihar Board 12th ${subObj.name} — सेट ${String(setIdx + 1).padStart(2, '0')} (50 Qs)` };
+      } else {
         mActiveList = SPECIAL_EXAM_QS[mode];
-        currentArenaConfig = {
-          mode, setIdx: 0, subKey: '',
-          posMark: 1.0, negMark: 0.33, durationSec: mActiveList.length * 45,
-          title: `${mode} Special Practice Set`
-        };
+        currentArenaConfig = { mode, setIdx: 0, subKey: '', posMark: 1.0, negMark: 0.33, durationSec: mActiveList.length * 45, title: `${mode} Special Practice Set` };
       }
-
       document.getElementById('arena-title').textContent = `⏱️ ${currentArenaConfig.title}`;
       document.getElementById('arena-badge').textContent = currentArenaConfig.negMark > 0
         ? `+${currentArenaConfig.posMark} / -${currentArenaConfig.negMark} Negative Marking`
-        : `+${currentArenaConfig.posMark} अंक / No Negative Marking (BSEB Pattern)`;
-
+        : `+${currentArenaConfig.posMark} अंक / No Negative Marking`;
       switchPortal('test');
       startArenaSession();
     }
@@ -3088,7 +3036,6 @@
       mState = mActiveList.map(() => ({ status: "unanswered", chosen: null }));
       document.getElementById('m-result-box').style.display = 'none';
       document.getElementById('m-quiz-body').style.display = 'block';
-
       mTotalSecs = currentArenaConfig.durationSec;
       mLeftSecs = mTotalSecs;
       runMasterClock();
@@ -3102,10 +3049,7 @@
       mTimerId = setInterval(() => {
         mLeftSecs--;
         paintMasterClock();
-        if (mLeftSecs <= 0) {
-          clearInterval(mTimerId);
-          mSubmit(true);
-        }
+        if (mLeftSecs <= 0) { clearInterval(mTimerId); mSubmit(true); }
       }, 1000);
     }
 
@@ -3114,8 +3058,7 @@
       const m = Math.floor(mLeftSecs / 60);
       const s = mLeftSecs % 60;
       el.innerText = `⏱️ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-      if (mLeftSecs <= 60) el.classList.add('danger');
-      else el.classList.remove('danger');
+      el.classList.toggle('danger', mLeftSecs <= 60);
     }
 
     function drawMasterPalette() {
@@ -3130,7 +3073,6 @@
         if (st === 'correct') b.classList.add('correct');
         else if (st === 'wrong') b.classList.add('wrong');
         else if (st === 'skipped') b.classList.add('skipped');
-
         b.onclick = () => { mIdx = i; drawMasterQuestion(); drawMasterPalette(); };
         pal.appendChild(b);
       });
@@ -3139,11 +3081,9 @@
     function drawMasterQuestion() {
       const item = mActiveList[mIdx];
       const st = mState[mIdx];
-
       document.getElementById('m-q-exam').innerText = item.examLabel;
       document.getElementById('m-q-subj').innerText = item.subjLabel;
       document.getElementById('m-q-text').innerText = `प्रश्न ${mIdx + 1}. ${item.q}`;
-
       const box = document.getElementById('m-options');
       box.innerHTML = '';
       const locked = st.status === 'correct' || st.status === 'wrong';
@@ -3152,30 +3092,19 @@
         const btn = document.createElement('button');
         btn.className = 'opt-btn';
         let mark = '';
-
         if (locked) {
           btn.disabled = true;
-          if (oIdx === item.ans) {
-            btn.classList.add('correct');
-            mark = '✅';
-          } else if (oIdx === st.chosen && st.chosen !== item.ans) {
-            btn.classList.add('wrong');
-            mark = '❌';
-          }
+          if (oIdx === item.ans) { btn.classList.add('correct'); mark = '✅'; }
+          else if (oIdx === st.chosen && st.chosen !== item.ans) { btn.classList.add('wrong'); mark = '❌'; }
         }
-
         btn.innerHTML = `<span><strong>(${String.fromCharCode(65 + oIdx)})</strong> ${optText}</span><span style="font-size:1.05rem;">${mark}</span>`;
         btn.onclick = () => pickMasterOption(oIdx);
         box.appendChild(btn);
       });
 
       const exp = document.getElementById('m-exp');
-      if (locked) {
-        exp.innerHTML = `<strong>हल / व्याख्या:</strong> ${item.exp}`;
-        exp.style.display = 'block';
-      } else {
-        exp.style.display = 'none';
-      }
+      if (locked) { exp.innerHTML = `<strong>हल / व्याख्या:</strong> ${item.exp}`; exp.style.display = 'block'; }
+      else { exp.style.display = 'none'; }
 
       const skipBtn = document.getElementById('m-skip-btn');
       skipBtn.disabled = locked;
@@ -3186,16 +3115,14 @@
     function pickMasterOption(choice) {
       const st = mState[mIdx];
       if (st.status === 'correct' || st.status === 'wrong') return;
-      const item = mActiveList[mIdx];
       st.chosen = choice;
-      st.status = choice === item.ans ? 'correct' : 'wrong';
+      st.status = choice === mActiveList[mIdx].ans ? 'correct' : 'wrong';
       drawMasterQuestion();
       drawMasterPalette();
     }
 
     function mSkip() {
-      const st = mState[mIdx];
-      if (st.status === 'unanswered') st.status = 'skipped';
+      if (mState[mIdx].status === 'unanswered') mState[mIdx].status = 'skipped';
       if (mIdx < mActiveList.length - 1) { mIdx++; drawMasterQuestion(); drawMasterPalette(); }
       else { drawMasterPalette(); updateMasterStats(); }
     }
@@ -3210,85 +3137,61 @@
     }
 
     function updateMasterStats() {
-      const r = mState.filter(s => s.status === 'correct').length;
-      const w = mState.filter(s => s.status === 'wrong').length;
-      const sk = mState.filter(s => s.status === 'skipped').length;
-
       document.getElementById('m-st-count').innerText = `प्रश्न: ${mIdx + 1} / ${mActiveList.length}`;
-      document.getElementById('m-st-right').innerText = `सही (✅): ${r}`;
-      document.getElementById('m-st-wrong').innerText = `गलत (❌): ${w}`;
-      document.getElementById('m-st-skip').innerText = `Skipped (⏭️): ${sk}`;
+      document.getElementById('m-st-right').innerText = `सही (✅): ${mState.filter(s => s.status === 'correct').length}`;
+      document.getElementById('m-st-wrong').innerText = `गलत (❌): ${mState.filter(s => s.status === 'wrong').length}`;
+      document.getElementById('m-st-skip').innerText = `Skipped (⏭️): ${mState.filter(s => s.status === 'skipped').length}`;
     }
 
     function mSubmit(auto = false) {
       clearInterval(mTimerId);
       document.getElementById('m-quiz-body').style.display = 'none';
       document.getElementById('m-result-box').style.display = 'block';
-
       const r = mState.filter(s => s.status === 'correct').length;
       const w = mState.filter(s => s.status === 'wrong').length;
       const sk = mState.filter(s => s.status === 'skipped' || s.status === 'unanswered').length;
       const score = (r * currentArenaConfig.posMark) - (w * currentArenaConfig.negMark);
       const maxScore = mActiveList.length * currentArenaConfig.posMark;
-
       const spent = mTotalSecs - mLeftSecs;
-      const sm = Math.floor(spent / 60);
-      const ss = spent % 60;
-
-      document.getElementById('m-res-time').innerText = auto
-        ? "⏰ समय समाप्त! टेस्ट ऑटो-सबमिट हो गया है।"
-        : `कुल लिया गया समय: ${sm} मिनट ${ss} सेकंड`;
-
+      document.getElementById('m-res-time').innerText = auto ? "⏰ समय समाप्त!" : `कुल लिया गया समय: ${Math.floor(spent / 60)} मिनट ${spent % 60} सेकंड`;
       document.getElementById('m-r-total').innerText = mActiveList.length;
       document.getElementById('m-r-right').innerText = r;
       document.getElementById('m-r-wrong').innerText = w;
       document.getElementById('m-r-skip').innerText = sk;
       document.getElementById('m-r-score').innerText = `${score.toFixed(2)} / ${maxScore}`;
       document.getElementById('m-res-note').innerText = currentArenaConfig.negMark > 0
-        ? `*स्कोरिंग: सही = +${currentArenaConfig.posMark} अंक | गलत = -${currentArenaConfig.negMark} अंक | Skip = 0 अंक`
-        : `*BSEB पैटर्न स्कोरिंग: सही = +1 अंक | गलत / Skip = 0 अंक (कोई नेगेटिव मार्किंग नहीं)`;
+        ? `*स्कोरिंग: सही = +${currentArenaConfig.posMark} | गलत = -${currentArenaConfig.negMark} | Skip = 0`
+        : `*BSEB स्कोरिंग: सही = +1 | गलत / Skip = 0`;
     }
 
     function downloadPaperTxt(mode, setIdx, subKey = 'history') {
-      let qs = [];
-      let title = "";
-      let filename = "";
-
+      let qs = [], title = "", filename = "";
       if (mode === 'CHSL') {
         qs = buildChslSet(setIdx);
-        title = `SSC CHSL (10+2) Mock Test Set-${setIdx + 1} (100 Qs | 2020-2025 PYQ)`;
+        title = `SSC CHSL (10+2) Mock Test Set-${setIdx + 1}`;
         filename = `SSC_CHSL_Set_${setIdx + 1}_PYQ_Hindi.txt`;
       } else if (mode === 'BSEB12') {
         const subObj = BSEB_SUBJECTS.find(s => s.key === subKey);
         qs = buildBsebSet(subKey, setIdx);
-        title = `Bihar Board Class 12th ${subObj.name} — Set-${setIdx + 1} (50 Qs | 2020-2025 PYQ)`;
+        title = `Bihar Board Class 12th ${subObj.name} — Set-${setIdx + 1}`;
         filename = `BSEB_12th_${subKey.toUpperCase()}_Set_${setIdx + 1}_PYQ.txt`;
       } else {
         qs = mActiveList;
         title = currentArenaConfig.title;
         filename = `Vikrant_Study_Mock_Paper.txt`;
       }
-
       const labels = ['A', 'B', 'C', 'D'];
-      let txt = `====================================================================\n`;
-      txt += `VIKRANT STUDY PORTAL — ${title}\n`;
-      txt += `====================================================================\n\n`;
-
+      let txt = `====================================================================\nVIKRANT STUDY PORTAL — ${title}\n====================================================================\n\n`;
       qs.forEach((q, idx) => {
         txt += `प्रश्न ${idx + 1}. [${q.examLabel} | ${q.subjLabel}]\n${q.q}\n`;
         q.opts.forEach((o, i) => { txt += `   (${labels[i]}) ${o}\n`; });
-        txt += `   => सही उत्तर: (${labels[q.ans]}) ${q.opts[q.ans]}\n`;
-        txt += `   => व्याख्या: ${q.exp}\n\n`;
+        txt += `   => सही उत्तर: (${labels[q.ans]}) ${q.opts[q.ans]}\n   => व्याख्या: ${q.exp}\n\n`;
       });
-
       const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }
 
@@ -3296,18 +3199,13 @@
       downloadPaperTxt(currentArenaConfig.mode, currentArenaConfig.setIdx, currentArenaConfig.subKey);
     }
 
-    // ==================== INITIALIZE ALL MODULES ====================
+    // ==================== INIT ====================
+    restoreFromSnapshotIfEmpty();
+    renderFolderManagerCards();
     loadTelegramLink();
-    loadWhatsAppLink();
-    loadSavedDriveLinks();
+    rebuildAllFolderLists();
+    renderAllFolderPicStrips();
     renderVsSavedNotes();
-    try {
-      const topNotes = JSON.parse(localStorage.getItem('vikrant_vs_notes_all') || '[]');
-      if (topNotes[0]) {
-        document.getElementById('studentTopName').textContent = topNotes[0].student || 'सभी विद्यार्थी';
-        document.getElementById('studentTopFile').textContent = topNotes[0].title;
-      }
-    } catch(e) {}
     loadRwaFromFirebase();
     renderCards();
     renderChslSetsGrid('all');
@@ -3315,6 +3213,7 @@
     selectBsebSubject('history');
     mActiveList = buildChslSet(0);
     startArenaSession();
+    saveMasterSnapshot();
   </script>
 </body>
 </html>
