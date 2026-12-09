@@ -14,6 +14,7 @@
     --accent-light: #fb923c;
     --gold: #f59e0b;
     --blue: #2563eb;
+    --tg: #0088cc;
     --green: #10b981;
     --red: #ef4444;
     --text: #f8fafc;
@@ -116,6 +117,7 @@
   }
   .q-btn.notes { background: #059669; }
   .q-btn.test { background: #d97706; }
+  .q-btn.tg { background: var(--tg); }
 
   /* Subject Tabs inside Batch */
   .sub-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
@@ -137,17 +139,25 @@
     width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
     font-size: 16px; flex-shrink: 0; background: #431407; border: 1px solid #7c2d12;
   }
+  .item-badge.tg-badge { background: rgba(0, 136, 204, 0.18); border-color: #0088cc; }
   .item-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: #f8fafc; }
   .item-meta { font-size: 11px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .sub-pill { background: #1e293b; color: #e2e8f0; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+  .tg-pill { background: rgba(0, 136, 204, 0.2); color: #38bdf8; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
 
   /* Viewer */
   .viewer-box {
     width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px;
     overflow: hidden; border: 1px solid var(--border); margin-bottom: 14px;
+    position: relative;
   }
   .viewer-box.pdf-mode { aspect-ratio: 4/5; max-height: 76vh; }
-  .viewer-box iframe, .viewer-box video, .viewer-box embed { width: 100%; height: 100%; border: none; }
+  .viewer-box.tg-mode { aspect-ratio: auto; min-height: 430px; max-height: 80vh; background: #0e1621; overflow-y: auto; }
+  .viewer-box iframe, .viewer-box video, .viewer-box embed { width: 100%; height: 100%; border: none; min-height: inherit; }
+  .tg-fallback-box {
+    padding: 28px 18px; text-align: center; color: #e2e8f0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 320px; gap: 12px;
+  }
   .btn-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
   .btn-full {
     flex: 1; min-width: 140px; padding: 11px; border-radius: 10px; border: none;
@@ -178,7 +188,7 @@
   }
   .form-group input[type="file"] { padding: 7px; cursor: pointer; }
   .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
-  .helper-text { font-size: 11px; color: #fbbf24; margin-top: 4px; }
+  .helper-text { font-size: 11px; color: #fbbf24; margin-top: 4px; line-height: 1.4; }
   .empty { text-align: center; color: var(--muted); padding: 45px 15px; font-size: 14px; }
   .status-bar { text-align: center; font-size: 11px; padding: 6px; background: #431407; color: #fdba74; display: none; font-weight: 700; }
 </style>
@@ -205,7 +215,7 @@
 </div>
 
 <div id="searchWrap" class="search-wrap">
-  <input type="text" id="searchInput" placeholder="Gyan Bindu बैच, Roshan Anand Sir क्लास, नोट्स, वेबसाइट या टेस्ट खोजें..." oninput="render()">
+  <input type="text" id="searchInput" placeholder="Gyan Bindu बैच, Roshan Anand Sir क्लास, Telegram वीडियो, नोट्स या टेस्ट खोजें..." oninput="render()">
 </div>
 
 <div id="catBar" class="chips-bar"></div>
@@ -225,7 +235,7 @@
 </div>
 
 <script>
-// Firebase Realtime Database URL (Gyan Bindu Portal के लिए अलग नोड '/gyan_bindu_hubs.json')
+// Firebase Realtime Database URL (Gyan Bindu Portal के लिए नोड '/gyan_bindu_hubs.json' - कोई डेटा लॉस नहीं होगा)
 const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
 let currentAdminPass = "1234"; // Firebase से लाइव अपडेट होगा
 
@@ -238,6 +248,7 @@ const defaultHubs = [
     driveUrl: 'https://drive.google.com/',
     notesUrl: 'https://drive.google.com/',
     testUrl: 'https://drive.google.com/',
+    tgUrl: '',
     items: [
       { id: 'g_101', title: 'Modern History Class-01 | Roshan Anand Sir', subject: 'History', kind: 'Video Class', type: 'youtube', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', date: 'आज' },
       { id: 'g_102', title: 'Indian Polity Class Notes (PDF)', subject: 'Polity', kind: 'Class Notes', type: 'drive', url: 'https://drive.google.com/', date: 'आज' },
@@ -252,6 +263,7 @@ const defaultHubs = [
     driveUrl: 'https://drive.google.com/',
     notesUrl: 'https://drive.google.com/',
     testUrl: 'https://drive.google.com/',
+    tgUrl: '',
     items: []
   },
   {
@@ -262,6 +274,7 @@ const defaultHubs = [
     driveUrl: 'https://drive.google.com/',
     notesUrl: 'https://drive.google.com/',
     testUrl: '',
+    tgUrl: '',
     items: []
   },
   {
@@ -272,6 +285,7 @@ const defaultHubs = [
     driveUrl: 'https://drive.google.com/',
     notesUrl: 'https://drive.google.com/',
     testUrl: '',
+    tgUrl: '',
     items: []
   }
 ];
@@ -402,6 +416,41 @@ function getDrivePreview(url) {
   return url;
 }
 
+// Telegram लिंक पार्सर (Public Post Embed, Direct Stream/Bot File URL या Private Group Check)
+function parseTelegramUrl(url) {
+  const cleanUrl = (url || '').trim();
+  if (!cleanUrl) return { mode: 'invalid' };
+
+  // 1. यदि डायरेक्ट वीडियो स्ट्रीम या Telegram Bot API फाइल लिंक है
+  if (/\.(mp4|webm|mkv|mov)(\?.*)?$/i.test(cleanUrl) || (/telegram|t\.me/i.test(cleanUrl) && /\/file\/bot|cdn\d*\.telegram/i.test(cleanUrl) && !/\.pdf(\?.*)?$/i.test(cleanUrl))) {
+    return { mode: 'direct_video', src: cleanUrl };
+  }
+
+  // 2. यदि डायरेक्ट PDF फाइल लिंक है
+  if (/\.pdf(\?.*)?$/i.test(cleanUrl)) {
+    return { mode: 'direct_pdf', src: cleanUrl };
+  }
+
+  // 3. प्राइवेट Telegram ग्रुप/चैनल पोस्ट लिंक (https://t.me/c/123456789/12)
+  if (/(?:t\.me|telegram\.me)\/c\/\d+\/\d+/i.test(cleanUrl)) {
+    return { mode: 'private_tg', src: cleanUrl };
+  }
+
+  // 4. पब्लिक Telegram ग्रुप/चैनल पोस्ट लिंक (https://t.me/username/123 या https://t.me/s/username/123)
+  const pubMatch = cleanUrl.match(/(?:https?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\/(?:s\/)?([a-zA-Z0-9_]{3,})\/(\d+)/i);
+  if (pubMatch) {
+    const channel = pubMatch[1];
+    const postId = pubMatch[2];
+    return {
+      mode: 'public_embed',
+      src: `https://t.me/${channel}/${postId}?embed=1&dark=1`
+    };
+  }
+
+  // 5. कोई अन्य Telegram या वेब लिंक
+  return { mode: 'fallback_iframe', src: cleanUrl };
+}
+
 function setCategory(cat) {
   state.selectedCat = cat;
   render();
@@ -459,6 +508,7 @@ function render() {
         <div class="hub-footer">
           <span>🔥 Gyan Bindu Links</span>
           <div class="quick-links">
+            ${h.tgUrl ? `<a class="q-btn tg" href="${h.tgUrl}" target="_blank">Telegram ↗</a>` : ''}
             ${h.driveUrl ? `<a class="q-btn" href="${h.driveUrl}" target="_blank">Drive ↗</a>` : ''}
             ${h.notesUrl ? `<a class="q-btn notes" href="${h.notesUrl}" target="_blank">Notes ↗</a>` : ''}
             ${h.testUrl ? `<a class="q-btn test" href="${h.testUrl}" target="_blank">Test ↗</a>` : ''}
@@ -471,7 +521,7 @@ function render() {
   else if (state.view === 'items') {
     const hub = hubs.find(h => h.id === state.hubId);
     headerTitle.innerText = hub.title;
-    adminAddBtn.innerText = '+ File / Video / Link';
+    adminAddBtn.innerText = '+ Video / PDF / Telegram';
 
     const items = hub.items || [];
     const subjects = ['All', 'History', 'Polity', 'Geography', 'Economics', 'Science', 'Bihar Special', 'Current Affairs', 'Other'];
@@ -486,12 +536,14 @@ function render() {
     });
 
     if (!list.length) {
-      app.innerHTML = subTabsHtml + `<div class="empty">इस विषय में अभी कोई क्लास, नोट्स, फाइल या लिंक नहीं है।</div>`;
+      app.innerHTML = subTabsHtml + `<div class="empty">इस विषय में अभी कोई क्लास, नोट्स, Telegram वीडियो या लिंक नहीं है।</div>`;
       return;
     }
 
     const typeLabels = {
       youtube: 'YouTube Video',
+      telegram_video: 'Telegram Video',
+      telegram_pdf: 'Telegram PDF',
       website: 'Website URL',
       drive: 'Google Drive',
       pdf: 'PDF Link',
@@ -501,18 +553,24 @@ function render() {
     };
 
     app.innerHTML = subTabsHtml + list.map(i => {
-      const badgeIcon = i.type === 'website' ? '🌐' : i.kind === 'Test / Practice Set' ? '📝' : (i.kind === 'Class Notes' || i.type === 'local_pdf' || i.type === 'pdf') ? '📒' : '🎬';
+      const isTg = i.type === 'telegram_video' || i.type === 'telegram_pdf';
+      const badgeIcon = isTg
+        ? (i.type === 'telegram_pdf' ? '📄' : '✈️')
+        : i.type === 'website' ? '🌐'
+        : i.kind === 'Test / Practice Set' ? '📝'
+        : (i.kind === 'Class Notes' || i.type === 'local_pdf' || i.type === 'pdf') ? '📒'
+        : '🎬';
       const typeLabel = typeLabels[i.type] || 'Study Link';
       return `
         <div class="item-card">
           <div class="item-left" onclick="openViewer('${i.id}')">
-            <div class="item-badge">${badgeIcon}</div>
+            <div class="item-badge ${isTg ? 'tg-badge' : ''}">${badgeIcon}</div>
             <div>
               <div class="item-title">${i.title}</div>
               <div class="item-meta">
                 <span class="sub-pill">${i.subject || 'GS'}</span>
                 <span style="color:#fb923c; font-weight:600;">${i.kind || 'Content'}</span>
-                <span>• ${typeLabel}</span>
+                <span class="${isTg ? 'tg-pill' : ''}">• ${typeLabel}</span>
                 <span>• 📅 ${i.date || 'आज'}</span>
               </div>
             </div>
@@ -528,34 +586,70 @@ function render() {
     headerTitle.innerText = item.title;
 
     let embedHtml = '';
-    let isLargeFrame = ['pdf', 'drive', 'local_pdf', 'website'].includes(item.type);
+    let boxClass = '';
+    const isTgType = item.type === 'telegram_video' || item.type === 'telegram_pdf';
 
     if (item.type === 'youtube') {
       const ytId = getYouTubeId(item.url);
       embedHtml = ytId
         ? `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allowfullscreen allow="autoplay; encrypted-media"></iframe>`
         : `<div class="empty">गलत YouTube लिंक। नीचे दिए गए बटन से सीधे खोलें।</div>`;
+    } else if (isTgType) {
+      const tgParsed = parseTelegramUrl(item.url);
+      if (tgParsed.mode === 'direct_video') {
+        embedHtml = `<video controls autoplay playsinline src="${tgParsed.src}"></video>`;
+      } else if (tgParsed.mode === 'direct_pdf') {
+        boxClass = 'pdf-mode';
+        const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(tgParsed.src)}`;
+        embedHtml = `<iframe src="${viewerUrl}"></iframe>`;
+      } else if (tgParsed.mode === 'public_embed') {
+        boxClass = 'tg-mode';
+        embedHtml = `<iframe src="${tgParsed.src}" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>`;
+      } else if (tgParsed.mode === 'private_tg') {
+        boxClass = 'tg-mode';
+        embedHtml = `
+          <div class="tg-fallback-box">
+            <div style="font-size:38px;">🔒✈️</div>
+            <div style="font-size:15px; font-weight:700; color:#38bdf8;">प्राइवेट Telegram ग्रुप लिंक (t.me/c/...)</div>
+            <div style="font-size:12px; color:#94a3b8; max-width:420px; line-height:1.5;">
+              सुरक्षा कारणों से Telegram प्राइवेट ग्रुप की पोस्ट को बाहरी वेबसाइट में एम्बेड करने की अनुमति नहीं देता है।
+              <br>• ऐप के अंदर सीधे चलाने के लिए <b>पब्लिक चैनल/ग्रुप पोस्ट लिंक</b> (जैसे <code>https://t.me/channel_name/123</code>) या <b>डायरेक्ट वीडियो/PDF लिंक</b> जोड़ें।
+              <br>• अभी देखने के लिए नीचे दिए गए नीले बटन पर क्लिक करें:
+            </div>
+            <a class="btn-full" style="background:var(--tg); max-width:260px;" href="${item.url}" target="_blank">✈️ सीधे Telegram में खोलें</a>
+          </div>
+        `;
+      } else {
+        boxClass = 'tg-mode';
+        embedHtml = `<iframe src="${tgParsed.src}" allowfullscreen></iframe>`;
+      }
     } else if (item.type === 'drive') {
+      boxClass = 'pdf-mode';
       embedHtml = `<iframe src="${getDrivePreview(item.url)}" allowfullscreen></iframe>`;
     } else if (item.type === 'pdf') {
+      boxClass = 'pdf-mode';
       const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(item.url)}`;
       embedHtml = `<iframe src="${viewerUrl}"></iframe>`;
     } else if (item.type === 'local_pdf') {
+      boxClass = 'pdf-mode';
       embedHtml = `<embed src="${item.url}" type="application/pdf" />`;
     } else if (item.type === 'website') {
+      boxClass = 'pdf-mode';
       embedHtml = `<iframe src="${item.url}" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>`;
     } else {
       embedHtml = `<video controls autoplay src="${item.url}"></video>`;
     }
 
     const downloadAttr = (item.type === 'local_pdf' || item.type === 'local_video') ? `download="${item.title}"` : `target="_blank"`;
+    const openBtnColor = isTgType ? 'var(--tg)' : '#2563eb';
+    const openBtnLabel = isTgType ? '✈️ Telegram में खोलें / डाउनलोड करें' : '🔗 बाहर खोलें / डाउनलोड करें';
 
     app.innerHTML = `
-      <div class="viewer-box ${isLargeFrame ? 'pdf-mode' : ''}">${embedHtml}</div>
+      <div class="viewer-box ${boxClass}">${embedHtml}</div>
       <div style="font-size:16px; font-weight:700; margin-bottom:4px;">${item.title}</div>
       <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">विषय: ${item.subject || 'GS'} • प्रकार: ${item.kind || 'Content'}</div>
       <div class="btn-row">
-        <a class="btn-full" style="background:#2563eb;" href="${item.url}" ${downloadAttr}>🔗 बाहर खोलें / डाउनलोड करें</a>
+        <a class="btn-full" style="background:${openBtnColor};" href="${item.url}" ${downloadAttr}>${openBtnLabel}</a>
         <button class="btn-full" style="background:var(--accent);" onclick="render()">🔄 रीलोड करें</button>
       </div>
     `;
@@ -599,6 +693,8 @@ function toggleSourceInput() {
   const urlGroup = document.getElementById('urlInputGroup');
   const fileGroup = document.getElementById('fileInputGroup');
   const fileInput = document.getElementById('f_ifile');
+  const urlHelper = document.getElementById('urlHelperText');
+  const urlInput = document.getElementById('f_iurl');
 
   if (type === 'local_pdf' || type === 'local_video') {
     urlGroup.style.display = 'none';
@@ -607,6 +703,14 @@ function toggleSourceInput() {
   } else {
     urlGroup.style.display = 'block';
     fileGroup.style.display = 'none';
+    if (type === 'telegram_video' || type === 'telegram_pdf') {
+      urlInput.placeholder = 'https://t.me/channel_name/123 या डायरेक्ट फाइल लिंक';
+      urlHelper.style.display = 'block';
+      urlHelper.innerText = '💡 टिप: ऐप के अंदर सीधे चलाने के लिए Telegram पोस्ट का कॉपी किया हुआ लिंक (जैसे https://t.me/channel/123) या डायरेक्ट .mp4 / .pdf लिंक पेस्ट करें।';
+    } else {
+      urlInput.placeholder = 'https://...';
+      urlHelper.style.display = 'none';
+    }
   }
 }
 
@@ -630,14 +734,15 @@ function openAddModal() {
           <option value="GS Foundation">GS Foundation (Patna)</option>
         </select>
       </div>
+      <div class="form-group"><label>Telegram ग्रुप/चैनल लिंक (वैकल्पिक)</label><input id="f_tg" placeholder="https://t.me/..."></div>
       <div class="form-group"><label>Direct Drive लिंक (वैकल्पिक)</label><input id="f_drive" placeholder="https://drive.google.com/..."></div>
       <div class="form-group"><label>Class Notes लिंक (वैकल्पिक)</label><input id="f_notes" placeholder="https://drive.google.com/..."></div>
       <div class="form-group"><label>Test / Practice Set लिंक (वैकल्पिक)</label><input id="f_test" placeholder="https://drive.google.com/..."></div>
     `;
   } else if (state.view === 'items') {
-    title.innerText = 'नई File / Video / Website लिंक जोड़ें';
+    title.innerText = 'नई Video / PDF / Telegram लिंक जोड़ें';
     body.innerHTML = `
-      <div class="form-group"><label>टाइटल (नाम)</label><input id="f_ititle" placeholder="जैसे: History Class-01 या Daroga Test-01"></div>
+      <div class="form-group"><label>टाइटल (नाम)</label><input id="f_ititle" placeholder="जैसे: History Class-01 या Daroga Notes PDF"></div>
       <div class="form-group"><label>विषय (Subject)</label>
         <select id="f_isubject">
           <option value="History">History</option>
@@ -658,8 +763,10 @@ function openAddModal() {
           <option value="Test / Practice Set">📝 Test / Practice Set</option>
         </select>
       </div>
-      <div class="form-group"><label>स्रोत चुनें (Link या Direct File Upload)</label>
+      <div class="form-group"><label>स्रोत चुनें (Telegram / YouTube / PDF / Upload)</label>
         <select id="f_itype" onchange="toggleSourceInput()">
+          <option value="telegram_video">✈️ Telegram वीडियो लिंक (In-App Play)</option>
+          <option value="telegram_pdf">✈️ Telegram PDF / फाइल लिंक (In-App Open)</option>
           <option value="youtube">📺 YouTube वीडियो लिंक (URL)</option>
           <option value="website">🌐 वेबसाइट लिंक (Website URL)</option>
           <option value="local_pdf">📄 डायरेक्ट PDF फाइल अपलोड करें (Device से)</option>
@@ -671,12 +778,13 @@ function openAddModal() {
       </div>
       <div class="form-group" id="urlInputGroup">
         <label>लिंक (URL) यहाँ पेस्ट करें</label>
-        <input id="f_iurl" placeholder="https://...">
+        <input id="f_iurl" placeholder="https://t.me/channel_name/123 या डायरेक्ट फाइल लिंक">
+        <div class="helper-text" id="urlHelperText">💡 टिप: ऐप के अंदर सीधे चलाने के लिए Telegram पोस्ट का कॉपी किया हुआ लिंक (जैसे https://t.me/channel/123) या डायरेक्ट .mp4 / .pdf लिंक पेस्ट करें।</div>
       </div>
       <div class="form-group" id="fileInputGroup" style="display:none;">
         <label>अपने डिवाइस से फाइल चुनें</label>
         <input type="file" id="f_ifile">
-        <div class="helper-text">⚠️ नोट: लाइव सेव के लिए फाइल 5 MB से छोटी रखें। बड़ी वीडियो/PDF के लिए YouTube या Google Drive लिंक का उपयोग करें।</div>
+        <div class="helper-text">⚠️ नोट: लाइव सेव के लिए फाइल 5 MB से छोटी रखें। बड़ी वीडियो/PDF के लिए Telegram, YouTube या Google Drive लिंक का उपयोग करें।</div>
       </div>
     `;
   }
@@ -736,13 +844,14 @@ async function saveModal() {
       color: '#ea580c',
       desc: document.getElementById('f_desc').value.trim() || 'Gyan Bindu Classes, Notes & Test Series',
       cat: document.getElementById('f_cat').value,
+      tgUrl: document.getElementById('f_tg').value.trim(),
       driveUrl: document.getElementById('f_drive').value.trim(),
       notesUrl: document.getElementById('f_notes').value.trim(),
       testUrl: document.getElementById('f_test').value.trim(),
       items: []
     });
   } 
-  // 3. नया कंटेंट (Direct File / Video / YouTube / Website URL) जोड़ने का लॉजिक
+  // 3. नया कंटेंट (Telegram Video/PDF / Direct File / YouTube / Website URL) जोड़ने का लॉजिक
   else if (state.view === 'items') {
     const title = document.getElementById('f_ititle').value.trim();
     const type = document.getElementById('f_itype').value;
@@ -757,7 +866,7 @@ async function saveModal() {
       }
       const file = fileInput.files[0];
       if (file.size > 6 * 1024 * 1024) {
-        return alert('⚠️ फाइल 6 MB से बड़ी है! कृपया छोटी फाइल चुनें या Google Drive/YouTube लिंक का उपयोग करें।');
+        return alert('⚠️ फाइल 6 MB से बड़ी है! कृपया छोटी फाइल चुनें या Telegram/Google Drive/YouTube लिंक का उपयोग करें।');
       }
       showStatus("फाइल प्रोसेस हो रही है...");
       finalUrl = await readFileAsDataURL(file);
