@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="cyber">
+<html lang="hi" data-theme="cyber">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UPSC Master Portal — All-in-One Study & Test Hub</title>
+  <title>UPSC Master Portal — हिंदी & English Hub</title>
   <style>
     :root {
       --bg-main: #090d16;
@@ -64,9 +64,8 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
 
-    /* Top Header */
     header {
-      background: rgba(17, 24, 39, 0.92);
+      background: rgba(17, 24, 39, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 12px 20px;
@@ -90,7 +89,6 @@
 
     .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
-    /* Timer Widget */
     .timer-box {
       display: flex; align-items: center; gap: 8px;
       background: var(--bg-input); border: 1px solid var(--accent-1);
@@ -99,7 +97,6 @@
     .timer-box.hidden { display: none; }
     .timer-display { font-family: monospace; font-size: 1.05rem; color: var(--accent-1); }
 
-    /* Buttons & Inputs */
     .btn {
       padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--bg-card); color: var(--text-main); cursor: pointer;
@@ -118,7 +115,6 @@
     }
     select:focus, input:focus, textarea:focus { outline: none; border-color: var(--accent-1); }
 
-    /* Breadcrumb & Action Bar */
     .sub-bar {
       padding: 12px 20px; background: var(--bg-card); border-bottom: 1px solid var(--border);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
@@ -127,10 +123,8 @@
     .breadcrumb span { cursor: pointer; color: var(--accent-1); font-weight: 600; }
     .breadcrumb span:last-child { color: var(--text-main); cursor: default; }
 
-    /* Main Container */
     main { padding: 20px; max-width: 1400px; width: 100%; margin: 0 auto; flex: 1; }
 
-    /* Multi-color Folder Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -161,7 +155,6 @@
     .card-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .card-actions { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; }
 
-    /* Color Accents for Main 8+ Folders */
     .c-0 { border-top: 4px solid #38bdf8; }
     .c-1 { border-top: 4px solid #f472b6; }
     .c-2 { border-top: 4px solid #34d399; }
@@ -171,7 +164,6 @@
     .c-6 { border-top: 4px solid #2dd4bf; }
     .c-7 { border-top: 4px solid #60a5fa; }
 
-    /* Tabs */
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .tab {
       padding: 7px 14px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border);
@@ -179,14 +171,13 @@
     }
     .tab.active { background: var(--grad); color: #090d16; border: none; font-weight: 700; }
 
-    /* Rich Data Panels & Tables */
-    .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+    .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 18px; overflow-x: auto; }
     .panel h2 { font-size: 1.15rem; margin-bottom: 10px; color: var(--accent-1); }
+    .panel h3 { font-size: 1rem; margin: 14px 0 8px; color: var(--accent-4); }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.84rem; }
-    th, td { border: 1px solid var(--border); padding: 10px; text-align: left; }
+    th, td { border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: top; line-height: 1.45; }
     th { background: rgba(56, 189, 248, 0.12); color: var(--accent-1); }
 
-    /* Media & Fullscreen Reader Viewer */
     .viewer-box {
       background: #000; border: 1px solid var(--accent-1); border-radius: 12px; overflow: hidden;
       margin-bottom: 18px; position: relative;
@@ -201,7 +192,6 @@
     }
     .viewer-box.fullscreen .viewer-frame { flex: 1; height: auto; }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(4px);
       display: none; place-items: center; z-index: 1000; padding: 16px;
@@ -216,7 +206,6 @@
     .form-group label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 
-    /* MCQ Quiz Box */
     .mcq-option {
       display: block; width: 100%; text-align: left; padding: 10px 14px; margin: 6px 0;
       background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); cursor: pointer;
@@ -227,8 +216,12 @@
 
     .readme-box {
       background: var(--bg-input); border-left: 4px solid var(--accent-2); padding: 14px;
-      border-radius: 8px; white-space: pre-wrap; font-size: 0.88rem; line-height: 1.55; margin-top: 10px;
+      border-radius: 8px; white-space: pre-wrap; font-size: 0.88rem; line-height: 1.6; margin-top: 10px;
     }
+
+    .bilingual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; margin-top: 10px; }
+    .lang-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .lang-card h4 { color: var(--accent-5); margin-bottom: 8px; font-size: 0.95rem; }
 
     .admin-only { display: inline-flex; }
     body.locked .admin-only { display: none !important; }
@@ -240,12 +233,18 @@
   <div class="brand" onclick="goHome()">
     <div class="brand-logo">IAS</div>
     <div>
-      <h1>UPSC CSE MASTER HUB</h1>
-      <span>Prelims • Mains • PYQ (2000–2025) • Test & Media Portal</span>
+      <h1 id="siteTitle">UPSC CSE मास्टर हब</h1>
+      <span id="siteSubtitle">हिंदी & English • Prelims • Mains • PYQ (2000–2025)</span>
     </div>
   </div>
 
   <div class="header-controls">
+    <!-- Website Language Toggle -->
+    <select id="uiLangSelect" style="width:auto;" onchange="changeUiLang(this.value)" title="Website Language">
+      <option value="hi">🇮🇳 भाषा: हिंदी (Hindi)</option>
+      <option value="en">🇬🇧 Language: English</option>
+    </select>
+
     <!-- Timer Display -->
     <div id="timerBox" class="timer-box">
       <span>⏱️</span>
@@ -254,7 +253,7 @@
       <button class="btn btn-sm" onclick="resetTimer()">↺</button>
     </div>
 
-    <!-- Multi-Color Theme Switcher -->
+    <!-- Theme Switcher -->
     <select id="themeSelect" style="width:auto;" onchange="changeTheme(this.value)" title="Color Theme">
       <option value="cyber">🎨 Cyber Neon</option>
       <option value="emerald">🎨 Emerald Dark</option>
@@ -263,19 +262,22 @@
     </select>
 
     <!-- Admin Controls -->
-    <button class="btn admin-only" onclick="openTimerAdminModal()">⏱️ Timer Admin</button>
-    <button class="btn admin-only" onclick="openBackupModal()">💾 Backup/Restore</button>
-    <button class="btn admin-only" onclick="openPassModal()">🔑 Password</button>
-    <button id="adminToggleBtn" class="btn btn-primary" onclick="toggleAdminLock()">🔒 Unlock Admin</button>
+    <button class="btn admin-only" id="btnTimerAdmin" onclick="openTimerAdminModal()">⏱️ टाइमर सेटिंग</button>
+    <button class="btn admin-only" id="btnBackup" onclick="openBackupModal()">💾 बैकअप</button>
+    <button class="btn admin-only" id="btnPass" onclick="openPassModal()">🔑 पासवर्ड</button>
+    <button id="adminToggleBtn" class="btn btn-primary" onclick="toggleAdminLock()" title="Default Password: admin123">🔒 एडमिन अनलॉक</button>
   </div>
 </header>
 
 <div class="sub-bar">
   <div class="breadcrumb" id="breadcrumb"></div>
-  <div style="display:flex; gap:8px; flex-wrap:wrap;">
-    <input type="text" id="searchInput" placeholder="🔍 Search folders, topics, files..." style="width:220px;" oninput="renderCurrentView()" />
-    <button class="btn btn-primary admin-only" onclick="openFolderModal()">📁 + New Folder</button>
-    <button class="btn btn-success admin-only" onclick="openFileModal()">📄 + New File / Link</button>
+  <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+    <input type="text" id="searchInput" placeholder="🔍 फ़ोल्डर, टॉपिक या फ़ाइल खोजें..." style="width:220px;" oninput="renderCurrentView()" />
+    <label class="btn btn-success admin-only" style="cursor:pointer;" title="सीधे डिवाइस से PDF / Video / Image फ़ाइल जोड़ें">
+      📂 डायरेक्ट फ़ाइल जोड़ें <input type="file" id="directFilePicker" style="display:none;" onchange="handleDirectFileAdd(this)" />
+    </label>
+    <button class="btn btn-primary admin-only" id="btnNewFolder" onclick="openFolderModal()">📁 + नया फ़ोल्डर</button>
+    <button class="btn btn-success admin-only" id="btnNewFile" onclick="openFileModal()">📄 + नई फ़ाइल / लिंक</button>
   </div>
 </div>
 
@@ -284,28 +286,28 @@
 <!-- Folder Modal -->
 <div class="modal-backdrop" id="folderModal">
   <div class="modal">
-    <h3 id="folderModalTitle">Create / Edit Folder</h3>
+    <h3 id="folderModalTitle">फ़ोल्डर बनाएं / संपादित करें</h3>
     <input type="hidden" id="editFolderId" />
     <div class="form-group">
-      <label>Folder Name</label>
-      <input type="text" id="fName" placeholder="e.g., Modern History Spectrum" />
+      <label>फ़ोल्डर का नाम (Folder Name)</label>
+      <input type="text" id="fName" placeholder="उदा. आधुनिक इतिहास" />
     </div>
     <div class="form-group">
-      <label>Icon / Emoji</label>
-      <input type="text" id="fIcon" placeholder="📁, 📚, 🎥, 📝" value="📁" />
+      <label>आइकॉन / इमोजी (Icon / Emoji)</label>
+      <input type="text" id="fIcon" value="📁" />
     </div>
     <div class="form-group">
-      <label>Folder Thumbnail Picture URL (or Upload Below)</label>
+      <label>फ़ोल्डर की फोटो / थंबनेल (URL या फ़ाइल अपलोड करें)</label>
       <input type="text" id="fPic" placeholder="https://..." />
       <input type="file" accept="image/*" style="margin-top:6px;" onchange="handleImageUpload(this, 'fPic')" />
     </div>
     <div class="form-group">
-      <label>Short Description & README Notes</label>
-      <textarea id="fReadme" rows="4" placeholder="Write folder README details here..."></textarea>
+      <label>विवरण और README नोट्स (हिंदी / English)</label>
+      <textarea id="fReadme" rows="4" placeholder="फ़ोल्डर के बारे में विवरण लिखें..."></textarea>
     </div>
     <div class="modal-footer">
-      <button class="btn" onclick="closeModal('folderModal')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveFolder()">Save Folder</button>
+      <button class="btn" onclick="closeModal('folderModal')">रद्द करें</button>
+      <button class="btn btn-primary" onclick="saveFolder()">सहेजें (Save)</button>
     </div>
   </div>
 </div>
@@ -313,57 +315,58 @@
 <!-- File / Media / Test Modal -->
 <div class="modal-backdrop" id="fileModal">
   <div class="modal">
-    <h3 id="fileModalTitle">Add / Edit File, Video, PDF or Test</h3>
+    <h3 id="fileModalTitle">फ़ाइल / वीडियो / PDF / टेस्ट जोड़ें</h3>
     <input type="hidden" id="editFileId" />
     <div class="form-group">
-      <label>File / Resource Title</label>
-      <input type="text" id="fileTitle" placeholder="e.g., UPSC Prelims 2024 GS Paper 1 (Hindi)" />
+      <label>फ़ाइल / संसाधन का शीर्षक (Title)</label>
+      <input type="text" id="fileTitle" placeholder="उदा. UPSC Prelims 2024 GS Paper 1" />
     </div>
     <div class="form-group">
-      <label>Resource Type</label>
+      <label>प्रकार (Resource Type)</label>
       <select id="fileType">
         <option value="pdf_drive">📄 Google Drive PDF (Full-Screen Reader)</option>
         <option value="pdf_telegram">✈️ Telegram PDF / Document Link</option>
         <option value="video_yt">▶️ YouTube Video (In-App Player)</option>
         <option value="video_tg">✈️ Telegram Video Link / Embed</option>
-        <option value="video_uri">🎬 Direct Video URI (.mp4 / Stream Link)</option>
+        <option value="video_uri">🎬 Direct Video URI / Local File (.mp4 / Stream)</option>
         <option value="test_drive">📝 Online Test (Google Drive Link)</option>
         <option value="test_tg">✈️ Mock Test (Telegram Link)</option>
-        <option value="mcq_item">✅ Interactive MCQ Question (Folder 8 - MCQ)</option>
-        <option value="mains_item">✍️ Mains Answer Writing Question (Folder 8 - Mains)</option>
-        <option value="essay_item">🖋️ Essay Topic & Structure (Folder 8 - Essay)</option>
-        <option value="note_readme">📘 Rich Note / README Article</option>
+        <option value="mcq_item">✅ MCQ प्रश्न (Folder 8 - MCQ)</option>
+        <option value="mains_item">✍️ Mains उत्तर लेखन (Folder 8 - Mains)</option>
+        <option value="essay_item">🖋️ निबंध / Essay टॉपिक (Folder 8 - Essay)</option>
+        <option value="note_readme">📘 नोट्स / README लेख</option>
       </select>
     </div>
     <div class="form-group">
-      <label>Language / Tag (Optional)</label>
+      <label>भाषा (Language)</label>
       <select id="fileLang">
-        <option value="Both">Hindi & English</option>
-        <option value="Hindi">Hindi (हिंदी)</option>
+        <option value="Both">हिंदी और English</option>
+        <option value="Hindi">हिंदी (Hindi)</option>
         <option value="English">English</option>
       </select>
     </div>
     <div class="form-group">
-      <label>URL / Link (YouTube, Google Drive, Telegram, or Video URI)</label>
-      <input type="text" id="fileUrl" placeholder="Paste link here..." />
+      <label>लिंक / URL या सीधे डिवाइस से फ़ाइल चुनें (YouTube, Drive, Telegram, PDF, Video)</label>
+      <input type="text" id="fileUrl" placeholder="लिंक पेस्ट करें या नीचे से फ़ाइल चुनें..." />
+      <input type="file" style="margin-top:6px;" onchange="handleModalFileUpload(this)" />
     </div>
     <div class="form-group">
-      <label>Custom Thumbnail / Pic URL (or Upload Image)</label>
+      <label>फ़ाइल पर लगाने के लिए फोटो / पिक (Pic URL या अपलोड करें)</label>
       <input type="text" id="filePic" placeholder="https://..." />
       <input type="file" accept="image/*" style="margin-top:6px;" onchange="handleImageUpload(this, 'filePic')" />
     </div>
     <div class="form-group" id="mcqFields" style="display:none; border:1px solid var(--border); padding:10px; border-radius:8px;">
-      <label>MCQ Options (Comma separated 4 options) & Correct Index (1-4)</label>
-      <input type="text" id="mcqOpts" placeholder="Option A, Option B, Option C, Option D" style="margin-bottom:6px;" />
-      <input type="number" id="mcqAns" min="1" max="4" placeholder="Correct Option Number (1 to 4)" />
+      <label>4 विकल्प (Comma से अलग करें) और सही विकल्प नंबर (1-4)</label>
+      <input type="text" id="mcqOpts" placeholder="विकल्प A, विकल्प B, विकल्प C, विकल्प D" style="margin-bottom:6px;" />
+      <input type="number" id="mcqAns" min="1" max="4" placeholder="सही विकल्प (1 से 4)" />
     </div>
     <div class="form-group">
-      <label>README / Detailed Notes / Explanation</label>
-      <textarea id="fileReadme" rows="4" placeholder="Add README notes, syllabus breakdown, or answer explanation..."></textarea>
+      <label>README / विस्तृत नोट्स / व्याख्या</label>
+      <textarea id="fileReadme" rows="4" placeholder="README नोट्स या व्याख्या लिखें..."></textarea>
     </div>
     <div class="modal-footer">
-      <button class="btn" onclick="closeModal('fileModal')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveFile()">Save File</button>
+      <button class="btn" onclick="closeModal('fileModal')">रद्द करें</button>
+      <button class="btn btn-primary" onclick="saveFile()">सहेजें (Save)</button>
     </div>
   </div>
 </div>
@@ -371,11 +374,11 @@
 <!-- README Viewer Modal -->
 <div class="modal-backdrop" id="readmeModal">
   <div class="modal">
-    <h3 id="readmeModalTitle">README Details</h3>
+    <h3 id="readmeModalTitle">README विवरण</h3>
     <img id="readmeModalPic" src="" style="width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-bottom:10px; display:none;" />
     <div id="readmeModalContent" class="readme-box"></div>
     <div class="modal-footer">
-      <button class="btn btn-primary" onclick="closeModal('readmeModal')">Close</button>
+      <button class="btn btn-primary" onclick="closeModal('readmeModal')">बंद करें</button>
     </div>
   </div>
 </div>
@@ -383,21 +386,21 @@
 <!-- Admin Timer Modal -->
 <div class="modal-backdrop" id="timerModal">
   <div class="modal">
-    <h3>⏱️ Admin Timer Settings</h3>
+    <h3>⏱️ एडमिन टाइमर सेटिंग</h3>
     <div class="form-group">
-      <label>Timer Visibility (ON / OFF)</label>
+      <label>टाइमर चालू / बंद (ON / OFF)</label>
       <select id="timerEnabledSelect">
-        <option value="true">ON (Show Timer on Top Bar)</option>
-        <option value="false">OFF (Hide Timer)</option>
+        <option value="true">ON (दिखाएं)</option>
+        <option value="false">OFF (छुपाएं)</option>
       </select>
     </div>
     <div class="form-group">
-      <label>Set Timer Duration (in Minutes)</label>
+      <label>टाइमर समय (मिनट में)</label>
       <input type="number" id="timerMinutesInput" min="1" max="600" value="120" />
     </div>
     <div class="modal-footer">
-      <button class="btn" onclick="closeModal('timerModal')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveTimerSettings()">Apply Timer</button>
+      <button class="btn" onclick="closeModal('timerModal')">रद्द करें</button>
+      <button class="btn btn-primary" onclick="saveTimerSettings()">लागू करें</button>
     </div>
   </div>
 </div>
@@ -405,14 +408,14 @@
 <!-- Admin Password Modal -->
 <div class="modal-backdrop" id="passModal">
   <div class="modal">
-    <h3>🔑 Change Admin Password</h3>
+    <h3>🔑 एडमिन पासवर्ड बदलें</h3>
     <div class="form-group">
-      <label>New Admin Password</label>
-      <input type="password" id="newAdminPass" placeholder="Enter new password" />
+      <label>नया एडमिन पासवर्ड</label>
+      <input type="password" id="newAdminPass" placeholder="नया पासवर्ड दर्ज करें" />
     </div>
     <div class="modal-footer">
-      <button class="btn" onclick="closeModal('passModal')">Cancel</button>
-      <button class="btn btn-primary" onclick="changeAdminPassword()">Update Password</button>
+      <button class="btn" onclick="closeModal('passModal')">रद्द करें</button>
+      <button class="btn btn-primary" onclick="changeAdminPassword()">अपडेट करें</button>
     </div>
   </div>
 </div>
@@ -420,135 +423,179 @@
 <!-- Backup / Restore Modal -->
 <div class="modal-backdrop" id="backupModal">
   <div class="modal">
-    <h3>💾 Export / Import Portal Data (For GitHub Sync)</h3>
+    <h3>💾 डेटा बैकअप और रीस्टोर</h3>
     <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">
-      Download your entire folder structure, links, thumbnails, and notes as a JSON backup, or restore it anytime.
+      अपने सभी फ़ोल्डर, फ़ाइलें, लिंक और नोट्स का JSON बैकअप डाउनलोड करें या रीस्टोर करें।
     </p>
     <div style="display:flex; gap:10px; margin-bottom:14px;">
-      <button class="btn btn-primary" onclick="exportData()">⬇️ Download Backup JSON</button>
+      <button class="btn btn-primary" onclick="exportData()">⬇️ बैकअप डाउनलोड करें</button>
       <label class="btn btn-success" style="cursor:pointer;">
-        ⬆️ Restore JSON <input type="file" accept=".json" style="display:none;" onchange="importData(this)" />
+        ⬆️ JSON रीस्टोर करें <input type="file" accept=".json" style="display:none;" onchange="importData(this)" />
       </label>
     </div>
-    <button class="btn btn-danger btn-sm" onclick="resetDefaultData()">⚠️ Reset to Factory Default Data</button>
+    <button class="btn btn-danger btn-sm" onclick="resetDefaultData()">⚠️ डिफ़ॉल्ट डेटा पर रीसेट करें</button>
     <div class="modal-footer">
-      <button class="btn" onclick="closeModal('backupModal')">Close</button>
+      <button class="btn" onclick="closeModal('backupModal')">बंद करें</button>
     </div>
   </div>
 </div>
 
 <script>
-  // ==================== INITIAL DEFAULT DATA ====================
+  const UI_TEXT = {
+    hi: {
+      siteTitle: "UPSC CSE मास्टर हब",
+      siteSubtitle: "हिंदी & English • प्रारंभिक • मुख्य • PYQ (2000–2025)",
+      unlockAdmin: "🔒 एडमिन अनलॉक",
+      unlockedAdmin: "🔓 एडमिन खुला है",
+      timerAdmin: "⏱️ टाइमर सेटिंग",
+      backup: "💾 बैकअप",
+      password: "🔑 पासवर्ड",
+      searchPlaceholder: "🔍 फ़ोल्डर, टॉपिक या फ़ाइल खोजें...",
+      directFileAdd: "📂 डायरेक्ट फ़ाइल जोड़ें",
+      newFolder: "📁 + नया फ़ोल्डर",
+      newFile: "📄 + नई फ़ाइल / लिंक",
+      home: "🏠 मुख्य पृष्ठ",
+      open: "📂 खोलें",
+      openFull: "▶ खोलें / फुल स्क्रीन",
+      readme: "📖 README",
+      emptyMsg: "इस फ़ोल्डर में अभी कोई आइटम नहीं है। एडमिन अनलॉक (पासवर्ड: admin123) करके फ़ोल्डर या फ़ाइल जोड़ें।"
+    },
+    en: {
+      siteTitle: "UPSC CSE MASTER HUB",
+      siteSubtitle: "Hindi & English • Prelims • Mains • PYQ (2000–2025)",
+      unlockAdmin: "🔒 Unlock Admin",
+      unlockedAdmin: "🔓 Admin Unlocked",
+      timerAdmin: "⏱️ Timer Admin",
+      backup: "💾 Backup",
+      password: "🔑 Password",
+      searchPlaceholder: "🔍 Search folders, topics, files...",
+      directFileAdd: "📂 Direct File Add",
+      newFolder: "📁 + New Folder",
+      newFile: "📄 + New File / Link",
+      home: "🏠 Home",
+      open: "📂 Open",
+      openFull: "▶ Open / Full Screen",
+      readme: "📖 README",
+      emptyMsg: "No items in this folder yet. Unlock Admin (Password: admin123) to add folders or files."
+    }
+  };
+
   const DEFAULT_STATE = {
     adminPass: "admin123",
+    uiLang: "hi",
     theme: "cyber",
     timerEnabled: true,
     timerMinutes: 120,
     folders: [
       {
-        id: "f1", parentId: "root", name: "1. UPSC Exam Details", icon: "🏛️", pic: "",
-        readme: "Complete UPSC Civil Services Examination (CSE) Structure:\n• Stage 1: Prelims (GS Paper I: 200 Marks + CSAT Paper II: 200 Marks Qualifying 33%, 1/3 Negative Marking).\n• Stage 2: Mains Written (1750 Marks: Essay 250 + GS I-IV 1000 + Optional I & II 500 + 2 Qualifying Language Papers).\n• Stage 3: Personality Test / Interview (275 Marks).\n• Grand Total Merit: 2025 Marks.",
+        id: "f1", parentId: "root", name: "1. UPSC परीक्षा विवरण (Exam Details)", icon: "🏛️", pic: "",
+        readme: "यूपीएससी सिविल सेवा परीक्षा (CSE) का संपूर्ण विवरण हिंदी और अंग्रेजी में — पात्रता, आयु सीमा, प्रयास, प्रारंभिक, मुख्य और साक्षात्कार पैटर्न।",
         specialView: "exam_details"
       },
       {
-        id: "f2", parentId: "root", name: "2. UPSC PYQ (2000 to 2025)", icon: "📜", pic: "",
-        readme: "Subject-wise & Year-wise UPSC Prelims & Mains Previous Year Question Papers (2000–2025) in both Hindi & English Medium.",
+        id: "f2", parentId: "root", name: "2. UPSC PYQ (2000 से 2025) हिंदी & English", icon: "📜", pic: "",
+        readme: "विषयवार और वर्षवार UPSC प्रारंभिक व मुख्य परीक्षा के प्रश्नपत्र (2000–2025) हिंदी और अंग्रेजी माध्यम में।",
         specialView: "pyq_hub"
       },
       {
-        id: "f3", parentId: "root", name: "3. Subject & Topic Year-by-Year Analysis", icon: "📊", pic: "",
-        readme: "Complete UPSC Subject List, Micro-Topics, and Year-by-Year Question Trend (2015–2025) showing how UPSC frames conceptual and current-linked questions.",
+        id: "f3", parentId: "root", name: "3. विषय एवं टॉपिक वर्षवार विश्लेषण (हिंदी & English)", icon: "📊", pic: "",
+        readme: "सभी विषय, मुख्य टॉपिक और वर्षवार प्रश्न पूछने का पैटर्न (2020–2025) हिंदी और अंग्रेजी दोनों में।",
         specialView: "subject_trends"
       },
       {
-        id: "f4", parentId: "root", name: "4. Online Test (Direct Google Drive)", icon: "☁️", pic: "",
-        readme: "Direct Google Drive Test Series Portal. Add Google Drive test folders/files and launch or preview directly."
+        id: "f4", parentId: "root", name: "4. ऑनलाइन टेस्ट (सीधा Google Drive)", icon: "☁️", pic: "",
+        readme: "Google Drive टेस्ट फ़ोल्डर और लिंक जोड़ें व सीधे खोलें।"
       },
       {
-        id: "f5", parentId: "root", name: "5. UPSC Video Lectures Hub", icon: "🎬", pic: "",
-        readme: "Watch YouTube lectures, Telegram video links, and direct URI video streams inside the built-in multi-format player."
+        id: "f5", parentId: "root", name: "5. वीडियो लेक्चर हब (YouTube • Telegram • URI)", icon: "🎬", pic: "",
+        readme: "YouTube वीडियो, Telegram वीडियो लिंक और डायरेक्ट URI/लोकल वीडियो सीधे इस वेबसाइट में चलाएं।"
       },
       {
-        id: "f6", parentId: "root", name: "6. UPSC Notes & Full-Screen PDF Reader", icon: "📚", pic: "",
-        readme: "Read Google Drive PDFs and Telegram PDFs directly inside this website with 1-click Full-Screen Mode."
+        id: "f6", parentId: "root", name: "6. UPSC नोट्स व फुल-स्क्रीन PDF रीडर", icon: "📚", pic: "",
+        readme: "Google Drive PDF, Telegram PDF या डिवाइस की PDF फ़ाइल को फुल स्क्रीन में पढ़ें।"
       },
       {
-        id: "f7", parentId: "root", name: "7. Mock Test (Drive & Telegram Links)", icon: "🎯", pic: "",
-        readme: "All-India Prelims & Mains Mock Test Series via Google Drive and Telegram Channels."
+        id: "f7", parentId: "root", name: "7. मॉक टेस्ट (Drive और Telegram लिंक)", icon: "🎯", pic: "",
+        readme: "Google Drive और Telegram मॉक टेस्ट लिंक।"
       },
       {
-        id: "f8", parentId: "root", name: "8. Online UPSC Test (MCQ • Mains • Essay)", icon: "✍️", pic: "",
-        readme: "Practice inside 3 dedicated test folders: 1. MCQ Prelims Test, 2. Mains Answer Writing, 3. Essay Writing."
+        id: "f8", parentId: "root", name: "8. ऑनलाइन UPSC टेस्ट (MCQ • Mains • Essay)", icon: "✍️", pic: "",
+        readme: "तीन फ़ोल्डर: 1. MCQ टेस्ट, 2. Mains उत्तर लेखन, 3. Essay लेखन।"
       },
       {
-        id: "f9", parentId: "root", name: "9. Other Details & Custom Resources", icon: "🗂️", pic: "",
-        readme: "Store extra NCERT summaries, topper copies, CSAT formulas, and custom README files with images."
+        id: "f9", parentId: "root", name: "9. अन्य विवरण और कस्टम फ़ाइलें", icon: "🗂️", pic: "",
+        readme: "अतिरिक्त नोट्स, फोटो और README विवरण जोड़ें।"
       },
-      // Subfolders inside Folder 8 (Online UPSC Test)
-      { id: "f8_1", parentId: "f8", name: "1. MCQ Online Test", icon: "✅", pic: "", readme: "Interactive UPSC Prelims MCQ Practice with +2 / -0.66 marking." },
-      { id: "f8_2", parentId: "f8", name: "2. Mains Answer Writing", icon: "📝", pic: "", readme: "GS Paper I–IV Mains 150 & 250 words descriptive questions." },
-      { id: "f8_3", parentId: "f8", name: "3. Essay Practice", icon: "🖋️", pic: "", readme: "Philosophical & Socio-Economic UPSC Essay Topics (1000–1200 words)." }
+      { id: "f8_1", parentId: "f8", name: "1. MCQ ऑनलाइन टेस्ट", icon: "✅", pic: "", readme: "ऑब्जेक्टिव MCQ अभ्यास।" },
+      { id: "f8_2", parentId: "f8", name: "2. Mains उत्तर लेखन (Answer Writing)", icon: "📝", pic: "", readme: "GS 1–4 मुख्य परीक्षा प्रश्न।" },
+      { id: "f8_3", parentId: "f8", name: "3. Essay (निबंध) अभ्यास", icon: "🖋️", pic: "", readme: "निबंध विषय और रूपरेखा।" }
     ],
     files: [
       {
-        id: "file_1", folderId: "f5", title: "Sample Polity Lecture (YouTube Player)",
+        id: "file_1", folderId: "f5", title: "Sample Lecture (YouTube Player)",
         type: "video_yt", lang: "Hindi", url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-        pic: "", readme: "Click 'Open / Play' to watch YouTube lectures directly inside the app without leaving the page."
+        pic: "", readme: "यूट्यूब वीडियो सीधे वेबसाइट में चलाने के लिए 'खोलें / फुल स्क्रीन' पर क्लिक करें।"
       },
       {
-        id: "file_2", folderId: "f6", title: "UPSC Official Syllabus PDF (Full-Screen Reader)",
+        id: "file_2", folderId: "f6", title: "UPSC Official Syllabus PDF",
         type: "pdf_drive", lang: "English", url: "https://upsc.gov.in/sites/default/files/Notif-CSP-2024-Engl-140224.pdf",
-        pic: "", readme: "Click 'Read Full Screen' to open any Google Drive or web PDF in distraction-free full screen."
+        pic: "", readme: "PDF को फुल स्क्रीन में पढ़ने के लिए क्लिक करें।"
       },
       {
-        id: "file_3", folderId: "f4", title: "Vision / Vajiram Google Drive Test Folder",
-        type: "test_drive", lang: "Both", url: "https://drive.google.com",
-        pic: "", readme: "Replace this link in Admin mode with your exact Google Drive Test Folder URL."
-      },
-      {
-        id: "file_4", folderId: "f7", title: "Telegram Mock Test Channel Link",
-        type: "test_tg", lang: "Both", url: "https://t.me/upsc",
-        pic: "", readme: "Direct Telegram link for daily mock tests and PDFs."
-      },
-      {
-        id: "file_5", folderId: "f8_1", title: "Polity Q1: Money Bill (Article 110)",
+        id: "file_5", folderId: "f8_1", title: "Polity Q1: धन विधेयक (Money Bill - अनुच्छेद 110)",
         type: "mcq_item", lang: "Both", url: "", pic: "",
-        mcqOpts: ["Lok Sabha Speaker's decision is final", "Rajya Sabha can amend a Money Bill", "Joint sitting is allowed for Money Bill", "President can return a Money Bill"],
+        mcqOpts: ["लोकसभा अध्यक्ष का निर्णय अंतिम होता है", "राज्यसभा धन विधेयक में संशोधन कर सकती है", "संयुक्त बैठक होती है", "राष्ट्रपति विधेयक लौटा सकते हैं"],
         mcqAns: 1,
-        readme: "Under Article 110(3) of the Indian Constitution, if any question arises whether a Bill is a Money Bill or not, the decision of the Speaker of the House of the People (Lok Sabha) shall be final."
-      },
-      {
-        id: "file_6", folderId: "f8_2", title: "GS-2 Mains: Federalism & Governor's Role (250 Words)",
-        type: "mains_item", lang: "Both", url: "", pic: "",
-        readme: "Question: Discuss the constitutional discretion of the Governor in India in light of recent Supreme Court judgments on assent to Bills under Article 200. (15 Marks, 250 Words)\n\nStructure:\n1. Intro: Cite Article 153 & Article 200.\n2. Body: Punchhi & Sarkaria Commission recommendations + SC ruling on 'as soon as possible'.\n3. Conclusion: Cooperative federalism."
-      },
-      {
-        id: "file_7", folderId: "f8_3", title: "Essay: Wisdom finds truth; knowledge merely collects facts",
-        type: "essay_item", lang: "Both", url: "", pic: "",
-        readme: "Key Dimensions to Cover:\n• Philosophical angle (Information vs Wisdom)\n• Historical examples (Ashoka, Gandhi)\n• Modern AI & Data age relevance\n• Governance & Ethics in Civil Services."
+        readme: "अनुच्छेद 110(3) के अनुसार कोई विधेयक धन विधेयक है या नहीं, इसका अंतिम निर्णय लोकसभा अध्यक्ष का होता है।"
       }
     ]
   };
 
-  let appState = JSON.parse(localStorage.getItem("upsc_portal_v1")) || structuredClone(DEFAULT_STATE);
+  let appState = JSON.parse(localStorage.getItem("upsc_portal_v3")) || structuredClone(DEFAULT_STATE);
   let isAdmin = false;
   let currentFolderId = "root";
+  let activeDetailLang = "Both";
   let activePyqLang = "Hindi";
   let activePyqSubject = "History";
   let viewerData = null;
 
-  // Timer State
   let timerSeconds = (appState.timerMinutes || 120) * 60;
   let timerInterval = null;
 
   function saveState() {
-    localStorage.setItem("upsc_portal_v1", JSON.stringify(appState));
+    localStorage.setItem("upsc_portal_v3", JSON.stringify(appState));
   }
 
-  // ==================== THEME & ADMIN LOCK ====================
-  function changeTheme(t) {
-    appState.theme = t;
-    document.documentElement.setAttribute("data-theme", t);
+  function t(key) {
+    const lang = appState.uiLang || "hi";
+    return (UI_TEXT[lang] && UI_TEXT[lang][key]) || UI_TEXT.hi[key] || key;
+  }
+
+  function applyUiLanguage() {
+    const lang = appState.uiLang || "hi";
+    document.documentElement.lang = lang;
+    document.getElementById("uiLangSelect").value = lang;
+    document.getElementById("siteTitle").textContent = t("siteTitle");
+    document.getElementById("siteSubtitle").textContent = t("siteSubtitle");
+    document.getElementById("adminToggleBtn").textContent = isAdmin ? t("unlockedAdmin") : t("unlockAdmin");
+    document.getElementById("btnTimerAdmin").textContent = t("timerAdmin");
+    document.getElementById("btnBackup").textContent = t("backup");
+    document.getElementById("btnPass").textContent = t("password");
+    document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+    document.getElementById("btnNewFolder").textContent = t("newFolder");
+    document.getElementById("btnNewFile").textContent = t("newFile");
+  }
+
+  function changeUiLang(lang) {
+    appState.uiLang = lang;
+    saveState();
+    applyUiLanguage();
+    renderCurrentView();
+  }
+
+  function changeTheme(themeName) {
+    appState.theme = themeName;
+    document.documentElement.setAttribute("data-theme", themeName);
     saveState();
   }
 
@@ -556,31 +603,29 @@
     if (isAdmin) {
       isAdmin = false;
       document.body.classList.add("locked");
-      document.getElementById("adminToggleBtn").innerHTML = "🔒 Unlock Admin";
     } else {
       const entered = prompt("Enter Admin Password (Default: admin123):");
       if (entered === appState.adminPass) {
         isAdmin = true;
         document.body.classList.remove("locked");
-        document.getElementById("adminToggleBtn").innerHTML = "🔓 Admin Unlocked";
       } else if (entered !== null) {
-        alert("Incorrect Admin Password!");
+        alert("Wrong Password! Default key: admin123");
       }
     }
+    applyUiLanguage();
     renderCurrentView();
   }
 
   function openPassModal() { document.getElementById("passModal").classList.add("open"); }
   function changeAdminPassword() {
     const np = document.getElementById("newAdminPass").value.trim();
-    if (!np) return alert("Enter a valid password.");
+    if (!np) return alert("Enter a password.");
     appState.adminPass = np;
     saveState();
     closeModal("passModal");
-    alert("Admin password updated successfully!");
+    alert("Password updated!");
   }
 
-  // ==================== TIMER LOGIC ====================
   function updateTimerUI() {
     const box = document.getElementById("timerBox");
     if (!appState.timerEnabled) {
@@ -637,7 +682,6 @@
     closeModal("timerModal");
   }
 
-  // ==================== NAVIGATION & BREADCRUMB ====================
   function goHome() {
     currentFolderId = "root";
     viewerData = null;
@@ -658,14 +702,13 @@
       chain.unshift(curr);
       curr = appState.folders.find(f => f.id === curr.parentId);
     }
-    let html = `<span onclick="goHome()">🏠 Home</span>`;
+    let html = `<span onclick="goHome()">${t("home")}</span>`;
     chain.forEach(f => {
       html += ` / <span onclick="openFolder('${f.id}')">${f.icon} ${f.name}</span>`;
     });
     bc.innerHTML = html;
   }
 
-  // ==================== MEDIA / PDF VIEWER ENGINE ====================
   function openViewer(file) {
     let embedUrl = file.url.trim();
     let mode = "iframe";
@@ -680,7 +723,7 @@
       if (embedUrl.includes("t.me/") && !embedUrl.includes("?embed=1")) {
         embedUrl = embedUrl + (embedUrl.includes("?") ? "&embed=1" : "?embed=1");
       }
-    } else if (file.type === "video_uri") {
+    } else if (file.type === "video_uri" || embedUrl.startsWith("data:video/") || embedUrl.startsWith("blob:")) {
       mode = "video";
     }
 
@@ -694,19 +737,50 @@
     if (box) box.classList.toggle("fullscreen");
   }
 
-  // ==================== SPECIAL BUILT-IN VIEWS (FOLDERS 1, 2, 3) ====================
+  function renderLangToggleBar() {
+    return `
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <button class="btn ${activeDetailLang === 'Both' ? 'btn-primary' : ''}" onclick="activeDetailLang='Both'; renderCurrentView()">🌐 Both (हिंदी + English)</button>
+        <button class="btn ${activeDetailLang === 'Hindi' ? 'btn-primary' : ''}" onclick="activeDetailLang='Hindi'; renderCurrentView()">🇮🇳 केवल हिंदी (Hindi)</button>
+        <button class="btn ${activeDetailLang === 'English' ? 'btn-primary' : ''}" onclick="activeDetailLang='English'; renderCurrentView()">🇬🇧 English Only</button>
+      </div>
+    `;
+  }
+
   function renderSpecialSection(folder) {
     if (folder.specialView === "exam_details") {
+      const showHi = activeDetailLang === "Both" || activeDetailLang === "Hindi";
+      const showEn = activeDetailLang === "Both" || activeDetailLang === "English";
       return `
         <div class="panel">
-          <h2>🏛️ UPSC Civil Services Examination (CSE) Complete Structure</h2>
+          <h2>🏛️ UPSC Civil Services Examination (CSE) / यूपीएससी सिविल सेवा विवरण</h2>
+          ${renderLangToggleBar()}
+          <div class="bilingual-grid">
+            ${showHi ? `
+            <div class="lang-card">
+              <h4>🇮🇳 पात्रता, आयु सीमा और प्रयास</h4>
+              <p style="font-size:0.84rem; line-height:1.6;">
+                • <strong>योग्यता:</strong> किसी भी विषय में स्नातक (Graduation)।<br/>
+                • <strong>आयु सीमा:</strong> न्यूनतम 21 वर्ष। सामान्य: 32 वर्ष (6 प्रयास), OBC: 35 वर्ष (9 प्रयास), SC/ST: 37 वर्ष (असीमित प्रयास)।<br/>
+                • <strong>प्रमुख सेवाएं:</strong> IAS, IPS, IFS, IRS एवं अन्य केंद्रीय सेवाएं।
+              </p>
+            </div>` : ""}
+            ${showEn ? `
+            <div class="lang-card">
+              <h4>🇬🇧 Eligibility, Age Limit & Attempts</h4>
+              <p style="font-size:0.84rem; line-height:1.6;">
+                • <strong>Qualification:</strong> Bachelor's degree in any discipline.<br/>
+                • <strong>Age Limit:</strong> Min 21 years. General: 32 yrs (6 attempts), OBC: 35 yrs (9 attempts), SC/ST: 37 yrs (unlimited up to 37).<br/>
+                • <strong>Top Services:</strong> IAS, IPS, IFS, IRS & Group A/B services.
+              </p>
+            </div>` : ""}
+          </div>
           <table>
-            <tr><th>Stage</th><th>Papers</th><th>Marks</th><th>Duration & Marking</th></tr>
-            <tr><td><strong>1. Prelims (Objective)</strong></td><td>GS Paper I + CSAT Paper II (Qualifying 33%)</td><td>200 + 200 (400)</td><td>2 Hours each • 1/3 Negative Marking</td></tr>
-            <tr><td><strong>2. Mains (Written)</strong></td><td>Essay (250) + GS I, II, III, IV (250 each) + Optional I & II (250 each) + 2 Language Qualifying</td><td>1750 Marks</td><td>3 Hours per paper • Descriptive</td></tr>
-            <tr><td><strong>3. Interview</strong></td><td>Personality Test (UPSC Board)</td><td>275 Marks</td><td>Grand Total Merit = 2025 Marks</td></tr>
+            <tr><th>Stage / चरण</th><th>Papers / प्रश्न-पत्र</th><th>Marks / अंक</th><th>Rules / नियम</th></tr>
+            <tr><td><strong>1. Prelims (प्रारंभिक)</strong></td><td>GS Paper-I + CSAT Paper-II</td><td>200 + 200</td><td>2 Hrs each • 1/3 Negative • CSAT 33% Qualifying</td></tr>
+            <tr><td><strong>2. Mains (मुख्य)</strong></td><td>Essay (250) + GS I–IV (1000) + Optional I & II (500) + 2 Qualifying Lang</td><td>1750 Marks</td><td>3 Hrs each • Hindi & English Medium</td></tr>
+            <tr><td><strong>3. Interview (साक्षात्कार)</strong></td><td>Personality Test</td><td>275 Marks</td><td><strong>Total Merit = 2025 Marks</strong></td></tr>
           </table>
-          <div class="readme-box">${folder.readme}</div>
         </div>
       `;
     }
@@ -716,10 +790,10 @@
       const years = Array.from({ length: 26 }, (_, i) => 2025 - i);
       return `
         <div class="panel">
-          <h2>📜 UPSC PYQ Archive (2000 to 2025) — Hindi & English</h2>
+          <h2>📜 UPSC PYQ (2000–2025) — हिंदी & English</h2>
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-            <button class="btn ${activePyqLang === 'Hindi' ? 'btn-primary' : ''}" onclick="activePyqLang='Hindi'; renderCurrentView()">🇮🇳 हिंदी माध्यम (Hindi)</button>
-            <button class="btn ${activePyqLang === 'English' ? 'btn-primary' : ''}" onclick="activePyqLang='English'; renderCurrentView()">🇬🇧 English Medium</button>
+            <button class="btn ${activePyqLang === 'Hindi' ? 'btn-primary' : ''}" onclick="activePyqLang='Hindi'; renderCurrentView()">🇮🇳 हिंदी (Hindi)</button>
+            <button class="btn ${activePyqLang === 'English' ? 'btn-primary' : ''}" onclick="activePyqLang='English'; renderCurrentView()">🇬🇧 English</button>
           </div>
           <div class="tabs">
             ${subjects.map(s => `<div class="tab ${activePyqSubject === s ? 'active' : ''}" onclick="activePyqSubject='${s}'; renderCurrentView()">${s}</div>`).join("")}
@@ -729,7 +803,7 @@
               <div style="background:var(--bg-input); border:1px solid var(--border); padding:10px; border-radius:10px;">
                 <div style="font-weight:700; color:var(--accent-1);">UPSC ${y}</div>
                 <div style="font-size:0.75rem; color:var(--text-muted);">${activePyqSubject} (${activePyqLang})</div>
-                <button class="btn btn-sm btn-primary" style="margin-top:6px; width:100%;" onclick="quickAddPyq('${y}', '${activePyqSubject}', '${activePyqLang}')">📄 View / Add Link</button>
+                <button class="btn btn-sm btn-primary" style="margin-top:6px; width:100%;" onclick="quickAddPyq('${y}', '${activePyqSubject}', '${activePyqLang}')">📄 View / Add</button>
               </div>
             `).join("")}
           </div>
@@ -738,25 +812,28 @@
     }
 
     if (folder.specialView === "subject_trends") {
+      const showHi = activeDetailLang === "Both" || activeDetailLang === "Hindi";
+      const showEn = activeDetailLang === "Both" || activeDetailLang === "English";
       const data = [
-        { sub: "Indian Polity & Governance", topics: "Preamble, Fundamental Rights, Parliament, Judiciary, Constitutional Bodies, Panchayati Raj", avg: "15–20 Qs/yr", style: "Statement-based conceptual clarity (Laxmikanth + Current Bills/Judgments)" },
-        { sub: "History & Art Culture", topics: "Ancient (Indus, Buddhism/Jainism), Medieval (Bhakti/Sufi, Vijayanagara), Modern (1857–1947), Architecture", avg: "15–18 Qs/yr", style: "Chronology, terminology, Buddhist/Jain texts, and freedom struggle personalities" },
-        { sub: "Geography", topics: "Geomorphology, Climatology, Indian Rivers, Monsoons, Minerals, Places in News (Map-based)", avg: "12–16 Qs/yr", style: "Pair-matching ('How many pairs are correctly matched') & conflict/river locations" },
-        { sub: "Indian Economy", topics: "Monetary Policy (RBI), Inflation, Budget, BoP, Agriculture MSP, Capital Markets", avg: "14–18 Qs/yr", style: "Application-based macroeconomics & Economic Survey terminology" },
-        { sub: "Environment & Ecology", topics: "Protected Areas, Species (IUCN), Climate Summits (COP), Environmental Acts, Pollution", avg: "15–20 Qs/yr", style: "Species habitat/behavior & international conventions" },
-        { sub: "Science & Technology", topics: "Space (ISRO), Biotech (CRISPR, Stem Cells), AI/Quantum, Defence Missiles", avg: "10–13 Qs/yr", style: "Emerging tech applications rather than textbook theory" }
+        { subEn: "Indian Polity", subHi: "भारतीय राजव्यवस्था", topicsEn: "FR, Parliament, Judiciary, Constitutional Bodies, Amendments", topicsHi: "मौलिक अधिकार, संसद, न्यायपालिका, संवैधानिक निकाय, संशोधन", avg: "15–20 Qs", trendEn: "Statement-based conceptual & Supreme Court/Bill linked Qs.", trendHi: "कथन-आधारित अवधारणात्मक और सुप्रीम कोर्ट/विधेयक से जुड़े प्रश्न।" },
+        { subEn: "History & Culture", subHi: "इतिहास एवं संस्कृति", topicsEn: "Ancient, Medieval, Modern Freedom Struggle, Art & Architecture", topicsHi: "प्राचीन, मध्यकालीन, आधुनिक स्वतंत्रता संग्राम, कला व वास्तुकला", avg: "15–18 Qs", trendEn: "Chronology, texts, terms & freedom movement personalities.", trendHi: "कालक्रम, ग्रंथ, शब्दावली और स्वतंत्रता आंदोलन के व्यक्तित्व।" },
+        { subEn: "Geography", subHi: "भूगोल", topicsEn: "Geomorphology, Climatology, Indian Rivers, Monsoons, Maps", topicsHi: "भू-आकृति, जलवायु, भारतीय नदियां, मानसून, मानचित्र", avg: "12–16 Qs", trendEn: "Pair matching & places/rivers/species in news.", trendHi: "युग्म मिलान और चर्चा में रहे स्थान/नदियां/पहाड़।" },
+        { subEn: "Indian Economy", subHi: "भारतीय अर्थव्यवस्था", topicsEn: "RBI Policy, Inflation, Budget, BoP, Agriculture, Markets", topicsHi: "RBI नीति, मुद्रास्फीति, बजट, BoP, कृषि, बाजार", avg: "14–18 Qs", trendEn: "Macroeconomic logic & Economic Survey terminology.", trendHi: "समष्टि अर्थशास्त्र की समझ और आर्थिक सर्वेक्षण शब्दावली।" },
+        { subEn: "Environment", subHi: "पर्यावरण", topicsEn: "Protected Areas, IUCN Species, Climate Conventions, Acts", topicsHi: "संरक्षित क्षेत्र, IUCN प्रजातियां, जलवायु सम्मेलन, अधिनियम", avg: "15–20 Qs", trendEn: "Species ecology, habitats & international treaties.", trendHi: "प्रजातियों का आवास, स्वभाव और अंतरराष्ट्रीय संधियां।" },
+        { subEn: "Science & Tech", subHi: "विज्ञान एवं प्रौद्योगिकी", topicsEn: "Space (ISRO), Biotech, AI, Quantum, Defence", topicsHi: "अंतरिक्ष (ISRO), जैव प्रौद्योगिकी, AI, क्वांटम, रक्षा", avg: "10–13 Qs", trendEn: "Real-world applications of modern science & tech.", trendHi: "आधुनिक तकनीक के व्यावहारिक उपयोग पर आधारित प्रश्न।" }
       ];
       return `
         <div class="panel">
-          <h2>📊 Subject-Wise Topics & Year-by-Year UPSC Question Pattern</h2>
+          <h2>📊 Subject, Topics & Year-by-Year Question Trend (हिंदी & English)</h2>
+          ${renderLangToggleBar()}
           <table>
-            <tr><th>Subject</th><th>Core Syllabus Topics</th><th>Avg Prelims Weightage</th><th>How UPSC Asks Questions (Trend)</th></tr>
+            <tr><th>Subject / विषय</th><th>Topics / टॉपिक</th><th>Weightage</th><th>How UPSC Asks / पूछने का तरीका</th></tr>
             ${data.map(r => `
               <tr>
-                <td><strong>${r.sub}</strong></td>
-                <td>${r.topics}</td>
-                <td><span style="color:var(--accent-4); font-weight:700;">${r.avg}</span></td>
-                <td>${r.style}</td>
+                <td>${showEn ? `<strong>${r.subEn}</strong><br/>` : ""}${showHi ? `<span style="color:var(--accent-5); font-weight:700;">${r.subHi}</span>` : ""}</td>
+                <td>${showEn ? `<div>EN: ${r.topicsEn}</div>` : ""}${showHi ? `<div style="margin-top:4px; color:#cbd5e1;">HI: ${r.topicsHi}</div>` : ""}</td>
+                <td><strong style="color:var(--accent-4);">${r.avg}</strong></td>
+                <td>${showEn ? `<div>EN: ${r.trendEn}</div>` : ""}${showHi ? `<div style="margin-top:4px; color:#cbd5e1;">HI: ${r.trendHi}</div>` : ""}</td>
               </tr>
             `).join("")}
           </table>
@@ -775,11 +852,50 @@
       document.getElementById("fileTitle").value = `UPSC ${year} ${subject} PYQ (${lang})`;
       document.getElementById("fileLang").value = lang;
     } else {
-      alert(`No PDF attached yet for UPSC ${year} ${subject} (${lang}). Unlock Admin mode to attach Drive/Telegram PDF link!`);
+      alert(`Unlock Admin (admin123) to add link for ${year} ${subject} (${lang}).`);
     }
   }
 
-  // ==================== MAIN RENDERER ====================
+  // ==================== DIRECT FILE ADD FROM DEVICE ====================
+  function handleDirectFileAdd(input) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const dataUrl = e.target.result;
+      let type = "note_readme";
+      if (file.type.includes("pdf")) type = "pdf_drive";
+      else if (file.type.includes("video")) type = "video_uri";
+      else if (file.type.includes("image")) type = "note_readme";
+
+      appState.files.push({
+        id: "fil_" + Date.now(),
+        folderId: currentFolderId,
+        title: file.name,
+        type,
+        lang: "Both",
+        url: dataUrl,
+        pic: file.type.includes("image") ? dataUrl : "",
+        readme: `Direct file added: ${file.name} (${Math.round(file.size / 1024)} KB)`
+      });
+      saveState();
+      renderCurrentView();
+      input.value = "";
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function handleModalFileUpload(input) {
+    const file = input.files[0];
+    if (!file) return;
+    if (!document.getElementById("fileTitle").value) {
+      document.getElementById("fileTitle").value = file.name;
+    }
+    const reader = new FileReader();
+    reader.onload = e => { document.getElementById("fileUrl").value = e.target.result; };
+    reader.readAsDataURL(file);
+  }
+
   function renderCurrentView() {
     renderBreadcrumb();
     const main = document.getElementById("appMain");
@@ -788,16 +904,15 @@
 
     let html = "";
 
-    // Active Media / Full-Screen PDF Viewer
     if (viewerData) {
       html += `
         <div id="viewerBox" class="viewer-box">
           <div class="viewer-header">
             <strong>🎬 / 📄 ${viewerData.title}</strong>
             <div style="display:flex; gap:8px;">
-              <a href="${viewerData.rawUrl}" target="_blank" class="btn btn-sm">↗️ External Link</a>
+              <a href="${viewerData.rawUrl}" target="_blank" class="btn btn-sm">↗️ Link</a>
               <button class="btn btn-sm btn-primary" onclick="toggleViewerFullscreen()">⛶ Full Screen</button>
-              <button class="btn btn-sm btn-danger" onclick="viewerData=null; renderCurrentView()">✖ Close</button>
+              <button class="btn btn-sm btn-danger" onclick="viewerData=null; renderCurrentView()">✖</button>
             </div>
           </div>
           ${viewerData.mode === "video"
@@ -808,28 +923,25 @@
       `;
     }
 
-    // Folder README Banner if inside a folder
     if (currentFolder && currentFolder.readme) {
       html += `
         <div class="panel">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h2>${currentFolder.icon} ${currentFolder.name} — README</h2>
-            <button class="btn btn-sm admin-only" onclick="editFolder('${currentFolder.id}')">✏️ Edit Folder</button>
+            <h2>${currentFolder.icon} ${currentFolder.name}</h2>
+            <button class="btn btn-sm admin-only" onclick="editFolder('${currentFolder.id}')">✏️</button>
           </div>
           <div class="readme-box">${currentFolder.readme}</div>
         </div>
       `;
     }
 
-    // Special Views for Folder 1, 2, 3
     if (currentFolder && currentFolder.specialView) {
       html += renderSpecialSection(currentFolder);
     }
 
-    // Child Folders
     const subFolders = appState.folders.filter(f => f.parentId === currentFolderId && f.name.toLowerCase().includes(q));
     if (subFolders.length > 0) {
-      html += `<h3 style="margin-top:10px; color:var(--accent-1);">📁 Folders (${subFolders.length})</h3><div class="grid">`;
+      html += `<div class="grid">`;
       subFolders.forEach((f, idx) => {
         html += `
           <div class="card c-${idx % 8}">
@@ -839,10 +951,10 @@
             </div>
             <div class="card-body">
               <div class="card-title" onclick="openFolder('${f.id}')" style="cursor:pointer;">${f.name}</div>
-              <div class="card-desc">${f.readme || "Click to open folder"}</div>
+              <div class="card-desc">${f.readme || ""}</div>
               <div class="card-actions">
-                <button class="btn btn-sm btn-primary" onclick="openFolder('${f.id}')">📂 Open</button>
-                <button class="btn btn-sm" onclick="viewReadme('${f.title || f.name}', '${encodeURIComponent(f.readme || '')}', '${encodeURIComponent(f.pic || '')}')">📖 README</button>
+                <button class="btn btn-sm btn-primary" onclick="openFolder('${f.id}')">${t("open")}</button>
+                <button class="btn btn-sm" onclick="viewReadme('${f.name.replace(/'/g, "")}', '${encodeURIComponent(f.readme || '')}', '${encodeURIComponent(f.pic || '')}')">${t("readme")}</button>
                 <button class="btn btn-sm admin-only" onclick="editFolder('${f.id}')">✏️</button>
                 <button class="btn btn-sm btn-danger admin-only" onclick="deleteFolder('${f.id}')">🗑️</button>
               </div>
@@ -853,18 +965,10 @@
       html += `</div>`;
     }
 
-    // Files inside Current Folder
     const folderFiles = appState.files.filter(f => f.folderId === currentFolderId && (f.title.toLowerCase().includes(q) || (f.readme && f.readme.toLowerCase().includes(q))));
     if (folderFiles.length > 0) {
-      html += `<h3 style="margin-top:22px; color:var(--accent-3);">📄 Files, Videos, PDFs & Tests (${folderFiles.length})</h3><div class="grid">`;
+      html += `<h3 style="margin-top:22px; color:var(--accent-3);">📄 Files / फ़ाइलें (${folderFiles.length})</h3><div class="grid">`;
       folderFiles.forEach((file, idx) => {
-        const typeLabels = {
-          pdf_drive: "Drive PDF", pdf_telegram: "Telegram PDF", video_yt: "YouTube Video",
-          video_tg: "Telegram Video", video_uri: "Direct Video URI", test_drive: "Drive Test",
-          test_tg: "Telegram Mock", mcq_item: "MCQ Question", mains_item: "Mains Q&A",
-          essay_item: "Essay Topic", note_readme: "Note / README"
-        };
-
         let extraBody = "";
         if (file.type === "mcq_item" && file.mcqOpts) {
           extraBody = file.mcqOpts.map((opt, i) => `
@@ -876,14 +980,14 @@
           <div class="card c-${(idx + 3) % 8}">
             <div class="card-thumb">
               ${file.pic ? `<img src="${file.pic}" alt="${file.title}" />` : `<span>${getFileEmoji(file.type)}</span>`}
-              <span class="badge">${typeLabels[file.type] || "File"} • ${file.lang || "Both"}</span>
+              <span class="badge">${file.lang || "Both"}</span>
             </div>
             <div class="card-body">
               <div class="card-title">${file.title}</div>
               ${extraBody ? extraBody : `<div class="card-desc">${file.readme || ""}</div>`}
               <div class="card-actions">
-                ${file.url ? `<button class="btn btn-sm btn-primary" onclick='openViewer(${JSON.stringify(file).replace(/'/g, "&apos;")})'>▶ Open / Full Screen</button>` : ""}
-                <button class="btn btn-sm" onclick="viewReadme('${file.title.replace(/'/g, "")}', '${encodeURIComponent(file.readme || '')}', '${encodeURIComponent(file.pic || '')}')">📖 README</button>
+                ${file.url ? `<button class="btn btn-sm btn-primary" onclick='openViewer(${JSON.stringify(file).replace(/'/g, "&apos;")})'>${t("openFull")}</button>` : ""}
+                <button class="btn btn-sm" onclick="viewReadme('${file.title.replace(/'/g, "")}', '${encodeURIComponent(file.readme || '')}', '${encodeURIComponent(file.pic || '')}')">${t("readme")}</button>
                 <button class="btn btn-sm admin-only" onclick="editFile('${file.id}')">✏️</button>
                 <button class="btn btn-sm btn-danger admin-only" onclick="deleteFile('${file.id}')">🗑️</button>
               </div>
@@ -895,7 +999,7 @@
     }
 
     if (subFolders.length === 0 && folderFiles.length === 0 && (!currentFolder || !currentFolder.specialView)) {
-      html += `<div class="panel" style="text-align:center; padding:40px;">No items in this folder yet. Unlock Admin Mode to add folders, videos, PDFs, or tests.</div>`;
+      html += `<div class="panel" style="text-align:center; padding:40px;">${t("emptyMsg")}</div>`;
     }
 
     main.innerHTML = html;
@@ -919,7 +1023,6 @@
     });
   }
 
-  // ==================== CRUD FOR FOLDERS & FILES ====================
   function openFolderModal() {
     document.getElementById("editFolderId").value = "";
     document.getElementById("fName").value = "";
@@ -943,7 +1046,7 @@
   function saveFolder() {
     const id = document.getElementById("editFolderId").value;
     const name = document.getElementById("fName").value.trim();
-    if (!name) return alert("Folder name is required!");
+    if (!name) return alert("Name required!");
     const icon = document.getElementById("fIcon").value.trim() || "📁";
     const pic = document.getElementById("fPic").value.trim();
     const readme = document.getElementById("fReadme").value;
@@ -960,7 +1063,7 @@
   }
 
   function deleteFolder(id) {
-    if (!confirm("Delete this folder and all its contents?")) return;
+    if (!confirm("Delete this folder?")) return;
     appState.folders = appState.folders.filter(f => f.id !== id && f.parentId !== id);
     appState.files = appState.files.filter(f => f.folderId !== id);
     saveState();
@@ -1002,7 +1105,7 @@
   function saveFile() {
     const id = document.getElementById("editFileId").value;
     const title = document.getElementById("fileTitle").value.trim();
-    if (!title) return alert("File title is required!");
+    if (!title) return alert("Title required!");
     const type = document.getElementById("fileType").value;
     const lang = document.getElementById("fileLang").value;
     const url = document.getElementById("fileUrl").value.trim();
@@ -1029,7 +1132,6 @@
     renderCurrentView();
   }
 
-  // ==================== IMAGE UPLOAD (BASE64) & README ====================
   function handleImageUpload(input, targetInputId) {
     const file = input.files[0];
     if (!file) return;
@@ -1040,7 +1142,7 @@
 
   function viewReadme(title, encodedText, encodedPic) {
     document.getElementById("readmeModalTitle").textContent = "📖 " + title;
-    document.getElementById("readmeModalContent").textContent = decodeURIComponent(encodedText) || "No README notes added yet.";
+    document.getElementById("readmeModalContent").textContent = decodeURIComponent(encodedText) || "No README notes.";
     const pic = decodeURIComponent(encodedPic);
     const img = document.getElementById("readmeModalPic");
     if (pic) { img.src = pic; img.style.display = "block"; } else { img.style.display = "none"; }
@@ -1049,7 +1151,6 @@
 
   function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
-  // ==================== BACKUP & RESTORE ====================
   function openBackupModal() { document.getElementById("backupModal").classList.add("open"); }
   function exportData() {
     const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
@@ -1066,22 +1167,24 @@
       try {
         appState = JSON.parse(e.target.result);
         saveState();
+        applyUiLanguage();
         renderCurrentView();
-        alert("Backup restored successfully!");
-      } catch { alert("Invalid JSON file."); }
+        alert("Backup restored!");
+      } catch { alert("Invalid JSON!"); }
     };
     reader.readAsText(file);
   }
   function resetDefaultData() {
-    if (!confirm("Reset all folders and files to default?")) return;
+    if (!confirm("Reset all data to default?")) return;
     appState = structuredClone(DEFAULT_STATE);
     saveState();
+    applyUiLanguage();
     renderCurrentView();
   }
 
-  // ==================== INIT ====================
   document.documentElement.setAttribute("data-theme", appState.theme || "cyber");
   document.getElementById("themeSelect").value = appState.theme || "cyber";
+  applyUiLanguage();
   updateTimerUI();
   renderCurrentView();
 </script>
