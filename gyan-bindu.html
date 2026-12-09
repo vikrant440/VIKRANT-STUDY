@@ -85,6 +85,7 @@
   .btn-admin.active { background: var(--gold); color: #000; border-color: var(--gold); }
   .btn-add { background: var(--accent); border-color: var(--accent); color: #fff; }
   .btn-folder { background: #2563eb; border-color: #2563eb; color: #fff; }
+  .btn-png { background: #0d9488; border-color: #0d9488; color: #fff; }
   .btn-pass { background: #1e293b; border-color: #475569; color: #fde047; }
   .action-group { display: inline-flex; gap: 5px; align-items: center; flex-wrap: wrap; }
   .btn-edit {
@@ -128,12 +129,13 @@
   .hub-card:hover { border-color: var(--accent); }
   .hub-top { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
   .hub-icon {
-    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+    width: 56px; height: 56px; border-radius: 12px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
     font-weight: 800; font-size: 13px; color: #fff; background: var(--accent);
-    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25);
+    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.25); overflow: hidden;
   }
-  .hub-info { flex: 1; }
+  .hub-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hub-info { flex: 1; min-width: 0; }
   .hub-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
   .hub-desc { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
   .tags { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -141,7 +143,7 @@
   .tag-count { background: #064e3b; color: #6ee7b7; border-color: #065f46; }
   .arrow-btn {
     width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
-    background: rgba(128,128,128,0.08); color: var(--text); display: flex; align-items: center; justify-content: center; font-weight: bold;
+    background: rgba(128,128,128,0.08); color: var(--text); display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0;
   }
   .hub-footer {
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
@@ -196,9 +198,10 @@
   .item-card:hover { border-color: var(--accent); }
   .item-left { flex: 1; cursor: pointer; display: flex; align-items: center; gap: 12px; min-width: 0; }
   .item-badge {
-    width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
-    font-size: 16px; flex-shrink: 0; background: var(--tag-bg); border: 1px solid var(--tag-border);
+    width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0; background: var(--tag-bg); border: 1px solid var(--tag-border); overflow: hidden;
   }
+  .item-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .item-badge.tg-badge { background: rgba(0, 136, 204, 0.18); border-color: #0088cc; }
   .item-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: var(--text); word-break: break-word; }
   .item-meta { font-size: 11px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
@@ -212,6 +215,8 @@
   }
   .viewer-box.pdf-mode { aspect-ratio: 4/5; max-height: 78vh; background: #1e293b; }
   .viewer-box.tg-mode { aspect-ratio: auto; min-height: 460px; max-height: 82vh; background: #0e1621; overflow-y: auto; }
+  .viewer-box.img-mode { aspect-ratio: auto; min-height: 300px; max-height: 82vh; background: #0b1120; display: flex; align-items: center; justify-content: center; padding: 12px; overflow: auto; }
+  .viewer-box.img-mode img { max-width: 100%; max-height: 76vh; border-radius: 8px; object-fit: contain; transition: transform 0.2s; }
   .viewer-box iframe, .viewer-box video, .viewer-box embed, .viewer-box object { width: 100%; height: 100%; border: none; min-height: inherit; }
   .tg-fallback-box {
     padding: 28px 18px; text-align: center; color: #e2e8f0;
@@ -245,6 +250,11 @@
   }
   .form-group input[type="file"] { padding: 7px; cursor: pointer; }
   .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+  .preview-thumb {
+    margin-top: 8px; width: 84px; height: 84px; border-radius: 10px;
+    border: 1px solid var(--border); object-fit: cover; display: none; background: var(--bg);
+  }
+  .preview-thumb.show { display: block; }
   .helper-text { font-size: 11px; color: #d97706; margin-top: 4px; line-height: 1.4; font-weight: 600; }
   .empty { text-align: center; color: var(--muted); padding: 45px 15px; font-size: 14px; }
   .status-bar { text-align: center; font-size: 11px; padding: 6px; background: #431407; color: #fdba74; display: none; font-weight: 700; }
@@ -274,6 +284,7 @@
       <option value="theme-light">☀️ Daylight Light</option>
     </select>
     <button id="adminFolderBtn" class="btn-sm btn-folder admin-only" style="display:none;" onclick="openFolderModal()">📁 + फोल्डर</button>
+    <button id="adminPngBtn" class="btn-sm btn-png admin-only" style="display:none;" onclick="openQuickPngModal()">🖼️ + PNG फ़ोटो</button>
     <button id="adminAddBtn" class="btn-sm btn-add admin-only" onclick="openAddModal()">+ जोड़ें</button>
     <button class="btn-sm btn-pass admin-only" onclick="openChangePassModal()">🔑 पासवर्ड</button>
     <button id="adminBtn" class="btn-sm btn-admin" onclick="toggleAdmin()">🔒 Admin</button>
@@ -281,7 +292,7 @@
 </div>
 
 <div id="searchWrap" class="search-wrap">
-  <input type="text" id="searchInput" placeholder="Gyan Bindu बैच, फोल्डर, PDF, YouTube, Drive या Telegram लिंक खोजें..." oninput="render()">
+  <input type="text" id="searchInput" placeholder="Gyan Bindu बैच, फोल्डर, PNG फ़ोटो, PDF, YouTube, Drive या Telegram लिंक खोजें..." oninput="render()">
 </div>
 
 <div id="catBar" class="chips-bar"></div>
@@ -306,7 +317,7 @@ let currentAdminPass = "1234";
 
 const defaultHubs = [
   {
-    id: 'gb_b1', short: 'SI', color: '#ea580c',
+    id: 'gb_b1', short: 'SI', color: '#ea580c', photo: '',
     title: 'Bihar Daroga (SI) Target Batch - Roshan Anand Sir',
     desc: 'Bihar Police Sub-Inspector Prelims + Mains Complete GS, History, Polity & Daily Practice Set',
     cat: 'Bihar Daroga (SI)',
@@ -321,7 +332,7 @@ const defaultHubs = [
     ]
   },
   {
-    id: 'gb_b2', short: 'BPSC', color: '#2563eb',
+    id: 'gb_b2', short: 'BPSC', color: '#2563eb', photo: '',
     title: 'BPSC Prelims & Mains GS Foundation Batch',
     desc: '71st / 72nd BPSC Complete History, Geography, Economy, Bihar Special & Current Affairs',
     cat: 'BPSC',
@@ -332,7 +343,7 @@ const defaultHubs = [
     items: []
   },
   {
-    id: 'gb_b3', short: 'BSSC', color: '#059669',
+    id: 'gb_b3', short: 'BSSC', color: '#059669', photo: '',
     title: 'BSSC Inter Level & CGL Target Batch',
     desc: 'Bihar SSC Complete GS, General Science, Maths & Reasoning Classes with PDF Notes',
     cat: 'BSSC / Police',
@@ -343,7 +354,7 @@ const defaultHubs = [
     items: []
   },
   {
-    id: 'gb_b4', short: 'GS', color: '#b45309',
+    id: 'gb_b4', short: 'GS', color: '#b45309', photo: '',
     title: 'Gyan Bindu Complete GS Foundation (Patna)',
     desc: 'History, Polity, Geography, Biology, Physics, Chemistry & Economics Foundation Batch',
     cat: 'GS Foundation',
@@ -358,7 +369,8 @@ const defaultHubs = [
 let hubs = [];
 let modalMode = 'add'; // 'add', 'edit_item', 'edit_hub', 'edit_folder', 'folder', 'password'
 let editingId = null;
-let pdfViewMode = 'embed'; // 'embed' या 'gview'
+let pdfViewMode = 'embed';
+let imgZoom = 1;
 let state = {
   view: 'hubs',
   hubId: null,
@@ -405,7 +417,7 @@ async function loadFromFirebase() {
     const res = await fetch(`${FIREBASE_DB_URL}/gyan_bindu_hubs.json`);
     const data = await res.json();
     if (data && Array.isArray(data)) {
-      hubs = data.map(h => ({ ...h, items: h.items || [] }));
+      hubs = data.map(h => ({ ...h, photo: h.photo || '', items: h.items || [] }));
     } else {
       hubs = defaultHubs;
       await saveToFirebase();
@@ -427,7 +439,7 @@ async function saveToFirebase() {
       body: JSON.stringify(hubs)
     });
     if (res.ok) showStatus("✅ सभी डिवाइस पर लाइव अपडेट हो गया!");
-    else showStatus("❌ सेव नहीं हुआ (फाइल बड़ी हो सकती है या Firebase Rules चेक करें)", true);
+    else showStatus("❌ सेव नहीं हुआ (फ़ोटो या फाइल बड़ी हो सकती है या Firebase Rules चेक करें)", true);
   } catch (err) {
     showStatus("❌ नेटवर्क एरर या फाइल साइज बहुत बड़ा है!", true);
   }
@@ -535,7 +547,6 @@ function parseTelegramUrl(url) {
   if (/(?:t\.me|telegram\.me)\/c\/\d+\/\d+/i.test(cleanUrl)) {
     return { mode: 'private_tg', src: cleanUrl };
   }
-  // Public Telegram post or topic link: https://t.me/channel/123 या https://t.me/channel/2/9
   const pubPostMatch = cleanUrl.match(/(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog)\/(?:s\/)?([a-zA-Z0-9_]{3,})\/(\d+)(?:\/(\d+))?/i);
   if (pubPostMatch) {
     const postPath = pubPostMatch[3] ? `${pubPostMatch[2]}/${pubPostMatch[3]}` : pubPostMatch[2];
@@ -545,7 +556,6 @@ function parseTelegramUrl(url) {
       webUrl: `https://t.me/${pubPostMatch[1]}/${postPath}`
     };
   }
-  // Public Telegram channel/username link: https://t.me/channel_name
   const pubChannelMatch = cleanUrl.match(/(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog)\/(?:s\/)?([a-zA-Z0-9_]{3,})\/?$/i);
   if (pubChannelMatch) {
     return {
@@ -579,12 +589,42 @@ function togglePdfViewMode() {
   render();
 }
 
+function adjustImgZoom(delta) {
+  if (delta === 0) imgZoom = 1;
+  else imgZoom = Math.max(0.5, Math.min(3, +(imgZoom + delta).toFixed(2)));
+  const img = document.getElementById('viewerPngImg');
+  if (img) img.style.transform = `scale(${imgZoom})`;
+}
+
+function previewBatchPhotoInput() {
+  const fileInput = document.getElementById('f_bphoto_file');
+  const urlInput = document.getElementById('f_bphoto_url');
+  const thumb = document.getElementById('bphotoPreview');
+  if (!thumb) return;
+
+  if (fileInput && fileInput.files && fileInput.files[0]) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      thumb.src = reader.result;
+      thumb.classList.add('show');
+    };
+    reader.readAsDataURL(fileInput.files[0]);
+  } else if (urlInput && urlInput.value.trim()) {
+    thumb.src = urlInput.value.trim();
+    thumb.classList.add('show');
+  } else {
+    thumb.removeAttribute('src');
+    thumb.classList.remove('show');
+  }
+}
+
 function render() {
   const app = document.getElementById('app');
   const backBtn = document.getElementById('backBtn');
   const headerTitle = document.getElementById('headerTitle');
   const adminAddBtn = document.getElementById('adminAddBtn');
   const adminFolderBtn = document.getElementById('adminFolderBtn');
+  const adminPngBtn = document.getElementById('adminPngBtn');
   const searchWrap = document.getElementById('searchWrap');
   const catBar = document.getElementById('catBar');
   const q = document.getElementById('searchInput').value.toLowerCase();
@@ -594,6 +634,9 @@ function render() {
   catBar.style.display = state.view === 'hubs' ? 'flex' : 'none';
   if (adminFolderBtn) {
     adminFolderBtn.style.visibility = (state.view === 'items' && state.isAdmin) ? 'visible' : 'hidden';
+  }
+  if (adminPngBtn) {
+    adminPngBtn.style.visibility = (state.view === 'items' && state.isAdmin) ? 'visible' : 'hidden';
   }
 
   if (state.view === 'hubs') {
@@ -615,10 +658,13 @@ function render() {
 
     app.innerHTML = `<div class="grid">` + list.map(h => {
       const fileCount = (h.items || []).filter(i => i.type !== 'folder').length;
+      const iconContent = h.photo
+        ? `<img src="${escapeAttr(h.photo)}" alt="${escapeAttr(h.title)}">`
+        : (h.short || 'GB');
       return `
       <div class="hub-card">
         <div class="hub-top" onclick="openHub('${h.id}')">
-          <div class="hub-icon" style="background:${h.color || 'var(--accent)'}">${h.short || 'GB'}</div>
+          <div class="hub-icon" style="background:${h.photo ? 'var(--card)' : (h.color || 'var(--accent)')}">${iconContent}</div>
           <div class="hub-info">
             <div class="hub-title">${h.title}</div>
             <div class="hub-desc">${h.desc || ''}</div>
@@ -708,7 +754,7 @@ function render() {
     }
 
     if (!folders.length && !files.length) {
-      app.innerHTML = breadcrumbHtml + subTabsHtml + `<div class="empty">यहाँ अभी कोई फोल्डर, क्लास, PDF, नोट्स या लिंक नहीं है।<br><small style="color:var(--accent-light);">Admin मोड ऑन करके "+ फोल्डर" या "+ File / Link" से जोड़ें।</small></div>`;
+      app.innerHTML = breadcrumbHtml + subTabsHtml + `<div class="empty">यहाँ अभी कोई फोल्डर, PNG फ़ोटो, क्लास, PDF या लिंक नहीं है।<br><small style="color:var(--accent-light);">Admin मोड ऑन करके "+ फोल्डर", "+ PNG फ़ोटो" या "+ File / Link" से जोड़ें।</small></div>`;
       return;
     }
 
@@ -720,6 +766,7 @@ function render() {
       drive: 'Google Drive',
       pdf: 'PDF Link',
       mp4: 'Video Link',
+      local_png: 'PNG फ़ोटो (Direct)',
       local_pdf: 'Uploaded PDF (File)',
       local_video: 'Uploaded Video (File)',
       local_doc: 'Uploaded Document (File)'
@@ -728,7 +775,10 @@ function render() {
     const filesHtml = files.map(i => {
       const isTg = i.type === 'telegram_video' || i.type === 'telegram_pdf';
       const isPdf = i.type === 'local_pdf' || i.type === 'pdf' || i.type === 'telegram_pdf';
-      const badgeIcon = isTg
+      const isPng = i.type === 'local_png' || /^data:image\/png/i.test(i.url || '') || /\.png(\?.*)?$/i.test(i.url || '');
+      const badgeContent = isPng
+        ? `<img src="${escapeAttr(i.url)}" alt="${escapeAttr(i.title)}">`
+        : isTg
         ? (i.type === 'telegram_pdf' ? '📕' : '✈️')
         : isPdf ? '📕'
         : i.type === 'website' ? '🌐'
@@ -739,7 +789,7 @@ function render() {
       return `
         <div class="item-card">
           <div class="item-left" onclick="openViewer('${i.id}')">
-            <div class="item-badge ${isTg ? 'tg-badge' : ''}">${badgeIcon}</div>
+            <div class="item-badge ${isTg ? 'tg-badge' : ''}">${badgeContent}</div>
             <div style="min-width:0;">
               <div class="item-title">${i.title}</div>
               <div class="item-meta">
@@ -769,9 +819,18 @@ function render() {
     let boxClass = '';
     let extraControlsHtml = '';
     const isTgType = item.type === 'telegram_video' || item.type === 'telegram_pdf';
-    const isLocalFile = ['local_pdf', 'local_video', 'local_doc'].includes(item.type);
+    const isLocalFile = ['local_pdf', 'local_video', 'local_doc', 'local_png'].includes(item.type);
+    const isPng = item.type === 'local_png' || /^data:image\/png/i.test(item.url || '') || /\.png(\?.*)?$/i.test(item.url || '');
 
-    if (item.type === 'youtube') {
+    if (isPng) {
+      boxClass = 'img-mode';
+      embedHtml = `<img id="viewerPngImg" src="${escapeAttr(item.url)}" alt="${escapeAttr(item.title)}" style="transform:scale(${imgZoom});">`;
+      extraControlsHtml = `
+        <button class="btn-full" style="background:#334155;" onclick="adjustImgZoom(0.25)">🔍 ज़ूम +</button>
+        <button class="btn-full" style="background:#334155;" onclick="adjustImgZoom(-0.25)">🔍 ज़ूम -</button>
+        <button class="btn-full" style="background:#475569;" onclick="adjustImgZoom(0)">↺ रीसेट</button>
+      `;
+    } else if (item.type === 'youtube') {
       const ytId = getYouTubeId(item.url);
       embedHtml = ytId
         ? `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allowfullscreen allow="autoplay; encrypted-media"></iframe>`
@@ -787,10 +846,7 @@ function render() {
           : tgParsed.src;
         embedHtml = `<iframe src="${escapeAttr(pdfSrc)}" allowfullscreen></iframe>`;
         extraControlsHtml = `<button class="btn-full" style="background:#0f766e;" onclick="togglePdfViewMode()">📄 PDF व्यू बदलें (${pdfViewMode === 'embed' ? 'Google Viewer' : 'Direct'})</button>`;
-      } else if (tgParsed.mode === 'public_embed') {
-        boxClass = 'tg-mode';
-        embedHtml = `<iframe src="${escapeAttr(tgParsed.src)}" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>`;
-      } else if (tgParsed.mode === 'channel_preview') {
+      } else if (tgParsed.mode === 'public_embed' || tgParsed.mode === 'channel_preview') {
         boxClass = 'tg-mode';
         embedHtml = `<iframe src="${escapeAttr(tgParsed.src)}" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>`;
       } else if (tgParsed.mode === 'private_tg') {
@@ -834,9 +890,7 @@ function render() {
       `;
     } else if (item.type === 'website') {
       boxClass = 'pdf-mode';
-      embedHtml = `
-        <iframe src="${escapeAttr(item.url)}" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>
-      `;
+      embedHtml = `<iframe src="${escapeAttr(item.url)}" sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>`;
     } else {
       embedHtml = `<video controls autoplay src="${escapeAttr(item.url)}"></video>`;
     }
@@ -880,6 +934,8 @@ function openQuickLink(hubId, url, title, type) {
   state.hubId = hubId;
   state.itemId = tempId;
   state.view = 'viewer';
+  pdfViewMode = 'embed';
+  imgZoom = 1;
   render();
 }
 
@@ -894,6 +950,7 @@ function openHub(id) {
 
 function openViewer(id) {
   pdfViewMode = 'embed';
+  imgZoom = 1;
   state.itemId = id;
   state.view = 'viewer';
   render();
@@ -934,7 +991,7 @@ async function deleteItem(id) {
   const isFolder = target && target.type === 'folder';
   const msg = isFolder
     ? 'क्या आप इस पूरे फोल्डर और इसके अंदर की सभी फाइलों को हटाना चाहते हैं?'
-    : 'क्या आप इस क्लास/फाइल/लिंक को हटाना चाहते हैं?';
+    : 'क्या आप इस क्लास/फ़ोटो/फाइल/लिंक को हटाना चाहते हैं?';
 
   if (confirm(msg)) {
     if (isFolder) {
@@ -958,10 +1015,16 @@ function toggleSourceInput(existingUrl = '') {
   const urlHelper = document.getElementById('urlHelperText');
   const urlInput = document.getElementById('f_iurl');
 
-  if (type === 'local_pdf' || type === 'local_video' || type === 'local_doc') {
+  if (type === 'local_png' || type === 'local_pdf' || type === 'local_video' || type === 'local_doc') {
     urlGroup.style.display = 'none';
     fileGroup.style.display = 'block';
-    fileInput.accept = type === 'local_pdf' ? 'application/pdf' : type === 'local_video' ? 'video/*' : '*/*';
+    fileInput.accept = type === 'local_png'
+      ? 'image/png,.png'
+      : type === 'local_pdf'
+      ? 'application/pdf'
+      : type === 'local_video'
+      ? 'video/*'
+      : '*/*';
   } else {
     urlGroup.style.display = 'block';
     fileGroup.style.display = 'none';
@@ -995,9 +1058,20 @@ function toggleSourceInput(existingUrl = '') {
 function buildHubFormHtml(h = null) {
   const cats = ['Bihar Daroga (SI)', 'BPSC', 'BSSC / Police', 'GS Foundation'];
   const curCat = h ? (h.cat || 'Bihar Daroga (SI)') : 'Bihar Daroga (SI)';
+  const curPhoto = h ? (h.photo || '') : '';
+  const curPhotoUrl = curPhoto && !curPhoto.startsWith('data:') ? curPhoto : '';
+
   return `
     <div class="form-group"><label>बैच का नाम</label><input id="f_title" value="${h ? escapeAttr(h.title) : ''}" placeholder="जैसे: Bihar Daroga Target / BPSC Foundation"></div>
-    <div class="form-group"><label>बैच कोड (Icon पर दिखेगा)</label><input id="f_short" value="${h ? escapeAttr(h.short || 'GB') : ''}" placeholder="जैसे: SI, BPSC, BSSC, GS" maxlength="5"></div>
+    <div class="form-group"><label>बैच फ़ोटो (PNG / JPG फ़ाइल - Device से)</label>
+      <input type="file" id="f_bphoto_file" accept="image/png,image/jpeg,image/webp,.png" onchange="previewBatchPhotoInput()">
+      <div class="helper-text">💡 बैच कार्ड पर फ़ोटो दिखाने के लिए PNG/JPG फ़ाइल चुनें (या नीचे फ़ोटो लिंक डालें)।</div>
+    </div>
+    <div class="form-group"><label>बैच फ़ोटो लिंक (वैकल्पिक URL)</label>
+      <input id="f_bphoto_url" value="${escapeAttr(curPhotoUrl)}" placeholder="https://.../batch-photo.png" oninput="previewBatchPhotoInput()">
+      <img id="bphotoPreview" class="preview-thumb ${curPhoto ? 'show' : ''}" src="${escapeAttr(curPhoto)}" alt="Batch Preview">
+    </div>
+    <div class="form-group"><label>बैच कोड (फ़ोटो न हो तो Icon पर दिखेगा)</label><input id="f_short" value="${h ? escapeAttr(h.short || 'GB') : ''}" placeholder="जैसे: SI, BPSC, BSSC, GS" maxlength="5"></div>
     <div class="form-group"><label>विवरण (Description)</label><input id="f_desc" value="${h ? escapeAttr(h.desc || '') : ''}" placeholder="जैसे: Roshan Anand Sir GS Classes, Notes & Test"></div>
     <div class="form-group"><label>कैटेगरी</label>
       <select id="f_cat">
@@ -1011,7 +1085,7 @@ function buildHubFormHtml(h = null) {
   `;
 }
 
-function buildItemFormHtml(hub, item = null) {
+function buildItemFormHtml(hub, item = null, defaultType = 'youtube') {
   const folders = (hub.items || []).filter(i => i.type === 'folder');
   const activeFolder = item ? (item.folderId || '') : (state.folderId || '');
   const folderOptions = `<option value="">🏠 मुख्य बैच (Root)</option>` + folders.map(f =>
@@ -1020,15 +1094,15 @@ function buildItemFormHtml(hub, item = null) {
 
   const subjects = ['History', 'Polity', 'Geography', 'Economics', 'Science', 'Bihar Special', 'Current Affairs', 'Other'];
   const curSub = item ? (item.subject || 'History') : 'History';
-  const curKind = item ? (item.kind || 'Video Class') : 'Video Class';
-  const curType = item ? (item.type || 'youtube') : 'youtube';
+  const curKind = item ? (item.kind || 'Video Class') : (defaultType === 'local_png' ? 'Class Notes' : 'Video Class');
+  const curType = item ? (item.type || 'youtube') : defaultType;
   const curUrl = item && item.url && !item.url.startsWith('data:') ? item.url : '';
 
   return `
     <div class="form-group"><label>फोल्डर चुनें (कहाँ सेव करना है?)</label>
       <select id="f_ifolder">${folderOptions}</select>
     </div>
-    <div class="form-group"><label>टाइटल (नाम)</label><input id="f_ititle" value="${item ? escapeAttr(item.title) : ''}" placeholder="जैसे: History Class-01 या Daroga Notes PDF"></div>
+    <div class="form-group"><label>टाइटल (नाम)</label><input id="f_ititle" value="${item ? escapeAttr(item.title) : ''}" placeholder="जैसे: History Diagram.png या Class-01"></div>
     <div class="form-group"><label>विषय (Subject)</label>
       <select id="f_isubject">
         ${subjects.map(s => `<option value="${s}" ${curSub === s ? 'selected' : ''}>${s === 'Science' ? 'Science (Bio/Phy/Chem)' : s}</option>`).join('')}
@@ -1037,13 +1111,14 @@ function buildItemFormHtml(hub, item = null) {
     <div class="form-group"><label>कंटेंट का प्रकार</label>
       <select id="f_ikind">
         <option value="Video Class" ${curKind === 'Video Class' ? 'selected' : ''}>🎬 Video Class</option>
-        <option value="Class Notes" ${curKind === 'Class Notes' ? 'selected' : ''}>📒 Class Notes (PDF / File)</option>
+        <option value="Class Notes" ${curKind === 'Class Notes' ? 'selected' : ''}>📒 Class Notes (PNG / PDF / File)</option>
         <option value="Website Link" ${curKind === 'Website Link' ? 'selected' : ''}>🌐 Website / Quiz Link</option>
         <option value="Test / Practice Set" ${curKind === 'Test / Practice Set' ? 'selected' : ''}>📝 Test / Practice Set</option>
       </select>
     </div>
-    <div class="form-group"><label>स्रोत चुनें (PDF / File / Video / YouTube / Drive / Telegram)</label>
+    <div class="form-group"><label>स्रोत चुनें (PNG फ़ोटो / PDF / File / Video / YouTube / Drive / Telegram)</label>
       <select id="f_itype" onchange="toggleSourceInput()">
+        <option value="local_png" ${curType === 'local_png' ? 'selected' : ''}>🖼️ PNG फ़ोटो अपलोड करें (सीधे Device से)</option>
         <option value="youtube" ${curType === 'youtube' ? 'selected' : ''}>📺 YouTube वीडियो लिंक (YouTube Link)</option>
         <option value="drive" ${curType === 'drive' ? 'selected' : ''}>☁️ Google Drive लिंक (Drive Link)</option>
         <option value="telegram_video" ${curType === 'telegram_video' ? 'selected' : ''}>✈️ Telegram वीडियो लिंक (Telegram Video)</option>
@@ -1062,11 +1137,22 @@ function buildItemFormHtml(hub, item = null) {
       <div class="helper-text" id="urlHelperText" style="display:none;"></div>
     </div>
     <div class="form-group" id="fileInputGroup" style="display:none;">
-      <label>${item && item.url && item.url.startsWith('data:') ? 'नई फाइल चुनें (खाली छोड़ने पर पुरानी फाइल रहेगी)' : 'अपने डिवाइस से फाइल चुनें'}</label>
+      <label>${item && item.url && item.url.startsWith('data:') ? 'नई फ़ोटो/फाइल चुनें (खाली छोड़ने पर पुरानी रहेगी)' : 'अपने डिवाइस से PNG फ़ोटो / फाइल चुनें'}</label>
       <input type="file" id="f_ifile">
-      <div class="helper-text">⚠️ नोट: लाइव सेव के लिए फाइल 5 MB से छोटी रखें। बड़ी PDF/वीडियो के लिए YouTube, Google Drive या Telegram लिंक का उपयोग करें।</div>
+      <div class="helper-text">⚠️ नोट: लाइव सेव के लिए फ़ोटो/फाइल 3 MB से छोटी रखें। बड़ी PDF/वीडियो के लिए YouTube, Google Drive या Telegram लिंक का उपयोग करें।</div>
     </div>
   `;
+}
+
+function openQuickPngModal() {
+  if (!state.isAdmin || state.view !== 'items') return;
+  editingId = null;
+  modalMode = 'add';
+  const hub = hubs.find(h => h.id === state.hubId);
+  document.getElementById('modalTitle').innerText = '🖼️ फ़ोल्डर/बैच में सीधे PNG फ़ोटो जोड़ें';
+  document.getElementById('modalBody').innerHTML = buildItemFormHtml(hub, null, 'local_png');
+  document.getElementById('modalBg').classList.add('open');
+  toggleSourceInput('');
 }
 
 function openAddModal() {
@@ -1082,8 +1168,8 @@ function openAddModal() {
   } else if (state.view === 'items' || state.view === 'viewer') {
     modalMode = 'add';
     const hub = hubs.find(h => h.id === state.hubId);
-    title.innerText = 'नई File / PDF / Video / Link जोड़ें';
-    body.innerHTML = buildItemFormHtml(hub, null);
+    title.innerText = 'नई PNG फ़ोटो / File / PDF / Video / Link जोड़ें';
+    body.innerHTML = buildItemFormHtml(hub, null, 'youtube');
   }
   document.getElementById('modalBg').classList.add('open');
   if (document.getElementById('f_itype')) toggleSourceInput();
@@ -1108,8 +1194,8 @@ function openEditItemModal(itemId) {
 
   modalMode = 'edit_item';
   editingId = itemId;
-  document.getElementById('modalTitle').innerText = '✏️ फाइल / लिंक संपादित करें (Edit)';
-  document.getElementById('modalBody').innerHTML = buildItemFormHtml(hub, item);
+  document.getElementById('modalTitle').innerText = '✏️ फाइल / PNG / लिंक संपादित करें (Edit)';
+  document.getElementById('modalBody').innerHTML = buildItemFormHtml(hub, item, item.type || 'youtube');
   document.getElementById('modalBg').classList.add('open');
   toggleSourceInput(item.url || '');
 }
@@ -1126,6 +1212,25 @@ function readFileAsDataURL(file) {
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });
+}
+
+async function resolveBatchPhoto(existingPhoto = '') {
+  const fileInput = document.getElementById('f_bphoto_file');
+  const urlInput = document.getElementById('f_bphoto_url');
+  const typedUrl = urlInput ? urlInput.value.trim() : '';
+
+  if (fileInput && fileInput.files && fileInput.files[0]) {
+    const file = fileInput.files[0];
+    if (file.size > 3 * 1024 * 1024) {
+      alert('⚠️ बैच फ़ोटो 3 MB से बड़ी है! कृपया 3 MB से छोटी PNG/JPG फ़ोटो चुनें।');
+      return null;
+    }
+    showStatus("बैच फ़ोटो प्रोसेस हो रही है...");
+    return await readFileAsDataURL(file);
+  }
+  if (typedUrl) return typedUrl;
+  if (existingPhoto && existingPhoto.startsWith('data:') && !typedUrl) return existingPhoto;
+  return '';
 }
 
 async function saveModal() {
@@ -1197,7 +1302,10 @@ async function saveModal() {
     if (!title) return alert('बैच का नाम लिखना ज़रूरी है!');
     const hub = hubs.find(h => h.id === editingId);
     if (hub) {
+      const photoVal = await resolveBatchPhoto(hub.photo || '');
+      if (photoVal === null) return;
       hub.title = title;
+      hub.photo = photoVal;
       hub.short = (document.getElementById('f_short').value.trim() || 'GB').toUpperCase();
       hub.desc = document.getElementById('f_desc').value.trim() || 'Gyan Bindu Classes, Notes & Test Series';
       hub.cat = document.getElementById('f_cat').value;
@@ -1215,9 +1323,12 @@ async function saveModal() {
   if (state.view === 'hubs' && modalMode === 'add') {
     const title = document.getElementById('f_title').value.trim();
     if (!title) return alert('बैच का नाम लिखना ज़रूरी है!');
+    const photoVal = await resolveBatchPhoto('');
+    if (photoVal === null) return;
     hubs.unshift({
       id: 'gb_' + Date.now(),
       title,
+      photo: photoVal,
       short: (document.getElementById('f_short').value.trim() || 'GB').toUpperCase(),
       color: '#ea580c',
       desc: document.getElementById('f_desc').value.trim() || 'Gyan Bindu Classes, Notes & Test Series',
@@ -1241,19 +1352,23 @@ async function saveModal() {
 
     let finalUrl = '';
 
-    if (type === 'local_pdf' || type === 'local_video' || type === 'local_doc') {
+    if (type === 'local_png' || type === 'local_pdf' || type === 'local_video' || type === 'local_doc') {
       const fileInput = document.getElementById('f_ifile');
       if (fileInput.files && fileInput.files[0]) {
         const file = fileInput.files[0];
-        if (file.size > 6 * 1024 * 1024) {
-          return alert('⚠️ फाइल 6 MB से बड़ी है! कृपया छोटी फाइल चुनें या YouTube/Drive/Telegram लिंक का उपयोग करें।');
+        if (type === 'local_png' && !/image\/png/i.test(file.type) && !/\.png$/i.test(file.name)) {
+          return alert('⚠️ कृपया केवल PNG (.png) फ़ोटो चुनें!');
         }
-        showStatus("फाइल प्रोसेस हो रही है...");
+        const maxBytes = type === 'local_png' ? 3 * 1024 * 1024 : 5 * 1024 * 1024;
+        if (file.size > maxBytes) {
+          return alert('⚠️ फाइल का साइज सीमा से अधिक है! कृपया छोटी फ़ोटो/फाइल चुनें।');
+        }
+        showStatus("फ़ोटो/फाइल प्रोसेस हो रही है...");
         finalUrl = await readFileAsDataURL(file);
       } else if (existingItem && existingItem.url && existingItem.url.startsWith('data:')) {
         finalUrl = existingItem.url;
       } else {
-        return alert('कृपया अपने डिवाइस से एक फाइल चुनें!');
+        return alert('कृपया अपने डिवाइस से एक PNG फ़ोटो या फाइल चुनें!');
       }
     } else {
       finalUrl = document.getElementById('f_iurl').value.trim();
