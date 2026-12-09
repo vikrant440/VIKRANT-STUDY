@@ -534,11 +534,15 @@ function parseTelegramUrl(url) {
   if (/(?:t\.me|telegram\.me)\/c\/\d+\/\d+/i.test(cleanUrl)) {
     return { mode: 'private_tg', src: cleanUrl };
   }
-  const pubMatch = cleanUrl.match(/(?:https?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\/(?:s\/)?([a-zA-Z0-9_]{3,})\/(\d+)/i);
+  // Public Telegram links may contain an extra topic/message segment,
+  // for example: https://t.me/Vikrantstudy/2/9. Preserve every path segment
+  // so the embedded post points to the exact supplied Telegram location.
+  const pubMatch = cleanUrl.match(/(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me|telegram\.dog)\/(?:s\/)?([a-zA-Z0-9_]{3,})\/(\d+)(?:\/(\d+))?/i);
   if (pubMatch) {
+    const postPath = pubMatch[3] ? `${pubMatch[2]}/${pubMatch[3]}` : pubMatch[2];
     return {
       mode: 'public_embed',
-      src: `https://t.me/${pubMatch[1]}/${pubMatch[2]}?embed=1&dark=1`
+      src: `https://t.me/${pubMatch[1]}/${postPath}?embed=1&dark=1`
     };
   }
   return { mode: 'fallback_iframe', src: cleanUrl };
@@ -885,9 +889,9 @@ function toggleSourceInput() {
     urlGroup.style.display = 'block';
     fileGroup.style.display = 'none';
     if (type === 'telegram_video' || type === 'telegram_pdf') {
-      urlInput.placeholder = 'https://t.me/channel_name/123 या डायरेक्ट फाइल लिंक';
+      urlInput.placeholder = 'https://t.me/Vikrantstudy/2/9 या डायरेक्ट फाइल लिंक';
       urlHelper.style.display = 'block';
-      urlHelper.innerText = '💡 टिप: Telegram पोस्ट का कॉपी किया हुआ लिंक (जैसे https://t.me/channel/123) या डायरेक्ट .mp4 / .pdf लिंक पेस्ट करें।';
+      urlHelper.innerText = '💡 टिप: Telegram पोस्ट का कॉपी किया हुआ लिंक (जैसे https://t.me/channel/123 या /channel/2/9) या डायरेक्ट .mp4 / .pdf लिंक पेस्ट करें।';
     } else if (type === 'youtube') {
       urlInput.placeholder = 'https://www.youtube.com/watch?v=... या https://youtu.be/...';
       urlHelper.style.display = 'none';
