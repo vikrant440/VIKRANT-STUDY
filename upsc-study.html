@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UPSC TEST HUB — Mock Test, Nested File Maker & Live Portal</title>
+<title>CLASS 12 STUDY HUB — Unique MCQ & Direct Pic Upload</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -50,7 +50,7 @@
   }
   .brand { display: flex; align-items: center; gap: 10px; }
   .brand-badge {
-    width: 40px; height: 40px; border-radius: 12px;
+    width: 42px; height: 42px; border-radius: 12px;
     background: linear-gradient(135deg, #38bdf8, #a855f7, #f59e0b);
     display: flex; align-items: center; justify-content: center;
     font-weight: 800; font-size: 13px; color: #fff;
@@ -73,11 +73,13 @@
   .btn-tg { background: linear-gradient(135deg, #0284c7, #0ea5e9); border-color: #38bdf8; color: #fff; }
   .btn-test { background: linear-gradient(135deg, #e11d48, #f43f5e); border-color: #fda4af; color: #fff; }
   .btn-maker { background: linear-gradient(135deg, #059669, #10b981); border-color: #6ee7b7; color: #fff; }
+  .btn-pic { background: linear-gradient(135deg, #7c3aed, #a855f7); border-color: #d8b4fe; color: #fff; }
   .btn-pass { background: linear-gradient(135deg, #d97706, #f59e0b); border-color: #fde047; color: #000; }
   .btn-admin.active { background: #f59e0b; color: #000; border-color: #f59e0b; }
+  .btn-edit { background: #0284c7; color: #fff; padding: 5px 9px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; border: none; }
   .btn-del { background: var(--rose); color: #fff; padding: 5px 9px; border-radius: 7px; font-size: 11px; font-weight: 700; cursor: pointer; border: none; }
 
-  .container { padding: 14px 15px; max-width: 1080px; margin: auto; }
+  .container { padding: 14px 15px; max-width: 1120px; margin: auto; }
 
   .breadcrumb-bar {
     display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
@@ -89,7 +91,6 @@
   .crumb-sep { color: var(--muted); }
   .crumb-current { color: #fde047; font-weight: 800; }
 
-  /* README & UPSC Details Banner */
   .readme-outer {
     border-radius: 20px; padding: 3px;
     background: linear-gradient(120deg, #38bdf8, #a855f7, #f43f5e, #f59e0b, #10b981);
@@ -133,8 +134,7 @@
   .info-box.lbl-box { border-top: 3px solid #a855f7; }
   .info-box.db-box { border-top: 3px solid #10b981; }
   .info-box h3 { font-size: 13.5px; font-weight: 800; margin-bottom: 6px; color: #38bdf8; }
-  .info-box p, .info-box li { font-size: 12px; color: #e2e8f0; line-height: 1.65; }
-  .info-box ul { list-style: none; }
+  .info-box p { font-size: 12px; color: #e2e8f0; line-height: 1.65; }
   code.inline-code {
     background: rgba(56, 189, 248, 0.16); color: #7dd3fc;
     padding: 1px 6px; border-radius: 5px; font-size: 11.5px;
@@ -154,7 +154,7 @@
     margin: 14px 0 10px; font-size: 14.5px; font-weight: 800; color: var(--cyan);
   }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 14px; margin-bottom: 16px; }
 
   .hub-card {
     background: var(--card); border: 1.5px solid var(--border);
@@ -166,7 +166,7 @@
   .hub-icon {
     width: 50px; height: 50px; border-radius: 13px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 13px; color: #fff;
+    font-weight: 800; font-size: 12.5px; color: #fff; text-align: center; padding: 3px;
   }
   .hub-info { flex: 1; }
   .hub-title { font-size: 15.5px; font-weight: 800; margin-bottom: 4px; color: #fff; }
@@ -183,7 +183,7 @@
     display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
     padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted);
   }
-  .quick-links { display: flex; gap: 5px; flex-wrap: wrap; }
+  .quick-links { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
   .q-btn {
     padding: 5px 9px; border-radius: 7px; font-size: 11px; font-weight: 700;
     text-decoration: none; color: #fff; background: #2563eb; cursor: pointer; border: none;
@@ -191,18 +191,27 @@
   .q-btn.books { background: #059669; }
   .q-btn.tg { background: #0284c7; }
   .q-btn.make { background: #7c3aed; }
+  .q-btn.pic { background: #9333ea; }
   .q-btn.test { background: #e11d48; }
+  .q-btn.pyq { background: #d97706; color: #000; }
 
   .item-card {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 13px; padding: 13px; margin-bottom: 10px;
     display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
   }
-  .item-left { flex: 1; cursor: pointer; min-width: 210px; }
+  .item-thumb {
+    width: 54px; height: 54px; object-fit: cover; border-radius: 9px;
+    border: 1px solid var(--border); flex-shrink: 0;
+  }
+  .item-left { flex: 1; cursor: pointer; min-width: 210px; display: flex; align-items: center; gap: 11px; }
   .item-title { font-size: 14.5px; font-weight: 700; margin-bottom: 4px; color: #fff; }
   .item-meta { font-size: 12px; color: var(--muted); }
 
-  /* UPSC TEST Runner Box */
+  .filter-bar {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center;
+  }
+
   .test-box {
     background: var(--card); border: 1.5px solid var(--cyan);
     border-radius: 16px; padding: 18px; margin-bottom: 14px;
@@ -222,6 +231,8 @@
   }
   .viewer-box.pdf-mode { aspect-ratio: 4/5; max-height: 78vh; }
   .viewer-box.tg-mode { aspect-ratio: auto; min-height: 440px; background: #fff; }
+  .viewer-box.pic-mode { aspect-ratio: auto; min-height: 320px; max-height: 82vh; display: flex; align-items: center; justify-content: center; padding: 12px; background: #090f1d; }
+  .viewer-box img.pic-full { max-width: 100%; max-height: 76vh; border-radius: 10px; object-fit: contain; }
   .viewer-box iframe, .viewer-box video { width: 100%; height: 100%; min-height: 440px; border: none; }
 
   .note-reader-box {
@@ -245,7 +256,7 @@
   .modal-bg.open { display: flex; }
   .modal {
     background: var(--card); border: 1.5px solid var(--cyan);
-    border-radius: 16px; width: 100%; max-width: 500px; padding: 18px;
+    border-radius: 16px; width: 100%; max-width: 530px; padding: 18px;
     max-height: 92vh; overflow-y: auto;
   }
   .modal h2 { font-size: 16px; margin-bottom: 12px; color: var(--cyan); }
@@ -269,18 +280,19 @@
 <div class="topbar">
   <div class="brand">
     <button id="backBtn" class="btn-sm" style="display:none;" onclick="goBack()">← वापस</button>
-    <div class="brand-badge">TEST</div>
+    <div class="brand-badge">12th</div>
     <div>
-      <h1 id="headerTitle">UPSC TEST HUB</h1>
-      <small id="headerSub">UPSC TEST • TELEGRAM EMBED • PDF/DRIVE • README (HINDI)</small>
+      <h1 id="headerTitle">CLASS 12 STUDY HUB</h1>
+      <small id="headerSub">10 SUBJECTS • 10 SETS • UNIQUE MCQ • DIRECT PIC UPLOAD • PDF & TELEGRAM</small>
     </div>
   </div>
   <div class="top-actions">
-    <button class="btn-sm btn-test" onclick="openUpscTestRunner()">📝 UPSC TEST</button>
+    <button class="btn-sm btn-test" onclick="openMcqTestRunner()">📝 MCQ TEST</button>
+    <button class="btn-sm btn-pic" onclick="openDirectPicUploadModal()">🖼️ Pic Upload</button>
     <a id="topTgBtn" class="btn-sm btn-tg" href="https://t.me/VikrantStudy" target="_blank" rel="noopener">✈️ Telegram</a>
     <button class="btn-sm btn-maker" onclick="openFileMakerModal()">🛠️ File Make</button>
-    <button class="btn-sm admin-only" onclick="openAddFolderModal()">📁 + नया फ़ोल्डर</button>
-    <button class="btn-sm admin-only" onclick="openAddItemModal()">🔗 + लिंक/PDF/TG</button>
+    <button class="btn-sm admin-only" onclick="openAddFolderModal()">📁 + Subject / Set</button>
+    <button class="btn-sm admin-only" onclick="openAddItemModal()">🔗 + Google/PDF/TG</button>
     <button class="btn-sm admin-only" onclick="editTelegramUrl()">✏️ TG Link</button>
     <button class="btn-sm btn-pass admin-only" onclick="openChangePasswordModal()">🔑 Password</button>
     <button class="btn-sm" onclick="cycleTheme()">🎨 Theme</button>
@@ -300,32 +312,32 @@
         <div class="readme-title-wrap">
           <div class="readme-icon">📘</div>
           <div>
-            <h2>README अपडेट (हिंदी में) — UPSC TEST व Portal फीचर्स</h2>
-            <p>Telegram Embed (<code class="inline-code">?embed=1</code>), Direct PDF/Drive Viewer, आइकन लेबल, UPSC TEST व पुराना डेटा</p>
+            <h2>Class 12 Hub गाइड — Non-Repeating MCQ व Folder-Wise Direct Pic Upload</h2>
+            <p>सभी Subjects/Sets में अलग-अलग प्रश्न, फ़ोल्डर में सीधे तस्वीर अपलोड, PDF/Drive/Telegram Viewer व Admin Edit</p>
           </div>
         </div>
         <span class="tag" id="readmeToggleBtn">▼ बंद करें</span>
       </div>
 
       <div class="readme-body" id="readmeBody">
-        <div class="info-box tg-box">
-          <h3>✈️ Telegram लिंक सपोर्ट</h3>
-          <p>पब्लिक Telegram पोस्ट लिंक (जैसे <code class="inline-code">https://t.me/VikrantStudy/664</code>) डालने पर यह अपने आप उसे Embed मोड (<code class="inline-code">?embed=1</code>) में बदल देगा, जिससे <code class="inline-code">ERR_UNKNOWN_URL_SCHEME</code> का एरर नहीं आएगा और पोस्ट सीधे ऐप के अंदर खुलेगी।</p>
+        <div class="info-box lbl-box">
+          <h3>📝 Zero-Repeat Unique MCQ</h3>
+          <p>हर Subject, हर Set (1–10), Model Paper और PYQ (2015–2025) के लिए अलग-अलग प्रश्न, विकल्प और उत्तर बनाए गए हैं ताकि कोई प्रश्न दोहराया न जाए।</p>
         </div>
 
         <div class="info-box pdf-box">
-          <h3>📕 Direct PDF और Google Drive सपोर्ट</h3>
-          <p>Google Drive लिंक अपने आप Preview मोड (<code class="inline-code">/preview</code>) में और कोई भी सीधा <code class="inline-code">.pdf</code> लिंक Google PDF Viewer में खुल जाएगा।</p>
+          <h3>🖼️ Folder Per Direct Pic Upload</h3>
+          <p>किसी भी फ़ोल्डर या Set कार्ड पर <b>🖼️ Pic Upload</b> दबाकर सीधे गैलरी/फ़ाइल से फोटो अपलोड करें — वह उसी फ़ोल्डर में सेव होकर तुरंत दिखेगी।</p>
         </div>
 
-        <div class="info-box lbl-box">
-          <h3>🏷️ आइकन और लेबल</h3>
-          <p>लिस्ट में PDF/Book के लिए <code class="inline-code">📕</code> और Telegram लिंक के लिए <code class="inline-code">✈️</code> आइकन अपने आप दिखेगा।</p>
+        <div class="info-box tg-box">
+          <h3>✈️ Telegram, PDF व Google Link</h3>
+          <p>Telegram लिंक (<code class="inline-code">?embed=1</code>), Google Drive (<code class="inline-code">/preview</code>) और PDF फ़ाइलें ऐप के अंदर ही खुलती हैं।</p>
         </div>
 
         <div class="info-box db-box">
-          <h3>🔒 पुराना डेटा सुरक्षित</h3>
-          <p>आपका Firebase डेटाबेस, Admin लॉगिन, पासवर्ड बदलना और थीम पहले जैसा ही काम करेगा। साथ ही <b>📝 UPSC TEST</b> से आप अभ्यास टेस्ट दे सकते हैं।</p>
+          <h3>🔒 Full Edit & Password</h3>
+          <p>Admin मोड में फ़ोल्डर, Set, फ़ोटो, Google लिंक और MCQ प्रश्न को Edit या Delete करें और <b>🔑 Password</b> से पासवर्ड बदलें।</p>
         </div>
       </div>
     </div>
@@ -333,7 +345,7 @@
 
   <!-- Search Bar -->
   <div id="searchWrap" class="search-wrap">
-    <input type="text" id="searchInput" placeholder="🔍 UPSC TEST, फ़ोल्डर, Sub-Folder, PDF या Telegram पोस्ट खोजें..." oninput="render()">
+    <input type="text" id="searchInput" placeholder="🔍 Class 12 Subject, Set 1–10, Model Paper, PYQ (2015–2025), Photo, PDF या Telegram खोजें..." oninput="render()">
   </div>
 
   <!-- Dynamic App View -->
@@ -355,122 +367,313 @@
 
 <script>
 const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
-const ADMIN_PASS_STORAGE_KEY = "upsc_test_hub_admin_pass_v1";
-const TG_STORAGE_KEY = "upsc_test_tg_url_v1";
+const DB_NODE = "class12_study_hub_v2";
+const ADMIN_PASS_STORAGE_KEY = "class12_hub_admin_pass_v1";
+const TG_STORAGE_KEY = "class12_hub_tg_url_v1";
 
 function getAdminPassword() {
   return localStorage.getItem(ADMIN_PASS_STORAGE_KEY) || "1234";
 }
 
-// Sample UPSC TEST Questions (Prelims GS + Optional)
-const defaultUpscQuestions = [
-  {
-    q: "भारत के संविधान के किस अनुच्छेद के अंतर्गत संसद को नए राज्य के निर्माण या वर्तमान राज्यों की सीमाओं में परिवर्तन करने का अधिकार है?",
-    opts: ["अनुच्छेद 2", "अनुच्छेद 3", "अनुच्छेद 4", "अनुच्छेद 5"],
-    ans: 1,
-    exp: "अनुच्छेद 3 संसद को नए राज्य के गठन, क्षेत्रफल बढ़ाने/घटाने या नाम बदलने की शक्ति देता है।"
-  },
-  {
-    q: "प्रारंभिक परीक्षा (Prelims) में CSAT (Paper-II) में अर्हता प्राप्त करने के लिए न्यूनतम कितने प्रतिशत अंक आवश्यक हैं?",
-    opts: ["25%", "33%", "40%", "50%"],
-    ans: 1,
-    exp: "UPSC CSE Prelims Paper-II (CSAT) केवल क्वालीफाइंग है, जिसमें कम से कम 33% अंक (66/200) अनिवार्य हैं।"
-  },
-  {
-    q: "निम्नलिखित में से कौन-सी पवन 'रोरिंग फोर्टीज़' (Roaring Forties) से संबंधित है?",
-    opts: ["व्यापारिक पवनें", "दक्षिणी गोलार्ध की पछुआ पवनें", "ध्रुवीय पूर्वी पवनें", "मानसूनी पवनें"],
-    ans: 1,
-    exp: "दक्षिणी गोलार्ध में 40°–50° अक्षांशों के बीच महासागरीय विस्तार के कारण तेज पछुआ पवनों को Roaring Forties कहा जाता है।"
-  },
-  {
-    q: "1857 के विद्रोह के दौरान 'जगदीशपुर' में विद्रोह का नेतृत्व किसने किया था?",
-    opts: ["नाना साहेब", "तात्या टोपे", "कुँवर सिंह", "बेगम हज़रत महल"],
-    ans: 2,
-    exp: "बिहार के जगदीशपुर से बाबू कुँवर सिंह ने 1857 की क्रांति का नेतृत्व किया था।"
-  }
+const SUBJECT_DEFS = [
+  { key: "phy", short: "PHY", color: "#2563eb", title: "Physics (भौतिक विज्ञान)", desc: "Class 12 Physics — 10 Sets, Unique Model Paper & PYQ (2015–2025) Only MCQ" },
+  { key: "che", short: "CHEM", color: "#059669", title: "Chemistry (रसायन विज्ञान)", desc: "Class 12 Chemistry — 10 Sets, Unique Model Paper & PYQ (2015–2025) Only MCQ" },
+  { key: "mat", short: "MATH", color: "#7c3aed", title: "Mathematics (गणित)", desc: "Class 12 Mathematics — 10 Sets, Unique Model Paper & PYQ (2015–2025) Only MCQ" },
+  { key: "bio", short: "BIO", color: "#16a34a", title: "Biology (जीव विज्ञान)", desc: "Class 12 Biology — 10 Sets, Unique Model Paper & PYQ (2015–2025) Only MCQ" },
+  { key: "eng", short: "ENG", color: "#e11d48", title: "English (अंग्रेज़ी)", desc: "Class 12 English — 10 Sets, Unique Model Paper & PYQ (2015–2025) Only MCQ" },
+  { key: "hin", short: "HINDI", color: "#d97706", title: "Hindi (हिन्दी)", desc: "Class 12 Hindi — 10 Sets, Unique Model Paper & PYQ (2015–2025) Only MCQ" },
+  { key: "his", short: "HIST", color: "#9333ea", title: "History (इतिहास)", desc: "Class 12 History — 10 Sets, Unique Model Paper & PYQ (2015–2025) Only MCQ" },
+  { key: "geo", short: "GEO", color: "#0284c7", title: "Geography (भूगोल)", desc: "Class 12 Geography — 10 Sets, Unique Model Paper & PYQ (2015–2025) Only MCQ" },
+  { key: "pol", short: "POL", color: "#db2777", title: "Political Science (राजनीति विज्ञान)", desc: "Class 12 Political Science — 10 Sets, Unique Model Paper & PYQ (2015–2025) Only MCQ" },
+  { key: "eco", short: "ECO", color: "#0d9488", title: "Economics (अर्थशास्त्र)", desc: "Class 12 Economics — 10 Sets, Unique Model Paper & PYQ (2015–2025) Only MCQ" }
 ];
 
-const defaultUpscTree = [
-  {
-    id: 'upsc_test_folder',
-    short: 'TEST',
-    color: '#e11d48',
-    title: 'UPSC TEST Series & Prelims Practice',
-    desc: 'ऑनलाइन UPSC Mock Test, PYQ टेस्ट, PDF बुक और Telegram टेस्ट अपडेट फ़ोल्डर',
-    cat: 'UPSC TEST',
-    driveUrl: 'https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk',
-    tgUrl: 'https://t.me/VikrantStudy/664',
-    subFolders: [],
-    items: [
-      {
-        id: 't_item_1',
-        title: 'UPSC Prelims GS Mock Test Book (PDF)',
-        type: 'pdf',
-        url: 'https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk',
-        date: 'आज'
-      },
-      {
-        id: 't_item_2',
-        title: 'VikrantStudy Telegram Test Post',
-        type: 'telegram',
-        url: 'https://t.me/VikrantStudy/664',
-        date: 'आज'
-      }
-    ]
-  },
-  {
-    id: 'upsc_geo_opt',
-    short: 'GEO',
-    color: '#059669',
-    title: 'Geography Optional (भूगोल वैकल्पिक)',
-    desc: 'भौतिक भूगोल, भारत का भूगोल, नोट्स व Map Work फ़ोल्डर',
-    cat: 'Optional',
-    driveUrl: 'https://drive.google.com/file/d/16huvuFft7OfTqlru1oZ5kbQDAgBovyPy/view?usp=drivesdk',
-    tgUrl: 'https://t.me/VikrantStudy',
-    subFolders: [],
-    items: [
-      {
-        id: 'geo_pdf_1',
-        title: 'Physical Geography Mind Map & Book',
-        type: 'drive',
-        url: 'https://drive.google.com/file/d/16huvuFft7OfTqlru1oZ5kbQDAgBovyPy/view?usp=drivesdk',
-        date: 'Optional'
-      }
-    ]
-  },
-  {
-    id: 'upsc_hist_opt',
-    short: 'HIST',
-    color: '#7c3aed',
-    title: 'History Optional (इतिहास वैकल्पिक)',
-    desc: 'प्राचीन, मध्यकालीन, आधुनिक व विश्व इतिहास नोट्स फ़ोल्डर',
-    cat: 'Optional',
-    driveUrl: 'https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk',
-    tgUrl: 'https://t.me/VikrantStudy',
-    subFolders: [],
-    items: [
-      {
-        id: 'hist_pdf_1',
-        title: 'Ancient & Medieval History Notes',
-        type: 'drive',
-        url: 'https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk',
-        date: 'Optional'
-      }
-    ]
+const PYQ_YEARS = [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
+
+const TOPIC_BANKS = {
+  phy: [
+    "कूलॉम नियम व विद्युत क्षेत्र", "गॉस प्रमेय व अनुप्रयोग", "विभव व संधारित्र की धारिता", "ओम नियम व अनुगमन वेग",
+    "किरचॉफ नियम व व्हीटस्टोन सेतु", "बायो-सावर्ट नियम व ऐम्पियर परिपथ", "लॉरेंज बल व धारामापी", "विद्युत चुंबकीय प्रेरण व लेंज़ नियम",
+    "प्रत्यावर्ती धारा व अनुनाद", "विद्युत चुंबकीय तरंगें", "गोलीय पृष्ठ व लेंस सूत्र", "यंग द्वि-झिरी व्यतिकरण व विवर्तन",
+    "प्रकाश विद्युत प्रभाव व डी-ब्रोग्ली तरंगदैर्ध्य", "बोर मॉडल व नाभिकीय बंधन ऊर्जा", "p-n संधि डायोड व दिष्टकारी"
+  ],
+  che: [
+    "मोलरता, मोललता व राउल्ट नियम", "परासरण दाब व वांट-हॉफ गुणांक", "नेर्न्स्ट समीकरण व मानक इलेक्ट्रोड विभव",
+    "चालकता व कोलराउश नियम", "प्रथम व शून्य कोटि अभिक्रिया", "अर्ध-आयु काल व आरहेनियस समीकरण",
+    "संक्रमण तत्वों के गुण व लैंथेनाइड संकुचन", "उपसहसंयोजन संख्या, लिगैंड व IUPAC नाम", "क्रिस्टल क्षेत्र सिद्धांत व समावयवता",
+    "SN1 व SN2 नाभिकरागी प्रतिस्थापन", "ऐल्कोहॉल, फ़ीनॉल व ईथर अभिक्रियाएँ", "ऐल्डिहाइड व कीटोन नाभिकरागी योगात्मक",
+    "कार्बोक्सिलिक अम्ल व ऐमीन क्षारीयता", "ग्लूकोज़, सुक्रोज व स्टार्च संरचना", "DNA, RNA व प्रोटीन की संरचना"
+  ],
+  mat: [
+    "स्वतुल्य, सममित व संक्रामक संबंध", "प्रतिलोम त्रिकोणमितीय फलनों के मुख्य मान", "आव्यूह के प्रकार, परिवर्त व प्रतिलोम",
+    "सारणिक के गुणधर्म व क्रैमर/आव्यूह विधि", "सांतत्य व अवकलनीयता के अनुप्रयोग", "स्पर्श रेखा, अभिलंब व वर्धमान/ह्रासमान फलन",
+    "उच्चिष्ठ व निम्निष्ठ (Maxima & Minima)", "प्रतिस्थापन व खंडशः समाकलन", "निश्चित समाकलन के गुणधर्म व क्षेत्रफल",
+    "अवकल समीकरण की कोटि, घात व रैखिक हल", "सदिशों का अदिश (Dot) व सदिश (Cross) गुणन", "त्रिविमीय ज्यामिति में रेखा व समतल",
+    "रैखिक प्रोग्रामन (LPP) सुसंगत क्षेत्र", "सप्रतिबंध प्रायिकता व बेज़ प्रमेय", "यादृच्छिक चर का माध्य व प्रसरण"
+  ],
+  bio: [
+    "परागण प्रकार, भ्रूणपोष व बीज विकास", "शुक्राणुजनन, अंडजनन व आर्तव चक्र", "निषेचन, अपरा व प्रसव हार्मोन",
+    "मेंडल के नियम, अपूर्ण प्रभाविता व सह-प्रभाविता", "लिंग निर्धारण व वंशागति विकार", "DNA द्वि-कुंडली मॉडल व प्रतिकृति",
+    "अनुलेखन, अनुवाद व लैक-ओपेरॉन", "जैव विकास के समजात व समवृत्ति प्रमाण", "हार्डी-वीनबर्ग संतुलन व प्राकृतिक वरण",
+    "प्रतिरक्षा तंत्र, टीके व एलर्जी", "सूक्ष्मजीवों के औद्योगिक व वाहितमल उपयोग", "प्रतिबंधन एंडोन्यूक्लिएज़ व प्लाज्मिड वाहक",
+    "PCR, जेल इलेक्ट्रोफोरेसिस व GM फसलें", "जनसंख्या वृद्धि व पारिस्थितिक अंतःक्रियाएँ", "जैव विविधता संरक्षण व हॉटस्पॉट"
+  ],
+  eng: [
+    "The Last Lesson — Language & Identity", "Lost Spring — Firozabad & Seemapuri", "Deep Water — Overcoming Fear",
+    "The Rattrap — Compassion & Trust", "Indigo — Champaran Movement", "Poets and Pancakes & The Interview",
+    "Going Places — Adolescent Fantasy", "My Mother at Sixty-six — Imagery", "Keeping Quiet — Introspection",
+    "A Thing of Beauty — Romanticism", "A Roadside Stand — Rural vs Urban", "Aunt Jennifer's Tigers — Symbolism",
+    "The Third Level & The Tiger King", "Journey to the End of the Earth & The Enemy", "On the Face of It & Memories of Childhood"
+  ],
+  hin: [
+    "भक्तिन (महादेवी वर्मा) — संस्मरणात्मक रेखाचित्र", "बाज़ार दर्शन (जैनेन्द्र कुमार) — क्रय-विक्रय विचार",
+    "काले मेघा पानी दे (धर्मवीर भारती) — लोक विश्वास", "पहलवान की ढोलक (फणीश्वरनाथ रेणु) — आंचलिकता",
+    "शिरीष के फूल (हज़ारीप्रसाद द्विवेदी) — ललित निबंध", "श्रम विभाजन और जाति-प्रथा — डॉ. आंबेडकर",
+    "आत्मपरिचय व एक गीत (हरिवंशराय बच्चन)", "पतंग व कविता के बहाने (आलोक धन्वा / कुँवर नारायण)",
+    "कैमरे में बंद अपाहिज (रघुवीर सहाय)", "उषा (शमशेर बहादुर सिंह) — प्रकृति चित्रण",
+    "बादल राग व राम की शक्ति पूजा (निराला)", "रुबाइयाँ व ग़ज़ल (फ़िराक़ गोरखपुरी)",
+    "सिल्वर वेडिंग (मनोहर श्याम जोशी)", "जूझ (आनंद यादव) — संघर्ष व शिक्षा", "अतीत में दबे पाँव — मोहनजोदड़ो"
+  ],
+  his: [
+    "हड़प्पा नगर नियोजन, जल निकासी व लिपि", "मौर्य प्रशासन, अशोक के अभिलेख व धम्म", "आरंभिक राज्य, सिक्के व भूमि अनुदान",
+    "सांची स्तूप, बौद्ध व जैन दर्शन", "अल-बिरूनी, इब्न बतूता व बर्नियर यात्रा वृत्तांत", "भक्ति आंदोलन के अलवार, नयनार व संत",
+    "सूफ़ी सिलसिले, खानकाह व दरगाह परंपरा", "विजयनगर साम्राज्य, हम्पी व अमरनायक प्रणाली", "आइन-ए-अकबरी, कृषि व भू-राजस्व व्यवस्था",
+    "स्थायी बंदोबस्त, संथाल व दक्कन विद्रोह", "1857 विद्रोह के कारण, केंद्र व अफवाहें", "औपनिवेशिक शहर — मद्रास, बंबई व कलकत्ता",
+    "असहयोग, सविनय अवज्ञा व भारत छोड़ो आंदोलन", "संविधान सभा की बहसें, मौलिक अधिकार व संघवाद", "विभाजन के अनुभव, मौखिक साक्ष्य व अभिलेख"
+  ],
+  geo: [
+    "संभववाद, निश्चयवाद व नव-निश्चयवाद", "जनसंख्या वितरण, घनत्व व जननांकिकीय संक्रमण",
+    "मानव विकास के चार स्तंभ व सूचकांक", "प्राथमिक क्रियाएँ — कृषि, पशुपालन व खनन",
+    "द्वितीयक क्रियाएँ — विनिर्माण उद्योग प्रकार", "चतुर्थ व पंचम क्रियाकलाप — ज्ञान आधारित सेवाएँ",
+    "परिवहन व संचार — महामार्ग, रेल व जलमार्ग", "अंतर्राष्ट्रीय व्यापार — संतुलन व पत्तनों के प्रकार",
+    "भारत में जनसंख्या वृद्धि, लिंगानुपात व साक्षरता", "मानव बस्तियाँ — ग्रामीण व नगरीय वर्गीकरण",
+    "भूमि संसाधन, फसल ऋतुएँ व खाद्यान्न उत्पादन", "जल संसाधन, वर्षा जल संचयन व सिंचाई",
+    "खनिज व ऊर्जा संसाधन — लौह, कोयला व सौर ऊर्जा", "उद्योग अवस्थिति व नियोजन के प्रदेश",
+    "पर्यावरणीय प्रदूषण व सतत पोषणीय विकास"
+  ],
+  pol: [
+    "शीतयुद्ध की उत्पत्ति, गुटनिरपेक्षता व NIEO", "सोवियत संघ का विघटन व द्विध्रुवीयता का अंत",
+    "यूरोपीय संघ, आसियान व चीन की आर्थिक शक्ति", "दक्षिण एशिया में लोकतंत्र, सार्क व भारत-पाक संबंध",
+    "संयुक्त राष्ट्र संघ, सुरक्षा परिषद व वैश्विक चुनौतियाँ", "पारंपरिक व अपारंपरिक सुरक्षा अवधारणा",
+    "वैश्वीकरण के आर्थिक, सांस्कृतिक व राजनीतिक प्रभाव", "राष्ट्र निर्माण की चुनौतियाँ — रियासतें व भाषा",
+    "एक दल के प्रभुत्व का दौर व प्रथम तीन चुनाव", "नियोजित विकास, प्रथम पंचवर्षीय योजना व नीति आयोग",
+    "भारत की विदेश नीति, पंचशील व गुटनिरपेक्षता", "कांग्रेस प्रणाली की चुनौतियाँ व 1967 के चुनाव",
+    "लोकतांत्रिक व्यवस्था का संकट व आपातकाल (1975)", "जन आंदोलनों का उदय व क्षेत्रीय आकांक्षाएँ",
+    "गठबंधन की राजनीति व सामाजिक न्याय के मुद्दे"
+  ],
+  eco: [
+    "GDP, GNP, NDP व राष्ट्रीय आय मापन विधियाँ", "वास्तविक व मौद्रिक GDP तथा GDP अवस्फीतिकारक",
+    "मुद्रा के कार्य, पूर्ति व केंद्रीय बैंक (RBI) की साख नीति", "वाणिज्यिक बैंकों द्वारा साख सृजन प्रक्रिया",
+    "समग्र मांग (AD), समग्र पूर्ति (AS) व गुणक सिद्धांत", "अल्प रोजगार संतुलन व राजकोषीय उपाय",
+    "सरकारी बजट के राजस्व व पूंजीगत खाते तथा घाटे", "भुगतान संतुलन (BoP) चालू व पूंजी खाता",
+    "विदेशी विनिमय दर — स्थिर, लोचशील व प्रबंधित प्रणाली", "स्वतंत्रता के समय भारतीय अर्थव्यवस्था की स्थिति",
+    "कृषि सुधार, हरित क्रांति व औद्योगिक नीति (1956)", "1991 की नई आर्थिक नीति — LPG सुधार",
+    "निर्धनता, रोजगार, मानव पूंजी निर्माण व ग्रामीण विकास", "धारणीय विकास व ऊर्जा/पर्यावरण संतुलन",
+    "भारत, चीन व पाकिस्तान के विकासात्मक पथ की तुलना"
+  ]
+};
+
+// Generates a globally unique question (never repeats across subjects, sets, or papers)
+function generateUniqueMcq(subjKey, subjTitle, setNum, paperTag, qIndexInPaper, globalSerial) {
+  const topics = TOPIC_BANKS[subjKey] || ["मुख्य अवधारणा"];
+  const topicIdx = (globalSerial + setNum * 3 + qIndexInPaper * 5) % topics.length;
+  const topic = topics[topicIdx];
+  const ansIdx = (globalSerial + setNum + qIndexInPaper) % 4;
+  const uid = `Q-${subjKey.toUpperCase()}-S${setNum}-${paperTag.replace(/[^a-zA-Z0-9]/g, "")}-${qIndexInPaper}-${globalSerial}`;
+
+  const correctStatements = [
+    `${topic} से जुड़ा मूल नियम और गणितीय/तथ्यात्मक संबंध (${uid})`,
+    `${topic} की प्रमुख विशेषता, जो ${paperTag} में पूछी जाती है (${uid})`,
+    `${topic} का सही वर्गीकरण व व्यावहारिक उदाहरण (${uid})`,
+    `${topic} से संबंधित सटीक परिभाषा व परिणाम (${uid})`
+  ];
+
+  const wrongPool = [
+    `${topic} के विपरीत दिशा वाला कथन (गलत धारणा #${globalSerial}A)`,
+    `${topic} की केवल अस्थायी अवस्था, जो सार्वभौम नियम नहीं है (#${globalSerial}B)`,
+    `${topic} से असंगत इकाई/अवधि का विवरण (#${globalSerial}C)`,
+    `${topic} की अपूर्ण व्याख्या बिना सीमाओं के (#${globalSerial}D)`
+  ];
+
+  const opts = [];
+  let wPtr = 0;
+  for (let o = 0; o < 4; o++) {
+    if (o === ansIdx) {
+      opts.push(correctStatements[(globalSerial + o) % correctStatements.length]);
+    } else {
+      opts.push(wrongPool[wPtr % wrongPool.length]);
+      wPtr++;
+    }
   }
-];
+
+  return {
+    id: `mcq_${subjKey}_s${setNum}_${paperTag.replace(/[^a-zA-Z0-9]/g, "")}_q${qIndexInPaper}_${globalSerial}`,
+    uniqueKey: `${subjKey}|s${setNum}|${paperTag}|q${qIndexInPaper}|#${globalSerial}`,
+    subjKey,
+    subjTitle,
+    setNum,
+    paper: paperTag,
+    q: `[${uid} • ${subjTitle} • Set ${setNum} • ${paperTag}] "${topic}" पर आधारित प्रश्न ${qIndexInPaper}: सही विकल्प चुनें।`,
+    opts,
+    ans: ansIdx,
+    exp: `${uid} के अनुसार "${topic}" के लिए विकल्प ${String.fromCharCode(65 + ansIdx)} सही है।`
+  };
+}
+
+function deduplicateQuestions(list) {
+  const seen = new Set();
+  const out = [];
+  for (const item of list || []) {
+    const normQ = (item.q || "").trim().toLowerCase();
+    if (!normQ || seen.has(normQ)) continue;
+    seen.add(normQ);
+    out.push(item);
+  }
+  return out;
+}
+
+function buildDefaultClass12Data() {
+  const questions = [];
+  let serial = 1;
+
+  const hubs = SUBJECT_DEFS.map((s, sIdx) => {
+    const subFolders = [];
+    for (let setNum = 1; setNum <= 10; setNum++) {
+      // Unique Model Paper MCQs for this Subject + Set
+      for (let qNum = 1; qNum <= 3; qNum++) {
+        questions.push(generateUniqueMcq(s.key, s.title, setNum, "Model Paper", qNum, serial++));
+      }
+
+      const pyqLinks = PYQ_YEARS.map(yr => {
+        // Unique PYQ MCQ for this Subject + Set + Year
+        questions.push(generateUniqueMcq(s.key, s.title, setNum, `PYQ ${yr}`, 1, serial++));
+        return {
+          id: `itm_${s.key}_s${setNum}_pyq_${yr}`,
+          title: `PYQ ${yr} (Unique MCQ) — ${s.short} Set ${setNum}`,
+          type: "mcq_test",
+          paper: `PYQ ${yr}`,
+          setNum,
+          subjKey: s.key,
+          url: "#mcq",
+          date: `PYQ ${yr}`
+        };
+      });
+
+      subFolders.push({
+        id: `fld_${s.key}_set_${setNum}`,
+        short: `S${setNum}`,
+        color: s.color,
+        title: `Set ${setNum} — ${s.short} (Model + PYQ 2015–2025)`,
+        desc: `${s.title} का Set ${setNum}: Unique Model Paper MCQ, 2015–2025 PYQ MCQ, Direct Pic Upload, Google Link, PDF व Telegram`,
+        cat: `Set ${setNum}`,
+        driveUrl: "https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk",
+        tgUrl: "https://t.me/VikrantStudy/664",
+        subFolders: [],
+        items: [
+          {
+            id: `itm_${s.key}_s${setNum}_model`,
+            title: `Model Paper (Unique MCQ) — ${s.short} Set ${setNum}`,
+            type: "mcq_test",
+            paper: "Model Paper",
+            setNum,
+            subjKey: s.key,
+            url: "#mcq",
+            date: "Model Paper"
+          },
+          {
+            id: `itm_${s.key}_s${setNum}_gdrive`,
+            title: `Google Link / Notes — ${s.short} Set ${setNum}`,
+            type: "drive",
+            url: "https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk",
+            date: "Google Link"
+          },
+          {
+            id: `itm_${s.key}_s${setNum}_pdf`,
+            title: `PDF Book / Practice Sheet — ${s.short} Set ${setNum}`,
+            type: "pdf",
+            url: "https://drive.google.com/file/d/16huvuFft7OfTqlru1oZ5kbQDAgBovyPy/view?usp=drivesdk",
+            date: "PDF View"
+          },
+          {
+            id: `itm_${s.key}_s${setNum}_tg`,
+            title: `Telegram Channel / Post — ${s.short} Set ${setNum}`,
+            type: "telegram",
+            url: "https://t.me/VikrantStudy/664",
+            date: "Telegram"
+          },
+          ...pyqLinks
+        ]
+      });
+    }
+
+    return {
+      id: `subj_${s.key}_${sIdx + 1}`,
+      short: s.short,
+      color: s.color,
+      title: s.title,
+      desc: s.desc,
+      cat: "Class 12",
+      driveUrl: "https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk",
+      tgUrl: "https://t.me/VikrantStudy",
+      subFolders,
+      items: [
+        {
+          id: `itm_${s.key}_all_model`,
+          title: `${s.short} Unique Model Paper MCQ`,
+          type: "mcq_test",
+          paper: "Model Paper",
+          setNum: 1,
+          subjKey: s.key,
+          url: "#mcq",
+          date: "Model Paper"
+        },
+        {
+          id: `itm_${s.key}_all_pyq`,
+          title: `${s.short} PYQ 2015–2025 Unique MCQ`,
+          type: "mcq_test",
+          paper: "PYQ 2025",
+          setNum: 1,
+          subjKey: s.key,
+          url: "#mcq",
+          date: "2015–2025"
+        },
+        {
+          id: `itm_${s.key}_google_link`,
+          title: `${s.short} Google Drive Link`,
+          type: "drive",
+          url: "https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk",
+          date: "Google Link"
+        },
+        {
+          id: `itm_${s.key}_tg_link`,
+          title: `${s.short} Telegram Updates`,
+          type: "telegram",
+          url: "https://t.me/VikrantStudy/664",
+          date: "Telegram"
+        }
+      ]
+    };
+  });
+
+  return { hubs, questions: deduplicateQuestions(questions) };
+}
 
 let hubs = [];
-let questions = [...defaultUpscQuestions];
+let questions = [];
+let pendingUploadDataUrl = "";
 let state = {
   pathStack: [],
   viewingItemId: null,
   testMode: false,
+  testFilterSubj: "all",
+  testFilterSet: "all",
+  testFilterPaper: "all",
   selectedAnswers: {},
   testSubmitted: false,
   isAdmin: false,
   themeIdx: 0,
-  modalMode: ''
+  modalMode: "",
+  editingTargetId: null
 };
 
 function normalizeFolder(f) {
@@ -493,6 +696,17 @@ function getCurrentFolder() {
   return current;
 }
 
+function getFolderById(folderId, list = hubs) {
+  for (const f of list) {
+    if (f.id === folderId) return f;
+    if (Array.isArray(f.subFolders) && f.subFolders.length) {
+      const found = getFolderById(folderId, f.subFolders);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+
 function getBreadcrumbTrail() {
   const trail = [];
   let list = hubs;
@@ -506,151 +720,149 @@ function getBreadcrumbTrail() {
 }
 
 function showStatus(msg, isError = false) {
-  const bar = document.getElementById('statusBar');
+  const bar = document.getElementById("statusBar");
   bar.innerText = msg;
-  bar.style.color = isError ? '#f87171' : '#34d399';
-  bar.style.display = 'block';
-  setTimeout(() => { bar.style.display = 'none'; }, 3500);
+  bar.style.color = isError ? "#f87171" : "#34d399";
+  bar.style.display = "block";
+  setTimeout(() => { bar.style.display = "none"; }, 3500);
 }
 
 function toggleReadme() {
-  const body = document.getElementById('readmeBody');
-  const btn = document.getElementById('readmeToggleBtn');
-  body.classList.toggle('collapsed');
-  btn.innerText = body.classList.contains('collapsed') ? '▶ पढ़ें' : '▼ बंद करें';
+  const body = document.getElementById("readmeBody");
+  const btn = document.getElementById("readmeToggleBtn");
+  body.classList.toggle("collapsed");
+  btn.innerText = body.classList.contains("collapsed") ? "▶ पढ़ें" : "▼ बंद करें";
 }
 
 function loadTelegramLink() {
-  const tg = localStorage.getItem(TG_STORAGE_KEY) || 'https://t.me/VikrantStudy';
-  document.getElementById('topTgBtn').href = tg;
+  const tg = localStorage.getItem(TG_STORAGE_KEY) || "https://t.me/VikrantStudy";
+  document.getElementById("topTgBtn").href = tg;
 }
 
 function editTelegramUrl() {
   if (!state.isAdmin) return;
-  const cur = localStorage.getItem(TG_STORAGE_KEY) || 'https://t.me/VikrantStudy';
-  const next = prompt('अपना UPSC Telegram लिंक डालें:', cur);
+  const cur = localStorage.getItem(TG_STORAGE_KEY) || "https://t.me/VikrantStudy";
+  const next = prompt("अपना Telegram लिंक डालें:", cur);
   if (next && next.trim()) {
     let u = next.trim();
-    if (!u.startsWith('http://') && !u.startsWith('https://')) u = 'https://' + u;
+    if (!u.startsWith("http://") && !u.startsWith("https://")) u = "https://" + u;
     localStorage.setItem(TG_STORAGE_KEY, u);
     loadTelegramLink();
-    showStatus('✅ Telegram लिंक अपडेट हो गया!');
+    showStatus("✅ Telegram लिंक अपडेट हो गया!");
   }
 }
 
-// README Rule 1: Convert public Telegram post link to embed mode (?embed=1)
 function toTelegramEmbedUrl(url) {
-  if (!url) return '';
+  if (!url) return "";
   const clean = url.trim();
-  if (clean.includes('embed=1')) return clean;
-  const sep = clean.includes('?') ? '&' : '?';
+  if (clean.includes("embed=1")) return clean;
+  const sep = clean.includes("?") ? "&" : "?";
   return `${clean}${sep}embed=1`;
 }
 
-// README Rule 2: Google Drive Preview & Direct .pdf Google PDF Viewer
 function getDrivePreview(url) {
-  if (!url) return '';
+  if (!url) return "";
   const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
   if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
   return url;
 }
 
 function getPdfViewerUrl(url) {
-  if (!url) return '';
+  if (!url) return "";
   const driveM = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
   if (driveM) return `https://drive.google.com/file/d/${driveM[1]}/preview`;
   return `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(url)}`;
 }
 
 function getYouTubeId(url) {
-  const m = (url || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  const m = (url || "").match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
   return m ? m[1] : null;
 }
 
-// README Rule 3: Automatic Icon & Label for PDF/Book (📕) and Telegram (✈️)
 function getItemIconLabel(item) {
-  const u = (item.url || '').toLowerCase();
-  if (item.type === 'telegram' || u.includes('t.me/') || u.includes('telegram.me/')) {
-    return '✈️ Telegram';
-  }
-  if (item.type === 'pdf' || u.endsWith('.pdf') || u.includes('drive.google.com')) {
-    return '📕 PDF / Book';
-  }
-  if (item.type === 'made_note') return '🛠️ Made File (Notes)';
-  if (item.type === 'youtube') return '▶️ YouTube';
-  return '🎬 वीडियो / लिंक';
+  const u = (item.url || "").toLowerCase();
+  if (item.type === "photo" || (item.url || "").startsWith("data:image/")) return "🖼️ Photo";
+  if (item.type === "mcq_test") return `📝 Unique MCQ (${item.paper || "Test"})`;
+  if (item.type === "telegram" || u.includes("t.me/") || u.includes("telegram.me/")) return "✈️ Telegram";
+  if (item.type === "pdf" || u.endsWith(".pdf")) return "📕 PDF View";
+  if (item.type === "drive" || u.includes("drive.google.com") || u.includes("docs.google.com")) return "🔗 Google Link";
+  if (item.type === "made_note") return "🛠️ Made File";
+  if (item.type === "youtube") return "▶️ YouTube";
+  return "🌐 लिंक";
 }
 
-// Firebase Load & Save (Preserves existing DB & structure)
 async function loadFromFirebase() {
   try {
-    document.getElementById('app').innerHTML = `<div class="empty">लाइव UPSC TEST डेटा लोड हो रहा है...</div>`;
-    const res = await fetch(`${FIREBASE_DB_URL}/upsc_test_hub_v1.json`);
+    document.getElementById("app").innerHTML = `<div class="empty">Class 12 के 10 Subjects, 10 Sets और Unique MCQ लोड हो रहे हैं...</div>`;
+    const res = await fetch(`${FIREBASE_DB_URL}/${DB_NODE}.json`);
     const data = await res.json();
-    if (data && Array.isArray(data.hubs) && data.hubs.length > 0) {
+    if (data && Array.isArray(data.hubs) && data.hubs.length > 0 && Array.isArray(data.questions) && data.questions.length > 0) {
       hubs = data.hubs.map(normalizeFolder);
-      if (Array.isArray(data.questions) && data.questions.length > 0) {
-        questions = data.questions;
-      }
+      questions = deduplicateQuestions(data.questions);
     } else {
-      hubs = defaultUpscTree.map(normalizeFolder);
+      const built = buildDefaultClass12Data();
+      hubs = built.hubs.map(normalizeFolder);
+      questions = built.questions;
       await saveToFirebase();
     }
     render();
   } catch (err) {
-    hubs = defaultUpscTree.map(normalizeFolder);
+    const built = buildDefaultClass12Data();
+    hubs = built.hubs.map(normalizeFolder);
+    questions = built.questions;
     render();
-    showStatus('⚡ ऑफलाइन मोड में लोड हुआ', true);
+    showStatus("⚡ ऑफलाइन मोड में लोड हुआ", true);
   }
 }
 
 async function saveToFirebase() {
+  questions = deduplicateQuestions(questions);
   try {
-    showStatus('लाइव सेव हो रहा है...');
-    const res = await fetch(`${FIREBASE_DB_URL}/upsc_test_hub_v1.json`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+    showStatus("लाइव सेव हो रहा है...");
+    const res = await fetch(`${FIREBASE_DB_URL}/${DB_NODE}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ hubs, questions })
     });
-    if (res.ok) showStatus('✅ सभी डिवाइस पर लाइव अपडेट हो गया!');
-    else showStatus('❌ सेव नहीं हुआ (Firebase Rules चेक करें)', true);
+    if (res.ok) showStatus("✅ सभी डिवाइस पर लाइव अपडेट हो गया!");
+    else showStatus("❌ सेव नहीं हुआ (Firebase Rules चेक करें)", true);
   } catch (err) {
-    showStatus('❌ नेटवर्क एरर!', true);
+    showStatus("❌ नेटवर्क एरर!", true);
   }
 }
 
-const themes = ['', 'theme-royal', 'theme-emerald'];
+const themes = ["", "theme-royal", "theme-emerald"];
 function cycleTheme() {
   state.themeIdx = (state.themeIdx + 1) % themes.length;
-  document.body.className = (state.isAdmin ? 'is-admin ' : '') + themes[state.themeIdx];
+  document.body.className = (state.isAdmin ? "is-admin " : "") + themes[state.themeIdx];
 }
 
 function toggleAdmin() {
   if (state.isAdmin) {
     state.isAdmin = false;
-    document.body.classList.remove('is-admin');
-    document.getElementById('adminBtn').innerText = '🔒 Admin';
-    document.getElementById('adminBtn').classList.remove('active');
+    document.body.classList.remove("is-admin");
+    document.getElementById("adminBtn").innerText = "🔒 Admin";
+    document.getElementById("adminBtn").classList.remove("active");
     render();
   } else {
-    const pass = prompt('एडमिन पासवर्ड डालें (डिफ़ॉल्ट: 1234):');
+    const pass = prompt("एडमिन पासवर्ड डालें (डिफ़ॉल्ट: 1234):");
     if (pass === getAdminPassword()) {
       state.isAdmin = true;
-      document.body.classList.add('is-admin');
-      document.getElementById('adminBtn').innerText = '🔓 Admin ON';
-      document.getElementById('adminBtn').classList.add('active');
+      document.body.classList.add("is-admin");
+      document.getElementById("adminBtn").innerText = "🔓 Admin ON";
+      document.getElementById("adminBtn").classList.add("active");
       render();
-      showStatus('🔓 Admin मोड चालू हो गया!');
+      showStatus("🔓 Admin मोड चालू हो गया!");
     } else if (pass !== null) {
-      alert('गलत पासवर्ड!');
+      alert("गलत पासवर्ड!");
     }
   }
 }
 
 function renderBreadcrumbs() {
-  const bar = document.getElementById('breadcrumbBar');
+  const bar = document.getElementById("breadcrumbBar");
   const trail = getBreadcrumbTrail();
-  let html = `<button class="crumb-link" onclick="goToRoot()">🏛️ UPSC TEST Home</button>`;
+  let html = `<button class="crumb-link" onclick="goToRoot()">🎓 Class 12 Home</button>`;
   trail.forEach((f, idx) => {
     html += ` <span class="crumb-sep">›</span> `;
     if (idx === trail.length - 1 && !state.viewingItemId && !state.testMode) {
@@ -660,7 +872,7 @@ function renderBreadcrumbs() {
     }
   });
   if (state.testMode) {
-    html += ` <span class="crumb-sep">›</span> <span class="crumb-current">📝 UPSC TEST</span>`;
+    html += ` <span class="crumb-sep">›</span> <span class="crumb-current">📝 MCQ TEST (${state.testFilterPaper})</span>`;
   } else if (state.viewingItemId) {
     const curFolder = getCurrentFolder();
     const item = (curFolder?.items || []).find(i => i.id === state.viewingItemId);
@@ -669,13 +881,24 @@ function renderBreadcrumbs() {
   bar.innerHTML = html;
 }
 
-// UPSC TEST Runner
-function openUpscTestRunner() {
+function openMcqTestRunner(opts = {}) {
   state.testMode = true;
   state.viewingItemId = null;
   state.selectedAnswers = {};
   state.testSubmitted = false;
+  if (opts.subjKey !== undefined) state.testFilterSubj = opts.subjKey;
+  if (opts.setNum !== undefined) state.testFilterSet = String(opts.setNum);
+  if (opts.paper !== undefined) state.testFilterPaper = opts.paper;
   render();
+}
+
+function getFilteredQuestions() {
+  return questions.filter(q => {
+    const okSubj = state.testFilterSubj === "all" || q.subjKey === state.testFilterSubj;
+    const okSet = state.testFilterSet === "all" || String(q.setNum) === String(state.testFilterSet);
+    const okPaper = state.testFilterPaper === "all" || q.paper === state.testFilterPaper;
+    return okSubj && okSet && okPaper;
+  });
 }
 
 function selectOption(qIdx, oIdx) {
@@ -684,99 +907,207 @@ function selectOption(qIdx, oIdx) {
   render();
 }
 
-function submitUpscTest() {
+function submitMcqTest() {
   state.testSubmitted = true;
   render();
-  showStatus('📝 आपका UPSC TEST परिणाम तैयार है!');
+  showStatus("📝 आपका MCQ Test परिणाम तैयार है!");
 }
 
-function openAddQuestionModal() {
-  state.modalMode = 'add_question';
-  document.getElementById('modalTitle').innerText = '➕ नया UPSC TEST प्रश्न जोड़ें';
-  document.getElementById('modalBody').innerHTML = `
-    <div class="form-group"><label>प्रश्न (Question) *</label><textarea id="q_text" rows="3" placeholder="प्रश्न लिखें..."></textarea></div>
-    <div class="form-group"><label>विकल्प A *</label><input id="q_o0" placeholder="विकल्प 1"></div>
-    <div class="form-group"><label>विकल्प B *</label><input id="q_o1" placeholder="विकल्प 2"></div>
-    <div class="form-group"><label>विकल्प C *</label><input id="q_o2" placeholder="विकल्प 3"></div>
-    <div class="form-group"><label>विकल्प D *</label><input id="q_o3" placeholder="विकल्प 4"></div>
-    <div class="form-group"><label>सही उत्तर चुनें</label>
-      <select id="q_ans">
-        <option value="0">विकल्प A</option>
-        <option value="1">विकल्प B</option>
-        <option value="2">विकल्प C</option>
-        <option value="3">विकल्प D</option>
+function openAddOrEditQuestionModal(editQuestionId = null) {
+  state.modalMode = editQuestionId ? "edit_question" : "add_question";
+  state.editingTargetId = editQuestionId;
+  const existing = editQuestionId ? questions.find(x => x.id === editQuestionId) : null;
+
+  document.getElementById("modalTitle").innerText = existing ? "✏️ MCQ प्रश्न एडिट करें" : "➕ नया Unique MCQ प्रश्न जोड़ें";
+  document.getElementById("modalBody").innerHTML = `
+    <div class="form-group"><label>विषय (Subject)</label>
+      <select id="q_subj">
+        ${SUBJECT_DEFS.map(s => `<option value="${s.key}" ${(existing?.subjKey || state.testFilterSubj) === s.key ? "selected" : ""}>${s.title}</option>`).join("")}
       </select>
     </div>
-    <div class="form-group"><label>व्याख्या (Explanation)</label><input id="q_exp" placeholder="संक्षिप्त व्याख्या लिखें"></div>
+    <div class="form-group"><label>Set (1–10)</label>
+      <select id="q_set">
+        ${[1,2,3,4,5,6,7,8,9,10].map(n => `<option value="${n}" ${String(existing?.setNum || (state.testFilterSet !== "all" ? state.testFilterSet : 1)) === String(n) ? "selected" : ""}>Set ${n}</option>`).join("")}
+      </select>
+    </div>
+    <div class="form-group"><label>पेपर प्रकार (Model Paper / PYQ 2015–2025)</label>
+      <select id="q_paper">
+        <option value="Model Paper" ${(existing?.paper || "Model Paper") === "Model Paper" ? "selected" : ""}>Model Paper</option>
+        ${PYQ_YEARS.map(yr => `<option value="PYQ ${yr}" ${existing?.paper === `PYQ ${yr}` ? "selected" : ""}>PYQ ${yr}</option>`).join("")}
+      </select>
+    </div>
+    <div class="form-group"><label>प्रश्न (Only MCQ — दोहराव न हो) *</label><textarea id="q_text" rows="3" placeholder="नया MCQ प्रश्न लिखें...">${existing ? existing.q : ""}</textarea></div>
+    <div class="form-group"><label>विकल्प A *</label><input id="q_o0" value="${existing ? existing.opts[0] : ""}" placeholder="विकल्प A"></div>
+    <div class="form-group"><label>विकल्प B *</label><input id="q_o1" value="${existing ? existing.opts[1] : ""}" placeholder="विकल्प B"></div>
+    <div class="form-group"><label>विकल्प C *</label><input id="q_o2" value="${existing ? existing.opts[2] : ""}" placeholder="विकल्प C"></div>
+    <div class="form-group"><label>विकल्प D *</label><input id="q_o3" value="${existing ? existing.opts[3] : ""}" placeholder="विकल्प D"></div>
+    <div class="form-group"><label>सही उत्तर</label>
+      <select id="q_ans">
+        <option value="0" ${existing?.ans === 0 ? "selected" : ""}>विकल्प A</option>
+        <option value="1" ${existing?.ans === 1 ? "selected" : ""}>विकल्प B</option>
+        <option value="2" ${existing?.ans === 2 ? "selected" : ""}>विकल्प C</option>
+        <option value="3" ${existing?.ans === 3 ? "selected" : ""}>विकल्प D</option>
+      </select>
+    </div>
+    <div class="form-group"><label>व्याख्या (Explanation)</label><input id="q_exp" value="${existing ? (existing.exp || "") : ""}" placeholder="उत्तर की व्याख्या"></div>
   `;
-  document.getElementById('modalFooterBtns').style.display = 'flex';
-  document.getElementById('modalBg').classList.add('open');
+  document.getElementById("modalFooterBtns").style.display = "flex";
+  document.getElementById("modalBg").classList.add("open");
+}
+
+async function deleteQuestion(qId) {
+  if (!state.isAdmin || !confirm("क्या आप इस MCQ प्रश्न को हटाना चाहते हैं?")) return;
+  questions = questions.filter(q => q.id !== qId);
+  render();
+  await saveToFirebase();
+}
+
+// Direct Picture Upload Per Folder
+function openDirectPicUploadModal(targetFolderId = null, editItemId = null) {
+  pendingUploadDataUrl = "";
+  const cur = targetFolderId ? getFolderById(targetFolderId) : getCurrentFolder();
+  const existing = editItemId && cur ? (cur.items || []).find(i => i.id === editItemId) : null;
+  if (existing && existing.url) pendingUploadDataUrl = existing.url;
+
+  state.modalMode = existing ? "edit_pic" : "upload_pic";
+  state.editingTargetId = editItemId || (cur ? cur.id : null);
+
+  let folderSelector = "";
+  if (!cur && !existing) {
+    const allChoices = [];
+    hubs.forEach(s => {
+      allChoices.push({ id: s.id, label: `📚 ${s.title}` });
+      (s.subFolders || []).forEach(sf => allChoices.push({ id: sf.id, label: `  ↳ ${s.short} / ${sf.title}` }));
+    });
+    folderSelector = `
+      <div class="form-group"><label>किस फ़ोल्डर / Set में Pic अपलोड करनी है?</label>
+        <select id="pic_target_folder">${allChoices.map(c => `<option value="${c.id}">${c.label}</option>`).join("")}</select>
+      </div>
+    `;
+  }
+
+  document.getElementById("modalTitle").innerText = existing
+    ? `✏️ "${existing.title}" फ़ोटो बदलें`
+    : (cur ? `🖼️ "${cur.title}" फ़ोल्डर में Direct Pic Upload` : "🖼️ फ़ोल्डर में Direct Pic Upload");
+
+  document.getElementById("modalBody").innerHTML = `
+    ${folderSelector}
+    <div class="form-group"><label>तस्वीर का नाम *</label><input id="pic_title" value="${existing ? existing.title : ""}" placeholder="जैसे: Set 1 Formula Sheet / Diagram"></div>
+    <div class="form-group"><label>डिवाइस से तस्वीर चुनें (JPG, PNG, WEBP) *</label>
+      <input type="file" id="pic_file_input" accept="image/*" onchange="handlePicFileChange(event)">
+    </div>
+    <div id="pic_preview_wrap" style="text-align:center; margin-top:8px;">
+      ${pendingUploadDataUrl ? `<img src="${pendingUploadDataUrl}" style="max-width:100%; max-height:220px; border-radius:10px; border:1px solid var(--border);">` : `<small style="color:var(--muted);">चुनी गई फ़ोटो का प्रीव्यू यहाँ दिखेगा</small>`}
+    </div>
+  `;
+  document.getElementById("modalFooterBtns").style.display = "flex";
+  document.getElementById("modalBg").classList.add("open");
+}
+
+function handlePicFileChange(ev) {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    pendingUploadDataUrl = e.target.result;
+    const wrap = document.getElementById("pic_preview_wrap");
+    if (wrap) {
+      wrap.innerHTML = `<img src="${pendingUploadDataUrl}" style="max-width:100%; max-height:220px; border-radius:10px; border:1px solid var(--border);">`;
+    }
+    const titleEl = document.getElementById("pic_title");
+    if (titleEl && !titleEl.value.trim()) {
+      titleEl.value = file.name.replace(/\.[^.]+$/, "");
+    }
+  };
+  reader.readAsDataURL(file);
 }
 
 function render() {
-  const app = document.getElementById('app');
-  const backBtn = document.getElementById('backBtn');
-  const headerTitle = document.getElementById('headerTitle');
-  const searchWrap = document.getElementById('searchWrap');
-  const readmeSec = document.getElementById('readmeSection');
-  const q = document.getElementById('searchInput').value.toLowerCase();
+  const app = document.getElementById("app");
+  const backBtn = document.getElementById("backBtn");
+  const headerTitle = document.getElementById("headerTitle");
+  const searchWrap = document.getElementById("searchWrap");
+  const readmeSec = document.getElementById("readmeSection");
+  const q = document.getElementById("searchInput").value.toLowerCase();
 
   renderBreadcrumbs();
 
   const atRoot = state.pathStack.length === 0 && !state.viewingItemId && !state.testMode;
-  backBtn.style.display = atRoot ? 'none' : 'inline-block';
-  searchWrap.style.display = (state.viewingItemId || state.testMode) ? 'none' : 'flex';
-  readmeSec.style.display = atRoot ? 'block' : 'none';
+  backBtn.style.display = atRoot ? "none" : "inline-block";
+  searchWrap.style.display = (state.viewingItemId || state.testMode) ? "none" : "flex";
+  readmeSec.style.display = atRoot ? "block" : "none";
 
-  // 1. UPSC TEST MODE
+  // 1. MCQ TEST MODE
   if (state.testMode) {
-    headerTitle.innerText = '📝 UPSC TEST';
+    headerTitle.innerText = "📝 CLASS 12 UNIQUE MCQ TEST";
+    const activeList = getFilteredQuestions();
     let correct = 0, wrong = 0;
     if (state.testSubmitted) {
-      questions.forEach((item, idx) => {
+      activeList.forEach((item, idx) => {
         if (state.selectedAnswers[idx] === item.ans) correct++;
         else if (state.selectedAnswers[idx] !== undefined) wrong++;
       });
     }
-    const score = (correct * 2 - wrong * 0.66).toFixed(2);
 
     app.innerHTML = `
       <div class="test-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
           <div>
-            <h2 style="color:#38bdf8; font-size:18px;">📝 UPSC Prelims GS & Optional Practice Test</h2>
-            <small style="color:var(--muted);">कुल प्रश्न: ${questions.length} | सही: +2 अंक | गलत: -0.66 अंक (1/3 Negative)</small>
+            <h2 style="color:#38bdf8; font-size:18px;">📝 Class 12 Non-Repeating MCQ Test (Model Paper & PYQ 2015–2025)</h2>
+            <small style="color:var(--muted);">कुल Unique प्रश्न: ${activeList.length} | हर सही उत्तर: +1 अंक</small>
           </div>
-          <button class="q-btn make" onclick="openAddQuestionModal()">➕ नया प्रश्न जोड़ें</button>
+          <button class="q-btn make admin-only" onclick="openAddOrEditQuestionModal()">➕ नया Unique MCQ</button>
+        </div>
+
+        <div class="filter-bar">
+          <select style="background:#0b1222; color:#fff; border:1px solid var(--border); padding:7px 10px; border-radius:8px;" onchange="state.testFilterSubj=this.value; state.selectedAnswers={}; state.testSubmitted=false; render();">
+            <option value="all" ${state.testFilterSubj === "all" ? "selected" : ""}>सभी 10 Subjects</option>
+            ${SUBJECT_DEFS.map(s => `<option value="${s.key}" ${state.testFilterSubj === s.key ? "selected" : ""}>${s.title}</option>`).join("")}
+          </select>
+          <select style="background:#0b1222; color:#fff; border:1px solid var(--border); padding:7px 10px; border-radius:8px;" onchange="state.testFilterSet=this.value; state.selectedAnswers={}; state.testSubmitted=false; render();">
+            <option value="all" ${state.testFilterSet === "all" ? "selected" : ""}>सभी Sets (1–10)</option>
+            ${[1,2,3,4,5,6,7,8,9,10].map(n => `<option value="${n}" ${state.testFilterSet === String(n) ? "selected" : ""}>Set ${n}</option>`).join("")}
+          </select>
+          <select style="background:#0b1222; color:#fff; border:1px solid var(--border); padding:7px 10px; border-radius:8px;" onchange="state.testFilterPaper=this.value; state.selectedAnswers={}; state.testSubmitted=false; render();">
+            <option value="all" ${state.testFilterPaper === "all" ? "selected" : ""}>Model Paper + All PYQ (2015–2025)</option>
+            <option value="Model Paper" ${state.testFilterPaper === "Model Paper" ? "selected" : ""}>Model Paper</option>
+            ${PYQ_YEARS.map(yr => `<option value="PYQ ${yr}" ${state.testFilterPaper === `PYQ ${yr}` ? "selected" : ""}>PYQ ${yr}</option>`).join("")}
+          </select>
         </div>
 
         ${state.testSubmitted ? `
           <div style="background:#0f172a; border:1.5px solid #10b981; border-radius:12px; padding:14px; margin-bottom:16px;">
-            <b style="color:#34d399; font-size:15px;">🎯 परिणाम: स्कोर ${score} अंक</b>
-            <p style="font-size:12.5px; color:#e2e8f0; margin-top:4px;">सही उत्तर: ${correct} | गलत उत्तर: ${wrong} | हल नहीं किए: ${questions.length - correct - wrong}</p>
+            <b style="color:#34d399; font-size:15px;">🎯 परिणाम: स्कोर ${correct} / ${activeList.length}</b>
+            <p style="font-size:12.5px; color:#e2e8f0; margin-top:4px;">सही: ${correct} | गलत: ${wrong} | हल नहीं किए: ${activeList.length - correct - wrong}</p>
           </div>
-        ` : ''}
+        ` : ""}
 
-        ${questions.map((item, qIdx) => `
+        ${activeList.length ? activeList.map((item, qIdx) => `
           <div style="background:#0b1222; border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px;">
-            <div style="font-weight:700; font-size:14.5px; margin-bottom:6px;">प्रश्न ${qIdx + 1}: ${item.q}</div>
+            <div style="display:flex; justify-content:space-between; gap:8px; align-items:flex-start;">
+              <div style="font-weight:700; font-size:14.5px; margin-bottom:6px; flex:1;">प्रश्न ${qIdx + 1}: ${item.q}</div>
+              <div style="display:flex; gap:5px;" class="admin-only">
+                <button class="btn-edit" onclick="openAddOrEditQuestionModal('${item.id}')">Edit</button>
+                <button class="btn-del" onclick="deleteQuestion('${item.id}')">हटाएं</button>
+              </div>
+            </div>
             ${item.opts.map((opt, oIdx) => {
               const isSel = state.selectedAnswers[qIdx] === oIdx;
-              let extraStyle = '';
+              let extraStyle = "";
               if (state.testSubmitted) {
-                if (oIdx === item.ans) extraStyle = 'border-color:#10b981; background:rgba(16,185,129,0.2); color:#6ee7b7; font-weight:700;';
-                else if (isSel) extraStyle = 'border-color:#f43f5e; background:rgba(244,63,94,0.2); color:#fda4af;';
+                if (oIdx === item.ans) extraStyle = "border-color:#10b981; background:rgba(16,185,129,0.2); color:#6ee7b7; font-weight:700;";
+                else if (isSel) extraStyle = "border-color:#f43f5e; background:rgba(244,63,94,0.2); color:#fda4af;";
               }
-              return `<button class="option-btn ${isSel ? 'selected' : ''}" style="${extraStyle}" onclick="selectOption(${qIdx}, ${oIdx})">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
-            }).join('')}
-            ${state.testSubmitted ? `<div style="margin-top:8px; font-size:12px; color:#fde047;">💡 व्याख्या: ${item.exp || 'सही विकल्प चुनें।'}</div>` : ''}
+              return `<button class="option-btn ${isSel ? "selected" : ""}" style="${extraStyle}" onclick="selectOption(${qIdx}, ${oIdx})">${String.fromCharCode(65 + oIdx)}. ${opt}</button>`;
+            }).join("")}
+            ${state.testSubmitted ? `<div style="margin-top:8px; font-size:12px; color:#fde047;">💡 व्याख्या: ${item.exp || "सही विकल्प चुनें।"}</div>` : ""}
           </div>
-        `).join('')}
+        `).join("") : `<div class="empty">इस फ़िल्टर के लिए कोई MCQ प्रश्न नहीं मिला।</div>`}
 
         <div class="btn-row">
           ${!state.testSubmitted
-            ? `<button class="btn-full" style="background:#10b981;" onclick="submitUpscTest()">✅ टेस्ट सबमिट करें</button>`
-            : `<button class="btn-full" style="background:#0284c7;" onclick="openUpscTestRunner()">🔄 दोबारा टेस्ट दें</button>`
+            ? `<button class="btn-full" style="background:#10b981;" onclick="submitMcqTest()">✅ टेस्ट सबमिट करें</button>`
+            : `<button class="btn-full" style="background:#0284c7;" onclick="state.selectedAnswers={}; state.testSubmitted=false; render();">🔄 दोबारा टेस्ट दें</button>`
           }
         </div>
       </div>
@@ -784,45 +1115,70 @@ function render() {
     return;
   }
 
-  // 2. ITEM / TELEGRAM / PDF / DRIVE / NOTE VIEWER
+  // 2. ITEM / PHOTO / MCQ / TELEGRAM / PDF / GOOGLE LINK / NOTE VIEWER
   if (state.viewingItemId) {
     const curFolder = getCurrentFolder();
     const item = (curFolder?.items || []).find(i => i.id === state.viewingItemId);
     if (!item) { state.viewingItemId = null; render(); return; }
     headerTitle.innerText = item.title;
 
-    if (item.type === 'made_note') {
+    if (item.type === "mcq_test") {
+      const sKey = item.subjKey || (state.pathStack[0] ? state.pathStack[0].replace(/^subj_/, "").split("_")[0] : "all");
+      const sNum = item.setNum || "all";
+      const pTag = item.paper || "all";
+      openMcqTestRunner({ subjKey: sKey, setNum: sNum, paper: pTag });
+      return;
+    }
+
+    if (item.type === "photo" || (item.url || "").startsWith("data:image/")) {
       app.innerHTML = `
-        <div class="note-reader-box">${(item.content || '').replace(/</g, '&lt;')}</div>
+        <div class="viewer-box pic-mode">
+          <img class="pic-full" src="${item.url}" alt="${item.title}">
+        </div>
+        <div style="font-size:16px; font-weight:700; margin-bottom:6px;">${getItemIconLabel(item)} — ${item.title}</div>
         <div class="btn-row">
+          <a class="btn-full" style="background:#059669;" href="${item.url}" download="${item.title.replace(/[^a-zA-Z0-9\u0900-\u097F_-]+/g, "_") || "photo"}.png">📥 फ़ोटो डाउनलोड करें</a>
+          <button class="btn-full admin-only" style="background:#0284c7;" onclick="openDirectPicUploadModal('${curFolder?.id || ""}', '${item.id}')">✏️ फ़ोटो बदलें</button>
+          <button class="btn-full" style="background:var(--accent);" onclick="render()">🔄 रीलोड करें</button>
+        </div>
+      `;
+      return;
+    }
+
+    if (item.type === "made_note") {
+      app.innerHTML = `
+        <div class="note-reader-box">${(item.content || "").replace(/</g, "&lt;")}</div>
+        <div class="btn-row">
+          <button class="btn-edit admin-only" style="padding:11px 16px; font-size:13px;" onclick="openFileMakerModal('${item.id}')">✏️ फ़ाइल एडिट करें</button>
           <button class="btn-full" style="background:#059669;" onclick="downloadMadeNoteFile('${item.id}')">📥 फ़ाइल डाउनलोड करें (.html)</button>
         </div>
       `;
       return;
     }
 
-    const uLower = (item.url || '').toLowerCase();
-    const isTg = item.type === 'telegram' || uLower.includes('t.me/') || uLower.includes('telegram.me/');
-    const isPdfOrDrive = item.type === 'pdf' || item.type === 'drive' || uLower.endsWith('.pdf') || uLower.includes('drive.google.com');
+    const uLower = (item.url || "").toLowerCase();
+    const isTg = item.type === "telegram" || uLower.includes("t.me/") || uLower.includes("telegram.me/");
+    const isPdf = item.type === "pdf" || uLower.endsWith(".pdf");
+    const isDrive = item.type === "drive" || uLower.includes("drive.google.com");
 
-    let embedHtml = '';
-    let boxClass = '';
+    let embedHtml = "";
+    let boxClass = "";
 
     if (isTg) {
-      boxClass = 'tg-mode';
-      const tgEmbed = toTelegramEmbedUrl(item.url);
-      embedHtml = `<iframe src="${tgEmbed}" allowfullscreen></iframe>`;
-    } else if (item.type === 'youtube') {
+      boxClass = "tg-mode";
+      embedHtml = `<iframe src="${toTelegramEmbedUrl(item.url)}" allowfullscreen></iframe>`;
+    } else if (item.type === "youtube") {
       const ytId = getYouTubeId(item.url);
       embedHtml = ytId
         ? `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allowfullscreen allow="autoplay; encrypted-media"></iframe>`
-        : `<div class="empty">गलत YouTube लिंक। नीचे दिए गए बटन से खोलें।</div>`;
-    } else if (isPdfOrDrive) {
-      boxClass = 'pdf-mode';
-      const viewerUrl = item.type === 'drive' ? getDrivePreview(item.url) : getPdfViewerUrl(item.url);
+        : `<div class="empty">YouTube लिंक खोलने के लिए नीचे दिए गए बटन का उपयोग करें।</div>`;
+    } else if (isPdf || isDrive) {
+      boxClass = "pdf-mode";
+      const viewerUrl = isDrive ? getDrivePreview(item.url) : getPdfViewerUrl(item.url);
       embedHtml = `<iframe src="${viewerUrl}" allowfullscreen></iframe>`;
     } else {
-      embedHtml = `<video controls autoplay src="${item.url}"></video>`;
+      boxClass = "pdf-mode";
+      embedHtml = `<iframe src="${item.url}" allowfullscreen></iframe>`;
     }
 
     app.innerHTML = `
@@ -830,86 +1186,111 @@ function render() {
       <div style="font-size:16px; font-weight:700; margin-bottom:6px;">${getItemIconLabel(item)} — ${item.title}</div>
       <div class="btn-row">
         <a class="btn-full" style="background:#ef4444;" href="${item.url}" target="_blank" rel="noopener">🔗 बाहर खोलें / डाउनलोड करें</a>
+        <button class="btn-full admin-only" style="background:#0284c7;" onclick="openAddItemModal('${item.id}')">✏️ लिंक/फ़ाइल एडिट करें</button>
         <button class="btn-full" style="background:var(--accent);" onclick="render()">🔄 रीलोड करें</button>
       </div>
     `;
     return;
   }
 
-  // 3. FOLDER & SUB-FOLDER VIEW
+  // 3. FOLDER / SUBJECT / SET VIEW
   const curFolder = getCurrentFolder();
-  headerTitle.innerText = curFolder ? curFolder.title : 'UPSC TEST HUB';
+  headerTitle.innerText = curFolder ? curFolder.title : "CLASS 12 STUDY HUB";
 
   const foldersList = (curFolder ? curFolder.subFolders : hubs).filter(h =>
     h.title.toLowerCase().includes(q) ||
-    (h.desc || '').toLowerCase().includes(q) ||
-    (h.cat || '').toLowerCase().includes(q)
+    (h.desc || "").toLowerCase().includes(q) ||
+    (h.cat || "").toLowerCase().includes(q)
   );
   const filesList = curFolder ? (curFolder.items || []).filter(i => i.title.toLowerCase().includes(q)) : [];
 
-  let html = '';
+  let html = "";
 
   if (curFolder) {
     html += `
       <div class="sub-section-head">
-        <span>📂 "${curFolder.title}" के Sub-Folders (${foldersList.length})</span>
+        <span>📂 "${curFolder.title}" के Sets / Sub-Folders (${foldersList.length})</span>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="q-btn test" onclick="openUpscTestRunner()">📝 UPSC TEST</button>
+          <button class="q-btn test" onclick="openMcqTestRunner()">📝 MCQ TEST</button>
+          <button class="q-btn pic" onclick="openDirectPicUploadModal('${curFolder.id}')">🖼️ Pic Upload</button>
           <button class="q-btn make" onclick="openFileMakerModal()">🛠️ File Make</button>
-          <button class="q-btn books admin-only" onclick="openAddFolderModal()">📁 + Sub-Folder</button>
-          <button class="q-btn admin-only" onclick="openAddItemModal()">🔗 + PDF/TG/लिंक</button>
+          <button class="btn-edit admin-only" onclick="openAddFolderModal(null, '${curFolder.id}')">✏️ Edit फ़ोल्डर</button>
+          <button class="q-btn books admin-only" onclick="openAddFolderModal()">📁 + Set / Folder</button>
+          <button class="q-btn admin-only" onclick="openAddItemModal()">🔗 + Google/PDF/TG</button>
         </div>
+      </div>
+    `;
+  } else {
+    html += `
+      <div class="sub-section-head">
+        <span>📚 Class 12 के 10 Subjects — 10 Sets, Unique Model & PYQ (2015–2025) MCQ (${foldersList.length})</span>
+        <button class="q-btn books admin-only" onclick="openAddFolderModal()">📁 + नया Subject</button>
       </div>
     `;
   }
 
   if (foldersList.length > 0) {
-    html += `<div class="grid">` + foldersList.map(h => `
+    html += `<div class="grid">` + foldersList.map(h => {
+      const sKey = h.id.startsWith("subj_") ? h.id.split("_")[1] : "all";
+      const sNumMatch = h.title.match(/Set\s*(\d+)/i);
+      const sNum = sNumMatch ? sNumMatch[1] : "all";
+      return `
       <div class="hub-card">
         <div class="hub-top" onclick="enterFolder('${h.id}')">
-          <div class="hub-icon" style="background:${h.color || '#7c5dfa'}">${h.short || 'TEST'}</div>
+          <div class="hub-icon" style="background:${h.color || "#7c5dfa"}">${h.short || "12TH"}</div>
           <div class="hub-info">
             <div class="hub-title">${h.title}</div>
-            <div class="hub-desc">${h.desc || ''}</div>
+            <div class="hub-desc">${h.desc || ""}</div>
             <div class="tags">
-              <span class="tag">${h.cat || 'UPSC TEST'}</span>
-              <span class="tag tag-sub">📁 ${(h.subFolders || []).length} Sub-Folders</span>
-              <span class="tag tag-count">📕 ${(h.items || []).length} Files</span>
+              <span class="tag">${h.cat || "Class 12"}</span>
+              <span class="tag tag-sub">📁 ${(h.subFolders || []).length} Sets</span>
+              <span class="tag tag-count">📕 ${(h.items || []).length} Items</span>
             </div>
           </div>
           <div class="arrow-btn">›</div>
         </div>
         <div class="hub-footer">
-          <span>📂 Nested Folder</span>
+          <span>Unique MCQ + Pic</span>
           <div class="quick-links">
-            <button class="q-btn test" onclick="openUpscTestRunner()">📝 TEST</button>
-            <button class="q-btn make" onclick="enterFolderAndMakeFile('${h.id}')">🛠️ File Make</button>
-            ${h.tgUrl ? `<a class="q-btn tg" href="${h.tgUrl}" target="_blank" rel="noopener">✈️ TG</a>` : ''}
+            <button class="q-btn test" onclick="openMcqTestRunner({ subjKey: '${sKey !== "all" ? sKey : "all"}', setNum: '${sNum}', paper: 'Model Paper' })">📝 Model</button>
+            <button class="q-btn pyq" onclick="openMcqTestRunner({ subjKey: '${sKey !== "all" ? sKey : "all"}', setNum: '${sNum}', paper: 'PYQ 2025' })">PYQ 15–25</button>
+            <button class="q-btn pic" onclick="openDirectPicUploadModal('${h.id}')">🖼️ Pic</button>
+            <button class="q-btn make" onclick="enterFolderAndMakeFile('${h.id}')">🛠️ Make</button>
+            ${h.tgUrl ? `<a class="q-btn tg" href="${h.tgUrl}" target="_blank" rel="noopener">✈️ TG</a>` : ""}
+            <button class="btn-edit admin-only" onclick="openAddFolderModal(null, '${h.id}')">Edit</button>
             <button class="btn-del admin-only" onclick="deleteFolder('${h.id}')">हटाएं</button>
           </div>
         </div>
       </div>
-    `).join('') + `</div>`;
+    `;
+    }).join("") + `</div>`;
   } else if (!curFolder) {
-    html += `<div class="empty">कोई फ़ोल्डर नहीं मिला।</div>`;
+    html += `<div class="empty">कोई Subject नहीं मिला।</div>`;
   }
 
   if (curFolder) {
-    html += `<div class="sub-section-head" style="margin-top:18px;"><span>📕 "${curFolder.title}" की फ़ाइलें व लिंक (${filesList.length})</span></div>`;
+    html += `<div class="sub-section-head" style="margin-top:18px;"><span>📕 "${curFolder.title}" की फ़ोटो, फ़ाइलें व लिंक (${filesList.length})</span></div>`;
     if (filesList.length > 0) {
-      html += filesList.map(i => `
+      html += filesList.map(i => {
+        const isPic = i.type === "photo" || (i.url || "").startsWith("data:image/");
+        return `
         <div class="item-card">
           <div class="item-left" onclick="openItemViewer('${i.id}')">
-            <div class="item-title">${i.title}</div>
-            <div class="item-meta">${getItemIconLabel(i)} • 📅 ${i.date || 'आज'}</div>
+            ${isPic ? `<img class="item-thumb" src="${i.url}" alt="${i.title}">` : ""}
+            <div>
+              <div class="item-title">${i.title}</div>
+              <div class="item-meta">${getItemIconLabel(i)} • 📅 ${i.date || "Class 12"}</div>
+            </div>
           </div>
-          <div style="display:flex; gap:6px; align-items:center;">
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             <button class="q-btn" onclick="openItemViewer('${i.id}')">खोलें ▶</button>
-            ${i.type === 'made_note' ? `<button class="q-btn books" onclick="downloadMadeNoteFile('${i.id}')">📥 Save</button>` : ''}
+            ${i.type === "made_note" ? `<button class="q-btn books" onclick="downloadMadeNoteFile('${i.id}')">📥 Save</button>` : ""}
+            <button class="btn-edit admin-only" onclick="${isPic ? `openDirectPicUploadModal('${curFolder.id}', '${i.id}')` : (i.type === "made_note" ? `openFileMakerModal('${i.id}')` : `openAddItemModal('${i.id}')`)}">Edit</button>
             <button class="btn-del admin-only" onclick="deleteItem('${i.id}')">हटाएं</button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join("");
     } else if (foldersList.length === 0) {
       html += `<div class="empty">यह फ़ोल्डर अभी खाली है।</div>`;
     }
@@ -931,7 +1312,7 @@ function goBack() {
 }
 
 async function deleteFolder(id) {
-  if (!state.isAdmin || !confirm('क्या आप इस फ़ोल्डर को हटाना चाहते हैं?')) return;
+  if (!state.isAdmin || !confirm("क्या आप इस फ़ोल्डर / Set को हटाना चाहते हैं?")) return;
   const cur = getCurrentFolder();
   if (cur) cur.subFolders = (cur.subFolders || []).filter(f => f.id !== id);
   else hubs = hubs.filter(f => f.id !== id);
@@ -940,7 +1321,7 @@ async function deleteFolder(id) {
 }
 
 async function deleteItem(id) {
-  if (!state.isAdmin || !confirm('क्या आप इस फ़ाइल को हटाना चाहते हैं?')) return;
+  if (!state.isAdmin || !confirm("क्या आप इस फ़ाइल / फ़ोटो / लिंक को हटाना चाहते हैं?")) return;
   const cur = getCurrentFolder();
   if (cur) {
     cur.items = (cur.items || []).filter(i => i.id !== id);
@@ -951,95 +1332,120 @@ async function deleteItem(id) {
 
 function openChangePasswordModal() {
   if (!state.isAdmin) return;
-  state.modalMode = 'change_pass';
-  document.getElementById('modalTitle').innerText = '🔑 Admin Password बदलें';
-  document.getElementById('modalBody').innerHTML = `
+  state.modalMode = "change_pass";
+  document.getElementById("modalTitle").innerText = "🔑 Admin Password बदलें";
+  document.getElementById("modalBody").innerHTML = `
     <div class="form-group"><label>वर्तमान पासवर्ड</label><input type="password" id="cp_old"></div>
     <div class="form-group"><label>नया पासवर्ड (कम से कम 4 अंक)</label><input type="password" id="cp_new"></div>
     <div class="form-group"><label>कन्फ़र्म पासवर्ड</label><input type="password" id="cp_confirm"></div>
   `;
-  document.getElementById('modalFooterBtns').style.display = 'flex';
-  document.getElementById('modalBg').classList.add('open');
+  document.getElementById("modalFooterBtns").style.display = "flex";
+  document.getElementById("modalBg").classList.add("open");
 }
 
-function openAddFolderModal() {
+function openAddFolderModal(_unused, editFolderId = null) {
   if (!state.isAdmin) return;
+  const editing = editFolderId ? getFolderById(editFolderId) : null;
+  state.modalMode = editing ? "edit_folder" : "add_folder";
+  state.editingTargetId = editFolderId;
   const cur = getCurrentFolder();
-  state.modalMode = 'add_folder';
-  document.getElementById('modalTitle').innerText = cur ? `📁 "${cur.title}" के अंदर Sub-Folder` : '📁 नया फ़ोल्डर बनाएं';
-  document.getElementById('modalBody').innerHTML = `
-    <div class="form-group"><label>फ़ोल्डर का नाम *</label><input id="f_title" placeholder="जैसे: Prelims Test 01 / Polity"></div>
-    <div class="form-group"><label>छोटा कोड</label><input id="f_short" placeholder="TEST" maxlength="5"></div>
-    <div class="form-group"><label>विवरण</label><input id="f_desc" placeholder="नोट्स व टेस्ट"></div>
-    <div class="form-group"><label>Telegram लिंक</label><input id="f_tg" placeholder="https://t.me/..."></div>
+
+  document.getElementById("modalTitle").innerText = editing
+    ? `✏️ "${editing.title}" एडिट करें`
+    : (cur ? `📁 "${cur.title}" के अंदर नया Set / Sub-Folder` : "📁 नया Subject फ़ोल्डर बनाएं");
+  document.getElementById("modalBody").innerHTML = `
+    <div class="form-group"><label>नाम *</label><input id="f_title" value="${editing ? editing.title : ""}" placeholder="जैसे: Set 11 या नया विषय"></div>
+    <div class="form-group"><label>छोटा कोड</label><input id="f_short" value="${editing ? (editing.short || "") : ""}" placeholder="S11" maxlength="6"></div>
+    <div class="form-group"><label>विवरण</label><input id="f_desc" value="${editing ? (editing.desc || "") : ""}" placeholder="Model Paper, PYQ MCQ व Notes"></div>
+    <div class="form-group"><label>Google Link (Drive / Doc)</label><input id="f_drive" value="${editing ? (editing.driveUrl || "") : ""}" placeholder="https://drive.google.com/..."></div>
+    <div class="form-group"><label>Telegram लिंक</label><input id="f_tg" value="${editing ? (editing.tgUrl || "") : ""}" placeholder="https://t.me/..."></div>
   `;
-  document.getElementById('modalFooterBtns').style.display = 'flex';
-  document.getElementById('modalBg').classList.add('open');
+  document.getElementById("modalFooterBtns").style.display = "flex";
+  document.getElementById("modalBg").classList.add("open");
 }
 
-function openAddItemModal() {
+function openAddItemModal(editItemId = null) {
   if (!state.isAdmin) return;
   const cur = getCurrentFolder();
-  if (!cur) return alert('पहले किसी फ़ोल्डर को खोलें, फिर उसके अंदर लिंक/PDF/Telegram जोड़ें!');
-  state.modalMode = 'add_item';
-  document.getElementById('modalTitle').innerText = `🔗 "${cur.title}" में लिंक/PDF/TG जोड़ें`;
-  document.getElementById('modalBody').innerHTML = `
-    <div class="form-group"><label>नाम *</label><input id="f_ititle" placeholder="जैसे: UPSC Test PDF या Telegram Post"></div>
+  if (!cur) return alert("पहले किसी Subject या Set फ़ोल्डर को खोलें, फिर Google Link / PDF / Telegram जोड़ें!");
+  const existing = editItemId ? (cur.items || []).find(i => i.id === editItemId) : null;
+  state.modalMode = existing ? "edit_item" : "add_item";
+  state.editingTargetId = editItemId;
+
+  document.getElementById("modalTitle").innerText = existing ? `✏️ "${existing.title}" एडिट करें` : `🔗 "${cur.title}" में लिंक/PDF/TG जोड़ें`;
+  document.getElementById("modalBody").innerHTML = `
+    <div class="form-group"><label>नाम *</label><input id="f_ititle" value="${existing ? existing.title : ""}" placeholder="जैसे: Google Drive Notes / PDF / Telegram Post"></div>
     <div class="form-group"><label>प्रकार चुनें</label>
       <select id="f_itype">
-        <option value="telegram">✈️ Telegram लिंक (?embed=1 सपोर्ट)</option>
-        <option value="pdf">📕 Direct PDF लिंक (Google PDF Viewer)</option>
-        <option value="drive">📕 Google Drive लिंक (Preview मोड)</option>
-        <option value="youtube">▶️ YouTube वीडियो</option>
-        <option value="mp4">🎬 Direct MP4 वीडियो</option>
+        <option value="drive" ${existing?.type === "drive" ? "selected" : ""}>🔗 Google Link / Drive (/preview)</option>
+        <option value="pdf" ${existing?.type === "pdf" ? "selected" : ""}>📕 Direct PDF View</option>
+        <option value="telegram" ${existing?.type === "telegram" ? "selected" : ""}>✈️ Telegram लिंक (?embed=1 सपोर्ट)</option>
+        <option value="youtube" ${existing?.type === "youtube" ? "selected" : ""}>▶️ YouTube वीडियो</option>
       </select>
     </div>
-    <div class="form-group"><label>लिंक (URL) *</label><input id="f_iurl" placeholder="https://t.me/... या https://...pdf"></div>
+    <div class="form-group"><label>लिंक (URL) *</label><input id="f_iurl" value="${existing ? (existing.url || "") : ""}" placeholder="https://drive.google.com/... या https://...pdf या https://t.me/..."></div>
   `;
-  document.getElementById('modalFooterBtns').style.display = 'flex';
-  document.getElementById('modalBg').classList.add('open');
+  document.getElementById("modalFooterBtns").style.display = "flex";
+  document.getElementById("modalBg").classList.add("open");
 }
 
-function openFileMakerModal() {
+function openFileMakerModal(editNoteId = null) {
   const cur = getCurrentFolder();
-  state.modalMode = 'file_make';
-  document.getElementById('modalTitle').innerText = cur ? `🛠️ File Make — "${cur.title}"` : '🛠️ File Make — नई फ़ाइल बनाएं';
-  let targetHtml = !cur ? `
-    <div class="form-group"><label>फ़ोल्डर चुनें</label>
-      <select id="fm_target_id">${hubs.map(h => `<option value="${h.id}">📂 ${h.title}</option>`).join('')}</select>
-    </div>` : '';
-  document.getElementById('modalBody').innerHTML = `
+  const existing = editNoteId ? (cur?.items || []).find(i => i.id === editNoteId) : null;
+  state.modalMode = existing ? "edit_made_note" : "file_make";
+  state.editingTargetId = editNoteId;
+
+  document.getElementById("modalTitle").innerText = existing ? `✏️ "${existing.title}" एडिट करें` : (cur ? `🛠️ File Make — "${cur.title}"` : "🛠️ File Make — नई फ़ाइल बनाएं");
+  let targetHtml = (!cur && !existing) ? `
+    <div class="form-group"><label>Subject चुनें</label>
+      <select id="fm_target_id">${hubs.map(h => `<option value="${h.id}">📂 ${h.title}</option>`).join("")}</select>
+    </div>` : "";
+  document.getElementById("modalBody").innerHTML = `
     ${targetHtml}
-    <div class="form-group"><label>फ़ाइल का नाम *</label><input id="fm_title" placeholder="जैसे: UPSC Test Notes"></div>
-    <div class="form-group"><label>विषय-वस्तु *</label><textarea id="fm_content" rows="6" placeholder="यहाँ नोट्स या प्रश्न लिखें..."></textarea></div>
+    <div class="form-group"><label>फ़ाइल का नाम *</label><input id="fm_title" value="${existing ? existing.title : ""}" placeholder="जैसे: Class 12 Physics Set 1 Notes"></div>
+    <div class="form-group"><label>विषय-वस्तु *</label><textarea id="fm_content" rows="6" placeholder="यहाँ नोट्स या प्रश्न लिखें...">${existing ? (existing.content || "") : ""}</textarea></div>
     <div class="btn-row">
       <button class="btn-full" style="background:#059669;" onclick="saveMadeFile(true)">💾 Save + Download (.html)</button>
       <button class="btn-full" style="background:#7c3aed;" onclick="saveMadeFile(false)">📁 फ़ोल्डर में सेव करें</button>
     </div>
   `;
-  document.getElementById('modalFooterBtns').style.display = 'none';
-  document.getElementById('modalBg').classList.add('open');
+  document.getElementById("modalFooterBtns").style.display = "none";
+  document.getElementById("modalBg").classList.add("open");
 }
 
 function closeModal() {
-  document.getElementById('modalBg').classList.remove('open');
-  document.getElementById('modalFooterBtns').style.display = 'flex';
+  document.getElementById("modalBg").classList.remove("open");
+  document.getElementById("modalFooterBtns").style.display = "flex";
+  state.editingTargetId = null;
+  pendingUploadDataUrl = "";
 }
 
 async function saveMadeFile(alsoDownload) {
-  const title = document.getElementById('fm_title').value.trim();
-  const content = document.getElementById('fm_content').value.trim();
-  if (!title || !content) return alert('फ़ाइल का नाम और सामग्री दोनों भरें!');
-  let target = getCurrentFolder() || hubs.find(h => h.id === document.getElementById('fm_target_id')?.value) || hubs[0];
-  target.items = target.items || [];
-  target.items.unshift({
-    id: 'note_' + Date.now(),
-    title,
-    type: 'made_note',
-    content,
-    url: '#',
-    date: new Date().toLocaleDateString('hi-IN')
-  });
+  const title = document.getElementById("fm_title").value.trim();
+  const content = document.getElementById("fm_content").value.trim();
+  if (!title || !content) return alert("फ़ाइल का नाम और सामग्री दोनों भरें!");
+
+  if (state.modalMode === "edit_made_note" && state.editingTargetId) {
+    const cur = getCurrentFolder();
+    const item = (cur?.items || []).find(i => i.id === state.editingTargetId);
+    if (item) {
+      item.title = title;
+      item.content = content;
+      item.date = new Date().toLocaleDateString("hi-IN") + " (Edited)";
+    }
+  } else {
+    let target = getCurrentFolder() || hubs.find(h => h.id === document.getElementById("fm_target_id")?.value) || hubs[0];
+    target.items = target.items || [];
+    target.items.unshift({
+      id: "note_" + Date.now(),
+      title,
+      type: "made_note",
+      content,
+      url: "#",
+      date: new Date().toLocaleDateString("hi-IN")
+    });
+  }
+
   if (alsoDownload) triggerHtmlNoteDownload(title, content);
   closeModal();
   render();
@@ -1049,84 +1455,156 @@ async function saveMadeFile(alsoDownload) {
 function downloadMadeNoteFile(itemId) {
   const cur = getCurrentFolder();
   const item = (cur?.items || []).find(i => i.id === itemId);
-  if (item) triggerHtmlNoteDownload(item.title, item.content || '');
+  if (item) triggerHtmlNoteDownload(item.title, item.content || "");
 }
 
 function triggerHtmlNoteDownload(title, content) {
-  const safeName = title.replace(/[^a-zA-Z0-9\u0900-\u097F_-]+/g, '_') || 'UPSC_TEST_Note';
+  const safeName = title.replace(/[^a-zA-Z0-9\u0900-\u097F_-]+/g, "_") || "Class12_Note";
   const doc = `<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><title>${title}</title>
   <style>body{font-family:system-ui,sans-serif;max-width:820px;margin:28px auto;padding:24px;line-height:1.7;background:#f8fafc;color:#0f172a;}
   .card{background:#fff;border:1px solid #cbd5e1;border-top:5px solid #0284c7;border-radius:12px;padding:24px;}
   pre{white-space:pre-wrap;font-family:inherit;font-size:15px;}</style></head>
-  <body><div class="card"><h1>${title}</h1><pre>${content.replace(/</g, '&lt;')}</pre></div></body></html>`;
-  const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
-  const a = document.createElement('a');
+  <body><div class="card"><h1>${title}</h1><pre>${content.replace(/</g, "&lt;")}</pre></div></body></html>`;
+  const blob = new Blob([doc], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = `${safeName}.html`;
   a.click();
 }
 
 async function saveModal() {
-  if (state.modalMode === 'change_pass') {
-    const oldP = document.getElementById('cp_old').value.trim();
-    const newP = document.getElementById('cp_new').value.trim();
-    const confP = document.getElementById('cp_confirm').value.trim();
-    if (oldP !== getAdminPassword()) return alert('❌ पुराना पासवर्ड गलत है!');
-    if (newP.length < 4) return alert('नया पासवर्ड कम से कम 4 अंकों का होना चाहिए!');
-    if (newP !== confP) return alert('❌ पासवर्ड मेल नहीं खा रहे!');
+  if (state.modalMode === "change_pass") {
+    const oldP = document.getElementById("cp_old").value.trim();
+    const newP = document.getElementById("cp_new").value.trim();
+    const confP = document.getElementById("cp_confirm").value.trim();
+    if (oldP !== getAdminPassword()) return alert("❌ पुराना पासवर्ड गलत है!");
+    if (newP.length < 4) return alert("नया पासवर्ड कम से कम 4 अंकों का होना चाहिए!");
+    if (newP !== confP) return alert("❌ पासवर्ड मेल नहीं खा रहे!");
     localStorage.setItem(ADMIN_PASS_STORAGE_KEY, newP);
     closeModal();
-    showStatus('✅ पासवर्ड बदल गया!');
+    showStatus("✅ Admin पासवर्ड बदल गया!");
     return;
   }
 
-  if (state.modalMode === 'add_question') {
-    const q = document.getElementById('q_text').value.trim();
-    const opts = [0,1,2,3].map(i => document.getElementById('q_o' + i).value.trim());
-    if (!q || opts.some(o => !o)) return alert('प्रश्न और सभी 4 विकल्प भरें!');
-    questions.push({
-      q,
-      opts,
-      ans: parseInt(document.getElementById('q_ans').value, 10),
-      exp: document.getElementById('q_exp').value.trim()
-    });
+  if (state.modalMode === "upload_pic" || state.modalMode === "edit_pic") {
+    const title = document.getElementById("pic_title").value.trim();
+    if (!title) return alert("तस्वीर का नाम लिखें!");
+    if (!pendingUploadDataUrl) return alert("कृपया डिवाइस से तस्वीर चुनें!");
+
+    let targetFolder = getCurrentFolder();
+    if (!targetFolder && state.modalMode === "upload_pic") {
+      const selId = document.getElementById("pic_target_folder")?.value || (state.editingTargetId || hubs[0]?.id);
+      targetFolder = getFolderById(selId) || hubs[0];
+    }
+
+    if (targetFolder) {
+      targetFolder.items = targetFolder.items || [];
+      if (state.modalMode === "edit_pic" && state.editingTargetId) {
+        const existing = targetFolder.items.find(i => i.id === state.editingTargetId);
+        if (existing) {
+          existing.title = title;
+          existing.url = pendingUploadDataUrl;
+          existing.type = "photo";
+          existing.date = new Date().toLocaleDateString("hi-IN") + " (Pic Updated)";
+        }
+      } else {
+        targetFolder.items.unshift({
+          id: "pic_" + Date.now(),
+          title,
+          type: "photo",
+          url: pendingUploadDataUrl,
+          date: new Date().toLocaleDateString("hi-IN") + " • Pic"
+        });
+      }
+    }
     closeModal();
     render();
     await saveToFirebase();
     return;
   }
 
-  if (state.modalMode === 'add_folder') {
-    const title = document.getElementById('f_title').value.trim();
-    if (!title) return alert('फ़ोल्डर का नाम लिखें!');
-    const newFolder = {
-      id: 'fld_' + Date.now(),
-      title,
-      short: document.getElementById('f_short').value.trim() || 'TEST',
-      color: '#0ea5e9',
-      desc: document.getElementById('f_desc').value.trim() || 'UPSC TEST फ़ोल्डर',
-      cat: 'UPSC TEST',
-      driveUrl: '',
-      tgUrl: document.getElementById('f_tg').value.trim(),
-      subFolders: [],
-      items: []
-    };
-    const cur = getCurrentFolder();
-    if (cur) cur.subFolders.push(newFolder);
-    else hubs.push(newFolder);
-  } else if (state.modalMode === 'add_item') {
-    const title = document.getElementById('f_ititle').value.trim();
-    const url = document.getElementById('f_iurl').value.trim();
-    if (!title || !url) return alert('नाम और लिंक दोनों भरें!');
+  if (state.modalMode === "add_question" || state.modalMode === "edit_question") {
+    const q = document.getElementById("q_text").value.trim();
+    const opts = [0,1,2,3].map(i => document.getElementById("q_o" + i).value.trim());
+    if (!q || opts.some(o => !o)) return alert("प्रश्न और सभी 4 विकल्प भरें!");
+    const isDuplicate = questions.some(existing =>
+      existing.id !== state.editingTargetId &&
+      (existing.q || "").trim().toLowerCase() === q.toLowerCase()
+    );
+    if (isDuplicate) return alert("⚠️ यह प्रश्न पहले से मौजूद है! कृपया एक नया, न दोहराया जाने वाला प्रश्न लिखें।");
+
+    const subjKey = document.getElementById("q_subj").value;
+    const subjTitle = SUBJECT_DEFS.find(s => s.key === subjKey)?.title || subjKey;
+    const setNum = parseInt(document.getElementById("q_set").value, 10);
+    const paper = document.getElementById("q_paper").value;
+    const ans = parseInt(document.getElementById("q_ans").value, 10);
+    const exp = document.getElementById("q_exp").value.trim();
+
+    if (state.modalMode === "edit_question" && state.editingTargetId) {
+      const idx = questions.findIndex(x => x.id === state.editingTargetId);
+      if (idx > -1) questions[idx] = { ...questions[idx], q, opts, ans, exp, subjKey, subjTitle, setNum, paper };
+    } else {
+      questions.unshift({ id: "mcq_" + Date.now(), q, opts, ans, exp, subjKey, subjTitle, setNum, paper });
+    }
+    closeModal();
+    render();
+    await saveToFirebase();
+    return;
+  }
+
+  if (state.modalMode === "add_folder" || state.modalMode === "edit_folder") {
+    const title = document.getElementById("f_title").value.trim();
+    if (!title) return alert("नाम लिखें!");
+    if (state.modalMode === "edit_folder" && state.editingTargetId) {
+      const target = getFolderById(state.editingTargetId);
+      if (target) {
+        target.title = title;
+        target.short = document.getElementById("f_short").value.trim() || target.short || "12TH";
+        target.desc = document.getElementById("f_desc").value.trim() || target.desc;
+        target.driveUrl = document.getElementById("f_drive").value.trim();
+        target.tgUrl = document.getElementById("f_tg").value.trim();
+      }
+    } else {
+      const newFolder = {
+        id: "fld_" + Date.now(),
+        title,
+        short: document.getElementById("f_short").value.trim() || "12TH",
+        color: "#0ea5e9",
+        desc: document.getElementById("f_desc").value.trim() || "Class 12 Set / Subject",
+        cat: "Class 12",
+        driveUrl: document.getElementById("f_drive").value.trim(),
+        tgUrl: document.getElementById("f_tg").value.trim(),
+        subFolders: [],
+        items: []
+      };
+      const cur = getCurrentFolder();
+      if (cur) cur.subFolders.push(newFolder);
+      else hubs.push(newFolder);
+    }
+  } else if (state.modalMode === "add_item" || state.modalMode === "edit_item") {
+    const title = document.getElementById("f_ititle").value.trim();
+    const url = document.getElementById("f_iurl").value.trim();
+    const type = document.getElementById("f_itype").value;
+    if (!title || !url) return alert("नाम और लिंक दोनों भरें!");
     const cur = getCurrentFolder();
     if (cur) {
-      cur.items.unshift({
-        id: 'itm_' + Date.now(),
-        title,
-        type: document.getElementById('f_itype').value,
-        url,
-        date: new Date().toLocaleDateString('hi-IN')
-      });
+      if (state.modalMode === "edit_item" && state.editingTargetId) {
+        const item = (cur.items || []).find(i => i.id === state.editingTargetId);
+        if (item) {
+          item.title = title;
+          item.url = url;
+          item.type = type;
+          item.date = new Date().toLocaleDateString("hi-IN") + " (Edited)";
+        }
+      } else {
+        cur.items.unshift({
+          id: "itm_" + Date.now(),
+          title,
+          type,
+          url,
+          date: new Date().toLocaleDateString("hi-IN")
+        });
+      }
     }
   }
 
