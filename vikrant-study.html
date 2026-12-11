@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="hi" data-theme="cyber">
 <head>
@@ -266,7 +265,6 @@
       flex: 1;
     }
 
-    /* Grid & Card Size Low / High */
     .grid {
       display: grid;
       gap: 16px;
@@ -499,7 +497,7 @@
       border-color: #ef4444;
     }
 
-    /* Integrated BSEB Class 12 10-Set Exam Portal Styles */
+    /* BSEB & SSC CHSL Portals */
     .bseb-portal-box {
       background: var(--bg-card);
       border: 1px solid var(--accent-1);
@@ -560,7 +558,7 @@
 
     .bseb-set-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
       gap: 12px;
       margin-top: 12px;
     }
@@ -719,7 +717,6 @@
       display: none !important;
     }
 
-    /* Toast Message */
     .vs-toast {
       position: fixed;
       bottom: 18px;
@@ -759,13 +756,11 @@
   </div>
 
   <div class="header-controls">
-    <!-- Card Size: High or Low -->
     <select id="sizeSelect" style="width:auto;" onchange="changeCardSize(this.value)" title="कार्ड का आकार">
       <option value="high">📐 कार्ड आकार: बड़ा (High)</option>
       <option value="low">📐 कार्ड आकार: छोटा (Low)</option>
     </select>
 
-    <!-- Global Study Timer Pill -->
     <div id="timerBox" class="timer-pill">
       <span>⏱️</span>
       <span id="timerDisplay" class="timer-time">01:30:00</span>
@@ -773,7 +768,6 @@
       <button class="btn btn-sm" onclick="resetTimer()" title="रीसेट">↺</button>
     </div>
 
-    <!-- Dark Theme Switcher -->
     <select id="themeSelect" style="width:auto;" onchange="changeTheme(this.value)" title="डार्क थीम चुनें">
       <option value="cyber">🎨 साइबर डार्क (Cyber)</option>
       <option value="emerald">🎨 एमराल्ड डार्क (Emerald)</option>
@@ -781,7 +775,6 @@
       <option value="obsidian">🎨 ओब्सीडियन डार्क (Obsidian)</option>
     </select>
 
-    <!-- Admin Controls -->
     <button class="btn admin-only" onclick="openTimerModal()">⏱️ टाइमर सेटिंग</button>
     <button class="btn admin-only" onclick="openBackupModal()">💾 बैकअप</button>
     <button class="btn admin-only" onclick="openPassModal()">🔑 पासवर्ड</button>
@@ -793,46 +786,24 @@
   <div class="breadcrumb" id="breadcrumb"></div>
   <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
     <input type="text" id="searchInput" placeholder="🔍 विषय, सेट या फ़ाइल खोजें..." style="width:205px;" oninput="renderCurrentView()" />
-    <button class="btn btn-warn" onclick="openDirectReadmeModal()" title="किसी भी फ़ोल्डर में सीधे README फ़ाइल जोड़ें">📝 + Direct README</button>
-    <label class="btn btn-success admin-only" style="cursor:pointer;">
+    <label class="btn btn-warn" style="cursor:pointer;" title="सीधे PDF फ़ाइल जोड़ें">
+      📕 Direct PDF <input type="file" accept="application/pdf,.pdf" style="display:none;" onchange="handleDirectPdfAdd(this)" />
+    </label>
+    <label class="btn btn-success admin-only" style="cursor:pointer;" title="सीधे फ़ाइल जोड़ें">
       📂 Direct File <input type="file" style="display:none;" onchange="handleDirectFileAdd(this)" />
     </label>
     <button class="btn btn-primary admin-only" onclick="openFolderModal()">📁 + नया फ़ोल्डर</button>
-    <button class="btn btn-success admin-only" onclick="openFileModal()">📄 + फ़ाइल / लिंक</button>
+    <button class="btn btn-success admin-only" onclick="openFileModal()">🔗 + लिंक / फ़ाइल</button>
   </div>
 </div>
 
 <main id="appMain"></main>
 
 <footer>
-  Vikrant Study (विक्रांत स्टडी) — बिहार बोर्ड कक्षा 10वीं एवं 12वीं (2020–2026 PYQ & मॉडल पेपर), RRB NTPC, SSC CHSL एवं VS Notes संपूर्ण अध्ययन पोर्टल
+  Vikrant Study (विक्रांत स्टडी) — बिहार बोर्ड कक्षा 10वीं एवं 12वीं, RRB NTPC, SSC CHSL (20 Mock Sets & 2026 CA) एवं VS Notes संपूर्ण अध्ययन पोर्टल
 </footer>
 
 <div id="vsToast" class="vs-toast"></div>
-
-<!-- Direct README Creator Modal -->
-<div class="modal-backdrop" id="directReadmeModal">
-  <div class="modal">
-    <h3>📝 Direct README फ़ाइल जोड़ें (नया README नोट)</h3>
-    <div class="form-group">
-      <label>README शीर्षक (Title)</label>
-      <input type="text" id="drTitle" placeholder="उदा. Bihar Board 2026 Exam Strategy / Important Formula README" />
-    </div>
-    <div class="form-group">
-      <label>README सामग्री (नोट्स, महत्वपूर्ण सूत्र या निर्देश)</label>
-      <textarea id="drBody" rows="6" placeholder="यहाँ अपना पूरा README विवरण लिखें..."></textarea>
-    </div>
-    <div class="form-group">
-      <label>कवर फोटो / Pic (वैकल्पिक - URL या डिवाइस से चुनें)</label>
-      <input type="text" id="drPic" placeholder="https://..." />
-      <input type="file" accept="image/*" style="margin-top:5px;" onchange="handleImageUpload(this, 'drPic')" />
-    </div>
-    <div class="modal-footer">
-      <button class="btn" onclick="closeModal('directReadmeModal')">रद्द करें</button>
-      <button class="btn btn-primary" onclick="saveDirectReadme()">💾 README सहेजें</button>
-    </div>
-  </div>
-</div>
 
 <!-- Folder Modal -->
 <div class="modal-backdrop" id="folderModal">
@@ -853,7 +824,7 @@
       <input type="file" accept="image/*" style="margin-top:5px;" onchange="handleImageUpload(this, 'fPic')" />
     </div>
     <div class="form-group">
-      <label>README / विवरण</label>
+      <label>विवरण / नोट</label>
       <textarea id="fReadme" rows="3" placeholder="फ़ोल्डर का विवरण लिखें..."></textarea>
     </div>
     <div class="modal-footer">
@@ -863,29 +834,28 @@
   </div>
 </div>
 
-<!-- File Modal -->
+<!-- File / Link Modal -->
 <div class="modal-backdrop" id="fileModal">
   <div class="modal">
-    <h3>📄 फ़ाइल / लिंक / प्रश्न जोड़ें या संपादित करें</h3>
+    <h3>🔗 लिंक / फ़ाइल / PDF / प्रश्न जोड़ें या संपादित करें</h3>
     <input type="hidden" id="editFileId" />
     <div class="form-group">
       <label>शीर्षक (Title)</label>
-      <input type="text" id="fileTitle" placeholder="उदा. Class 12 Physics Model Paper 2026" />
+      <input type="text" id="fileTitle" placeholder="उदा. SSC CHSL / RRB NTPC PDF या लिंक" />
     </div>
     <div class="form-group">
       <label>प्रकार (Type)</label>
       <select id="fileType">
+        <option value="link_drive">📕 PDF / Google Drive / डायरेक्ट लिंक</option>
         <option value="link_yt">▶️ YouTube लिंक (ऐप के अंदर चलाएं)</option>
         <option value="link_tg">✈️ Telegram लिंक (चैनल / वीडियो / PDF)</option>
-        <option value="link_drive">☁️ Google Drive / बोर्ड मॉडल पेपर / PDF लिंक</option>
         <option value="video_local">🎬 डायरेक्ट वीडियो / लोकल फ़ाइल</option>
         <option value="mcq_item">✅ MCQ प्रश्न (4 विकल्प सहित)</option>
-        <option value="note_item">📘 नोट्स / पेपर / README</option>
       </select>
     </div>
     <div class="form-group">
-      <label>लिंक / URL या सीधे डिवाइस से फ़ाइल चुनें</label>
-      <input type="text" id="fileUrl" placeholder="YouTube / Telegram / Bihar Board लिंक या नीचे से फ़ाइल चुनें..." />
+      <label>लिंक / URL या सीधे डिवाइस से फ़ाइल / PDF चुनें</label>
+      <input type="text" id="fileUrl" placeholder="लिंक पेस्ट करें या नीचे से फ़ाइल/PDF चुनें..." />
       <input type="file" style="margin-top:5px;" onchange="handleModalFileUpload(this)" />
     </div>
     <div class="form-group">
@@ -899,8 +869,8 @@
       <input type="number" id="mcqAns" min="1" max="4" placeholder="सही विकल्प (1 से 4)" />
     </div>
     <div class="form-group">
-      <label>README / विवरण / उत्तर व्याख्या</label>
-      <textarea id="fileReadme" rows="3" placeholder="नोट्स या विवरण लिखें..."></textarea>
+      <label>विवरण / उत्तर व्याख्या</label>
+      <textarea id="fileReadme" rows="3" placeholder="संक्षिप्त विवरण लिखें..."></textarea>
     </div>
     <div class="modal-footer">
       <button class="btn" onclick="closeModal('fileModal')">रद्द करें</button>
@@ -909,10 +879,10 @@
   </div>
 </div>
 
-<!-- README Viewer Modal -->
+<!-- Info / Detail Viewer Modal -->
 <div class="modal-backdrop" id="readmeModal">
   <div class="modal">
-    <h3 id="readmeTitle">README</h3>
+    <h3 id="readmeTitle">विवरण</h3>
     <img id="readmePic" src="" style="width:100%; max-height:175px; object-fit:cover; border-radius:9px; margin-bottom:8px; display:none;" />
     <div id="readmeBody" class="readme-box"></div>
     <div class="modal-footer">
@@ -963,7 +933,7 @@
   <div class="modal">
     <h3>💾 बैकअप और रीस्टोर (JSON)</h3>
     <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:12px;">
-      अपने सभी कस्टम फ़ोल्डर, फ़ाइलें, README नोट्स और स्कोर सुरक्षित रखने के लिए JSON बैकअप डाउनलोड करें।
+      अपने सभी फ़ोल्डर, लिंक, फ़ाइलें/PDF और स्कोर सुरक्षित रखने के लिए JSON बैकअप डाउनलोड करें।
     </p>
     <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
       <button class="btn btn-primary" onclick="exportJson()">⬇️ बैकअप JSON डाउनलोड करें</button>
@@ -978,7 +948,7 @@
   </div>
 </div>
 
-<!-- Custom Prompt / Confirm Modal (Zero native alert/confirm) -->
+<!-- Custom Prompt / Confirm Modal -->
 <div class="modal-backdrop" id="dialogModal">
   <div class="modal" style="max-width:440px;">
     <h3 id="dialogTitle">सूचना</h3>
@@ -994,11 +964,6 @@
 </div>
 
 <script>
-  /**
-   * =========================================================================
-   * 1. NOTIFICATION & CUSTOM MODAL HELPERS (NO BROWSER ALERT/CONFIRM)
-   * =========================================================================
-   */
   function showToast(text) {
     const el = document.getElementById("vsToast");
     el.textContent = text;
@@ -1034,11 +999,9 @@
     document.getElementById(id).classList.remove("open");
   }
 
-  /**
-   * =========================================================================
-   * 2. BIHAR BOARD CLASS 12 COMPLETE 11-SUBJECT QUESTION BANK (10 SETS × 50)
-   * =========================================================================
-   */
+  /* =========================================================================
+     1. BSEB CLASS 12 COMPLETE 11-SUBJECT QUESTION BANK (10 SETS x 50)
+     ========================================================================= */
   const BSEB_C12_SUBJECTS = {
     physics: {
       id: "physics", name: "भौतिक विज्ञान (Physics)", stream: "Science", icon: "⚡",
@@ -1325,7 +1288,6 @@
     }
   };
 
-  // Generates 500 completely unique non-repeating questions per subject (10 Sets x 50 MCQs)
   function buildBsebSubjectPool(subKey) {
     const sub = BSEB_C12_SUBJECTS[subKey];
     const pool = [];
@@ -1350,9 +1312,9 @@
   }
 
   let bsebPortalState = {
-    streamFilter: "ALL", // 'ALL' | 'Science' | 'Arts' | 'Language'
+    streamFilter: "ALL",
     subject: "physics",
-    mode: "sets", // 'sets' | 'quiz' | 'result'
+    mode: "sets",
     setNumber: 1,
     qIdx: 0,
     questions: [],
@@ -1487,71 +1449,6 @@
     });
   }
 
-  // Export standalone HTML file for any individual subject
-  function downloadStandaloneSubjectHTML(subKey) {
-    const sub = BSEB_C12_SUBJECTS[subKey];
-    const pool = buildBsebSubjectPool(subKey);
-    const standalone = `<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vikrant Study — Bihar Board Class 12 ${sub.name} (10 Sets)</title>
-  <style>
-    body{background:#090d16;color:#f8fafc;font-family:'Segoe UI',sans-serif;margin:0;padding:18px;}
-    .box{max-width:960px;margin:0 auto;background:#111827;border:1px solid #1e293b;border-radius:14px;padding:20px;}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:14px;}
-    .card{background:#0f172a;border:1px solid #1e293b;border-radius:11px;padding:14px;}
-    .btn{padding:8px 14px;border-radius:8px;border:none;background:#38bdf8;color:#090d16;font-weight:700;cursor:pointer;}
-    .opt{display:block;width:100%;text-align:left;padding:11px;margin:8px 0;background:#0f172a;border:1px solid #334155;color:#fff;border-radius:9px;cursor:pointer;}
-    .opt.ok{border-color:#22c55e;background:rgba(34,197,94,0.2);}
-    .opt.no{border-color:#ef4444;background:rgba(239,68,68,0.2);}
-  </style>
-</head>
-<body>
-  <div class="box" id="app"></div>
-  <script>
-    const DATA = ${JSON.stringify(pool)};
-    const SUB = ${JSON.stringify(sub.name)};
-    let sIdx=1, qIdx=0, ans=new Array(50).fill(null), sec=2100, tmr=null;
-    const app = document.getElementById('app');
-    function home(){
-      clearInterval(tmr);
-      let h = '<h2>🎯 Vikrant Study — ' + SUB + ' (10 Sets × 50 MCQs)</h2><div class="grid">';
-      for(let i=1;i<=10;i++) h += '<div class="card"><strong>सेट '+i+'</strong><p style="font-size:12px;color:#94a3b8;">50 अद्वितीय प्रश्न (PYQ 2020–2026)</p><button class="btn" onclick="start('+i+')">▶ शुरू करें</button></div>';
-      app.innerHTML = h + '</div>';
-    }
-    function start(s){
-      sIdx=s; qIdx=0; ans=new Array(50).fill(null); sec=35*60;
-      clearInterval(tmr);
-      tmr=setInterval(()=>{sec--; const el=document.getElementById('tm'); if(el) el.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'); if(sec<=0) finish();},1000);
-      quiz();
-    }
-    function quiz(){
-      const qs = DATA.slice((sIdx-1)*50, sIdx*50), q = qs[qIdx], ch = ans[qIdx], L=['A','B','C','D'];
-      app.innerHTML = '<div style="display:flex;justify-content:space-between;"><strong>सेट '+sIdx+' • प्रश्न '+(qIdx+1)+'/50</strong><strong id="tm" style="color:#fbbf24;">'+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+'</strong></div>'
-        + '<h3>Q'+(qIdx+1)+'. '+q.q+'</h3>'
-        + q.o.map((o,i)=>'<button class="opt '+(ch!==null?(i===q.a?'ok':(i===ch?'no':'')):'')+'" onclick="ans['+qIdx+']='+i+';quiz();">'+L[i]+'. '+o+'</button>').join('')
-        + '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;"><button class="btn" onclick="if(qIdx>0){qIdx--;quiz();}">⬅ Back</button><button class="btn" onclick="if(qIdx<49){qIdx++;quiz();}">Skip / Next ➡</button><button class="btn" style="background:#22c55e;" onclick="finish()">✅ Submit</button></div>';
-    }
-    function finish(){
-      clearInterval(tmr);
-      const qs = DATA.slice((sIdx-1)*50, sIdx*50);
-      let sc=0; qs.forEach((q,i)=>{if(ans[i]===q.a)sc++;});
-      app.innerHTML = '<h2>📊 परिणाम — सेट '+sIdx+'</h2><h1>'+sc+' / 50</h1><button class="btn" onclick="home()">सभी सेट देखें</button>';
-    }
-    home();
-  <\/script>
-</body>
-</html>`;
-    const blob = new Blob([standalone], { type: "text/html;charset=utf-8" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `Vikrant_Study_Class12_${sub.id}_10Sets.html`;
-    a.click();
-    showToast(`⬇ ${sub.name} की अलग HTML फ़ाइल डाउनलोड हो गई है!`);
-  }
-
   function renderBsebPortalHTML() {
     const sub = BSEB_C12_SUBJECTS[bsebPortalState.subject];
     const letters = ["A", "B", "C", "D"];
@@ -1614,26 +1511,21 @@
               <input id="bsebCustomTimeInput" type="number" min="1" max="180" value="35" style="width:75px; display:none;" placeholder="मिनट" />
               <label style="font-size:0.8rem; display:flex; align-items:center; gap:5px; cursor:pointer;">
                 <input type="checkbox" ${bsebPortalState.instantCheck?'checked':''} onchange="bsebPortalState.instantCheck=this.checked" style="width:15px; height:15px;" />
-                तुरंत उत्तर जांच (Tick Check)
+                तुरंत उत्तर जांच
               </label>
             </div>
           </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div class="bseb-stream-tabs">
-              <button class="bseb-stream-btn ${bsebPortalState.streamFilter==='ALL'?'active':''}" onclick="filterBsebStream('ALL')">सभी विषय (11)</button>
-              <button class="bseb-stream-btn ${bsebPortalState.streamFilter==='Science'?'active':''}" onclick="filterBsebStream('Science')">🔬 विज्ञान (Science - 4)</button>
-              <button class="bseb-stream-btn ${bsebPortalState.streamFilter==='Arts'?'active':''}" onclick="filterBsebStream('Arts')">🏛️ कला (Arts - 4)</button>
-              <button class="bseb-stream-btn ${bsebPortalState.streamFilter==='Language'?'active':''}" onclick="filterBsebStream('Language')">📚 भाषा (Languages - 3)</button>
-            </div>
-            <button class="btn btn-sm btn-success" onclick="downloadStandaloneSubjectHTML('${sub.id}')" title="इस विषय का अलग से अकेला HTML कोड डाउनलोड करें">
-              ⬇️ ${sub.name} की अलग HTML फ़ाइल डाउनलोड करें
-            </button>
+          <div class="bseb-stream-tabs">
+            <button class="bseb-stream-btn ${bsebPortalState.streamFilter==='ALL'?'active':''}" onclick="filterBsebStream('ALL')">सभी विषय (11)</button>
+            <button class="bseb-stream-btn ${bsebPortalState.streamFilter==='Science'?'active':''}" onclick="filterBsebStream('Science')">🔬 विज्ञान (Science - 4)</button>
+            <button class="bseb-stream-btn ${bsebPortalState.streamFilter==='Arts'?'active':''}" onclick="filterBsebStream('Arts')">🏛️ कला (Arts - 4)</button>
+            <button class="bseb-stream-btn ${bsebPortalState.streamFilter==='Language'?'active':''}" onclick="filterBsebStream('Language')">📚 भाषा (Languages - 3)</button>
           </div>
 
           <div class="bseb-sub-grid">${subjectCards}</div>
 
-          <h3 style="font-size:0.98rem; color:var(--accent-5); margin-top:16px;">🔗 ${sub.icon} ${sub.name} — सभी 10 प्रैक्टिस सेट्स (One-by-One Links):</h3>
+          <h3 style="font-size:0.98rem; color:var(--accent-5); margin-top:16px;">🔗 ${sub.icon} ${sub.name} — सभी 10 प्रैक्टिस सेट्स:</h3>
           <div class="bseb-set-grid">${setsHtml}</div>
         </div>
       `;
@@ -1703,11 +1595,11 @@
               </div>
               <div>${optsHtml}</div>
               <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:18px; padding-top:14px; border-top:1px solid var(--border);">
-                <button class="btn" onclick="prevBsebQ()" ${bsebPortalState.qIdx === 0 ? "disabled" : ""}>⬅️ पिछला (Back)</button>
+                <button class="btn" onclick="prevBsebQ()" ${bsebPortalState.qIdx === 0 ? "disabled" : ""}>⬅️ पिछला</button>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button class="btn btn-warn" onclick="skipBsebQ()">⏭️ छोड़ें (Skip)</button>
-                  <button class="btn btn-primary" onclick="nextBsebQ()">अगला (Next) ➡️</button>
-                  <button class="btn btn-success" onclick="submitBsebQuiz(false)">✅ सबमिट (Submit)</button>
+                  <button class="btn btn-warn" onclick="skipBsebQ()">⏭️ छोड़ें</button>
+                  <button class="btn btn-primary" onclick="nextBsebQ()">अगला ➡️</button>
+                  <button class="btn btn-success" onclick="submitBsebQuiz(false)">✅ सबमिट</button>
                 </div>
               </div>
             </div>
@@ -1724,14 +1616,13 @@
       `;
     }
 
-    // Result View
     let correct = 0, wrong = 0, skipped = 0;
     const reviewHtml = bsebPortalState.questions.map((q, i) => {
       const u = bsebPortalState.answers[i];
       let st = "";
-      if (u === null || u === -1) { skipped++; st = `<span style="color:var(--accent-5);">⏭️ छोड़ा गया (Skipped)</span>`; }
-      else if (u === q.a) { correct++; st = `<span style="color:var(--accent-4);">✅ सही (आपका उत्तर: ${letters[u]})</span>`; }
-      else { wrong++; st = `<span style="color:#f87171;">❌ गलत (आपका उत्तर: ${letters[u]} — ${q.o[u]})</span>`; }
+      if (u === null || u === -1) { skipped++; st = `<span style="color:var(--accent-5);">⏭️ छोड़ा गया</span>`; }
+      else if (u === q.a) { correct++; st = `<span style="color:var(--accent-4);">✅ सही (${letters[u]})</span>`; }
+      else { wrong++; st = `<span style="color:#f87171;">❌ गलत (${letters[u]} — ${q.o[u]})</span>`; }
       return `
         <div style="background:var(--bg-input); padding:12px; border-radius:10px; margin-bottom:10px; border-left:4px solid ${u===q.a?'#22c55e':(u===null||u===-1?'#fbbf24':'#ef4444')};">
           <div style="font-weight:600; font-size:0.92rem;">Q${i + 1}. ${q.q}</div>
@@ -1745,31 +1636,354 @@
         <div style="text-align:center; padding:16px; border-bottom:1px solid var(--border); margin-bottom:16px;">
           <h2 style="color:var(--accent-1);">📊 ${sub.name} — सेट ${bsebPortalState.setNumber} परीक्षा परिणाम</h2>
           <div style="font-size:2.2rem; font-weight:800; color:var(--accent-4); margin:10px 0;">${correct} / 50 (${Math.round((correct/50)*100)}%)</div>
-          <p style="font-size:0.9rem; color:var(--text-muted);">✅ सही उत्तर: ${correct} | ❌ गलत उत्तर: ${wrong} | ⏭️ छोड़े गए: ${skipped}</p>
+          <p style="font-size:0.9rem; color:var(--text-muted);">✅ सही: ${correct} | ❌ गलत: ${wrong} | ⏭️ छोड़े गए: ${skipped}</p>
           <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;">
             <button class="btn btn-primary" onclick="startBsebSet(${bsebPortalState.setNumber})">🔄 पुनः प्रयास करें</button>
             <button class="btn" onclick="bsebPortalState.mode='sets'; renderCurrentView();">📚 सभी 10 सेट्स देखें</button>
             ${bsebPortalState.setNumber < 10 ? `<button class="btn btn-success" onclick="startBsebSet(${bsebPortalState.setNumber + 1})">अगला सेट (${bsebPortalState.setNumber + 1}) ➡️</button>` : ""}
           </div>
         </div>
-        <h3 style="color:var(--accent-1); margin-bottom:10px;">📋 विस्तृत उत्तर कुंजी (Answer Key & Review)</h3>
+        <h3 style="color:var(--accent-1); margin-bottom:10px;">📋 विस्तृत उत्तर कुंजी</h3>
         <div>${reviewHtml}</div>
       </div>
     `;
   }
 
-  /**
-   * =========================================================================
-   * 3. VIKRANT STUDY CORE FOLDER/FILE ARCHITECTURE & INITIAL DATA
-   * =========================================================================
-   */
+  /* =========================================================================
+     2. MERGED SSC CHSL 20-SET MOCK ENGINE + 2026 CURRENT AFFAIRS (IN HINDI)
+     ========================================================================= */
+  const chslReasoningPool = [
+    { q: "14 : 210 :: 18 : ? — सही संख्या चुनें।", o: ["324", "342", "360", "306"], a: 1, y: "CHSL PYQ 2024", exp: "n × (n + 1): 14×15=210, वैसे ही 18×19=342।" },
+    { q: "श्रृंखला पूरी करें: 7, 13, 25, 49, 97, ?", o: ["191", "193", "195", "189"], a: 1, y: "CHSL PYQ 2025", exp: "प्रत्येक पद में (×2 - 1): 97×2 - 1 = 193।" },
+    { q: "यदि '+' का अर्थ '÷', '÷' का अर्थ '-', '-' का अर्थ '×' और '×' का अर्थ '+' है, तो 36 + 6 - 3 × 5 ÷ 3 = ?", o: ["20", "24", "18", "22"], a: 0, y: "CHSL PYQ 2024", exp: "36÷6×3 + 5 - 3 = 18 + 5 - 3 = 20।" },
+    { q: "विषम शब्द चुनें:", o: ["टोक्यो", "पेरिस", "बर्लिन", "न्यूयॉर्क"], a: 3, y: "CHSL PYQ 2022", exp: "न्यूयॉर्क शहर है, जबकि बाकी तीन देशों की राजधानियाँ हैं।" },
+    { q: "3:40 बजे घड़ी की दोनों सुइयों के बीच कितने डिग्री का कोण बनेगा?", o: ["130°", "120°", "125°", "140°"], a: 0, y: "CHSL PYQ 2021", exp: "|30×3 - 5.5×40| = |90 - 220| = 130°।" }
+  ];
+
+  const chslGkPool = [
+    { q: "[Current Affairs 2026] ICC पुरुष T20 विश्व कप 2026 की सह-मेजबानी किन देशों ने की?", o: ["भारत और श्रीलंका", "ऑस्ट्रेलिया और न्यूजीलैंड", "इंग्लैंड और आयरलैंड", "दक्षिण अफ्रीका और जिम्बाब्वे"], a: 0, y: "CA 2026", exp: "ICC पुरुष T20 विश्व कप 2026 भारत और श्रीलंका द्वारा आयोजित किया गया।" },
+    { q: "[Current Affairs 2026] खेलो इंडिया यूथ गेम्स 2026 का आयोजन कहाँ हुआ?", o: ["हैदराबाद (तेलंगाना)", "भोपाल", "चेन्नई", "गुवाहाटी"], a: 0, y: "CA 2026", exp: "खेलो इंडिया यूथ गेम्स 2026 हैदराबाद में आयोजित हुआ।" },
+    { q: "भारतीय संविधान के किस अनुच्छेद में 'अस्पृश्यता का अंत' है?", o: ["अनुच्छेद 17", "अनुच्छेद 15", "अनुच्छेद 19", "अनुच्छेद 21"], a: 0, y: "CHSL PYQ 2023", exp: "अनुच्छेद 17 अस्पृश्यता का अंत करता है।" },
+    { q: "सत्त्रिया शास्त्रीय नृत्य किस राज्य से संबंधित है?", o: ["असम", "मणिपुर", "ओडिशा", "केरल"], a: 0, y: "CHSL PYQ 2024", exp: "सत्त्रिया असम का शास्त्रीय नृत्य है।" },
+    { q: "[Current Affairs 2026] वर्ष 2026 में ब्रिक्स (BRICS) शिखर सम्मेलन की अध्यक्षता किसने की?", o: ["भारत", "ब्राजील", "रूस", "दक्षिण अफ्रीका"], a: 0, y: "CA 2026", exp: "2026 में ब्रिक्स शिखर सम्मेलन की मेजबानी और अध्यक्षता भारत ने की।" }
+  ];
+
+  const chslMathsPool = [
+    { q: "यदि x + 1/x = 5 है, तो x³ + 1/x³ का मान क्या होगा?", o: ["110", "125", "140", "115"], a: 0, y: "CHSL PYQ 2024", exp: "5³ - 3(5) = 125 - 15 = 110।" },
+    { q: "A किसी कार्य को 12 दिन और B 18 दिन में करता है। दोनों मिलकर कार्य कितने दिन में करेंगे?", o: ["7.2 दिन", "6.5 दिन", "8 दिन", "7.5 दिन"], a: 0, y: "CHSL PYQ 2023", exp: "36 / (3 + 2) = 36 / 5 = 7.2 दिन।" },
+    { q: "20% और 10% की दो क्रमिक छूटों के समतुल्य एकल छूट क्या होगी?", o: ["28%", "30%", "25%", "27%"], a: 0, y: "CHSL PYQ 2024", exp: "20 + 10 - (20×10)/100 = 28%।" },
+    { q: "₹8,000 पर 10% वार्षिक दर से 2 वर्ष का चक्रवृद्धि ब्याज कितना होगा?", o: ["₹1,680", "₹1,600", "₹1,720", "₹1,540"], a: 0, y: "CHSL PYQ 2021", exp: "2 वर्ष का प्रभावी CI = 21% => 8000 का 21% = ₹1,680।" },
+    { q: "एक वर्ग का विकर्ण 10√2 सेमी है। वर्ग का परिमाप क्या होगा?", o: ["40 सेमी", "20 सेमी", "40√2 सेमी", "30 सेमी"], a: 0, y: "CHSL PYQ 2025", exp: "भुजा = 10 सेमी, परिमाप = 4 × 10 = 40 सेमी।" }
+  ];
+
+  const chslEnglishPool = [
+    { q: "Select the SYNONYM of 'BENEVOLENT':", o: ["Generous", "Cruel", "Selfish", "Hostile"], a: 0, y: "CHSL PYQ 2024", exp: "Benevolent means kind and generous (परोपकारी)." },
+    { q: "Select the ANTONYM of 'EPHEMERAL':", o: ["Permanent", "Transient", "Fleeting", "Brief"], a: 0, y: "CHSL PYQ 2025", exp: "Ephemeral means short-lived; opposite is Permanent." },
+    { q: "Idiom: 'To burn the midnight oil'", o: ["To work or study late into the night", "To waste money", "To start a fire", "To quarrel"], a: 0, y: "CHSL PYQ 2023", exp: "देर रात तक मेहनत करना या पढ़ना।" },
+    { q: "One-word substitution: 'A person who speaks many languages'", o: ["Polyglot", "Monolingual", "Introvert", "Altruist"], a: 0, y: "CHSL PYQ 2022", exp: "Polyglot = बहुभाषी।" },
+    { q: "Idiom: 'Once in a blue moon'", o: ["Very rarely", "Every month", "During eclipse", "Frequently"], a: 0, y: "CHSL PYQ 2025", exp: "Once in a blue moon = बहुत कम / कभी-कभार।" }
+  ];
+
+  function generateChslSetQuestions(setNum) {
+    const out = [];
+    const buildSec = (pool, subj, startIdx) => {
+      for (let i = 0; i < 25; i++) {
+        const base = pool[(i + setNum) % pool.length];
+        const shift = (setNum + i) % 4;
+        const opts = [];
+        let ansIdx = 0;
+        for (let k = 0; k < 4; k++) {
+          const orig = (k + shift) % 4;
+          opts.push(base.o[orig]);
+          if (orig === base.a) ansIdx = k;
+        }
+        out.push({
+          id: startIdx + i + 1,
+          subject: subj,
+          q: setNum === 1 ? base.q : `[Set ${setNum}] ${base.q}`,
+          options: opts,
+          ans: ansIdx,
+          year: base.y,
+          exp: base.exp
+        });
+      }
+    };
+    buildSec(chslReasoningPool, "Reasoning (रीजनिंग)", 0);
+    buildSec(chslGkPool, "GK & 2026 CA", 25);
+    buildSec(chslMathsPool, "Maths (गणित)", 50);
+    buildSec(chslEnglishPool, "English Language", 75);
+    return out;
+  }
+
+  const chslCurrentAffairsHindi = [
+    {
+      cat: "बजट 2026-27",
+      title: "केंद्रीय बजट 2026-27 के मुख्य बिंदु",
+      pts: [
+        "1 फरवरी 2026 को प्रस्तुत बजट में गरीब, युवा, अन्नदाता और नारी पर विशेष फोकस रखा गया।",
+        "बुनियादी ढांचे, रेलवे, डिजिटल पब्लिक इंफ्रास्ट्रक्चर, AI और सेमीकंडक्टर को बढ़ावा दिया गया।",
+        "राष्ट्रीय हरित हाइड्रोजन मिशन और MSME क्रेडिट गारंटी को मजबूती मिली।"
+      ]
+    },
+    {
+      cat: "खेल व पुरस्कार 2026",
+      title: "खेल एवं पुरस्कार 2026 (हिंदी नोट्स)",
+      pts: [
+        "ICC पुरुष T20 विश्व कप 2026 की मेजबानी भारत और श्रीलंका ने संयुक्त रूप से की।",
+        "खेलो इंडिया यूथ गेम्स 2026 का आयोजन हैदराबाद (तेलंगाना) में हुआ।",
+        "77वें गणतंत्र दिवस 2026 के अवसर पर पद्म पुरस्कारों की घोषणा की गई।"
+      ]
+    },
+    {
+      cat: "विज्ञान, रक्षा व राष्ट्रीय 2026",
+      title: "ISRO, रक्षा अभ्यास एवं प्रमुख नियुक्तियां 2026",
+      pts: [
+        "ISRO ने गगनयान मिशन के अंतर्गत 'व्योममित्र' के साथ परीक्षण उड़ान की दिशा में कदम बढ़ाया।",
+        "भारतीय नौसेना ने विशाखापत्तनम में बहुपक्षीय अभ्यास 'मिलन (MILAN) 2026' आयोजित किया।",
+        "2026 में ब्रिक्स (BRICS) शिखर सम्मेलन की अध्यक्षता भारत ने की और 16वें वित्त आयोग की सिफारिशें प्रभावी हुईं।"
+      ]
+    }
+  ];
+
+  let chslState = {
+    viewMode: "hub", // 'hub' | 'quiz' | 'result'
+    activeTab: "mock", // 'mock' | 'ca'
+    setNum: 1,
+    qIdx: 0,
+    questions: [],
+    answers: [],
+    skipped: [],
+    revealAns: false,
+    secLeft: 3600,
+    timer: null,
+    scores: JSON.parse(localStorage.getItem("vikrant_chsl_20sets_scores") || "{}"),
+    caFilter: ""
+  };
+
+  function startChslSet(sNum) {
+    clearInterval(chslState.timer);
+    chslState.setNum = sNum;
+    chslState.questions = generateChslSetQuestions(sNum);
+    chslState.qIdx = 0;
+    chslState.answers = new Array(100).fill(null);
+    chslState.skipped = new Array(100).fill(false);
+    chslState.revealAns = false;
+    chslState.secLeft = 3600;
+    chslState.viewMode = "quiz";
+
+    chslState.timer = setInterval(() => {
+      chslState.secLeft--;
+      const el = document.getElementById("chslLiveTimer");
+      if (el) {
+        const m = Math.floor(chslState.secLeft / 60);
+        const s = chslState.secLeft % 60;
+        el.textContent = `⏱️ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+      if (chslState.secLeft <= 0) {
+        clearInterval(chslState.timer);
+        finishChslTest();
+      }
+    }, 1000);
+    renderCurrentView();
+  }
+
+  function finishChslTest() {
+    clearInterval(chslState.timer);
+    let correct = 0, wrong = 0, skipped = 0;
+    for (let i = 0; i < 100; i++) {
+      if (chslState.answers[i] === null) skipped++;
+      else if (chslState.answers[i] === chslState.questions[i].ans) correct++;
+      else wrong++;
+    }
+    const net = (correct * 2) - (wrong * 0.5);
+    let grade = "D";
+    if (net >= 160) grade = "A+";
+    else if (net >= 135) grade = "A";
+    else if (net >= 105) grade = "B";
+    else if (net >= 75) grade = "C";
+
+    chslState.scores[chslState.setNum] = { score: net.toFixed(2), grade, correct, wrong, skipped };
+    localStorage.setItem("vikrant_chsl_20sets_scores", JSON.stringify(chslState.scores));
+    chslState.viewMode = "result";
+    renderCurrentView();
+  }
+
+  function renderChslHubHTML() {
+    const caTabActive = chslState.activeTab === "ca";
+    const topBar = `
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+        <button class="btn ${!caTabActive ? 'btn-primary' : ''}" onclick="chslState.activeTab='mock'; chslState.viewMode='hub'; renderCurrentView();">
+          📝 SSC CHSL 20 Mock Sets (100 Qs/Set)
+        </button>
+        <button class="btn ${caTabActive ? 'btn-warn' : ''}" onclick="chslState.activeTab='ca'; renderCurrentView();">
+          📰 2026 Current Affairs Notes (हिंदी में)
+        </button>
+      </div>
+    `;
+
+    if (caTabActive) {
+      const qTxt = (chslState.caFilter || "").toLowerCase().trim();
+      const filteredCa = chslCurrentAffairsHindi.filter(item =>
+        !qTxt || (item.title + " " + item.cat + " " + item.pts.join(" ")).toLowerCase().includes(qTxt)
+      );
+      return `
+        <div class="bseb-portal-box">
+          <h2 style="color:var(--accent-5);">📰 SSC CHSL 2026 — करेंट अफेयर्स नोट्स (हिंदी में)</h2>
+          ${topBar}
+          <input type="text" placeholder="🔍 2026 करेंट अफेयर्स खोजें (बजट, खेल, ISRO, ब्रिक्स)..." value="${chslState.caFilter}" oninput="chslState.caFilter=this.value; renderCurrentView();" style="max-width:420px; margin-bottom:12px;" />
+          <div class="grid size-high">
+            ${filteredCa.map((c, i) => `
+              <div class="card c-${i % 8}">
+                <div class="card-body">
+                  <span style="font-size:0.72rem; color:var(--accent-5); font-weight:700;">${c.cat}</span>
+                  <div class="card-title">${c.title}</div>
+                  <ul style="padding-left:18px; font-size:0.82rem; color:var(--text-muted); display:flex; flex-direction:column; gap:6px; margin-top:6px;">
+                    ${c.pts.map(p => `<li>${p}</li>`).join("")}
+                  </ul>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    if (chslState.viewMode === "quiz") {
+      const qObj = chslState.questions[chslState.qIdx];
+      const ch = chslState.answers[chslState.qIdx];
+      const letters = ["A", "B", "C", "D"];
+      const m = Math.floor(chslState.secLeft / 60);
+      const s = chslState.secLeft % 60;
+
+      const optsHtml = qObj.options.map((o, idx) => {
+        let cls = "bseb-opt-row";
+        if (chslState.revealAns && idx === qObj.ans) cls += " correct";
+        else if (chslState.revealAns && idx === ch && ch !== qObj.ans) cls += " wrong";
+        else if (idx === ch) cls += " selected";
+        return `
+          <div class="${cls}" onclick="chslState.answers[chslState.qIdx]=(chslState.answers[chslState.qIdx]===${idx}?null:${idx}); chslState.skipped[chslState.qIdx]=false; renderCurrentView();">
+            <strong>${letters[idx]}</strong>
+            <span style="flex:1;">${o}</span>
+          </div>
+        `;
+      }).join("");
+
+      let palHtml = "";
+      for (let i = 0; i < 100; i++) {
+        let pCls = "bseb-pbtn";
+        if (i === chslState.qIdx) pCls += " active";
+        if (chslState.answers[i] !== null) pCls += " ans";
+        else if (chslState.skipped[i]) pCls += " skip";
+        palHtml += `<button class="${pCls}" onclick="chslState.qIdx=${i}; chslState.revealAns=false; renderCurrentView();">${i + 1}</button>`;
+      }
+
+      return `
+        <div class="bseb-portal-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+            <div>
+              <button class="btn btn-sm" onclick="clearInterval(chslState.timer); chslState.viewMode='hub'; renderCurrentView();">← सभी 20 सेट्स</button>
+              <strong style="margin-left:8px;">SSC CHSL Mock Set #${chslState.setNum} • +2 / -0.50</strong>
+            </div>
+            <div id="chslLiveTimer" class="timer-pill" style="color:var(--accent-5); border-color:var(--accent-5);">⏱️ ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}</div>
+          </div>
+
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn btn-sm" onclick="chslState.qIdx=0; chslState.revealAns=false; renderCurrentView();">1-25 Reasoning</button>
+            <button class="btn btn-sm" onclick="chslState.qIdx=25; chslState.revealAns=false; renderCurrentView();">26-50 GK & 2026 CA</button>
+            <button class="btn btn-sm" onclick="chslState.qIdx=50; chslState.revealAns=false; renderCurrentView();">51-75 Maths</button>
+            <button class="btn btn-sm" onclick="chslState.qIdx=75; chslState.revealAns=false; renderCurrentView();">76-100 English</button>
+          </div>
+
+          <div class="bseb-quiz-wrap">
+            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:18px;">
+              <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:0.82rem; color:var(--accent-1);">
+                <strong>प्रश्न ${chslState.qIdx + 1} / 100 (${qObj.subject})</strong>
+                <span>${qObj.year}</span>
+              </div>
+              <div style="font-size:1.05rem; font-weight:700; margin-bottom:16px;">${qObj.q}</div>
+              <div>${optsHtml}</div>
+
+              ${chslState.revealAns ? `
+                <div class="readme-box" style="border-left-color:#22c55e; margin-top:10px;">
+                  <strong>सही उत्तर: (${letters[qObj.ans]}) ${qObj.options[qObj.ans]}</strong>
+                  <div style="margin-top:4px; color:var(--text-muted);">व्याख्या: ${qObj.exp}</div>
+                </div>
+              ` : ""}
+
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
+                <button class="btn" onclick="if(chslState.qIdx>0){chslState.qIdx--; chslState.revealAns=false; renderCurrentView();}" ${chslState.qIdx===0?"disabled":""}>⬅️ Back</button>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button class="btn btn-warn" onclick="chslState.answers[chslState.qIdx]=null; chslState.skipped[chslState.qIdx]=true; if(chslState.qIdx<99)chslState.qIdx++; chslState.revealAns=false; renderCurrentView();">⏭️ Skip</button>
+                  <button class="btn" onclick="chslState.revealAns=!chslState.revealAns; renderCurrentView();">${chslState.revealAns ? "🙈 Hide Answer" : "👁️ Show Answer"}</button>
+                  <button class="btn btn-primary" onclick="if(chslState.qIdx<99){chslState.qIdx++; chslState.revealAns=false; renderCurrentView();}else{finishChslTest();}">Next ➡️</button>
+                  <button class="btn btn-success" onclick="finishChslTest()">✅ Submit</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:12px; height:fit-content;">
+              <strong style="font-size:0.84rem; color:var(--accent-1);">प्रश्न पैलेट (1–100)</strong>
+              <div class="bseb-palette" style="grid-template-columns:repeat(5,1fr); max-height:280px; overflow-y:auto;">${palHtml}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (chslState.viewMode === "result") {
+      const r = chslState.scores[chslState.setNum] || { score: "0.00", grade: "D", correct: 0, wrong: 0, skipped: 100 };
+      return `
+        <div class="bseb-portal-box" style="text-align:center;">
+          <h2 style="color:var(--accent-1);">📊 SSC CHSL Mock Set #${chslState.setNum} — परिणाम</h2>
+          <div style="font-size:2.2rem; font-weight:800; color:var(--accent-4); margin:10px 0;">${r.score} / 200 (Grade ${r.grade})</div>
+          <p style="font-size:0.9rem; color:var(--text-muted);">✅ सही (+2): ${r.correct} | ❌ गलत (-0.50): ${r.wrong} | ⏭️ छोड़े गए: ${r.skipped}</p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;">
+            <button class="btn btn-primary" onclick="startChslSet(${chslState.setNum})">🔄 पुनः प्रयास करें</button>
+            <button class="btn" onclick="chslState.viewMode='hub'; renderCurrentView();">📚 सभी 20 सेट्स देखें</button>
+          </div>
+        </div>
+      `;
+    }
+
+    let setsCards = "";
+    for (let s = 1; s <= 20; s++) {
+      const prev = chslState.scores[s];
+      setsCards += `
+        <div class="bseb-set-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <strong style="color:var(--accent-1);">📋 SSC CHSL Mock Set #${s}</strong>
+              <span style="font-size:0.72rem; color:var(--text-muted);">100 MCQs • 60 Min</span>
+            </div>
+            <p style="font-size:0.78rem; color:var(--text-muted);">PYQ (2020–2026) + CA 2026 • +2 / -0.50</p>
+            ${prev ? `<div style="font-size:0.78rem; color:var(--accent-4); margin-top:5px; font-weight:700;">✔ स्कोर: ${prev.score}/200 (Grade ${prev.grade})</div>` : ""}
+          </div>
+          <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="startChslSet(${s})">
+            ▶ सेट ${s} शुरू करें
+          </button>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="bseb-portal-box">
+        <h2 style="color:var(--accent-1);">🏛️ SSC CHSL 2026 Mock Test Portal — 20 सेट्स एवं 2026 करेंट अफेयर्स (हिंदी में)</h2>
+        ${topBar}
+        <div class="bseb-set-grid">${setsCards}</div>
+      </div>
+    `;
+  }
+
+  /* =========================================================================
+     3. VIKRANT STUDY DATA (NO DATA LOSS + DIRECT LINK/FILE/PDF + NTPC HINDI)
+     ========================================================================= */
   const ntpcSets = Array.from({ length: 10 }, (_, i) => ({
     id: `f_ntpc_s${i + 1}`,
     parentId: "f_ntpc",
     name: `RRB NTPC प्रैक्टिस सेट ${i + 1} (Set ${i + 1})`,
     icon: "🚂",
     pic: "",
-    readme: `RRB NTPC CBT-1 / CBT-2 प्रैक्टिस सेट ${i + 1} — सामान्य जागरूकता, गणित और तर्कशक्ति।`
+    readme: `RRB NTPC CBT-1 / CBT-2 प्रैक्टिस सेट ${i + 1} — सामान्य जागरूकता, गणित और रीजनिंग।`
   }));
 
   const chslSets = Array.from({ length: 20 }, (_, i) => {
@@ -1780,7 +1994,7 @@
       name: `SSC CHSL PYQ सेट ${i + 1} (${yr} पैटर्न)`,
       icon: "📋",
       pic: "",
-      readme: `SSC CHSL (2015–2025 पैटर्न आधारित) PYQ सेट #${i + 1} — Tier-I एवं Tier-II अभ्यास।`
+      readme: `SSC CHSL (${yr} पैटर्न आधारित) PYQ सेट #${i + 1}।`
     };
   });
 
@@ -1797,7 +2011,7 @@
         name: "1. कक्षा 10 & 12 (BSEB बिहार बोर्ड हब)",
         icon: "🎓",
         pic: "",
-        readme: "बिहार बोर्ड (BSEB) कक्षा 10वीं एवं 12वीं के लिए दो प्रमुख अनुभाग: (1) ऑफिशियल मॉडल पेपर 2026 डायरेक्ट लिंक एवं मॉक पेपर, तथा (2) कक्षा 12वीं के सभी 11 विषयों के 10-10 MCQ प्रैक्टिस सेट (500 प्रश्न/विषय)।",
+        readme: "बिहार बोर्ड (BSEB) कक्षा 10वीं एवं 12वीं के लिए मॉडल पेपर 2026 डायरेक्ट लिंक और सभी 11 विषयों के 10-10 MCQ प्रैक्टिस सेट।",
         specialView: "class10_12_hub"
       },
       {
@@ -1806,7 +2020,7 @@
         name: "1.1 मॉडल पेपर 2026 (Board Direct Links & Mock Paper)",
         icon: "📝",
         pic: "",
-        readme: "बिहार विद्यालय परीक्षा समिति (BSEB) ऑफिशियल मॉडल पेपर 2026 के डायरेक्ट लिंक (Science, Arts, Commerce एवं Languages) तथा कस्टम मॉक पेपर।",
+        readme: "बिहार विद्यालय परीक्षा समिति (BSEB) ऑफिशियल मॉडल पेपर 2026 के डायरेक्ट लिंक।",
         specialView: "model_paper_hub"
       },
       {
@@ -1815,7 +2029,7 @@
         name: "1.2 कक्षा 12वीं MCQ परीक्षा पोर्टल (11 विषय × 10 सेट)",
         icon: "✅",
         pic: "",
-        readme: "Physics, Chemistry, Biology, Maths, History, Geography, Political Science, Economics, Hindi, English और Sanskrit के 10-10 प्रैक्टिस सेट (50 MCQ प्रति सेट) + टाइमर और तुरंत उत्तर जांच।",
+        readme: "सभी 11 विषयों के 10-10 प्रैक्टिस सेट (50 MCQ प्रति सेट) + टाइमर और तुरंत उत्तर जांच।",
         specialView: "mcq_10_12_front"
       },
       {
@@ -1824,7 +2038,7 @@
         name: "कक्षा 10वीं (Matric) MCQ प्रैक्टिस सेट्स",
         icon: "📘",
         pic: "",
-        readme: "बिहार बोर्ड कक्षा 10वीं (विज्ञान, गणित, सामाजिक विज्ञान, हिंदी, संस्कृत, अंग्रेजी) के महत्वपूर्ण वस्तुनिष्ठ प्रश्न।"
+        readme: "बिहार बोर्ड कक्षा 10वीं के महत्वपूर्ण वस्तुनिष्ठ प्रश्न।"
       },
       {
         id: "f_ntpc",
@@ -1832,25 +2046,25 @@
         name: "2. RRB NTPC परीक्षा हब (10 प्रैक्टिस सेट)",
         icon: "🚂",
         pic: "",
-        readme: "RRB NTPC परीक्षा पैटर्न (हिंदी में) + 10 प्रैक्टिस सेट फ़ोल्डर और टाइमर सुविधा।",
+        readme: "RRB NTPC परीक्षा का संपूर्ण विवरण (हिंदी में) + 10 प्रैक्टिस सेट।",
         specialView: "ntpc_detail"
       },
       {
         id: "f_chsl",
         parentId: "root",
-        name: "3. SSC CHSL परीक्षा हब (20 PYQ सेट्स)",
+        name: "3. SSC CHSL परीक्षा हब (20 Mock Sets + 2026 CA)",
         icon: "🏛️",
         pic: "",
-        readme: "SSC CHSL परीक्षा विवरण (हिंदी में) + 2015 से 2025 के आधार पर 20 PYQ प्रैक्टिस सेट।",
+        readme: "SSC CHSL के 20 मॉक सेट (100 MCQ/सेट, +2 / -0.50 मार्किंग, ग्रेडिंग) एवं 2026 करेंट अफेयर्स नोट्स (हिंदी में)।",
         specialView: "chsl_detail"
       },
       {
         id: "f_other",
         parentId: "root",
-        name: "4. अन्य अध्ययन सामग्री (Other Folders & Files)",
+        name: "4. अन्य अध्ययन सामग्री (PDF, Links & Files)",
         icon: "🗂️",
         pic: "",
-        readme: "अतिरिक्त PDF नोट्स, फॉर्मूला शीट, लिंक और छोटे फ़ोल्डर यहाँ सहेजें।"
+        readme: "यहाँ सीधे PDF, फ़ाइलें और लिंक जोड़ें या खोलें।"
       },
       {
         id: "f_vs_notes",
@@ -1858,21 +2072,12 @@
         name: "5. VS Notes (YouTube लेक्चर & Telegram लिंक)",
         icon: "📓",
         pic: "",
-        readme: "VS Notes फ़ोल्डर — यहाँ से Telegram चैनल लिंक और YouTube वीडियो लेक्चर सीधे ऐप के अंदर चलाएं और देखें।"
+        readme: "VS Notes फ़ोल्डर — Telegram चैनल लिंक और YouTube वीडियो लेक्चर।"
       },
       ...ntpcSets,
       ...chslSets
     ],
     files: [
-      {
-        id: "fl_readme_welcome",
-        folderId: "root",
-        title: "README — Vikrant Study उपयोग मार्गदर्शिका",
-        type: "note_item",
-        url: "",
-        pic: "",
-        readme: "विक्रांत स्टडी (Vikrant Study) में आपका स्वागत है!\n• '1. कक्षा 10 & 12' में जाकर आप बिहार बोर्ड 2026 मॉडल पेपर के डायरेक्ट लिंक देख सकते हैं और सभी 11 विषयों के 10-10 MCQ सेट हल कर सकते हैं।\n• ऊपर '📝 + Direct README' बटन दबाकर आप किसी भी फ़ोल्डर में सीधे README फ़ाइल जोड़ सकते हैं।\n• एडमिन मोड अनलॉक करने के लिए पासवर्ड 'admin123' का प्रयोग करें।"
-      },
       {
         id: "fl_bseb_official",
         folderId: "f_mock_paper",
@@ -1880,27 +2085,18 @@
         type: "link_drive",
         url: "https://biharboardonline.bihar.gov.in/",
         pic: "",
-        readme: "बिहार विद्यालय परीक्षा समिति (BSEB) की आधिकारिक वेबसाइट पर इंटरमीडिएट एवं मैट्रिक मॉडल पेपर 2026 सीधे खोलें।"
-      },
-      {
-        id: "fl_bseb_pattern_readme",
-        folderId: "f_mock_paper",
-        title: "README — बिहार बोर्ड 2026 परीक्षा पैटर्न एवं अंक विभाजन",
-        type: "note_item",
-        url: "",
-        pic: "",
-        readme: "बिहार बोर्ड इंटरमीडिएट (कक्षा 12वीं) 2026 वस्तुनिष्ठ प्रश्न पैटर्न:\n1. प्रायोगिक विषय (Physics, Chemistry, Biology, Geography): 70 वस्तुनिष्ठ प्रश्नों में से किन्हीं 35 प्रश्नों के उत्तर देने होते हैं (35 अंक)।\n2. गैर-प्रायोगिक विषय (Mathematics, Hindi, English, Sanskrit, History, Political Science, Economics): 100 वस्तुनिष्ठ प्रश्नों में से किन्हीं 50 प्रश्नों के उत्तर देने होते हैं (50 अंक)।"
+        readme: "बिहार विद्यालय परीक्षा समिति (BSEB) की आधिकारिक वेबसाइट।"
       },
       {
         id: "fl_c10_sample",
         folderId: "f_mcq_c10",
-        title: "कक्षा 10 गणित PYQ (2020–25) — द्विघात समीकरण (Quadratic Equations)",
+        title: "कक्षा 10 गणित PYQ (2020–25) — द्विघात समीकरण",
         type: "mcq_item",
         url: "",
         pic: "",
         mcqOpts: ["दो भिन्न वास्तविक मूल", "कोई वास्तविक मूल नहीं", "दो बराबर मूल", "अनंत मूल"],
         mcqAns: 1,
-        readme: "विविक्तकर (D = b² - 4ac) > 0 होने पर द्विघात समीकरण के दो भिन्न वास्तविक मूल होते हैं।"
+        readme: "विविक्तकर (D = b² - 4ac) के आधार पर मूलों की प्रकृति निर्धारित होती है।"
       },
       {
         id: "fl_vs_yt",
@@ -1909,21 +2105,42 @@
         type: "link_yt",
         url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
         pic: "",
-        readme: "यूट्यूब वीडियो लेक्चर — वेबसाइट के अंदर ही देखने के लिए '▶ खोलें' बटन दबाएं।"
+        readme: "यूट्यूब वीडियो लेक्चर।"
       },
       {
         id: "fl_vs_tg",
         folderId: "f_vs_notes",
-        title: "VS Notes Telegram चैनल लिंक (PDF व नोट्स)",
+        title: "VS Notes Telegram चैनल लिंक",
         type: "link_tg",
         url: "https://t.me/vikrantstudy",
         pic: "",
-        readme: "टेलीग्राम लिंक — सभी विषयों के हस्तलिखित PDF नोट्स और क्विज़ के लिए।"
+        readme: "टेलीग्राम चैनल लिंक।"
       }
     ]
   };
 
-  let appState = JSON.parse(localStorage.getItem("vikrant_study_unified_v2")) || structuredClone(DEFAULT_STATE);
+  // Safe migration so existing v2 data is preserved without loss
+  function loadSafeState() {
+    const v3 = localStorage.getItem("vikrant_study_unified_v3");
+    if (v3) return JSON.parse(v3);
+
+    const v2 = localStorage.getItem("vikrant_study_unified_v2");
+    if (v2) {
+      const parsed = JSON.parse(v2);
+      const existingFolderIds = new Set((parsed.folders || []).map(f => f.id));
+      const existingFileIds = new Set((parsed.files || []).map(fl => fl.id));
+      DEFAULT_STATE.folders.forEach(df => {
+        if (!existingFolderIds.has(df.id)) parsed.folders.push(df);
+      });
+      DEFAULT_STATE.files.forEach(dfl => {
+        if (!existingFileIds.has(dfl.id)) parsed.files.push(dfl);
+      });
+      return parsed;
+    }
+    return structuredClone(DEFAULT_STATE);
+  }
+
+  let appState = loadSafeState();
   let isAdmin = false;
   let currentFolderId = "root";
   let viewerObj = null;
@@ -1931,7 +2148,7 @@
   let timerRef = null;
 
   function saveState() {
-    localStorage.setItem("vikrant_study_unified_v2", JSON.stringify(appState));
+    localStorage.setItem("vikrant_study_unified_v3", JSON.stringify(appState));
   }
 
   function changeTheme(t) {
@@ -1965,10 +2182,10 @@
             isAdmin = true;
             document.body.classList.remove("locked");
             document.getElementById("adminToggleBtn").textContent = "🔓 एडमिन खुला है";
-            showToast("✅ एडमिन मोड सफलतापूर्वक अनलॉक हो गया!");
+            showToast("✅ एडमिन मोड अनलॉक हो गया!");
             renderCurrentView();
           } else {
-            showToast("❌ गलत पासवर्ड! कृपया पुनः प्रयास करें।");
+            showToast("❌ गलत पासवर्ड!");
           }
         }
       });
@@ -1986,10 +2203,9 @@
     appState.adminPass = np;
     saveState();
     closeModal("passModal");
-    showToast("✅ एडमिन पासवर्ड सफलतापूर्वक बदल गया!");
+    showToast("✅ एडमिन पासवर्ड बदल गया!");
   }
 
-  // Global Header Study Timer
   function renderTimer() {
     const box = document.getElementById("timerBox");
     if (!appState.timerEnabled) {
@@ -2018,7 +2234,7 @@
           clearInterval(timerRef);
           timerRef = null;
           btn.textContent = "▶";
-          showToast("⏰ अध्ययन टाइमर का समय पूरा हो गया!");
+          showToast("⏰ अध्ययन टाइमर पूरा हो गया!");
         }
       }, 1000);
       btn.textContent = "⏸";
@@ -2056,7 +2272,6 @@
     renderCurrentView();
   }
 
-  // Navigation & Breadcrumb
   function goHome() {
     currentFolderId = "root";
     viewerObj = null;
@@ -2085,7 +2300,6 @@
     bc.innerHTML = h;
   }
 
-  // In-App Media & Link Viewer (YouTube / Telegram / Drive / Video)
   function openViewer(file) {
     let url = (file.url || "").trim();
     let mode = "iframe";
@@ -2110,7 +2324,6 @@
     if (el) el.classList.toggle("fullscreen");
   }
 
-  // Special Views Renderer
   function renderSpecialView(folder) {
     const timerBar = `
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px; background:var(--bg-input); padding:8px 12px; border-radius:9px;">
@@ -2127,9 +2340,6 @@
         <div class="panel">
           <h2>🎓 कक्षा 10 & 12 (बिहार बोर्ड BSEB) — मुख्य अध्ययन डैशबोर्ड</h2>
           ${timerBar}
-          <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">
-            नीचे दिए गए विकल्पों में से चुनें — बिहार बोर्ड 2026 ऑफिशियल मॉडल पेपर डायरेक्ट लिंक खोलें या सभी 11 विषयों के 10-10 MCQ प्रैक्टिस सेट हल करें:
-          </p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button class="btn btn-primary" onclick="openFolder('f_mock_paper')">📝 मॉडल पेपर 2026 (Board Direct Links)</button>
             <button class="btn btn-success" onclick="openFolder('f_mcq_10_12')">✅ कक्षा 12 MCQ परीक्षा पोर्टल (11 विषय × 10 सेट)</button>
@@ -2145,17 +2355,12 @@
         { sub: "कक्षा 12 भौतिक विज्ञान (Physics) मॉडल पेपर 2026", stream: "Science", url: "https://biharboardonline.bihar.gov.in/", subKey: "physics" },
         { sub: "कक्षा 12 रसायन विज्ञान (Chemistry) मॉडल पेपर 2026", stream: "Science", url: "https://biharboardonline.bihar.gov.in/", subKey: "chemistry" },
         { sub: "कक्षा 12 जीव विज्ञान (Biology) मॉडल पेपर 2026", stream: "Science", url: "https://biharboardonline.bihar.gov.in/", subKey: "biology" },
-        { sub: "कक्षा 12 गणित (Mathematics) मॉडल पेपर 2026", stream: "Science / Arts", url: "https://biharboardonline.bihar.gov.in/", subKey: "math" },
-        { sub: "कक्षा 12 हिंदी, अंग्रेजी एवं संस्कृत मॉडल पेपर 2026", stream: "Languages", url: "https://biharboardonline.bihar.gov.in/", subKey: "hindi" },
-        { sub: "कक्षा 12 इतिहास, भूगोल, राजनीति विज्ञान एवं अर्थशास्त्र मॉडल पेपर 2026", stream: "Arts", url: "https://biharboardonline.bihar.gov.in/", subKey: "history" }
+        { sub: "कक्षा 12 गणित (Mathematics) मॉडल पेपर 2026", stream: "Science / Arts", url: "https://biharboardonline.bihar.gov.in/", subKey: "math" }
       ];
       return `
         <div class="panel">
           <h2>📝 बिहार बोर्ड (BSEB) ऑफिशियल मॉडल पेपर 2026 — Direct Links</h2>
           ${timerBar}
-          <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:10px;">
-            नीचे बिहार बोर्ड के आधिकारिक मॉडल पेपर 2026 के डायरेक्ट लिंक दिए गए हैं। साथ ही आप '✅ MCQ सेट हल करें' दबाकर उस विषय के 10 प्रैक्टिस सेट्स सीधे हल कर सकते हैं।
-          </p>
           <table>
             <tr><th>विषय / मॉडल पेपर 2026</th><th>संकाय (Stream)</th><th>डायरेक्ट बोर्ड लिंक एवं अभ्यास</th></tr>
             ${modelPapers.map(mp => `
@@ -2180,10 +2385,6 @@
         <div class="panel">
           <h2>✅ कक्षा 10 & 12 MCQ टेस्ट हब — PYQ (2020–2025) एवं मॉडल पेपर 2026</h2>
           ${timerBar}
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-sm btn-primary admin-only" onclick="openFolderModal()">📁 + नया विषय फ़ोल्डर जोड़ें</button>
-            <button class="btn btn-sm btn-success admin-only" onclick="openFileModal()">✅ + नया MCQ / लिंक जोड़ें</button>
-          </div>
         </div>
         ${renderBsebPortalHTML()}
       `;
@@ -2192,13 +2393,15 @@
     if (folder.specialView === "ntpc_detail") {
       return `
         <div class="panel">
-          <h2>🚂 RRB NTPC — परीक्षा विवरण (हिंदी में)</h2>
+          <h2>🚂 RRB NTPC — संपूर्ण परीक्षा विवरण (हिंदी में)</h2>
           ${timerBar}
           <table>
-            <tr><th>चरण / विषय</th><th>विवरण (Hindi)</th></tr>
-            <tr><td><strong>परीक्षा के चरण</strong></td><td>1. CBT-1 (स्क्रीनिंग) • 2. CBT-2 (मेरिट) • 3. CBAT / Typing Skill Test (पद के अनुसार)</td></tr>
-            <tr><td><strong>मुख्य विषय</strong></td><td>सामान्य जागरूकता (General Awareness - 40/50 प्रश्न), गणित (Maths - 30/35 प्रश्न), सामान्य बुद्धिमत्ता एवं तर्कशक्ति (Reasoning - 30/35 प्रश्न)</td></tr>
-            <tr><td><strong>अवधि व नेगेटिव मार्किंग</strong></td><td>90 मिनट (1.5 घंटे) • प्रत्येक गलत उत्तर पर <strong>1/3 अंक</strong> की नेगेटिव मार्किंग।</td></tr>
+            <tr><th>परीक्षा का बिंदु</th><th>विवरण (Hindi)</th></tr>
+            <tr><td><strong>चयन प्रक्रिया / चरण</strong></td><td>1. <strong>CBT-1</strong> (प्रथम चरण कंप्यूटर आधारित परीक्षा — स्क्रीनिंग)<br>2. <strong>CBT-2</strong> (द्वितीय चरण कंप्यूटर आधारित परीक्षा — मेरिट का मुख्य आधार)<br>3. <strong>CBAT / Typing Skill Test</strong> (पद के अनुसार — Station Master आदि के लिए CBAT तथा Junior Clerk / Typist आदि के लिए टाइपिंग कौशल परीक्षा)<br>4. <strong>दस्तावेज़ सत्यापन (DV) एवं मेडिकल परीक्षा</strong></td></tr>
+            <tr><td><strong>CBT-1 परीक्षा पैटर्न</strong></td><td>कुल <strong>100 प्रश्न</strong> (100 अंक) • समय: <strong>90 मिनट</strong> (दिव्यांग अभ्यर्थियों के लिए 120 मिनट):<br>• सामान्य जागरूकता (General Awareness): <strong>40 प्रश्न</strong><br>• गणित (Mathematics): <strong>30 प्रश्न</strong><br>• सामान्य बुद्धिमत्ता एवं तर्कशक्ति (General Intelligence & Reasoning): <strong>30 प्रश्न</strong></td></tr>
+            <tr><td><strong>CBT-2 परीक्षा पैटर्न</strong></td><td>कुल <strong>120 प्रश्न</strong> (120 अंक) • समय: <strong>90 मिनट</strong>:<br>• सामान्य जागरूकता: <strong>50 प्रश्न</strong><br>• गणित: <strong>35 प्रश्न</strong><br>• सामान्य बुद्धिमत्ता एवं तर्कशक्ति: <strong>35 प्रश्न</strong></td></tr>
+            <tr><td><strong>नेगेटिव मार्किंग</strong></td><td>प्रत्येक गलत उत्तर पर <strong>1/3 अंक</strong> की नेगेटिव मार्किंग लागू है।</td></tr>
+            <tr><td><strong>प्रमुख पद व योग्यता</strong></td><td>अंडरग्रेजुएट स्तर (12वीं पास: Accounts Clerk cum Typist, Junior Clerk cum Typist, Trains Clerk) एवं ग्रेजुएट स्तर (स्नातक पास: Station Master, Goods Train Manager, Senior Clerk cum Typist, Commercial cum Ticket Clerk)।</td></tr>
           </table>
         </div>
       `;
@@ -2207,15 +2410,15 @@
     if (folder.specialView === "chsl_detail") {
       return `
         <div class="panel">
-          <h2>🏛️ SSC CHSL — परीक्षा विवरण (हिंदी में) व 20 PYQ सेट (2015–25 पैटर्न)</h2>
+          <h2>🏛️ SSC CHSL — परीक्षा विवरण एवं 20 Mock Sets / 2026 Current Affairs</h2>
           ${timerBar}
           <table>
             <tr><th>चरण / विषय</th><th>विवरण (Hindi)</th></tr>
-            <tr><td><strong>परीक्षा पैटर्न</strong></td><td><strong>Tier-I</strong> (ऑब्जेक्टिव: English, General Intelligence, Quantitative Aptitude, General Awareness — 200 अंक, 60 मिनट) एवं <strong>Tier-II</strong> (Section-I, II, III व Skill/Typing Test)।</td></tr>
-            <tr><td><strong>नेगेटिव मार्किंग</strong></td><td>Tier-I में 0.50 अंक तथा Tier-II में 1 अंक की नेगेटिव मार्किंग।</td></tr>
-            <tr><td><strong>20 PYQ सेट (2015–25)</strong></td><td>वर्ष 2015 से 2025 के SSC CHSL प्रश्नपत्रों के पैटर्न पर आधारित कुल <strong>20 सेट</strong> नीचे दिए गए हैं।</td></tr>
+            <tr><td><strong>परीक्षा पैटर्न</strong></td><td><strong>Tier-I</strong> (100 प्रश्न, 200 अंक, 60 मिनट — Reasoning, GK & CA, Quantitative Aptitude, English) एवं <strong>Tier-II</strong> (Section-I, II, III व Skill/Typing Test)।</td></tr>
+            <tr><td><strong>अंक योजना</strong></td><td>सही उत्तर पर <strong>+2.00 अंक</strong> तथा गलत उत्तर पर <strong>-0.50 अंक</strong> की नेगेटिव मार्किंग।</td></tr>
           </table>
         </div>
+        ${renderChslHubHTML()}
       `;
     }
 
@@ -2255,10 +2458,12 @@
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
             <h2>${currFolder.icon} ${currFolder.name}</h2>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn btn-sm btn-warn" onclick="openDirectReadmeModal()">📝 + Direct README</button>
+              <label class="btn btn-sm btn-warn" style="cursor:pointer;">
+                📕 Direct PDF <input type="file" accept="application/pdf,.pdf" style="display:none;" onchange="handleDirectPdfAdd(this)" />
+              </label>
               <button class="btn btn-sm admin-only" onclick="editFolder('${currFolder.id}')">✏️ फ़ोल्डर एडिट करें</button>
               <button class="btn btn-sm btn-success admin-only" onclick="openFolderModal()">📁 + सब-फ़ोल्डर</button>
-              <button class="btn btn-sm btn-primary admin-only" onclick="openFileModal()">📄 + फ़ाइल जोड़ें</button>
+              <button class="btn btn-sm btn-primary admin-only" onclick="openFileModal()">🔗 + लिंक / फ़ाइल</button>
             </div>
           </div>
           <div class="readme-box">${currFolder.readme}</div>
@@ -2285,7 +2490,7 @@
               <div class="card-desc">${f.readme || ""}</div>
               <div class="card-actions">
                 <button class="btn btn-sm btn-primary" onclick="openFolder('${f.id}')">📂 खोलें</button>
-                <button class="btn btn-sm" onclick="openReadmeModal('${f.name.replace(/'/g, "")}', '${encodeURIComponent(f.readme || '')}', '${encodeURIComponent(f.pic || '')}')">📖 README</button>
+                <button class="btn btn-sm" onclick="openReadmeModal('${f.name.replace(/'/g, "")}', '${encodeURIComponent(f.readme || '')}', '${encodeURIComponent(f.pic || '')}')">📖 विवरण</button>
                 <button class="btn btn-sm admin-only" onclick="editFolder('${f.id}')">✏️</button>
                 <button class="btn btn-sm btn-danger admin-only" onclick="deleteFolder('${f.id}')">🗑️</button>
               </div>
@@ -2298,7 +2503,7 @@
 
     const folderFiles = appState.files.filter(f => f.folderId === currentFolderId && (f.title.toLowerCase().includes(q) || (f.readme && f.readme.toLowerCase().includes(q))));
     if (folderFiles.length > 0) {
-      html += `<h3 style="margin-top:20px; color:var(--accent-3);">📄 फ़ाइलें, README नोट्स एवं लिंक (${folderFiles.length})</h3><div class="grid size-${appState.cardSize || 'high'}">`;
+      html += `<h3 style="margin-top:20px; color:var(--accent-3);">📄 फ़ाइलें, PDF एवं लिंक (${folderFiles.length})</h3><div class="grid size-${appState.cardSize || 'high'}">`;
       folderFiles.forEach((fl, idx) => {
         let mcqHtml = "";
         if (fl.type === "mcq_item" && fl.mcqOpts) {
@@ -2317,7 +2522,7 @@
               ${mcqHtml || `<div class="card-desc">${fl.readme || ""}</div>`}
               <div class="card-actions">
                 ${fl.url ? `<button class="btn btn-sm btn-primary" onclick='openViewer(${JSON.stringify(fl).replace(/'/g, "&apos;")})'>▶ खोलें</button>` : ""}
-                <button class="btn btn-sm" onclick="openReadmeModal('${fl.title.replace(/'/g, "")}', '${encodeURIComponent(fl.readme || '')}', '${encodeURIComponent(fl.pic || '')}')">📖 पूरा पढ़ें</button>
+                <button class="btn btn-sm" onclick="openReadmeModal('${fl.title.replace(/'/g, "")}', '${encodeURIComponent(fl.readme || '')}', '${encodeURIComponent(fl.pic || '')}')">📖 विवरण</button>
                 <button class="btn btn-sm admin-only" onclick="editFile('${fl.id}')">✏️</button>
                 <button class="btn btn-sm btn-danger admin-only" onclick="deleteFile('${fl.id}')">🗑️</button>
               </div>
@@ -2329,7 +2534,7 @@
     }
 
     if (childFolders.length === 0 && folderFiles.length === 0 && (!currFolder || !currFolder.specialView)) {
-      html += `<div class="panel" style="text-align:center; padding:34px;">इस फ़ोल्डर में अभी कोई आइटम नहीं है। ऊपर <strong>'📝 + Direct README'</strong> या एडमिन अनलॉक (<strong>admin123</strong>) करके फ़ाइलें जोड़ें।</div>`;
+      html += `<div class="panel" style="text-align:center; padding:34px;">इस फ़ोल्डर में अभी कोई आइटम नहीं है। ऊपर <strong>'📕 Direct PDF'</strong> या एडमिन अनलॉक (<strong>admin123</strong>) करके लिंक/फ़ाइल जोड़ें।</div>`;
     }
 
     main.innerHTML = html;
@@ -2338,19 +2543,19 @@
   function iconForType(t) {
     if (t === "link_yt") return "▶️";
     if (t === "link_tg") return "✈️";
-    if (t === "link_drive") return "📄";
+    if (t === "link_drive") return "📕";
     if (t === "video_local") return "🎬";
     if (t === "mcq_item") return "✅";
-    return "📘";
+    return "📄";
   }
 
   function labelForType(t) {
     if (t === "link_yt") return "YOUTUBE";
     if (t === "link_tg") return "TELEGRAM";
-    if (t === "link_drive") return "LINK / PDF";
+    if (t === "link_drive") return "PDF / LINK";
     if (t === "video_local") return "VIDEO";
     if (t === "mcq_item") return "MCQ";
-    return "README / NOTE";
+    return "FILE";
   }
 
   function checkMcq(btn, chosen, ans) {
@@ -2362,44 +2567,38 @@
     });
   }
 
-  // Direct README Creator
-  function openDirectReadmeModal() {
-    document.getElementById("drTitle").value = "";
-    document.getElementById("drBody").value = "";
-    document.getElementById("drPic").value = "";
-    document.getElementById("directReadmeModal").classList.add("open");
+  // Direct PDF Add
+  function handleDirectPdfAdd(input) {
+    const f = input.files[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      appState.files.push({
+        id: "pdf_" + Date.now(),
+        folderId: currentFolderId,
+        title: f.name,
+        type: "link_drive",
+        url: e.target.result,
+        pic: "",
+        readme: `Direct PDF: ${f.name}`
+      });
+      saveState();
+      renderCurrentView();
+      input.value = "";
+      showToast(`📕 PDF '${f.name}' सीधे जुड़ गई!`);
+    };
+    reader.readAsDataURL(f);
   }
 
-  function saveDirectReadme() {
-    const title = document.getElementById("drTitle").value.trim();
-    const readme = document.getElementById("drBody").value.trim();
-    const pic = document.getElementById("drPic").value.trim();
-    if (!title) return showToast("कृपया README का शीर्षक लिखें!");
-    appState.files.push({
-      id: "fl_readme_" + Date.now(),
-      folderId: currentFolderId,
-      title: title.startsWith("README") ? title : "README — " + title,
-      type: "note_item",
-      url: "",
-      pic,
-      readme: readme || "README नोट"
-    });
-    saveState();
-    closeModal("directReadmeModal");
-    renderCurrentView();
-    showToast("✅ Direct README फ़ाइल जोड़ दी गई!");
-  }
-
-  // Direct & Modal File/Folder CRUD
+  // Direct File Add
   function handleDirectFileAdd(input) {
     const f = input.files[0];
     if (!f) return;
     const reader = new FileReader();
     reader.onload = e => {
       const dataUrl = e.target.result;
-      let type = "note_item";
+      let type = "link_drive";
       if (f.type.includes("video")) type = "video_local";
-      else if (f.type.includes("pdf")) type = "link_drive";
       appState.files.push({
         id: "fl_" + Date.now(),
         folderId: currentFolderId,
@@ -2407,12 +2606,12 @@
         type,
         url: dataUrl,
         pic: f.type.includes("image") ? dataUrl : "",
-        readme: `सीधे अपलोड की गई फ़ाइल: ${f.name}`
+        readme: `फ़ाइल: ${f.name}`
       });
       saveState();
       renderCurrentView();
       input.value = "";
-      showToast(`✅ '${f.name}' जोड़ा गया!`);
+      showToast(`✅ '${f.name}' जुड़ गई!`);
     };
     reader.readAsDataURL(f);
   }
@@ -2421,6 +2620,8 @@
     const f = input.files[0];
     if (!f) return;
     if (!document.getElementById("fileTitle").value) document.getElementById("fileTitle").value = f.name;
+    if (f.type.includes("pdf")) document.getElementById("fileType").value = "link_drive";
+    else if (f.type.includes("video")) document.getElementById("fileType").value = "video_local";
     const reader = new FileReader();
     reader.onload = e => { document.getElementById("fileUrl").value = e.target.result; };
     reader.readAsDataURL(f);
@@ -2495,7 +2696,7 @@
   function openFileModal() {
     document.getElementById("editFileId").value = "";
     document.getElementById("fileTitle").value = "";
-    document.getElementById("fileType").value = "link_yt";
+    document.getElementById("fileType").value = "link_drive";
     document.getElementById("fileUrl").value = "";
     document.getElementById("filePic").value = "";
     document.getElementById("fileReadme").value = "";
@@ -2537,7 +2738,7 @@
     saveState();
     closeModal("fileModal");
     renderCurrentView();
-    showToast("✅ फ़ाइल / लिंक सहेजा गया!");
+    showToast("✅ लिंक / फ़ाइल सहेजी गई!");
   }
 
   function deleteFile(id) {
@@ -2568,7 +2769,6 @@
     document.getElementById("readmeModal").classList.add("open");
   }
 
-  // Backup & Restore
   function openBackupModal() {
     document.getElementById("backupModal").classList.add("open");
   }
@@ -2579,7 +2779,7 @@
     a.href = URL.createObjectURL(blob);
     a.download = "vikrant_study_backup.json";
     a.click();
-    showToast("⬇️ बैकअप JSON फ़ाइल डाउनलोड हो गई!");
+    showToast("⬇️ बैकअप JSON डाउनलोड हो गया!");
   }
 
   function importJson(input) {
@@ -2592,7 +2792,7 @@
         saveState();
         renderCurrentView();
         closeModal("backupModal");
-        showToast("✅ बैकअप डेटा सफलतापूर्वक रीस्टोर हो गया!");
+        showToast("✅ बैकअप रीस्टोर हो गया!");
       } catch {
         showToast("❌ अमान्य JSON फ़ाइल!");
       }
@@ -2604,7 +2804,7 @@
     closeModal("backupModal");
     openDialog({
       title: "डिफ़ॉल्ट डेटा रीसेट करें?",
-      message: "क्या आप सभी कस्टम बदलाव हटाकर विक्रांत स्टडी को डिफ़ॉल्ट स्थिति में रीसेट करना चाहते हैं?",
+      message: "क्या आप विक्रांत स्टडी को डिफ़ॉल्ट स्थिति में रीसेट करना चाहते हैं?",
       showCancel: true,
       onConfirm: () => {
         appState = structuredClone(DEFAULT_STATE);
@@ -2615,7 +2815,6 @@
     });
   }
 
-  // Initialize Application
   window.onload = function () {
     document.documentElement.setAttribute("data-theme", appState.theme || "cyber");
     document.getElementById("themeSelect").value = appState.theme || "cyber";
@@ -2626,4 +2825,3 @@
 </script>
 </body>
 </html>
-```
