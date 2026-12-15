@@ -281,6 +281,7 @@ main{max-width:1280px;margin:0 auto;padding:20px 16px}
  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
  transition:transform .18s, border-color .18s
 }
+.card.is-hidden-folder{opacity:0.68;border-style:dashed;border-color:var(--amber)}
 .card:hover{transform:translateY(-2px);border-color:var(--cyan)}
 .card-top{display:flex;align-items:center;gap:12px}
 .avatar{
@@ -300,6 +301,7 @@ main{max-width:1280px;margin:0 auto;padding:20px 16px}
 .tag.file{color:var(--amber)}
 .tag.book{color:var(--emerald)}
 .tag.tg{color:#7dd3fc;border-color:#24A1DE88;background:#0c2d42}
+.tag.hidden-tag{color:#fbbf24;border-color:#f59e0b;background:#3b2506}
 
 .card-book-bar{
  display:flex;align-items:center;justify-content:space-between;gap:6px;
@@ -353,6 +355,10 @@ main{max-width:1280px;margin:0 auto;padding:20px 16px}
 }
 .edit-mini{
  border:1px solid #f59e0b88;background:#f59e0b22;color:var(--amber);
+ border-radius:8px;padding:3px 7px;font-size:10px;font-weight:700;cursor:pointer
+}
+.hide-mini{
+ border:1px solid #38bdf888;background:#38bdf822;color:var(--cyan);
  border-radius:8px;padding:3px 7px;font-size:10px;font-weight:700;cursor:pointer
 }
 
@@ -501,7 +507,7 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11.5px;l
  </div>
 </div>
 
-<!-- Full-Page App Name & Student Welcome Screen (Shown Right After Writing Name + Theme Switcher) -->
+<!-- Full-Page App Name & Student Welcome Splash Screen -->
 <div class="fullpage-app-splash" id="fullPageAppSplash">
  <div class="splash-inner">
   <div class="splash-logo">
@@ -574,7 +580,7 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11.5px;l
  <section class="hero">
   <div class="eyebrow" id="welcomeBanner">✨ VIKRANT STUDY • ALL COURSES • POSTS • README.md</div>
   <h2 id="heroAppHeading">VIKRANT <span>STUDY</span> — अपना बैच चुनें</h2>
-  <input id="search" class="search" type="search" placeholder="बैच, Posts, Vikrant Digital Seva Center, README, YouTube या Drive खोजें..." oninput="render()">
+  <input id="search" class="search" type="search" placeholder="बैच, Posts, Direct Link, Vikrant Digital Seva Center, README खोजें..." oninput="render()">
  </section>
 
  <div class="tracker-bar" aria-label="Study Tracker">
@@ -676,10 +682,10 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11.5px;l
    <h4 style="margin:6px 0;color:var(--amber);font-size:13px">📘 इस फ़ाइल / Post का README.md:</h4>
    <div id="dfReadmeBody" class="readme-box" style="margin-bottom:12px"></div>
    <div id="dfAdminEditWrap" style="background:var(--panel-2);padding:14px;border-radius:14px;border:1px dashed var(--cyan)">
-    <b style="font-size:12.5px;color:var(--cyan);display:block;margin-bottom:8px">✏️ Direct Edit • 🖼️ Photo Add • 📘 README.md अपडेट करें:</b>
+    <b style="font-size:12.5px;color:var(--cyan);display:block;margin-bottom:8px">✏️ Direct Edit • 🔗 Link • 🖼️ Photo Add • 📘 README.md अपडेट करें:</b>
     <div class="quick-grid">
      <div class="field" style="margin:0"><label>शीर्षक / नाम</label><input id="dfEditTitleInput" type="text"></div>
-     <div class="field" style="margin:0"><label>फ़ाइल / Portal Link</label><input id="dfEditUrlInput" type="text"></div>
+     <div class="field" style="margin:0"><label>🔗 Direct Link / Portal URL</label><input id="dfEditUrlInput" type="text"></div>
     </div>
     <div class="quick-grid" style="margin-top:8px">
      <div class="field" style="margin:0"><label>🖼️ Photo Upload करें</label><input id="dfEditPhotoFile" type="file" accept="image/*" onchange="handlePhotoFilePick(event,'dfEditPhotoUrl')"></div>
@@ -795,7 +801,7 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11.5px;l
       <div class="field" style="margin:0"><label>🔗 PDF / Google Drive Link</label><input id="nbPdfUrl" placeholder="https://drive.google.com/... या .pdf लिंक"></div>
      </div>
     </div>
-    <div class="field"><label>📂 Direct Google Drive / Portal Link (बैच फ़ोल्डर लिंक)</label><input id="nbDriveUrl" type="url" placeholder="https://vikrant440.github.io/Vikrant-Digital-Seva-Center/"></div>
+    <div class="field"><label>🔗 Direct Link / Google Drive / Portal Link</label><input id="nbDriveUrl" type="url" placeholder="https://vikrant440.github.io/Vikrant-Digital-Seva-Center/"></div>
     <div class="field"><label>🐙 GitHub Repository / Folder URL (README Active)</label><input id="nbGithubUrl" type="url" placeholder="https://github.com/vikrant440/Vikrant-Digital-Seva-Center"></div>
     <div class="field"><label>📘 README.md सामग्री (GitHub Active File)</label><textarea id="nbReadme" rows="3" placeholder="# Batch / Folder Name&#10;यहाँ README.md के मुख्य निर्देश लिखें..."></textarea></div>
     <div class="field"><label>📝 बैच Notes / विवरण नोट्स (केवल Admin द्वारा)</label><textarea id="nbNotes" rows="2" placeholder="बैच से जुड़े महत्वपूर्ण नोट्स या निर्देश लिखें..."></textarea></div>
@@ -885,12 +891,13 @@ const defaultBatches = [
   slug: "vikrant-digital-seva-center",
   htmlFile: "vikrant-digital-seva-center.html",
   isFree: true,
+  hiddenByAdmin: false,
   telegramUrl: "https://t.me/",
   youtubeUrl: "https://www.youtube.com",
   driveUrl: SEVA_CENTER_URL,
   githubUrl: "https://github.com/vikrant440/Vikrant-Digital-Seva-Center",
   readmeActive: true,
-  readmeContent: "# 📁 Vikrant Digital Seva Center — README.md\n\n- **Official Portal:** https://vikrant440.github.io/Vikrant-Digital-Seva-Center/\n- **Features:** Direct Edit, Photo Add, Direct Files/Posts & README.md\n- **Status:** Active & Connected with VIKRANT STUDY",
+  readmeContent: "# 📁 Vikrant Digital Seva Center — README.md\n\n- **Official Portal:** https://vikrant440.github.io/Vikrant-Digital-Seva-Center/\n- **Features:** Direct Edit, Photo Add, Direct Link Add, Hide/Show & README.md\n- **Status:** Active & Connected with VIKRANT STUDY",
   notes: "Vikrant Digital Seva Center नया फ़ाइल फ़ोल्डर — https://vikrant440.github.io/Vikrant-Digital-Seva-Center/",
   logoUrl: "",
   name: "Vikrant Digital Seva Center",
@@ -905,6 +912,7 @@ const defaultBatches = [
   slug: "vikrant-study",
   htmlFile: "vikrant-study.html",
   isFree: true,
+  hiddenByAdmin: false,
   telegramUrl: "https://t.me/",
   youtubeUrl: "https://www.youtube.com",
   driveUrl: "https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS",
@@ -925,6 +933,7 @@ const defaultBatches = [
   slug: "upsc-study",
   htmlFile: "upsc-study.html",
   isFree: true,
+  hiddenByAdmin: false,
   telegramUrl: "https://t.me/",
   youtubeUrl: "https://www.youtube.com",
   driveUrl: "https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS",
@@ -947,6 +956,7 @@ const defaultBatches = [
   slug: "bpsc-study",
   htmlFile: "bpsc-study.html",
   isFree: true,
+  hiddenByAdmin: false,
   telegramUrl: "https://t.me/",
   youtubeUrl: "https://www.youtube.com",
   driveUrl: "https://drive.google.com/drive/",
@@ -964,13 +974,14 @@ const defaultBatches = [
    {id:"bpsc_f2", title:"Bihar Special GK & Current Affairs Folder", sub:"बिहार इतिहास, भूगोल, बजट व आर्थिक सर्वेक्षण", videoType:"vsplayer", videoUrl:"", telegramUrl:"", youtubeUrl:"", pdfUrl:"https://drive.google.com/drive/", webUrl:"https://drive.google.com/drive/", notes:"Bihar Special Complete Notes"}
   ]
  },
- { slug: "lucent-gk", htmlFile: "lucent-gk.html", isFree: true, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "Lucent सामान्य ज्ञान के सभी अध्यायों के नोट्स और क्लासेस।", logoUrl: "", name: "Lucent GK (लुसेंट सामान्य ज्ञान)", category: "Lucent Books", desc: "इतिहास, भूगोल, संविधान, अर्थव्यवस्था, विविध व कंप्यूटर", initial: "LGK", items: [] },
- { slug: "lucent-science", htmlFile: "lucent-science.html", isFree: true, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Lucent General Science (सामान्य विज्ञान)", category: "Lucent Books", desc: "भौतिक विज्ञान, रसायन विज्ञान व जीव विज्ञान", initial: "LSC", items: [] },
- { slug: "lucent-vastunisth", htmlFile: "lucent-vastunisth.html", isFree: true, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Lucent Vastunisth (वस्तुनिष्ठ सामान्य ज्ञान)", category: "Lucent Books", desc: "अध्यायवार वस्तुनिष्ठ प्रश्न (Objective MCQ) और प्रैक्टिस सेट", initial: "LVS", items: [] },
+ { slug: "lucent-gk", htmlFile: "lucent-gk.html", isFree: true, hiddenByAdmin: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "Lucent सामान्य ज्ञान के सभी अध्यायों के नोट्स और क्लासेस।", logoUrl: "", name: "Lucent GK (लुसेंट सामान्य ज्ञान)", category: "Lucent Books", desc: "इतिहास, भूगोल, संविधान, अर्थव्यवस्था, विविध व कंप्यूटर", initial: "LGK", items: [] },
+ { slug: "lucent-science", htmlFile: "lucent-science.html", isFree: true, hiddenByAdmin: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Lucent General Science (सामान्य विज्ञान)", category: "Lucent Books", desc: "भौतिक विज्ञान, रसायन विज्ञान व जीव विज्ञान", initial: "LSC", items: [] },
+ { slug: "lucent-vastunisth", htmlFile: "lucent-vastunisth.html", isFree: true, hiddenByAdmin: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Lucent Vastunisth (वस्तुनिष्ठ सामान्य ज्ञान)", category: "Lucent Books", desc: "अध्यायवार वस्तुनिष्ठ प्रश्न (Objective MCQ) और प्रैक्टिस सेट", initial: "LVS", items: [] },
  {
   slug: "upsc-new-papers",
   htmlFile: "upsc-new-papers.html",
   isFree: true,
+  hiddenByAdmin: false,
   telegramUrl: "",
   youtubeUrl: "",
   driveUrl: "https://drive.google.com/drive/",
@@ -989,6 +1000,7 @@ const defaultBatches = [
   slug: "bpsc-exam",
   htmlFile: "bpsc-exam.html",
   isFree: true,
+  hiddenByAdmin: false,
   telegramUrl: "",
   youtubeUrl: "",
   driveUrl: "https://drive.google.com/drive/",
@@ -1002,11 +1014,12 @@ const defaultBatches = [
    {id:"bp_1", title:"BPSC Previous Year Question Booklets", sub:"पिछले वर्षों के प्रश्न पत्र", videoType:"vsplayer", videoUrl:"", telegramUrl:"", youtubeUrl:"", pdfUrl:"https://bpsc.bihar.gov.in/hi/question-booklets-2/", webUrl:"https://bpsc.bihar.gov.in/", notes:""}
   ]
  },
- { slug: "railway-all-exams", htmlFile: "railway-all-exams.html", isFree: true, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Railway All Exams (NTPC, Group D, ALP, JE)", category: "Government Exams", desc: "रेलवे की सभी परीक्षाओं के Previous Year Questions व क्लासेस", initial: "RLY", items: [] },
+ { slug: "railway-all-exams", htmlFile: "railway-all-exams.html", isFree: true, hiddenByAdmin: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Railway All Exams (NTPC, Group D, ALP, JE)", category: "Government Exams", desc: "रेलवे की सभी परीक्षाओं के Previous Year Questions व क्लासेस", initial: "RLY", items: [] },
  {
   slug: "class-10-12-pyq",
   htmlFile: "class-10-12-pyq.html",
   isFree: true,
+  hiddenByAdmin: false,
   telegramUrl: "",
   youtubeUrl: "",
   driveUrl: "https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1",
@@ -1021,18 +1034,18 @@ const defaultBatches = [
    {id:"pyq_bh10", title:"Bihar Board Class 10 PYQ & Model Papers", sub:"मैट्रिक प्रश्न पत्र", videoType:"vsplayer", videoUrl:"", telegramUrl:"", youtubeUrl:"", pdfUrl:"https://biharboardonline.com/modelpapermatric.html", webUrl:"", notes:""}
   ]
  },
- { slug: "target-board", htmlFile: "target-board.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "TARGET BOARD", category: "School", desc: "Target Board क्लासेस और नोट्स", initial: "TB", items: [] },
- { slug: "career-will", htmlFile: "career-will.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Career Will", category: "Government Exams", desc: "करियर विल बैच और PYQ", initial: "CW", items: [] },
- { slug: "physics-wallah", htmlFile: "physics-wallah.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Physics Wallah", category: "School", desc: "PW स्कूल व प्रतियोगी बैच", initial: "PW", items: [] },
- { slug: "utkarsh-class", htmlFile: "utkarsh-class.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "UTKARSH CLASS", category: "School", desc: "उत्कर्ष क्लासेस बैच", initial: "UT", items: [] },
- { slug: "mission-jeet", htmlFile: "mission-jeet.html", isFree: true, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Mission Jeet", category: "Government Exams", desc: "मिशन जीत कोर्सेज", initial: "MJ", items: [] },
- { slug: "rwa", htmlFile: "rwa.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "RWA", category: "School", desc: "रोजगार विद अंकित बैच", initial: "RWA", items: [] },
- { slug: "vidykul", htmlFile: "vidykul.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "VIDYKUL", category: "School", desc: "विद्याकुल स्कूल बैच", initial: "VK", items: [] },
- { slug: "pw-books", htmlFile: "pw-books.html", isFree: true, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "PW Books", category: "School", desc: "PW किताबें व नोट्स", initial: "PB", items: [] },
- { slug: "khan-global", htmlFile: "khan-global.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Khan Global", category: "Government Exams", desc: "खान ग्लोबल स्टडीज", initial: "KG", items: [] },
- { slug: "gyan-bindu", htmlFile: "gyan-bindu.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "GYAN BINDU", category: "Government Exams", desc: "ज्ञान बिंदु GS अकादमी", initial: "GB", items: [] },
- { slug: "study-iq", htmlFile: "study-iq.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Study IQ", category: "Government Exams", desc: "स्टडी IQ तैयारी", initial: "IQ", items: [] },
- { slug: "unacademy", htmlFile: "unacademy.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Unacademy", category: "JEE / NEET", desc: "अनएकेडमी बैच", initial: "UA", items: [] }
+ { slug: "target-board", htmlFile: "target-board.html", isFree: false, hiddenByAdmin: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "TARGET BOARD", category: "School", desc: "Target Board क्लासेस और नोट्स", initial: "TB", items: [] },
+ { slug: "career-will", htmlFile: "career-will.html", isFree: false, hiddenByAdmin: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Career Will", category: "Government Exams", desc: "करियर विल बैच और PYQ", initial: "CW", items: [] },
+ { slug: "physics-wallah", htmlFile: "physics-wallah.html", isFree: false, hiddenByAdmin: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Physics Wallah", category: "School", desc: "PW स्कूल व प्रतियोगी बैच", initial: "PW", items: [] },
+ { slug: "utkarsh-class", htmlFile: "utkarsh-class.html", isFree: false, hiddenByAdmin: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "UTKARSH CLASS", category: "School", desc: "उत्कर्ष क्लासेस बैच", initial: "UT", items: [] },
+ { slug: "mission-jeet", htmlFile: "mission-jeet.html", isFree: true, hiddenByAdmin: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Mission Jeet", category: "Government Exams", desc: "मिशन जीत कोर्सेज", initial: "MJ", items: [] },
+ { slug: "rwa", htmlFile: "rwa.html", isFree: false, hiddenByAdmin: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "RWA", category: "School", desc: "रोजगार विद अंकित बैच", initial: "RWA", items: [] },
+ { slug: "vidykul", htmlFile: "vidykul.html", isFree: false, hiddenByAdmin: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "VIDYKUL", category: "School", desc: "विद्याकुल स्कूल बैच", initial: "VK", items: [] },
+ { slug: "pw-books", htmlFile: "pw-books.html", isFree: true, hiddenByAdmin: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "PW Books", category: "School", desc: "PW किताबें व नोट्स", initial: "PB", items: [] },
+ { slug: "khan-global", htmlFile: "khan-global.html", isFree: false, hiddenByAdmin: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Khan Global", category: "Government Exams", desc: "खान ग्लोबल स्टडीज", initial: "KG", items: [] },
+ { slug: "gyan-bindu", htmlFile: "gyan-bindu.html", isFree: false, hiddenByAdmin: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "GYAN BINDU", category: "Government Exams", desc: "ज्ञान बिंदु GS अकादमी", initial: "GB", items: [] },
+ { slug: "study-iq", htmlFile: "study-iq.html", isFree: false, hiddenByAdmin: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Study IQ", category: "Government Exams", desc: "स्टडी IQ तैयारी", initial: "IQ", items: [] },
+ { slug: "unacademy", htmlFile: "unacademy.html", isFree: false, hiddenByAdmin: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Unacademy", category: "JEE / NEET", desc: "अनएकेडमी बैच", initial: "UA", items: [] }
 ];
 
 /* Exact Existing Storage Keys Preserved — Zero Data Loss */
@@ -1061,6 +1074,54 @@ let activeBatchSlug = null;
 let activeDirectFileId = null;
 let lastActiveYtUrl = "";
 let lastActiveTgUrl = "";
+
+/* Admin-Only Folder Hide / Show Toggle */
+function toggleFolderVisibilityByAdmin(slug){
+ if (!isOwner) return alert("फ़ोल्डर Hide/Show करने का अधिकार केवल Admin के पास है।");
+ const b = batches.find(x => x.slug === slug);
+ if (!b) return;
+ b.hiddenByAdmin = !Boolean(b.hiddenByAdmin);
+ saveBatchLocally(b);
+ render();
+}
+
+function setAllFoldersVisibilityByAdmin(hideAll){
+ if (!isOwner) return alert("फ़ोल्डर Hide/Show करने का अधिकार केवल Admin के पास है।");
+ batches.forEach(b => {
+  b.hiddenByAdmin = Boolean(hideAll);
+  saveBatchLocally(b);
+ });
+ render();
+}
+
+/* Direct Link Quick Add (Works in Posts & Admin) */
+function handleDirectLinkAdd(e){
+ e.preventDefault();
+ const titleEl = document.getElementById("directLinkTitle");
+ const urlEl = document.getElementById("directLinkUrl");
+ const readmeEl = document.getElementById("directLinkReadme");
+ const title = (titleEl && titleEl.value || "").trim();
+ const cleanUrl = safeUrl(urlEl && urlEl.value || "");
+ const readmeTxt = (readmeEl && readmeEl.value || "").trim();
+ if (!cleanUrl) return alert("कृपया मान्य Direct Link (https://...) डालें।");
+ const finalTitle = title || cleanUrl;
+ directFiles.unshift({
+  id: "df_link_" + Date.now(),
+  fileName: toSlug(finalTitle) + "-link.html",
+  title: finalTitle,
+  fileUrl: cleanUrl,
+  telegramUrl: "",
+  photoUrl: "",
+  fileContent: "",
+  readmeContent: readmeTxt || `# 🔗 ${finalTitle}\n\n- **Direct Link:** ${cleanUrl}\n- **Added:** ${todayKey()}`
+ });
+ saveDirectFiles();
+ if (titleEl) titleEl.value = "";
+ if (urlEl) urlEl.value = "";
+ if (readmeEl) readmeEl.value = "";
+ renderDirectory(document.getElementById("search").value.toLowerCase().trim());
+ alert(`Direct Link "${finalTitle}" जुड़ गया!`);
+}
 
 /* Front Student Name Entry + Full-Page App Name Screen */
 function checkFrontStudentName(){
@@ -1551,7 +1612,7 @@ function closeNotesModal(){
  document.getElementById("notesViewOverlay").style.display = "none";
 }
 
-/* Theme & Custom BG Management (Synced across Front Gate, Splash & Main App) */
+/* Theme & Custom BG Management */
 function applySavedTheme(){
  const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
  document.body.setAttribute("data-theme", savedTheme);
@@ -1712,6 +1773,7 @@ async function syncFromFirebase(){
        slug,
        htmlFile: getBatchHtmlFile(fbB),
        isFree: Boolean(fbB.isFree),
+       hiddenByAdmin: Boolean(fbB.hiddenByAdmin),
        telegramUrl: fbB.telegramUrl || "",
        youtubeUrl: fbB.youtubeUrl || "",
        driveUrl: fbB.driveUrl || "",
@@ -1782,7 +1844,7 @@ function updateOwnerUI(){
  btn.classList.toggle("unlocked", isOwner);
  addBtn.style.display = isOwner ? "inline-grid" : "none";
  footer.innerHTML = isOwner
-  ? `VIKRANT STUDY • Admin Mode सक्रिय — <b>Direct Edit, Photo Add, Posts, Vikrant Digital Seva Center &amp; README.md</b> अपडेट करें।`
+  ? `VIKRANT STUDY • Admin Mode सक्रिय — <b>Folder Hide/Show, Direct Link Add, Direct Edit, Photo Add &amp; README.md</b> अपडेट करें।`
   : `VIKRANT STUDY • FIREBASE CLOUD • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON • POSTS & README`;
 }
 
@@ -1826,6 +1888,7 @@ function loadData(){
   ...b,
   htmlFile: getBatchHtmlFile(b),
   isFree: Boolean(b.isFree),
+  hiddenByAdmin: Boolean(b.hiddenByAdmin),
   telegramUrl: b.telegramUrl || "",
   youtubeUrl: b.youtubeUrl || "",
   driveUrl: b.driveUrl || "",
@@ -1841,6 +1904,7 @@ function loadData(){
   ...localB[slug],
   htmlFile: getBatchHtmlFile(localB[slug]),
   isFree: Boolean(localB[slug].isFree),
+  hiddenByAdmin: Boolean(localB[slug].hiddenByAdmin),
   telegramUrl: localB[slug].telegramUrl || "",
   youtubeUrl: localB[slug].youtubeUrl || "",
   driveUrl: localB[slug].driveUrl || "",
@@ -1902,6 +1966,7 @@ function render(){
  if (currentSection === "report") return renderStudentReport();
 
  const filtered = batches.filter(b => {
+  if (!isOwner && b.hiddenByAdmin) return false;
   const htmlPath = getBatchHtmlFile(b);
   const searchPool = `${b.name} ${htmlPath} ${b.desc} ${b.notes || ""} ${b.telegramUrl || ""} ${b.driveUrl || ""} ${(b.items||[]).map(i=>i.title).join(" ")}`;
   let matchCat = true;
@@ -1920,9 +1985,10 @@ function render(){
   const firstVideo = tgLink || ytLink || safeUrl((b.items||[]).find(i => i.telegramUrl || i.youtubeUrl || i.videoUrl)?.telegramUrl || (b.items||[]).find(i => i.telegramUrl || i.youtubeUrl || i.videoUrl)?.youtubeUrl || (b.items||[]).find(i => i.telegramUrl || i.youtubeUrl || i.videoUrl)?.videoUrl || "");
   const hasNotes = Boolean((b.notes || "").trim());
   const isFav = favSlugs.includes(b.slug);
+  const isHidden = Boolean(b.hiddenByAdmin);
 
   return `
-  <article class="card">
+  <article class="card ${isHidden ? 'is-hidden-folder' : ''}">
    <div>
     <div class="card-top">
      <div class="avatar">${renderBatchAvatar(b)}</div>
@@ -1930,6 +1996,7 @@ function render(){
       <h4>${esc(b.name)}</h4>
       <p>${esc(b.desc)}</p>
       <div class="meta">
+       ${isHidden && isOwner ? `<span class="tag hidden-tag">🙈 HIDDEN</span>` : ""}
        ${b.isFree ? `<span class="tag free">🆓 FREE</span>` : `<span class="tag">${esc(b.category)}</span>`}
        ${tgLink ? `<span class="tag tg">✈️ TG Bot</span>` : ""}
        <span class="tag" style="color:#fdba74;border-color:#f9731688">📥 1DM ON</span>
@@ -1942,7 +2009,10 @@ function render(){
        <button class="fav-btn ${isFav ? 'is-fav' : ''}" type="button" title="Favourite Batch" onclick="toggleFavourite('${esc(b.slug)}')">${isFav ? "❤️" : "🤍"}</button>
        <a class="arrow" title="बैच पेज खोलें" href="${esc(htmlPath)}">›</a>
       </div>
-      ${isOwner ? `<button class="edit-mini" type="button" onclick="openBatch('${esc(b.slug)}')">✏️ Edit</button>` : ""}
+      ${isOwner ? `<div style="display:flex;gap:4px">
+       <button class="hide-mini" type="button" onclick="toggleFolderVisibilityByAdmin('${esc(b.slug)}')">${isHidden ? "👁️ Show" : "🙈 Hide"}</button>
+       <button class="edit-mini" type="button" onclick="openBatch('${esc(b.slug)}')">✏️ Edit</button>
+      </div>` : ""}
      </div>
     </div>
    </div>
@@ -2058,6 +2128,7 @@ function renderOnePlaceBooks(q){
 
 function renderDirectory(q){
  const list = batches.filter(b => {
+  if (!isOwner && b.hiddenByAdmin) return false;
   const htmlPath = getBatchHtmlFile(b);
   const txt = `${b.name} ${htmlPath} ${b.category} ${b.driveUrl || ""} ${(b.items||[]).map(i=>i.title).join(" ")}`;
   return txt.toLowerCase().includes(q);
@@ -2069,7 +2140,23 @@ function renderDirectory(q){
 
  document.getElementById("directorySection").innerHTML = `
   <div class="panel-box"><div class="panel-inner">
-   <h3>📌 Posts — Direct Edit, Photo Add &amp; README.md</h3>
+   <h3>📌 Posts — Direct Link Add, Direct Edit, Photo Add &amp; README.md</h3>
+
+   <!-- Direct Link Add Box -->
+   <div class="quick-add-box" style="margin-top:8px;margin-bottom:14px;border-color:var(--emerald)">
+    <b style="color:var(--cyan);font-size:13px">🔗 Direct Link Add करें (कोई भी लिंक तुरंत जोड़ें):</b>
+    <form onsubmit="handleDirectLinkAdd(event)" style="margin-top:8px">
+     <div class="quick-grid">
+      <div class="field" style="margin:0"><label>Link का नाम / शीर्षक</label><input id="directLinkTitle" placeholder="जैसे: Vikrant Digital Seva Center"></div>
+      <div class="field" style="margin:0"><label>🔗 Direct Link (https://...) *</label><input id="directLinkUrl" type="url" required placeholder="https://vikrant440.github.io/Vikrant-Digital-Seva-Center/"></div>
+     </div>
+     <div class="field" style="margin:8px 0 0"><label>📘 README.md नोट्स (वैकल्पिक)</label><input id="directLinkReadme" placeholder="इस Direct Link के बारे में संक्षिप्त जानकारी..."></div>
+     <div class="actions">
+      <button type="submit" class="primary">+ Direct Link जोड़ें</button>
+     </div>
+    </form>
+   </div>
+
    <div class="quick-add-box" style="margin-top:8px;margin-bottom:14px">
     <b style="color:var(--emerald);font-size:13px">+ नई Post / फ़ाइल जोड़ें, Photo Add करें और README.md लिखें:</b>
     <form onsubmit="handleDirectFileUpload(event)" style="margin-top:8px">
@@ -2116,7 +2203,13 @@ function renderDirectory(q){
     }).join("") : `<p style="color:var(--muted);font-size:12.5px">अभी कोई Post नहीं है — ऊपर से तुरंत जोड़ें।</p>`}
    </div>
 
-   <h3>📁 सभी बैच फ़ाइलें, Vikrant Digital Seva Center व README.md (${list.length})</h3>
+   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+    <h3 style="margin:0">📁 सभी बैच फ़ोल्डर व फ़ाइलें (${list.length})</h3>
+    ${isOwner ? `<div style="display:flex;gap:6px;flex-wrap:wrap">
+     <button type="button" class="badge-btn badge-book" onclick="setAllFoldersVisibilityByAdmin(false)">👁️ Show All Folders</button>
+     <button type="button" class="badge-btn badge-pdf" onclick="setAllFoldersVisibilityByAdmin(true)">🙈 Hide All Folders</button>
+    </div>` : ""}
+   </div>
    <table class="dir-table">
     <tr>
      <th>क्र.</th>
@@ -2130,10 +2223,11 @@ function renderDirectory(q){
      const yUrl = safeUrl(b.youtubeUrl);
      const tgUrl = safeUrl(b.telegramUrl);
      const v1dm = tgUrl || yUrl;
+     const isH = Boolean(b.hiddenByAdmin);
      return `
      <tr>
       <td>${idx+1}</td>
-      <td><b>${esc(b.name)}</b> ${b.isFree ? `<span style="color:#42f59b;font-size:10px">[FREE]</span>` : ""}<br><small style="color:var(--muted)">${esc(b.category)}</small></td>
+      <td><b>${esc(b.name)}</b> ${isH && isOwner ? `<span style="color:#fbbf24;font-size:10px">[HIDDEN]</span>` : ""} ${b.isFree ? `<span style="color:#42f59b;font-size:10px">[FREE]</span>` : ""}<br><small style="color:var(--muted)">${esc(b.category)}</small></td>
       ${isOwner ? `<td><code>${esc(htmlPath)}</code></td>` : ""}
       <td style="display:flex;gap:5px;flex-wrap:wrap">
        <a class="badge-btn badge-book" href="${esc(htmlPath)}">📄 Folder Page ↗</a>
@@ -2143,6 +2237,7 @@ function renderDirectory(q){
        ${v1dm ? `<button class="badge-btn badge-1dm" onclick="downloadWith1DM('${esc(v1dm)}','${esc(b.name)}')">📥 1DM</button>` : ""}
        ${dUrl ? `<a class="badge-btn" href="${esc(dUrl)}" target="_blank" rel="noopener">📂 Open ↗</a>` : ""}
        ${b.notes ? `<button class="badge-btn badge-pdf" onclick="openNotesModal('${esc(b.slug)}')">📝 Notes</button>` : ""}
+       ${isOwner ? `<button class="badge-btn" onclick="toggleFolderVisibilityByAdmin('${esc(b.slug)}')">${isH ? "👁️ Show" : "🙈 Hide"}</button>` : ""}
        ${isOwner ? `<button class="badge-btn badge-pdf" onclick="openBatch('${esc(b.slug)}')">✏️ Edit</button>` : ""}
        ${isOwner ? `<button class="badge-btn badge-book" onclick="downloadBatchHtml('${esc(b.slug)}')">💾 Save</button>` : ""}
        ${isOwner ? `<button class="badge-btn badge-del" onclick="removeBatchDirect('${esc(b.slug)}')">✕ Remove</button>` : ""}
@@ -2155,7 +2250,7 @@ function renderDirectory(q){
 
 function renderPyqAndUpsc(){
  const pyqSlugs = ["upsc-new-papers", "bpsc-exam", "railway-all-exams", "class-10-12-pyq"];
- const pyqBatches = batches.filter(b => pyqSlugs.includes(b.slug));
+ const pyqBatches = batches.filter(b => pyqSlugs.includes(b.slug) && (isOwner || !b.hiddenByAdmin));
  document.getElementById("pyqSection").innerHTML = `
   <div class="panel-box"><div class="panel-inner">
    <h3>📝 UPSC (Hindi &amp; English), BPSC, Railway &amp; Class 10/12 PYQ</h3>
@@ -2259,7 +2354,7 @@ function createNewBatch(e){
   webUrl: driveUrl,
   notes: ""
  }] : [];
- const newBatch = { slug, htmlFile, isFree, telegramUrl, youtubeUrl, driveUrl, githubUrl, readmeActive: true, readmeContent, notes, logoUrl, name, category, desc, initial: name.slice(0,3).toUpperCase(), items: initialItems };
+ const newBatch = { slug, htmlFile, isFree, hiddenByAdmin: false, telegramUrl, youtubeUrl, driveUrl, githubUrl, readmeActive: true, readmeContent, notes, logoUrl, name, category, desc, initial: name.slice(0,3).toUpperCase(), items: initialItems };
  batches.push(newBatch);
  saveBatchLocally(newBatch);
  document.getElementById("newBatchForm").reset();
@@ -2283,9 +2378,11 @@ function updateBatchHtmlFile(e, slug){
  const rawNotesInput = document.getElementById("editNotesPath").value.trim();
  const rawLogoInput = document.getElementById("editLogoPath").value.trim();
  const isFreeVal = document.getElementById("editIsFree").value === "true";
+ const isHiddenVal = document.getElementById("editHiddenByAdmin").value === "true";
  if (!rawInput) return alert("कृपया फ़ाइल का सही नाम लिखें।");
  b.htmlFile = normalizeHtmlPath(rawInput, slug);
  b.isFree = isFreeVal;
+ b.hiddenByAdmin = isHiddenVal;
  b.telegramUrl = safeUrl(rawTgInput);
  b.youtubeUrl = safeUrl(rawYtInput);
  if (safeUrl(rawPdfBelowInput)) {
@@ -2312,7 +2409,7 @@ function updateBatchHtmlFile(e, slug){
  saveBatchLocally(b);
  openBatch(slug);
  render();
- alert(`"${b.name}" के बदलाव, फोटो, PDF, Drive, README और Firebase डेटा अपडेट हो गए!`);
+ alert(`"${b.name}" के बदलाव, Hide/Show, Link, Photo, PDF, README और Firebase डेटा अपडेट हो गए!`);
 }
 
 function importExistingHtmlFile(event, slug){
@@ -2332,6 +2429,7 @@ function importExistingHtmlFile(event, slug){
      b.items = parsed.items;
      if (parsed.desc) b.desc = parsed.desc;
      if (typeof parsed.isFree === "boolean") b.isFree = parsed.isFree;
+     if (typeof parsed.hiddenByAdmin === "boolean") b.hiddenByAdmin = parsed.hiddenByAdmin;
      if (parsed.telegramUrl) b.telegramUrl = parsed.telegramUrl;
      if (parsed.youtubeUrl) b.youtubeUrl = parsed.youtubeUrl;
      if (parsed.driveUrl) b.driveUrl = parsed.driveUrl;
@@ -2396,6 +2494,7 @@ function buildBatchHtmlContent(b){
   name: b.name,
   desc: b.desc,
   isFree: Boolean(b.isFree),
+  hiddenByAdmin: Boolean(b.hiddenByAdmin),
   htmlFile: htmlPath,
   telegramUrl: tgSrc,
   youtubeUrl: ytSrc,
@@ -2786,7 +2885,22 @@ function openBatch(slug){
   </div>
 
   <form onsubmit="updateBatchHtmlFile(event,'${esc(b.slug)}')" class="quick-add-box" style="margin-bottom:12px">
-   <b style="color:var(--amber);font-size:12.5px">👑 Direct Edit • Photo Add • Telegram Bot Video • PDF • README:</b>
+   <b style="color:var(--amber);font-size:12.5px">👑 Direct Edit • Hide/Show • Photo Add • Direct Link • PDF • README:</b>
+   <div class="quick-grid" style="margin-top:8px">
+    <div class="field" style="margin:0"><label>🙈 Folder Hide / Show (Admin Only)</label>
+     <select id="editHiddenByAdmin">
+      <option value="false" ${!b.hiddenByAdmin ? "selected" : ""}>👁️ Show (छात्रों को दिखेगा)</option>
+      <option value="true" ${b.hiddenByAdmin ? "selected" : ""}>🙈 Hide (छात्रों से छिपा रहेगा)</option>
+     </select>
+    </div>
+    <div class="field" style="margin:0">
+     <label>बैच प्रकार (Free / Regular)</label>
+     <select id="editIsFree">
+      <option value="true" ${b.isFree ? "selected" : ""}>🆓 Free Batch</option>
+      <option value="false" ${!b.isFree ? "selected" : ""}>📘 Regular Course</option>
+     </select>
+    </div>
+   </div>
    <div class="quick-grid" style="margin-top:8px">
     <div class="field" style="margin:0"><label>📤 Photo Upload करें</label><input id="editLogoFilePick" type="file" accept="image/*" onchange="handlePhotoFilePick(event,'editLogoPath')"></div>
     <div class="field" style="margin:0"><label>🖼️ Photo / Logo URL</label><input id="editLogoPath" value="${esc(logoPath)}" placeholder="bestpic.png या https://..."></div>
@@ -2807,7 +2921,7 @@ function openBatch(slug){
     </div>
    </div>
    <div class="field" style="margin:8px 0 0">
-    <label>📂 Direct Google Drive / Portal Link</label>
+    <label>🔗 Direct Link / Google Drive / Portal Link</label>
     <input id="editDrivePath" type="url" value="${esc(drivePath)}" placeholder="https://vikrant440.github.io/Vikrant-Digital-Seva-Center/">
    </div>
    <div class="field" style="margin:8px 0 0">
@@ -2822,18 +2936,9 @@ function openBatch(slug){
     <label>📝 Batch Notes (केवल Admin द्वारा जोड़ें)</label>
     <textarea id="editNotesPath" rows="2" placeholder="बैच नोट्स लिखें...">${esc(b.notes || "")}</textarea>
    </div>
-   <div class="quick-grid" style="margin-top:8px">
-    <div class="field" style="margin:0">
-     <label>बैच प्रकार (Free / Regular)</label>
-     <select id="editIsFree">
-      <option value="true" ${b.isFree ? "selected" : ""}>🆓 Free Batch</option>
-      <option value="false" ${!b.isFree ? "selected" : ""}>📘 Regular Course</option>
-     </select>
-    </div>
-    <div class="field" style="margin:0">
-     <label>HTML फ़ाइल नाम</label>
-     <input id="editHtmlPath" value="${esc(htmlPath)}" required>
-    </div>
+   <div class="field" style="margin:8px 0 0">
+    <label>HTML फ़ाइल नाम</label>
+    <input id="editHtmlPath" value="${esc(htmlPath)}" required>
    </div>
    <div class="actions">
     <button type="submit" class="primary">✓ Firebase व लोकल में सेव करें</button>
@@ -2863,7 +2968,7 @@ function openBatch(slug){
       <div class="field" style="margin:0"><label>📄 PDF / Notes Link</label><input id="itPdf" placeholder="https://... या अपलोड की गई PDF"></div>
      </div>
     </div>
-    <div class="field" style="margin:8px 0 0"><label>📂 Direct Google Drive URL</label><input id="itWeb" type="url" placeholder="https://drive.google.com/..."></div>
+    <div class="field" style="margin:8px 0 0"><label>🔗 Direct Link / Google Drive URL</label><input id="itWeb" type="url" placeholder="https://drive.google.com/..."></div>
     <input type="hidden" id="itVideoType" value="vsplayer">
     <div class="field" style="margin:8px 0 0"><label>📝 टॉपिक Notes (वैकल्पिक)</label><textarea id="itNotes" rows="2" placeholder="इस क्लास के महत्वपूर्ण नोट्स..."></textarea></div>
     <div class="actions"><button type="submit" class="primary">+ जोड़ें और Firebase पर सिंक करें</button></div>
