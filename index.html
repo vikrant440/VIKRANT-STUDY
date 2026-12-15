@@ -106,6 +106,31 @@ body[data-theme="light"].has-bg-pic::before{
 button,input,select,textarea{font:inherit}
 button{touch-action:manipulation}
 
+/* Front Student Name Gate */
+.name-gate{
+ position:fixed;inset:0;z-index:40;
+ background:var(--bg-grad);
+ display:flex;align-items:center;justify-content:center;
+ padding:18px;
+}
+.name-gate-card{
+ width:100%;max-width:460px;
+ background:var(--panel);
+ border:1.5px solid var(--cyan);
+ border-radius:24px;
+ padding:24px 20px;
+ box-shadow:0 20px 55px rgba(0,0,0,.55);
+ text-align:center;
+}
+.name-gate-card h2{margin:8px 0 6px;font-size:24px}
+.name-gate-card p{margin:0 0 16px;color:var(--muted);font-size:13px;line-height:1.5}
+.name-gate-input{
+ width:100%;padding:13px 16px;border-radius:14px;
+ border:1.5px solid var(--line);background:var(--panel-2);
+ color:var(--text);font-size:15px;outline:none;margin-bottom:12px
+}
+.name-gate-input:focus{border-color:var(--cyan)}
+
 /* Top Bar */
 .top{
  position:sticky;top:0;z-index:12;
@@ -141,8 +166,7 @@ button{touch-action:manipulation}
  color:var(--text);
  border-radius:12px;padding:8px 11px;font-size:11.5px;font-weight:800;cursor:pointer
 }
-.user-pill{border:1px solid #9b6bff88;background:linear-gradient(135deg,#1d1638,#12243d);color:#e0caff;border-radius:12px;padding:8px 11px;font-size:11.5px;font-weight:800;cursor:pointer}
-.user-pill.logged-in{border-color:#42f59b88;background:linear-gradient(135deg,#0f3626,#162440);color:#8cffc4}
+.user-pill{border:1px solid #42f59b88;background:linear-gradient(135deg,#0f3626,#162440);color:#8cffc4;border-radius:12px;padding:8px 11px;font-size:11.5px;font-weight:800;cursor:pointer}
 .owner-pill{border:1px solid #357696;background:linear-gradient(135deg,#102c40,#192342);color:#7be3ff;border-radius:12px;padding:8px 11px;font-size:11.5px;font-weight:800;cursor:pointer}
 .owner-pill.unlocked{border-color:#34a86e;background:linear-gradient(135deg,#113c28,#122b38);color:#7dffb3}
 .admin{border:1px solid #55d8ff66;background:linear-gradient(135deg,#193352,#2c1e4a);color:#fff;border-radius:12px;width:38px;height:38px;font-size:19px;cursor:pointer}
@@ -324,10 +348,6 @@ main{max-width:1060px;margin:0 auto;padding:22px 16px}
  margin-top:10px
 }
 
-.auth-tabs{display:flex;gap:8px;margin-bottom:12px}
-.auth-tab{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--muted);font-weight:800;cursor:pointer}
-.auth-tab.active{background:linear-gradient(135deg,#0ea5e9,#6366f1);border-color:transparent;color:#fff}
-
 .primary,.secondary,.emerald-btn,.danger-btn,.yt-btn,.tg-btn,.idm-btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;font-size:12.5px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .primary{background:linear-gradient(90deg,#38bdf8,#818cf8);color:#06131e}
 .emerald-btn{background:linear-gradient(90deg,#34d399,#6ee7b7);color:#051f12}
@@ -357,7 +377,7 @@ main{max-width:1060px;margin:0 auto;padding:22px 16px}
  border:1px solid var(--line);flex-wrap:wrap
 }
 .folder-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
-.folder-icon{width:40px;height:40px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;flex:none;overflow:hidden}
+.folder-icon{width:46px;height:46px;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:18px;flex:none;overflow:hidden}
 .folder-icon img,.folder-icon svg{width:100%;height:100%;object-fit:cover}
 .folder-text b{display:block;font-size:13.5px}
 .folder-text small{font-size:11px;color:var(--muted)}
@@ -401,6 +421,19 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
 </head>
 <body>
 
+<!-- Front Student Name Gate (Login Removed — Opens Directly After Writing Student Name) -->
+<div class="name-gate" id="studentNameGate" style="display:none">
+ <div class="name-gate-card">
+  <div class="eyebrow">🎓 VIKRANT STUDY • DIRECT ENTRY</div>
+  <h2>अपना <span>Student Name</span> लिखें</h2>
+  <p>बिना किसी Login के अपना नाम लिखें और सीधे सभी बैच, <b>Posts</b>, <b>Vikrant Digital Seva Center</b> और <b>README.md</b> खोलें।</p>
+  <form onsubmit="submitFrontStudentName(event)">
+   <input id="frontStudentNameInput" class="name-gate-input" type="text" required placeholder="यहाँ अपना पूरा नाम लिखें (जैसे: Vikrant Kumar)">
+   <button type="submit" class="primary" style="width:100%;justify-content:center;padding:12px 16px;font-size:14px">आगे बढ़ें और ऐप खोलें →</button>
+  </form>
+ </div>
+</div>
+
 <header class="top">
  <div class="brand">
   <div class="logo">
@@ -427,13 +460,13 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
   </div>
   <div>
    <h1>VIKRANT <span style="color:var(--cyan)">STUDY</span></h1>
-   <small>● FIREBASE LIVE • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON • PDF UPLOAD &amp; README</small>
+   <small>● FIREBASE LIVE • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON • POSTS &amp; README</small>
   </div>
  </div>
  <div class="top-controls">
   <span class="fb-badge" id="fbSyncStatus">🔥 Firebase Sync</span>
   <button class="theme-pill" type="button" onclick="openThemeModal()">🎨 Theme / BG</button>
-  <button class="user-pill" id="userAuthBtn" type="button" onclick="openAuthModal()">📱 Login</button>
+  <button class="user-pill" id="userAuthBtn" type="button" onclick="openStudentNameModal()">👤 Student Name</button>
   <button class="owner-pill" id="ownerBtn" type="button" onclick="toggleOwnerMode()">🔒 Admin</button>
   <button class="admin" id="topAddBtn" type="button" style="display:none" title="नया बैच फ़ोल्डर बनाएँ" onclick="openNewBatchModal()">＋</button>
  </div>
@@ -441,9 +474,9 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
 
 <main>
  <section class="hero">
-  <div class="eyebrow" id="welcomeBanner">✨ ALL COURSES • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON • PDF UPLOAD + README</div>
+  <div class="eyebrow" id="welcomeBanner">✨ ALL COURSES • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON • POSTS + README</div>
   <h2>अपना <span>बैच / कोर्स</span> चुनें</h2>
-  <input id="search" class="search" type="search" placeholder="बैच, Telegram Bot Video, 1DM Download, PDF, README, YouTube या Drive खोजें..." oninput="render()">
+  <input id="search" class="search" type="search" placeholder="बैच, Posts, Vikrant Digital Seva Center, README, YouTube या Drive खोजें..." oninput="render()">
  </section>
 
  <div class="tracker-bar" aria-label="Study Tracker">
@@ -471,12 +504,12 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
  <section id="reportSection" style="display:none"></section>
 </main>
 
-<footer id="mainFooter">VIKRANT STUDY • FIREBASE CLOUD • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON • PDF UPLOAD &amp; README</footer>
+<footer id="mainFooter">VIKRANT STUDY • FIREBASE CLOUD • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON • POSTS &amp; README</footer>
 
 <nav class="bottom" aria-label="मुख्य नेविगेशन">
  <button class="active" id="navBatches" type="button" onclick="switchSection('batches')"><b>⌂</b>सभी बैच</button>
  <button id="navBooks" type="button" onclick="switchSection('books')"><b>📚</b>सभी किताबें</button>
- <button id="navDirectory" type="button" onclick="switchSection('directory')"><b>📁</b>Direct Files</button>
+ <button id="navDirectory" type="button" onclick="switchSection('directory')"><b>📌</b>Posts</button>
  <button id="navPyq" type="button" onclick="switchSection('pyq')"><b>📝</b>PYQ / UPSC</button>
  <button id="navReport" type="button" onclick="switchSection('report')"><b>📊</b>Report</button>
 </nav>
@@ -524,28 +557,39 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
  </div>
 </div>
 
-<!-- Direct File Viewer + README Modal -->
+<!-- Direct File / Post Viewer + Direct Edit + Photo Add + README.md Modal -->
 <div class="overlay" id="directFileViewOverlay">
- <div class="modal" style="max-width:720px;border-color:#42f59b">
+ <div class="modal" style="max-width:740px;border-color:#42f59b">
   <div class="modal-body">
    <div class="modalhead">
-    <h3 id="dfViewTitle">📄 Direct File &amp; README.md</h3>
+    <h3 id="dfViewTitle">📄 Post / Direct File — Edit, Photo &amp; README.md</h3>
     <button class="close" onclick="closeDirectFileModal()">✕</button>
    </div>
    <div class="readme-header-strip">
-    <span>📂 <b>Direct File:</b> <code id="dfFileNameBadge">file.html</code></span>
+    <span>📂 <b>फ़ाइल:</b> <code id="dfFileNameBadge">file.html</code></span>
     <div style="display:flex;gap:6px;flex-wrap:wrap">
-     <button type="button" class="mini-action" onclick="downloadActiveDirectFile()">📥 Direct File डाउनलोड</button>
+     <button type="button" class="mini-action" onclick="downloadActiveDirectFile()">📥 फ़ाइल डाउनलोड</button>
      <button type="button" class="mini-readme" onclick="downloadActiveDirectFileReadme()">📘 README.md डाउनलोड</button>
     </div>
    </div>
-   <h4 style="margin:6px 0;color:var(--amber);font-size:13px">📘 इस Direct File का README.md:</h4>
+   <div id="dfPhotoPreviewWrap" style="display:none;margin-bottom:12px;text-align:center">
+    <img id="dfPhotoPreviewImg" src="" alt="Post Photo" style="max-width:100%;max-height:240px;border-radius:14px;border:1px solid var(--line);object-fit:contain;background:var(--panel-2)">
+   </div>
+   <h4 style="margin:6px 0;color:var(--amber);font-size:13px">📘 इस फ़ाइल / Post का README.md:</h4>
    <div id="dfReadmeBody" class="readme-box" style="margin-bottom:12px"></div>
-   <div id="dfAdminEditWrap" style="display:none;background:var(--panel-2);padding:12px;border-radius:12px;border:1px dashed var(--cyan)">
-    <label style="font-size:12px;color:var(--cyan);font-weight:700;display:block;margin-bottom:5px">👑 Direct File का README.md अपडेट करें:</label>
-    <textarea id="dfReadmeEditArea" rows="4" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--panel);color:var(--text)"></textarea>
+   <div id="dfAdminEditWrap" style="background:var(--panel-2);padding:14px;border-radius:14px;border:1px dashed var(--cyan)">
+    <b style="font-size:12.5px;color:var(--cyan);display:block;margin-bottom:8px">✏️ Direct Edit • 🖼️ Photo Add • 📘 README.md अपडेट करें:</b>
+    <div class="quick-grid">
+     <div class="field" style="margin:0"><label>शीर्षक / नाम</label><input id="dfEditTitleInput" type="text"></div>
+     <div class="field" style="margin:0"><label>फ़ाइल / Portal Link</label><input id="dfEditUrlInput" type="text"></div>
+    </div>
+    <div class="quick-grid" style="margin-top:8px">
+     <div class="field" style="margin:0"><label>🖼️ Photo Upload करें</label><input id="dfEditPhotoFile" type="file" accept="image/*" onchange="handlePhotoFilePick(event,'dfEditPhotoUrl')"></div>
+     <div class="field" style="margin:0"><label>🖼️ Photo URL / Data</label><input id="dfEditPhotoUrl" type="text" placeholder="https://... या अपलोड की गई फोटो"></div>
+    </div>
+    <div class="field" style="margin:8px 0 0"><label>📘 Add a README (README.md सामग्री)</label><textarea id="dfReadmeEditArea" rows="4"></textarea></div>
     <div class="actions">
-     <button type="button" class="primary" onclick="saveDirectFileReadmeEdit()">✓ README.md सेव करें</button>
+     <button type="button" class="primary" onclick="saveDirectFileFullEdit()">✓ सभी बदलाव व README.md सेव करें</button>
     </div>
    </div>
   </div>
@@ -616,11 +660,11 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
  </div>
 </div>
 
-<!-- Phone Number Login / Sign Up Modal -->
+<!-- Student Name Profile Modal (Login Removed) -->
 <div class="overlay" id="authOverlay">
  <div class="modal" style="max-width:440px">
   <div class="modal-body">
-   <div class="modalhead"><h3 id="authModalTitle">📱 मोबाइल नंबर से Login / Sign Up</h3><button class="close" onclick="closeAuthModal()">✕</button></div>
+   <div class="modalhead"><h3 id="authModalTitle">👤 Student नाम अपडेट करें</h3><button class="close" onclick="closeAuthModal()">✕</button></div>
    <div id="authContent"></div>
   </div>
  </div>
@@ -632,9 +676,9 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
   <div class="modal-body">
    <div class="modalhead"><h3>👑 नया बैच फ़ोल्डर बनाएँ (Admin Only)</h3><button class="close" onclick="closeNewBatchModal()">✕</button></div>
    <form id="newBatchForm" onsubmit="createNewBatch(event)">
-    <div class="field"><label>बैच का नाम *</label><input id="nbName" required placeholder="जैसे: Lucent History / BPSC 71st"></div>
+    <div class="field"><label>बैच का नाम *</label><input id="nbName" required placeholder="जैसे: Vikrant Digital Seva Center"></div>
     <div class="quick-grid">
-     <div class="field" style="margin:0"><label>HTML फ़ाइल नाम</label><input id="nbHtmlPath" placeholder="जैसे: bpsc-71.html"></div>
+     <div class="field" style="margin:0"><label>HTML फ़ाइल नाम</label><input id="nbHtmlPath" placeholder="जैसे: vikrant-digital-seva-center.html"></div>
      <div class="field" style="margin:0"><label>बैच प्रकार (Free / Regular)</label>
       <select id="nbIsFree">
        <option value="true">🆓 Free Batch</option>
@@ -653,12 +697,15 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
       <div class="field" style="margin:0"><label>🔗 PDF / Google Drive Link</label><input id="nbPdfUrl" placeholder="https://drive.google.com/... या .pdf लिंक"></div>
      </div>
     </div>
-    <div class="field"><label>📂 Direct Google Drive Link (बैच फ़ोल्डर लिंक)</label><input id="nbDriveUrl" type="url" placeholder="https://drive.google.com/drive/folders/..."></div>
-    <div class="field"><label>🐙 GitHub Repository / Folder URL (README Active)</label><input id="nbGithubUrl" type="url" placeholder="https://github.com/username/repo"></div>
-    <div class="field"><label>📘 README.md सामग्री (GitHub Active File)</label><textarea id="nbReadme" rows="3" placeholder="# Batch Name&#10;यहाँ README.md के मुख्य निर्देश, सिलेबस और Drive लिंक लिखें..."></textarea></div>
+    <div class="field"><label>📂 Direct Google Drive / Portal Link (बैच फ़ोल्डर लिंक)</label><input id="nbDriveUrl" type="url" placeholder="https://vikrant440.github.io/Vikrant-Digital-Seva-Center/"></div>
+    <div class="field"><label>🐙 GitHub Repository / Folder URL (README Active)</label><input id="nbGithubUrl" type="url" placeholder="https://github.com/vikrant440/Vikrant-Digital-Seva-Center"></div>
+    <div class="field"><label>📘 README.md सामग्री (GitHub Active File)</label><textarea id="nbReadme" rows="3" placeholder="# Batch / Folder Name&#10;यहाँ README.md के मुख्य निर्देश लिखें..."></textarea></div>
     <div class="field"><label>📝 बैच Notes / विवरण नोट्स (केवल Admin द्वारा)</label><textarea id="nbNotes" rows="2" placeholder="बैच से जुड़े महत्वपूर्ण नोट्स या निर्देश लिखें..."></textarea></div>
-    <div class="field"><label>🖼️ बैच लोगो इमेज (खाली = Official SVG लोगो)</label><input id="nbLogoUrl" placeholder="जैसे: bestpic.png या https://..."></div>
-    <div class="field"><label>विवरण *</label><input id="nbDesc" required placeholder="क्लासेस, PYQ और नोट्स"></div>
+    <div class="quick-grid" style="margin-top:8px">
+     <div class="field" style="margin:0"><label>📤 Photo Upload करें</label><input id="nbLogoFile" type="file" accept="image/*" onchange="handlePhotoFilePick(event,'nbLogoUrl')"></div>
+     <div class="field" style="margin:0"><label>🖼️ बैच लोगो / फोटो URL</label><input id="nbLogoUrl" placeholder="जैसे: bestpic.png या https://..."></div>
+    </div>
+    <div class="field"><label>विवरण *</label><input id="nbDesc" required placeholder="क्लासेस, सेवाएं, PYQ और नोट्स"></div>
     <div class="field"><label>श्रेणी (Category)</label>
      <select id="nbCat">
       <option>Lucent Books</option>
@@ -682,6 +729,7 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
 
 const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.firebaseio.com";
 const VS_PLAYER_BASE = "https://vikrant440.github.io/VP-Player/";
+const SEVA_CENTER_URL = "https://vikrant440.github.io/Vikrant-Digital-Seva-Center/";
 
 /* Official Vector SVG Badges */
 function makeOfficialSvg(bg1, bg2, topText, mainText, subText, accent){
@@ -699,6 +747,7 @@ function makeOfficialSvg(bg1, bg2, topText, mainText, subText, accent){
 
 const OFFICIAL_LOGOS = {
  "vikrant-study": makeOfficialSvg("#0a192f", "#24133d", "👑 OFFICIAL", "VS", "VIKRANT STUDY", "#ffbe42"),
+ "vikrant-digital-seva-center": makeOfficialSvg("#0b2942", "#134e4a", "📁 NEW FOLDER", "VDSC", "SEVA CENTER", "#42f59b"),
  "upsc-study": makeOfficialSvg("#0c2442", "#1e1b4b", "IAS • IPS • IFS", "UPSC", "UPSC STUDY", "#38bdf8"),
  "bpsc-study": makeOfficialSvg("#3b1708", "#7c2d12", "BIHAR PCS", "BPSC", "BPSC STUDY", "#fbbf24"),
  "lucent-gk": makeOfficialSvg("#7f1d1d", "#b91c1c", "LUCENT", "GK", "सामान्य ज्ञान", "#fde047"),
@@ -734,6 +783,26 @@ const defaultOnePlaceBooks = [
 ];
 
 const defaultBatches = [
+ {
+  slug: "vikrant-digital-seva-center",
+  htmlFile: "vikrant-digital-seva-center.html",
+  isFree: true,
+  telegramUrl: "https://t.me/",
+  youtubeUrl: "https://www.youtube.com",
+  driveUrl: SEVA_CENTER_URL,
+  githubUrl: "https://github.com/vikrant440/Vikrant-Digital-Seva-Center",
+  readmeActive: true,
+  readmeContent: "# 📁 Vikrant Digital Seva Center — README.md\n\n- **Official Portal:** https://vikrant440.github.io/Vikrant-Digital-Seva-Center/\n- **Features:** Direct Edit, Photo Add, Direct Files/Posts & README.md\n- **Status:** Active & Connected with VIKRANT STUDY",
+  notes: "Vikrant Digital Seva Center नया फ़ाइल फ़ोल्डर — https://vikrant440.github.io/Vikrant-Digital-Seva-Center/",
+  logoUrl: "",
+  name: "Vikrant Digital Seva Center",
+  category: "Other",
+  desc: "नया फ़ाइल फ़ोल्डर • https://vikrant440.github.io/Vikrant-Digital-Seva-Center/",
+  initial: "VDSC",
+  items: [
+   {id:"vdsc_1", title:"Vikrant Digital Seva Center Portal", sub:"Official GitHub Pages Link", videoType:"vsplayer", videoUrl:"", telegramUrl:"", youtubeUrl:"", pdfUrl:SEVA_CENTER_URL, webUrl:SEVA_CENTER_URL, notes:"Direct Portal Link"}
+  ]
+ },
  {
   slug: "vikrant-study",
   htmlFile: "vikrant-study.html",
@@ -876,16 +945,13 @@ const LOCAL_BOOKS_KEY = "vs_local_books_merged_v4";
 const DIRECT_FILES_KEY = "vs_direct_files_readme_v1";
 const FAV_BATCHES_KEY = "vs_favourite_batches_v1";
 const REPORT_KEY = "vs_report_merged_v1";
-const USERS_DB_KEY = "vs_phone_users_v1";
-const CURRENT_USER_KEY = "vs_current_phone_user_v1";
+const STUDENT_NAME_KEY = "vs_front_student_name_v1";
 const THEME_KEY = "vs_app_theme_v1";
 const BG_PIC_KEY = "vs_custom_bg_pic_v1";
 
 let isOwner = localStorage.getItem(OWNER_STATE_KEY) === "true";
-let currentUser = null;
-try { currentUser = JSON.parse(localStorage.getItem(CURRENT_USER_KEY) || "null"); } catch(e){}
+let studentName = (localStorage.getItem(STUDENT_NAME_KEY) || "").trim();
 
-let authMode = "login";
 let filter = "all";
 let bookFilter = "all";
 let currentSection = "batches";
@@ -898,9 +964,70 @@ let activeDirectFileId = null;
 let lastActiveYtUrl = "";
 let lastActiveTgUrl = "";
 
+/* Front Student Name Entry (No Login) */
+function checkFrontStudentName(){
+ const gate = document.getElementById("studentNameGate");
+ if (!studentName) {
+  gate.style.display = "flex";
+  const inp = document.getElementById("frontStudentNameInput");
+  if (inp) setTimeout(() => inp.focus(), 60);
+ } else {
+  gate.style.display = "none";
+ }
+ updateStudentNameUI();
+}
+
+function submitFrontStudentName(e){
+ e.preventDefault();
+ const inp = document.getElementById("frontStudentNameInput");
+ const val = (inp && inp.value || "").trim();
+ if (!val) return alert("कृपया अपना नाम लिखें।");
+ studentName = val;
+ localStorage.setItem(STUDENT_NAME_KEY, studentName);
+ document.getElementById("studentNameGate").style.display = "none";
+ updateStudentNameUI();
+ render();
+}
+
+function updateStudentNameUI(){
+ const btn = document.getElementById("userAuthBtn");
+ const banner = document.getElementById("welcomeBanner");
+ if (studentName) {
+  btn.textContent = `👤 ${studentName}`;
+  banner.textContent = `👋 स्वागत है ${studentName} • POSTS • VIKRANT DIGITAL SEVA CENTER • README.md`;
+ } else {
+  btn.textContent = "👤 Student Name";
+  banner.textContent = "✨ ALL COURSES • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON • POSTS + README";
+ }
+}
+
+function openStudentNameModal(){
+ document.getElementById("authModalTitle").textContent = "👤 Student नाम बदलें / अपडेट करें";
+ document.getElementById("authContent").innerHTML = `
+  <form onsubmit="saveStudentNameModal(event)">
+   <div class="field"><label>आपका नाम *</label><input id="modalStudentNameInp" type="text" required value="${esc(studentName)}" placeholder="अपना नाम लिखें"></div>
+   <div class="actions">
+    <button type="submit" class="primary">✓ नाम सेव करें</button>
+    <button type="button" class="secondary" onclick="closeAuthModal()">बंद करें</button>
+   </div>
+  </form>`;
+ document.getElementById("authOverlay").style.display = "block";
+}
+function saveStudentNameModal(e){
+ e.preventDefault();
+ const val = (document.getElementById("modalStudentNameInp").value || "").trim();
+ if (!val) return alert("कृपया नाम लिखें।");
+ studentName = val;
+ localStorage.setItem(STUDENT_NAME_KEY, studentName);
+ updateStudentNameUI();
+ closeAuthModal();
+ render();
+}
+function closeAuthModal(){ document.getElementById("authOverlay").style.display = "none"; }
+
 /* Favourite Batches Management */
 function getFavKey(){
- return currentUser && currentUser.phone ? `${FAV_BATCHES_KEY}_${currentUser.phone}` : FAV_BATCHES_KEY;
+ return studentName ? `${FAV_BATCHES_KEY}_${encodeURIComponent(studentName.toLowerCase())}` : FAV_BATCHES_KEY;
 }
 function loadFavourites(){
  try {
@@ -945,7 +1072,7 @@ function launch1DMFromModal(kind){
  downloadWith1DM(url, kind === "tg" ? "Telegram Video" : "YouTube Video");
 }
 
-/* PDF File Upload Helper (Converts local PDF to Data URL or keeps link) */
+/* PDF File Upload Helper */
 function handlePdfFilePick(event, targetInputId){
  const file = event.target.files && event.target.files[0];
  const inp = document.getElementById(targetInputId);
@@ -963,7 +1090,20 @@ function handlePdfFilePick(event, targetInputId){
  reader.readAsDataURL(file);
 }
 
-/* Telegram Bot Video Player (In-App + Open in Telegram Bot + 1DM Download) */
+/* Photo File Upload Helper (For Direct Edit & Add Photo) */
+function handlePhotoFilePick(event, targetInputId){
+ const file = event.target.files && event.target.files[0];
+ const inp = document.getElementById(targetInputId);
+ if (!file || !inp) return;
+ const reader = new FileReader();
+ reader.onload = ev => {
+  inp.value = String(ev.target.result || "");
+  alert(`Photo "${file.name}" जुड़ गई है!`);
+ };
+ reader.readAsDataURL(file);
+}
+
+/* Telegram Bot Video Player */
 function openInAppTelegram(url, title){
  const cleanUrl = safeUrl(url);
  if (!cleanUrl) return alert("सही Telegram Bot Video URL या Stream Link डालें।");
@@ -1001,7 +1141,7 @@ function closeTgPlayer(){
  document.getElementById("tgPlayerOverlay").style.display = "none";
 }
 
-/* YouTube Helper & In-App Player + Go to YouTube + 1DM Download */
+/* YouTube Helper & In-App Player */
 function extractYouTubeId(url){
  const str = String(url || "").trim();
  if (!str) return "";
@@ -1040,31 +1180,41 @@ function closeYtPlayer(){
  document.getElementById("ytPlayerOverlay").style.display = "none";
 }
 
-/* VS Player URL Builder */
 function buildVsPlayerUrl(videoUrl){
  const clean = safeUrl(videoUrl);
  if (!clean) return VS_PLAYER_BASE;
  return `${VS_PLAYER_BASE}?url=${encodeURIComponent(clean)}`;
 }
 
-/* Direct File + README Management (Add, View, Edit README, Download, Remove) */
+/* Direct Files / Posts + Photo Add + Direct Edit + README.md */
 function loadDirectFiles(){
  try {
   const saved = JSON.parse(localStorage.getItem(DIRECT_FILES_KEY) || "null");
-  if (Array.isArray(saved)) {
+  if (Array.isArray(saved) && saved.length) {
    directFiles = saved;
    return;
   }
  } catch(e){}
  directFiles = [
   {
+   id: "df_seva_center",
+   fileName: "vikrant-digital-seva-center.html",
+   title: "Vikrant Digital Seva Center (नया फ़ाइल फ़ोल्डर)",
+   fileUrl: SEVA_CENTER_URL,
+   telegramUrl: "https://t.me/",
+   photoUrl: OFFICIAL_LOGOS["vikrant-digital-seva-center"],
+   fileContent: "",
+   readmeContent: "# 📁 Vikrant Digital Seva Center — README.md\n\n- **Portal URL:** https://vikrant440.github.io/Vikrant-Digital-Seva-Center/\n- **Direct Edit:** सक्रिय\n- **Photo Add:** सक्रिय\n- **README.md:** सक्रिय"
+  },
+  {
    id: "df_default_1",
    fileName: "vikrant-study-guide.md",
    title: "VIKRANT STUDY Master Guide",
    fileUrl: "https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS",
    telegramUrl: "https://t.me/",
+   photoUrl: OFFICIAL_LOGOS["vikrant-study"],
    fileContent: "",
-   readmeContent: "# 📘 VIKRANT STUDY — Direct File & README\n\n- **Status:** Active\n- **Telegram Bot Video:** Supported in-app\n- **1DM Download:** ON\n- **Direct Drive:** All NCERT, KGS, Gyan Bindu & PYQ PDFs"
+   readmeContent: "# 📘 VIKRANT STUDY — Post & README.md\n\n- **Status:** Active\n- **Telegram Bot Video:** Supported in-app\n- **1DM Download:** ON\n- **Direct Drive:** All NCERT, KGS, Gyan Bindu & PYQ PDFs"
   }
  ];
 }
@@ -1084,30 +1234,32 @@ function handleDirectFileUpload(e){
  const titleInput = document.getElementById("dfTitleInput").value.trim();
  const urlInput = safeUrl(document.getElementById("dfUrlInput").value.trim());
  const tgInput = safeUrl(document.getElementById("dfTgUrlInput").value.trim());
+ const photoInput = safeUrl(document.getElementById("dfPhotoUrlInput").value.trim());
  const readmeInput = document.getElementById("dfReadmeInput").value.trim();
  const file = fileInput && fileInput.files && fileInput.files[0];
 
- if (!file && !titleInput && !urlInput) {
-  return alert("कृपया कोई फ़ाइल चुनें या फ़ाइल का नाम/लिंक और README लिखें।");
+ if (!file && !titleInput && !urlInput && !photoInput) {
+  return alert("कृपया कोई फ़ाइल, फोटो, नाम/लिंक या README लिखें।");
  }
 
  const finalizeAdd = (fName, fContent) => {
-  const finalName = fName || (titleInput ? toSlug(titleInput) + ".html" : "direct-file-" + Date.now() + ".txt");
+  const finalName = fName || (titleInput ? toSlug(titleInput) + ".html" : "post-" + Date.now() + ".txt");
   const finalTitle = titleInput || finalName;
-  const finalReadme = readmeInput || `# 📘 ${finalTitle}\n\n- **File Name:** \`${finalName}\`\n- **Added Date:** ${todayKey()}\n- **Description:** Direct File added to VIKRANT STUDY with README.md`;
+  const finalReadme = readmeInput || `# 📘 ${finalTitle}\n\n- **File / Post:** \`${finalName}\`\n- **Date:** ${todayKey()}\n- **README.md:** Active`;
   directFiles.unshift({
    id: "df_" + Date.now(),
    fileName: finalName,
    title: finalTitle,
    fileUrl: urlInput,
    telegramUrl: tgInput,
+   photoUrl: photoInput,
    fileContent: fContent || "",
    readmeContent: finalReadme
   });
   saveDirectFiles();
   e.target.reset();
   renderDirectory(document.getElementById("search").value.toLowerCase().trim());
-  alert(`"${finalName}" और इसका README.md सफलतापूर्वक Direct Add हो गया!`);
+  alert(`"${finalTitle}" और इसका README.md Posts में जुड़ गया!`);
  };
 
  if (file) {
@@ -1119,7 +1271,7 @@ function handleDirectFileUpload(e){
  }
 }
 function removeDirectFile(dfId){
- if (!confirm("क्या आप इस Direct File और इसके README.md को हटाना चाहते हैं?")) return;
+ if (!confirm("क्या आप इस Post / File और इसके README.md को हटाना चाहते हैं?")) return;
  directFiles = directFiles.filter(f => f.id !== dfId);
  saveDirectFiles();
  renderDirectory(document.getElementById("search").value.toLowerCase().trim());
@@ -1128,27 +1280,55 @@ function openDirectFileModal(dfId){
  const f = directFiles.find(x => x.id === dfId);
  if (!f) return;
  activeDirectFileId = dfId;
- document.getElementById("dfViewTitle").textContent = `📄 ${f.title} — README.md`;
+ document.getElementById("dfViewTitle").textContent = `📄 ${f.title} — Direct Edit, Photo & README.md`;
  document.getElementById("dfFileNameBadge").textContent = f.fileName;
  document.getElementById("dfReadmeBody").textContent = f.readmeContent || `# ${f.title}\nकोई README विवरण नहीं।`;
- const editWrap = document.getElementById("dfAdminEditWrap");
- editWrap.style.display = "block";
+ document.getElementById("dfEditTitleInput").value = f.title || "";
+ document.getElementById("dfEditUrlInput").value = f.fileUrl || "";
+ document.getElementById("dfEditPhotoUrl").value = f.photoUrl || "";
  document.getElementById("dfReadmeEditArea").value = f.readmeContent || "";
+
+ const pWrap = document.getElementById("dfPhotoPreviewWrap");
+ const pImg = document.getElementById("dfPhotoPreviewImg");
+ const pSrc = safeUrl(f.photoUrl);
+ if (pSrc) {
+  pImg.src = pSrc;
+  pWrap.style.display = "block";
+ } else {
+  pImg.src = "";
+  pWrap.style.display = "none";
+ }
  document.getElementById("directFileViewOverlay").style.display = "block";
 }
 function closeDirectFileModal(){
  document.getElementById("directFileViewOverlay").style.display = "none";
  activeDirectFileId = null;
 }
-function saveDirectFileReadmeEdit(){
+function saveDirectFileFullEdit(){
  if (!activeDirectFileId) return;
  const f = directFiles.find(x => x.id === activeDirectFileId);
  if (!f) return;
- f.readmeContent = document.getElementById("dfReadmeEditArea").value.trim();
+ const newTitle = document.getElementById("dfEditTitleInput").value.trim();
+ const newUrl = safeUrl(document.getElementById("dfEditUrlInput").value.trim());
+ const newPhoto = safeUrl(document.getElementById("dfEditPhotoUrl").value.trim());
+ const newReadme = document.getElementById("dfReadmeEditArea").value.trim();
+ if (newTitle) f.title = newTitle;
+ f.fileUrl = newUrl;
+ f.photoUrl = newPhoto;
+ f.readmeContent = newReadme;
  saveDirectFiles();
+ document.getElementById("dfViewTitle").textContent = `📄 ${f.title} — Direct Edit, Photo & README.md`;
  document.getElementById("dfReadmeBody").textContent = f.readmeContent;
+ const pWrap = document.getElementById("dfPhotoPreviewWrap");
+ const pImg = document.getElementById("dfPhotoPreviewImg");
+ if (f.photoUrl) {
+  pImg.src = f.photoUrl;
+  pWrap.style.display = "block";
+ } else {
+  pWrap.style.display = "none";
+ }
  renderDirectory(document.getElementById("search").value.toLowerCase().trim());
- alert("Direct File का README.md अपडेट हो गया!");
+ alert("Direct Edit, Photo और README.md सेव हो गए!");
 }
 function downloadActiveDirectFile(){
  const f = directFiles.find(x => x.id === activeDirectFileId);
@@ -1161,7 +1341,7 @@ function downloadActiveDirectFile(){
  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
  const a = document.createElement("a");
  a.href = URL.createObjectURL(blob);
- a.download = f.fileName || "direct-file.txt";
+ a.download = f.fileName || "post-file.txt";
  a.click();
 }
 function downloadActiveDirectFileReadme(){
@@ -1174,7 +1354,7 @@ function downloadActiveDirectFileReadme(){
  a.click();
 }
 
-/* Direct Batch Remove (No Data Loss for other batches) */
+/* Direct Batch Remove */
 function removeBatchDirect(slug){
  if (!isOwner) return;
  const b = batches.find(x => x.slug === slug);
@@ -1193,7 +1373,7 @@ function removeBatchDirect(slug){
 let activeReadmeSlug = null;
 function getDefaultReadmeText(b){
  if (b.readmeContent && b.readmeContent.trim()) return b.readmeContent;
- return `# ${b.name}\n\n- **File Folder:** \`${getBatchHtmlFile(b)}\`\n- **Category:** ${b.category}\n- **Description:** ${b.desc}\n- **Telegram Bot:** ${b.telegramUrl || "Not Set"}\n- **Direct Drive:** ${b.driveUrl || "Not Set"}\n- **GitHub Status:** README.md Active`;
+ return `# ${b.name}\n\n- **File Folder:** \`${getBatchHtmlFile(b)}\`\n- **Category:** ${b.category}\n- **Description:** ${b.desc}\n- **Portal / Drive:** ${b.driveUrl || SEVA_CENTER_URL}\n- **GitHub Status:** README.md Active`;
 }
 function openReadmeModal(slug){
  const b = batches.find(x => x.slug === slug);
@@ -1202,7 +1382,7 @@ function openReadmeModal(slug){
  document.getElementById("readmeViewTitle").textContent = `📘 ${b.name} — README.md (GitHub)`;
  document.getElementById("readmeFileTag").textContent = `${b.slug}/README.md`;
  const ghLink = document.getElementById("readmeGithubRepoLink");
- ghLink.href = safeUrl(b.githubUrl) || "https://github.com/";
+ ghLink.href = safeUrl(b.githubUrl) || "https://github.com/vikrant440/Vikrant-Digital-Seva-Center";
  const content = getDefaultReadmeText(b);
  document.getElementById("readmeViewBody").textContent = content;
  const adminBox = document.getElementById("readmeAdminEditBox");
@@ -1316,7 +1496,7 @@ function fmtTime(sec){
 }
 
 function getUserReportKey(){
- return currentUser && currentUser.phone ? `${REPORT_KEY}_${currentUser.phone}` : REPORT_KEY;
+ return studentName ? `${REPORT_KEY}_${encodeURIComponent(studentName.toLowerCase())}` : REPORT_KEY;
 }
 
 let studyReport = { totalSec: 0, daily: {}, monthly: {} };
@@ -1361,7 +1541,7 @@ function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","
 function safeUrl(u){
  const val = String(u || "").trim();
  if (!val) return "";
- if (val.startsWith("data:image/svg+xml") || val.startsWith("data:application/pdf")) return val;
+ if (val.startsWith("data:image/") || val.startsWith("data:application/pdf")) return val;
  if (/^[a-zA-Z0-9_\-./]+\.(html?|pdf|png|jpe?g|webp|gif|svg)(#.*)?$/i.test(val)) return val;
  try { const x = new URL(val); return (x.protocol==="http:"||x.protocol==="https:") ? x.href : ""; } catch { return ""; }
 }
@@ -1386,6 +1566,18 @@ function renderBatchAvatar(b){
  const logoSrc = getBatchLogoUrl(b);
  const fallbackSvg = OFFICIAL_LOGOS[b.slug] || OFFICIAL_LOGOS["vikrant-study"];
  return `<img src="${esc(logoSrc)}" alt="${esc(b.name)}" onerror="this.onerror=null;this.src='${esc(fallbackSvg)}'">`;
+}
+
+function triggerDownload(filename, content){
+ const blob = new Blob([content], { type: "text/html;charset=utf-8" });
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+ a.href = url;
+ a.download = filename;
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 /* Firebase Realtime Database Sync */
@@ -1468,136 +1660,6 @@ async function pushBooksToFirebase(){
  } catch (err) {}
 }
 
-/* Phone Number Login / Sign Up Functions */
-function normalizePhone(raw){
- const digits = String(raw || "").replace(/\D/g, "");
- if (digits.length === 12 && digits.startsWith("91")) return digits.slice(2);
- return digits;
-}
-
-function updateAuthUI(){
- const btn = document.getElementById("userAuthBtn");
- const banner = document.getElementById("welcomeBanner");
- if (currentUser && currentUser.phone) {
-  btn.textContent = `👤 ${currentUser.name}`;
-  btn.classList.add("logged-in");
-  banner.textContent = `👋 स्वागत है ${currentUser.name} (+91 ${currentUser.phone}) • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON`;
- } else {
-  btn.textContent = "📱 Login";
-  btn.classList.remove("logged-in");
-  banner.textContent = "✨ ALL COURSES • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON • PDF UPLOAD + README";
- }
-}
-
-function openAuthModal(mode){
- if (mode) authMode = mode;
- renderAuthModal();
- document.getElementById("authOverlay").style.display = "block";
-}
-function closeAuthModal(){ document.getElementById("authOverlay").style.display = "none"; }
-
-function renderAuthModal(){
- const box = document.getElementById("authContent");
- const titleEl = document.getElementById("authModalTitle");
- if (currentUser && currentUser.phone) {
-  titleEl.textContent = "👤 आपका Student प्रोफ़ाइल";
-  box.innerHTML = `
-   <div style="background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px">
-    <p style="margin:0 0 6px;font-size:14px"><b>नाम:</b> ${esc(currentUser.name)}</p>
-    <p style="margin:0 0 6px;font-size:14px"><b>मोबाइल नंबर:</b> +91 ${esc(currentUser.phone)}</p>
-    <p style="margin:0;font-size:12px;color:var(--emerald)">✓ आपका पढ़ाई समय और Favourite Batches इस नंबर से सेव हैं।</p>
-   </div>
-   <div class="actions">
-    <button type="button" class="danger-btn" onclick="logoutPhoneUser()">🚪 Logout करें</button>
-    <button type="button" class="secondary" onclick="closeAuthModal()">बंद करें</button>
-   </div>`;
-  return;
- }
-
- titleEl.textContent = authMode === "login" ? "📱 मोबाइल नंबर से Login करें" : "📝 नया अकाउंट बनाएँ (Sign Up)";
- box.innerHTML = `
-  <div class="auth-tabs">
-   <button type="button" class="auth-tab ${authMode==='login'?'active':''}" onclick="openAuthModal('login')">Login</button>
-   <button type="button" class="auth-tab ${authMode==='signup'?'active':''}" onclick="openAuthModal('signup')">Sign Up</button>
-  </div>
-  ${authMode === "login" ? `
-   <form onsubmit="handlePhoneLogin(event)">
-    <div class="field"><label>मोबाइल नंबर (10 अंक) *</label><input id="loginPhone" type="tel" maxlength="10" required placeholder="9876543210"></div>
-    <div class="field"><label>पासवर्ड / 4-अंक PIN *</label><input id="loginPass" type="password" required placeholder="अपना पासवर्ड डालें"></div>
-    <div class="actions"><button type="submit" class="primary" style="width:100%">Login करें ↗</button></div>
-   </form>
-  ` : `
-   <form onsubmit="handlePhoneSignup(event)">
-    <div class="field"><label>आपका पूरा नाम *</label><input id="signupName" required placeholder="जैसे: Vikrant Kumar"></div>
-    <div class="field"><label>मोबाइल नंबर (10 अंक) *</label><input id="signupPhone" type="tel" maxlength="10" required placeholder="9876543210"></div>
-    <div class="field"><label>नया पासवर्ड / PIN बनाएँ (कम से कम 4 अंक) *</label><input id="signupPass" type="password" minlength="4" required placeholder="कम से कम 4 अंक"></div>
-    <div class="actions"><button type="submit" class="emerald-btn" style="width:100%">Sign Up करें ✓</button></div>
-   </form>
-  `}`;
-}
-
-function handlePhoneSignup(e){
- e.preventDefault();
- const name = document.getElementById("signupName").value.trim();
- const phone = normalizePhone(document.getElementById("signupPhone").value);
- const pass = document.getElementById("signupPass").value.trim();
- if (phone.length !== 10) return alert("कृपया 10 अंकों का सही मोबाइल नंबर डालें।");
- if (pass.length < 4) return alert("कृपया कम से कम 4 अंकों का पासवर्ड बनाएं।");
- const users = JSON.parse(localStorage.getItem(USERS_DB_KEY) || "{}");
- if (users[phone]) return alert("यह मोबाइल नंबर पहले से रजिस्टर्ड है! कृपया Login करें।");
- users[phone] = { name, phone, pass, createdAt: todayKey() };
- localStorage.setItem(USERS_DB_KEY, JSON.stringify(users));
- currentUser = { name, phone };
- localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(currentUser));
- loadStudyReport();
- loadFavourites();
- updateAuthUI();
- closeAuthModal();
- render();
- alert(`स्वागत है ${name}! आपका Sign Up सफल रहा।`);
-}
-
-function handlePhoneLogin(e){
- e.preventDefault();
- const phone = normalizePhone(document.getElementById("loginPhone").value);
- const pass = document.getElementById("loginPass").value.trim();
- if (phone.length !== 10) return alert("कृपया 10 अंकों का सही मोबाइल नंबर डालें।");
- const users = JSON.parse(localStorage.getItem(USERS_DB_KEY) || "{}");
- const user = users[phone];
- if (!user) return alert("यह मोबाइल नंबर रजिस्टर्ड नहीं है। पहले Sign Up करें।");
- if (user.pass !== pass) return alert("गलत पासवर्ड! कृपया सही पासवर्ड डालें।");
- currentUser = { name: user.name, phone: user.phone };
- localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(currentUser));
- loadStudyReport();
- loadFavourites();
- updateAuthUI();
- closeAuthModal();
- render();
-}
-
-function logoutPhoneUser(){
- if (!confirm("क्या आप Logout करना चाहते हैं?")) return;
- currentUser = null;
- localStorage.removeItem(CURRENT_USER_KEY);
- loadStudyReport();
- loadFavourites();
- updateAuthUI();
- closeAuthModal();
- render();
-}
-
-function triggerDownload(filename, content){
- const blob = new Blob([content], { type: "text/html;charset=utf-8" });
- const url = URL.createObjectURL(blob);
- const a = document.createElement("a");
- a.href = url;
- a.download = filename;
- document.body.appendChild(a);
- a.click();
- a.remove();
- setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 function updateOwnerUI(){
  const btn = document.getElementById("ownerBtn");
  const addBtn = document.getElementById("topAddBtn");
@@ -1607,8 +1669,8 @@ function updateOwnerUI(){
  btn.classList.toggle("unlocked", isOwner);
  addBtn.style.display = isOwner ? "inline-grid" : "none";
  footer.innerHTML = isOwner
-  ? `VIKRANT STUDY • Admin Mode सक्रिय — <b>Telegram Bot Video, 1DM Download ON, PDF Upload/Link &amp; README.md</b> अपडेट करें।`
-  : `VIKRANT STUDY • FIREBASE CLOUD • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON • PDF UPLOAD & README`;
+  ? `VIKRANT STUDY • Admin Mode सक्रिय — <b>Direct Edit, Photo Add, Posts, Vikrant Digital Seva Center &amp; README.md</b> अपडेट करें।`
+  : `VIKRANT STUDY • FIREBASE CLOUD • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON • POSTS & README`;
 }
 
 function toggleOwnerMode(){
@@ -1655,7 +1717,7 @@ function loadData(){
   youtubeUrl: b.youtubeUrl || "",
   driveUrl: b.driveUrl || "",
   notes: b.notes || "",
-  githubUrl: b.githubUrl || "https://github.com/",
+  githubUrl: b.githubUrl || "https://github.com/vikrant440/Vikrant-Digital-Seva-Center",
   readmeActive: true,
   readmeContent: b.readmeContent || "",
   logoUrl: b.logoUrl || "",
@@ -1670,7 +1732,7 @@ function loadData(){
   youtubeUrl: localB[slug].youtubeUrl || "",
   driveUrl: localB[slug].driveUrl || "",
   notes: localB[slug].notes || "",
-  githubUrl: localB[slug].githubUrl || "https://github.com/",
+  githubUrl: localB[slug].githubUrl || "https://github.com/vikrant440/Vikrant-Digital-Seva-Center",
   readmeActive: localB[slug].readmeActive !== false,
   readmeContent: localB[slug].readmeContent || "",
   logoUrl: localB[slug].logoUrl || "",
@@ -1728,7 +1790,7 @@ function render(){
 
  const filtered = batches.filter(b => {
   const htmlPath = getBatchHtmlFile(b);
-  const searchPool = `${b.name} ${htmlPath} ${b.desc} ${b.notes || ""} ${b.telegramUrl || ""} ${(b.items||[]).map(i=>i.title).join(" ")}`;
+  const searchPool = `${b.name} ${htmlPath} ${b.desc} ${b.notes || ""} ${b.telegramUrl || ""} ${b.driveUrl || ""} ${(b.items||[]).map(i=>i.title).join(" ")}`;
   let matchCat = true;
   if (filter === "FREE_BATCHES") matchCat = Boolean(b.isFree);
   else if (filter === "FAV_BATCHES") matchCat = favSlugs.includes(b.slug);
@@ -1779,9 +1841,9 @@ function render(){
      ${tgLink ? `<button type="button" class="mini-tg" onclick="openInAppTelegram('${esc(tgLink)}','${esc(b.name)}')">✈️ TG Video</button>` : ""}
      ${ytLink ? `<button type="button" class="mini-yt" onclick="openInAppYouTube('${esc(ytLink)}','${esc(b.name)}')">▶ YouTube</button>` : ""}
      ${firstVideo ? `<button type="button" class="mini-1dm" onclick="downloadWith1DM('${esc(firstVideo)}','${esc(b.name)}')">📥 1DM</button>` : ""}
-     ${driveLink ? `<a class="mini-drive" href="${esc(driveLink)}" target="_blank" rel="noopener">📂 Drive ↗</a>` : ""}
+     ${driveLink ? `<a class="mini-drive" href="${esc(driveLink)}" target="_blank" rel="noopener">📂 Open ↗</a>` : ""}
      ${hasNotes ? `<button type="button" class="mini-notes" onclick="openNotesModal('${esc(b.slug)}')">📝 Notes</button>` : ""}
-     <button type="button" class="mini-action" onclick="switchSection('directory')">📄 Files ↗</button>
+     <button type="button" class="mini-action" onclick="switchSection('directory')">📌 Posts ↗</button>
     </div>
    </div>
   </article>`;
@@ -1884,61 +1946,68 @@ function renderOnePlaceBooks(q){
 function renderDirectory(q){
  const list = batches.filter(b => {
   const htmlPath = getBatchHtmlFile(b);
-  const txt = `${b.name} ${htmlPath} ${b.category} ${(b.items||[]).map(i=>i.title).join(" ")}`;
+  const txt = `${b.name} ${htmlPath} ${b.category} ${b.driveUrl || ""} ${(b.items||[]).map(i=>i.title).join(" ")}`;
   return txt.toLowerCase().includes(q);
  });
 
  const filteredDirectFiles = directFiles.filter(f =>
-  (`${f.title} ${f.fileName} ${f.readmeContent || ""}`).toLowerCase().includes(q)
+  (`${f.title} ${f.fileName} ${f.fileUrl || ""} ${f.readmeContent || ""}`).toLowerCase().includes(q)
  );
 
  document.getElementById("directorySection").innerHTML = `
   <div class="panel-box"><div class="panel-inner">
-   <h3>⚡ Direct Add &amp; Remove File (README.md फ़ीचर के साथ)</h3>
+   <h3>📌 Posts — Direct Edit, Photo Add &amp; README.md</h3>
    <div class="quick-add-box" style="margin-top:8px;margin-bottom:14px">
-    <b style="color:var(--emerald);font-size:13px">+ नई Direct File जोड़ें और साथ में README.md लिखें:</b>
+    <b style="color:var(--emerald);font-size:13px">+ नई Post / फ़ाइल जोड़ें, Photo Add करें और README.md लिखें:</b>
     <form onsubmit="handleDirectFileUpload(event)" style="margin-top:8px">
      <div class="quick-grid">
       <div class="field" style="margin:0"><label>📂 फ़ाइल चुनें (HTML, PDF, TXT, MD)</label><input id="dfUploadInput" type="file"></div>
-      <div class="field" style="margin:0"><label>फ़ाइल का शीर्षक / नाम *</label><input id="dfTitleInput" placeholder="जैसे: BPSC Notes File"></div>
+      <div class="field" style="margin:0"><label>Post / फ़ाइल का शीर्षक *</label><input id="dfTitleInput" placeholder="जैसे: Vikrant Digital Seva Center Post"></div>
      </div>
      <div class="quick-grid" style="margin-top:8px">
-      <div class="field" style="margin:0"><label>🔗 Direct File / Drive URL (वैकल्पिक)</label><input id="dfUrlInput" type="url" placeholder="https://drive.google.com/..."></div>
-      <div class="field" style="margin:0"><label>✈️ Telegram Bot Video URL (वेबसाइट पर चलेगा)</label><input id="dfTgUrlInput" type="url" placeholder="https://t.me/your_bot/123"></div>
+      <div class="field" style="margin:0"><label>🔗 Direct Link / Portal URL</label><input id="dfUrlInput" type="url" placeholder="https://vikrant440.github.io/Vikrant-Digital-Seva-Center/"></div>
+      <div class="field" style="margin:0"><label>✈️ Telegram Bot Video URL</label><input id="dfTgUrlInput" type="url" placeholder="https://t.me/your_bot/123"></div>
      </div>
-     <div class="field" style="margin:8px 0 0"><label>📘 Add a README (इस Direct File का README.md विवरण)</label><textarea id="dfReadmeInput" rows="3" placeholder="# File README&#10;यहाँ इस फ़ाइल के बारे में जानकारी, निर्देश या नोट्स लिखें..."></textarea></div>
+     <div class="quick-grid" style="margin-top:8px">
+      <div class="field" style="margin:0"><label>📤 Photo Upload करें</label><input id="dfPhotoFileInput" type="file" accept="image/*" onchange="handlePhotoFilePick(event,'dfPhotoUrlInput')"></div>
+      <div class="field" style="margin:0"><label>🖼️ Photo URL (वैकल्पिक)</label><input id="dfPhotoUrlInput" type="text" placeholder="https://... या अपलोड की गई फोटो"></div>
+     </div>
+     <div class="field" style="margin:8px 0 0"><label>📘 Add a README (README.md विवरण)</label><textarea id="dfReadmeInput" rows="3" placeholder="# Post README&#10;यहाँ इस Post या फ़ाइल के बारे में README.md लिखें..."></textarea></div>
      <div class="actions">
-      <button type="submit" class="emerald-btn">+ Direct File &amp; README जोड़ें</button>
+      <button type="submit" class="emerald-btn">+ Post / फ़ाइल + Photo + README जोड़ें</button>
      </div>
     </form>
    </div>
 
    <div class="folder-list" style="margin-bottom:16px">
-    ${filteredDirectFiles.length ? filteredDirectFiles.map(df => `
+    ${filteredDirectFiles.length ? filteredDirectFiles.map(df => {
+     const photoSrc = safeUrl(df.photoUrl);
+     return `
      <div class="folder-item">
       <div class="folder-info">
-       <div class="folder-icon">📄</div>
+       <div class="folder-icon">${photoSrc ? `<img src="${esc(photoSrc)}" alt="${esc(df.title)}">` : `📌`}</div>
        <div class="folder-text">
         <b>${esc(df.title)}</b>
         <small>फ़ाइल: <code>${esc(df.fileName)}</code> • README.md Active</small>
+        ${df.fileUrl ? `<small style="display:block;color:var(--cyan)">🔗 ${esc(df.fileUrl)}</small>` : ""}
        </div>
       </div>
       <div class="folder-actions">
-       <button class="badge-btn" style="border-color:#a855f788;background:#a855f722;color:#e9d5ff" onclick="openDirectFileModal('${esc(df.id)}')">📘 README &amp; File</button>
+       <button class="badge-btn" style="border-color:#a855f788;background:#a855f722;color:#e9d5ff" onclick="openDirectFileModal('${esc(df.id)}')">✏️ Edit / Photo / README</button>
        ${df.telegramUrl ? `<button class="badge-btn badge-tg" onclick="openInAppTelegram('${esc(df.telegramUrl)}','${esc(df.title)}')">✈️ TG Video</button>` : ""}
        ${df.telegramUrl ? `<button class="badge-btn badge-1dm" onclick="downloadWith1DM('${esc(df.telegramUrl)}','${esc(df.title)}')">📥 1DM</button>` : ""}
-       ${df.fileUrl ? `<a class="badge-btn badge-book" href="${esc(df.fileUrl)}" target="_blank">🔗 Open Link ↗</a>` : ""}
-       <button class="badge-btn badge-del" onclick="removeDirectFile('${esc(df.id)}')">✕ Remove File</button>
+       ${df.fileUrl ? `<a class="badge-btn badge-book" href="${esc(df.fileUrl)}" target="_blank" rel="noopener">🔗 Open ↗</a>` : ""}
+       <button class="badge-btn badge-del" onclick="removeDirectFile('${esc(df.id)}')">✕ Remove</button>
       </div>
-     </div>
-    `).join("") : `<p style="color:var(--muted);font-size:12.5px">अभी कोई Direct File नहीं जुड़ी है — ऊपर से तुरंत जोड़ें।</p>`}
+     </div>`;
+    }).join("") : `<p style="color:var(--muted);font-size:12.5px">अभी कोई Post नहीं है — ऊपर से तुरंत जोड़ें।</p>`}
    </div>
 
-   <h3>📁 सभी बैच फ़ाइलें, Telegram Bot Video, 1DM Download व Direct Drive (${list.length})</h3>
+   <h3>📁 सभी बैच फ़ाइलें, Vikrant Digital Seva Center व README.md (${list.length})</h3>
    <table class="dir-table">
     <tr>
      <th>क्र.</th>
-     <th>बैच / कोर्स नाम</th>
+     <th>बैच / फ़ोल्डर नाम</th>
      ${isOwner ? `<th>फ़ाइल नाम</th>` : ""}
      <th>Direct Links &amp; Actions</th>
     </tr>
@@ -1959,7 +2028,7 @@ function renderDirectory(q){
        ${tgUrl ? `<button class="badge-btn badge-tg" onclick="openInAppTelegram('${esc(tgUrl)}','${esc(b.name)}')">✈️ TG Video</button>` : ""}
        ${yUrl ? `<button class="badge-btn badge-yt" onclick="openInAppYouTube('${esc(yUrl)}','${esc(b.name)}')">▶ YouTube</button>` : ""}
        ${v1dm ? `<button class="badge-btn badge-1dm" onclick="downloadWith1DM('${esc(v1dm)}','${esc(b.name)}')">📥 1DM</button>` : ""}
-       ${dUrl ? `<a class="badge-btn" href="${esc(dUrl)}" target="_blank">📂 Drive ↗</a>` : ""}
+       ${dUrl ? `<a class="badge-btn" href="${esc(dUrl)}" target="_blank" rel="noopener">📂 Open ↗</a>` : ""}
        ${b.notes ? `<button class="badge-btn badge-pdf" onclick="openNotesModal('${esc(b.slug)}')">📝 Notes</button>` : ""}
        ${isOwner ? `<button class="badge-btn badge-pdf" onclick="openBatch('${esc(b.slug)}')">✏️ Edit</button>` : ""}
        ${isOwner ? `<button class="badge-btn badge-book" onclick="downloadBatchHtml('${esc(b.slug)}')">💾 Save</button>` : ""}
@@ -2013,7 +2082,7 @@ function renderStudentReport(){
 
  document.getElementById("reportSection").innerHTML = `
   <div class="panel-box"><div class="panel-inner">
-   <h3>📊 Student Report ${currentUser ? `— ${esc(currentUser.name)} (${esc(currentUser.phone)})` : "(Guest)"}</h3>
+   <h3>📊 Student Report ${studentName ? `— ${esc(studentName)}` : "(Student)"}</h3>
    <div class="stat-grid">
     <div class="stat-card"><b>${fmtTime(studyReport.daily[dk] || 0)}</b><small>📅 आज का समय (${dk})</small></div>
     <div class="stat-card"><b>${fmtTime(studyReport.monthly[mk] || 0)}</b><small>🗓️ इस महीने का समय (${mk})</small></div>
@@ -2055,7 +2124,7 @@ function createNewBatch(e){
  const youtubeUrl = safeUrl(document.getElementById("nbYoutubeUrl").value.trim());
  const pdfBelowVideo = safeUrl(document.getElementById("nbPdfUrl").value.trim());
  const driveUrl = safeUrl(document.getElementById("nbDriveUrl").value.trim());
- const githubUrl = safeUrl(document.getElementById("nbGithubUrl").value.trim()) || "https://github.com/";
+ const githubUrl = safeUrl(document.getElementById("nbGithubUrl").value.trim()) || "https://github.com/vikrant440/Vikrant-Digital-Seva-Center";
  const readmeContent = document.getElementById("nbReadme").value.trim();
  const notes = document.getElementById("nbNotes").value.trim();
  const rawLogo = document.getElementById("nbLogoUrl").value.trim();
@@ -2122,7 +2191,7 @@ function updateBatchHtmlFile(e, slug){
   });
  }
  b.driveUrl = safeUrl(rawDriveInput);
- b.githubUrl = safeUrl(rawGithubInput) || "https://github.com/";
+ b.githubUrl = safeUrl(rawGithubInput) || "https://github.com/vikrant440/Vikrant-Digital-Seva-Center";
  b.readmeActive = true;
  b.readmeContent = rawReadmeInput;
  b.notes = rawNotesInput;
@@ -2130,7 +2199,7 @@ function updateBatchHtmlFile(e, slug){
  saveBatchLocally(b);
  openBatch(slug);
  render();
- alert(`"${b.name}" के Telegram Bot Video, PDF, Drive, README और Firebase डेटा अपडेट हो गए!`);
+ alert(`"${b.name}" के बदलाव, फोटो, PDF, Drive, README और Firebase डेटा अपडेट हो गए!`);
 }
 
 function importExistingHtmlFile(event, slug){
@@ -2201,7 +2270,6 @@ function removeItemFromBatch(slug, itemId){
  render();
 }
 
-/* Generates Standalone Sub-Batch HTML File with Telegram Bot Video + 1DM Download ON + PDF Below Video + README */
 function buildBatchHtmlContent(b){
  const htmlPath = getBatchHtmlFile(b);
  const onlyFileName = getOnlyFileName(htmlPath);
@@ -2220,7 +2288,7 @@ function buildBatchHtmlContent(b){
   youtubeUrl: ytSrc,
   driveUrl: driveSrc,
   notes: b.notes || "",
-  githubUrl: b.githubUrl || "https://github.com/",
+  githubUrl: b.githubUrl || "https://github.com/vikrant440/Vikrant-Digital-Seva-Center",
   readmeActive: true,
   readmeContent: b.readmeContent || "",
   logoUrl: logoSrc,
@@ -2283,7 +2351,7 @@ body{margin:0;background:#080e1a;color:#f5f9ff;font-family:system-ui,-apple-syst
    ${tgSrc ? `<button class="btn btn-tg" type="button" onclick="playTg('${esc(tgSrc)}','${esc(b.name)}')">✈️ Telegram Video</button>` : ""}
    ${ytSrc ? `<button class="btn btn-yt" type="button" onclick="playYt('${esc(ytSrc)}','${esc(b.name)}')">▶ YouTube Class</button>` : ""}
    ${(tgSrc || ytSrc) ? `<button class="btn btn-1dm" type="button" onclick="dl1DM('${esc(tgSrc || ytSrc)}')">📥 1DM Download</button>` : ""}
-   ${driveSrc ? `<a class="btn btn-green" href="${esc(driveSrc)}" target="_blank">📂 Direct Google Drive ↗</a>` : ""}
+   ${driveSrc ? `<a class="btn btn-green" href="${esc(driveSrc)}" target="_blank">📂 Open Link ↗</a>` : ""}
   </div>
  </div>
 
@@ -2291,7 +2359,8 @@ body{margin:0;background:#080e1a;color:#f5f9ff;font-family:system-ui,-apple-syst
  <div id="batchNotesDisplay">${b.notes ? `<div class="notes-banner"><b>📝 Batch Notes:</b>\n${esc(b.notes)}</div>` : ""}</div>
 
  <div class="edit-panel" id="editPanel">
-  <b style="color:#55d8ff">👑 Admin Only: "${esc(onlyFileName)}" में वीडियो, उसके नीचे PDF Upload/Link और README जोड़ें:</b>
+  <b style="color:#55d8ff">👑 Admin Only: "${esc(onlyFileName)}" में Direct Edit, Photo Add और README अपडेट करें:</b>
+  <input id="bLogoInput" value="${esc(logoSrc)}" placeholder="🖼️ Photo / Logo URL">
   <input id="bTgInput" value="${esc(tgSrc)}" placeholder="✈️ Telegram Bot Video URL (https://t.me/...)">
   <input id="bYtInput" value="${esc(ytSrc)}" placeholder="🎬 Batch YouTube URL">
   <div style="background:#0f192b;border:1px solid #34d399;padding:10px;border-radius:10px;margin-bottom:10px">
@@ -2299,10 +2368,10 @@ body{margin:0;background:#080e1a;color:#f5f9ff;font-family:system-ui,-apple-syst
    <input type="file" accept="application/pdf,.pdf" onchange="pickSubPdf(event)">
    <input id="bPdfBelowInput" placeholder="🔗 PDF Link या Upload की गई PDF यहाँ आएगी">
   </div>
-  <input id="bDriveInput" value="${esc(driveSrc)}" placeholder="📂 Direct Google Drive Folder URL">
+  <input id="bDriveInput" value="${esc(driveSrc)}" placeholder="📂 Direct Google Drive / Portal URL">
   <textarea id="bReadmeInput" rows="3" placeholder="📘 README.md लिखें...">${esc(getDefaultReadmeText(b))}</textarea>
   <textarea id="bNotesInput" rows="2" placeholder="📝 Batch Notes लिखें...">${esc(b.notes || "")}</textarea>
-  <button class="btn btn-green" type="button" onclick="updateBatchMeta()" style="margin-bottom:12px">✓ वीडियो, PDF, Drive व README अपडेट करें</button>
+  <button class="btn btn-green" type="button" onclick="updateBatchMeta()" style="margin-bottom:12px">✓ फोटो, वीडियो, PDF, Drive व README अपडेट करें</button>
   <form onsubmit="addNewItem(event)">
    <input id="tTitle" required placeholder="टॉपिक / क्लास का नाम *">
    <input id="tSub" placeholder="विवरण (वैकल्पिक)">
@@ -2439,6 +2508,7 @@ async function syncFirebaseBatch(){
    if (d.driveUrl !== undefined) BATCH_DATA.driveUrl = d.driveUrl;
    if (d.readmeContent !== undefined) BATCH_DATA.readmeContent = d.readmeContent;
    if (d.notes !== undefined) BATCH_DATA.notes = d.notes;
+   if (d.logoUrl) { BATCH_DATA.logoUrl = d.logoUrl; document.getElementById("batchLogoImg").src = d.logoUrl; }
    renderList();
   }
  } catch(e){}
@@ -2457,6 +2527,8 @@ async function saveToFirebase(){
 
 function updateBatchMeta(){
  if (!isAdmin) return;
+ const lg = document.getElementById("bLogoInput").value.trim();
+ if (lg) { BATCH_DATA.logoUrl = lg; document.getElementById("batchLogoImg").src = lg; }
  BATCH_DATA.telegramUrl = document.getElementById("bTgInput").value.trim();
  BATCH_DATA.youtubeUrl = document.getElementById("bYtInput").value.trim();
  const pdfVal = document.getElementById("bPdfBelowInput").value.trim();
@@ -2470,7 +2542,7 @@ function updateBatchMeta(){
  document.getElementById("batchNotesDisplay").innerHTML = BATCH_DATA.notes ? '<div class="notes-banner"><b>📝 Batch Notes:</b>\\n' + esc(BATCH_DATA.notes) + '</div>' : '';
  saveToFirebase();
  renderList();
- alert("वीडियो, PDF, Drive व README अपडेट हो गए!");
+ alert("फोटो, वीडियो, PDF, Drive व README अपडेट हो गए!");
 }
 
 function toggleBatchAdmin(){
@@ -2591,7 +2663,7 @@ function openBatch(slug){
  const onlyFileName = getOnlyFileName(htmlPath);
 
  let html = `<div class="modal-body">
-  <div class="modalhead"><h3>👑 Admin Edit: ${esc(b.name)}</h3><button class="close" onclick="closeBatch()">✕</button></div>
+  <div class="modalhead"><h3>👑 Direct Edit: ${esc(b.name)}</h3><button class="close" onclick="closeBatch()">✕</button></div>
   <p style="color:var(--muted);margin:0 0 10px;font-size:12.5px">${esc(b.desc)}</p>
   <div class="actions" style="margin-bottom:12px">
    <a class="primary" href="${esc(htmlPath)}">🌐 ${esc(htmlPath)} खोलें ↗</a>
@@ -2601,7 +2673,11 @@ function openBatch(slug){
   </div>
 
   <form onsubmit="updateBatchHtmlFile(event,'${esc(b.slug)}')" class="quick-add-box" style="margin-bottom:12px">
-   <b style="color:var(--amber);font-size:12.5px">👑 केवल Admin: Telegram Bot Video, उसके नीचे PDF Upload/Link, README और Free Status बदलें:</b>
+   <b style="color:var(--amber);font-size:12.5px">👑 Direct Edit • Photo Add • Telegram Bot Video • PDF • README:</b>
+   <div class="quick-grid" style="margin-top:8px">
+    <div class="field" style="margin:0"><label>📤 Photo Upload करें</label><input id="editLogoFilePick" type="file" accept="image/*" onchange="handlePhotoFilePick(event,'editLogoPath')"></div>
+    <div class="field" style="margin:0"><label>🖼️ Photo / Logo URL</label><input id="editLogoPath" value="${esc(logoPath)}" placeholder="bestpic.png या https://..."></div>
+   </div>
    <div class="field" style="margin:8px 0 0">
     <label>✈️ Batch Telegram Bot Video URL (वेबसाइट पर चलेगा)</label>
     <input id="editTelegramPath" type="url" value="${esc(tgPath)}" placeholder="https://t.me/your_bot/123 या Bot Stream URL">
@@ -2618,12 +2694,12 @@ function openBatch(slug){
     </div>
    </div>
    <div class="field" style="margin:8px 0 0">
-    <label>📂 Direct Google Drive Folder Link</label>
-    <input id="editDrivePath" type="url" value="${esc(drivePath)}" placeholder="https://drive.google.com/drive/folders/...">
+    <label>📂 Direct Google Drive / Portal Link</label>
+    <input id="editDrivePath" type="url" value="${esc(drivePath)}" placeholder="https://vikrant440.github.io/Vikrant-Digital-Seva-Center/">
    </div>
    <div class="field" style="margin:8px 0 0">
     <label>🐙 GitHub Repository URL (README Active)</label>
-    <input id="editGithubPath" type="url" value="${esc(safeUrl(b.githubUrl) || "https://github.com/")}" placeholder="https://github.com/username/repo">
+    <input id="editGithubPath" type="url" value="${esc(safeUrl(b.githubUrl) || "https://github.com/vikrant440/Vikrant-Digital-Seva-Center")}" placeholder="https://github.com/...">
    </div>
    <div class="field" style="margin:8px 0 0">
     <label>📘 README.md Content (GitHub Active File)</label>
@@ -2645,10 +2721,6 @@ function openBatch(slug){
      <label>HTML फ़ाइल नाम</label>
      <input id="editHtmlPath" value="${esc(htmlPath)}" required>
     </div>
-   </div>
-   <div class="field" style="margin:8px 0 0">
-    <label>🖼️ Custom Logo URL (खाली = Official SVG)</label>
-    <input id="editLogoPath" value="${esc(logoPath)}" placeholder="bestpic.png या https://...">
    </div>
    <div class="actions">
     <button type="submit" class="primary">✓ Firebase व लोकल में सेव करें</button>
@@ -2720,7 +2792,7 @@ function closeBatch(){
 }
 
 applySavedTheme();
-updateAuthUI();
+checkFrontStudentName();
 updateOwnerUI();
 loadData();
 </script>
