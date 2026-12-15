@@ -21,6 +21,7 @@
  --purple:#9b6bff;
  --amber:#ffbe42;
  --emerald:#42f59b;
+ --tg:#24A1DE;
  --text:#f5f9ff;
  --muted:#a4b5cc;
  --header-bg:#091120e8;
@@ -218,6 +219,7 @@ main{max-width:1060px;margin:0 auto;padding:22px 16px}
 .tag.free{color:#42f59b;border-color:#42f59b66;background:#0c2e20}
 .tag.file{color:var(--amber)}
 .tag.book{color:var(--emerald)}
+.tag.tg{color:#7dd3fc;border-color:#24A1DE88;background:#0c2d42}
 
 .card-book-bar{
  display:flex;align-items:center;justify-content:space-between;gap:6px;
@@ -239,8 +241,20 @@ main{max-width:1060px;margin:0 auto;padding:22px 16px}
  border:1px solid #ef444477;background:#ef444422;color:#ff8585;
  border-radius:8px;padding:5px 8px;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none
 }
+.mini-tg{
+ border:1px solid #24A1DE99;background:#24A1DE28;color:#7dd3fc;
+ border-radius:8px;padding:5px 8px;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none
+}
 .mini-notes{
  border:1px solid #f59e0b77;background:#f59e0b22;color:#ffd478;
+ border-radius:8px;padding:5px 8px;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none
+}
+.mini-readme{
+ border:1px solid #a855f788;background:#a855f724;color:#e9d5ff;
+ border-radius:8px;padding:5px 8px;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none
+}
+.mini-1dm{
+ border:1px solid #f9731699;background:#f9731628;color:#fdba74;
  border-radius:8px;padding:5px 8px;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none
 }
 
@@ -302,14 +316,24 @@ main{max-width:1060px;margin:0 auto;padding:22px 16px}
 .field label{font-size:12px;color:var(--muted);font-weight:600}
 .field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px;background:var(--panel-2);color:var(--text)}
 
+.pdf-below-video-box{
+ background:var(--panel);
+ border:1.5px solid var(--emerald);
+ border-radius:14px;
+ padding:12px;
+ margin-top:10px
+}
+
 .auth-tabs{display:flex;gap:8px;margin-bottom:12px}
 .auth-tab{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);color:var(--muted);font-weight:800;cursor:pointer}
 .auth-tab.active{background:linear-gradient(135deg,#0ea5e9,#6366f1);border-color:transparent;color:#fff}
 
-.primary,.secondary,.emerald-btn,.danger-btn,.yt-btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;font-size:12.5px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.primary,.secondary,.emerald-btn,.danger-btn,.yt-btn,.tg-btn,.idm-btn{border:0;border-radius:12px;padding:10px 14px;font-weight:800;cursor:pointer;font-size:12.5px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .primary{background:linear-gradient(90deg,#38bdf8,#818cf8);color:#06131e}
 .emerald-btn{background:linear-gradient(90deg,#34d399,#6ee7b7);color:#051f12}
 .yt-btn{background:linear-gradient(90deg,#ef4444,#dc2626);color:#fff}
+.tg-btn{background:linear-gradient(90deg,#24A1DE,#0284c7);color:#fff}
+.idm-btn{background:linear-gradient(90deg,#f97316,#ea580c);color:#fff}
 .secondary{background:var(--panel-2);color:var(--text);border:1px solid var(--line)}
 .danger-btn{background:#3d1522;color:#ff9eb5;border:1px solid #75273d}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -342,13 +366,15 @@ main{max-width:1060px;margin:0 auto;padding:22px 16px}
 .badge-pdf{border-color:#805c1d;background:#38280f;color:#ffd478}
 .badge-book{border-color:#267a52;background:#103825;color:#82ffc2}
 .badge-yt{border-color:#991b1b;background:#450a0a;color:#fca5a5}
+.badge-tg{border-color:#24A1DE88;background:#0c2d42;color:#7dd3fc}
+.badge-1dm{border-color:#f9731699;background:#431407;color:#fdba74}
 .badge-del{border-color:#75273d;background:#38121c;color:#ff9eb5}
 
 .yt-frame-wrap{
  position:relative;width:100%;padding-top:56.25%;border-radius:14px;overflow:hidden;
  background:#000;border:1px solid var(--line);margin-top:10px
 }
-.yt-frame-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-frame-wrap iframe, .yt-frame-wrap video{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 .bottom{
  position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:10;
@@ -362,10 +388,6 @@ main{max-width:1060px;margin:0 auto;padding:22px 16px}
 
 footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;line-height:1.6}
 
-.mini-readme{
- border:1px solid #a855f788;background:#a855f724;color:#e9d5ff;
- border-radius:8px;padding:5px 8px;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none
-}
 .readme-box{
  background:var(--panel-2);border:1.5px solid #a855f766;border-radius:14px;padding:15px;
  font-size:13.5px;line-height:1.65;color:var(--text);white-space:pre-wrap;max-height:62vh;overflow:auto
@@ -375,8 +397,6 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
  background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.35);padding:10px 12px;
  border-radius:12px;margin-bottom:10px;font-size:12px
 }
-
-/* Batch Notes Viewer Modal */
 </style>
 </head>
 <body>
@@ -407,7 +427,7 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
   </div>
   <div>
    <h1>VIKRANT <span style="color:var(--cyan)">STUDY</span></h1>
-   <small>● FIREBASE LIVE • VS PLAYER • YOUTUBE • DRIVE • NOTES</small>
+   <small>● FIREBASE LIVE • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON • PDF UPLOAD &amp; README</small>
   </div>
  </div>
  <div class="top-controls">
@@ -421,9 +441,9 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
 
 <main>
  <section class="hero">
-  <div class="eyebrow" id="welcomeBanner">✨ ALL COURSES • FREE BATCHES • FAVOURITE BATCHES • VS PLAYER &amp; YOUTUBE</div>
+  <div class="eyebrow" id="welcomeBanner">✨ ALL COURSES • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON • PDF UPLOAD + README</div>
   <h2>अपना <span>बैच / कोर्स</span> चुनें</h2>
-  <input id="search" class="search" type="search" placeholder="बैच, Free Course, Favourite, YouTube, Drive या Notes खोजें..." oninput="render()">
+  <input id="search" class="search" type="search" placeholder="बैच, Telegram Bot Video, 1DM Download, PDF, README, YouTube या Drive खोजें..." oninput="render()">
  </section>
 
  <div class="tracker-bar" aria-label="Study Tracker">
@@ -451,17 +471,17 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
  <section id="reportSection" style="display:none"></section>
 </main>
 
-<footer id="mainFooter">VIKRANT STUDY • FIREBASE CLOUD • VS PLAYER • IN-APP YOUTUBE • DIRECT DRIVE &amp; NOTES</footer>
+<footer id="mainFooter">VIKRANT STUDY • FIREBASE CLOUD • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON • PDF UPLOAD &amp; README</footer>
 
 <nav class="bottom" aria-label="मुख्य नेविगेशन">
  <button class="active" id="navBatches" type="button" onclick="switchSection('batches')"><b>⌂</b>सभी बैच</button>
  <button id="navBooks" type="button" onclick="switchSection('books')"><b>📚</b>सभी किताबें</button>
- <button id="navDirectory" type="button" onclick="switchSection('directory')"><b>📁</b>Drive / फ़ोल्डर</button>
+ <button id="navDirectory" type="button" onclick="switchSection('directory')"><b>📁</b>Direct Files</button>
  <button id="navPyq" type="button" onclick="switchSection('pyq')"><b>📝</b>PYQ / UPSC</button>
  <button id="navReport" type="button" onclick="switchSection('report')"><b>📊</b>Report</button>
 </nav>
 
-<!-- In-App YouTube Player + Go to YouTube Modal -->
+<!-- In-App YouTube Player + Go to YouTube + 1DM Modal -->
 <div class="overlay" id="ytPlayerOverlay">
  <div class="modal" style="max-width:780px">
   <div class="modal-body">
@@ -471,10 +491,61 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
    </div>
    <div class="yt-frame-wrap" id="ytFrameContainer"></div>
    <div class="actions" style="justify-content:space-between;align-items:center">
-    <span style="font-size:12px;color:var(--muted)">ऐप में ही वीडियो चल रहा है</span>
+    <span style="font-size:12px;color:var(--muted)">ऐप में ही वीडियो चल रहा है • 1DM Download ON</span>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
+     <button type="button" class="idm-btn" onclick="launch1DMFromModal('yt')">📥 1DM Download</button>
      <a id="gotoYoutubeLink" class="yt-btn" href="https://www.youtube.com" target="_blank" rel="noopener">📺 Go to YouTube ↗</a>
      <button type="button" class="secondary" onclick="closeYtPlayer()">बंद करें</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- In-App Telegram Bot Video Player + 1DM Download Modal -->
+<div class="overlay" id="tgPlayerOverlay">
+ <div class="modal" style="max-width:780px;border-color:#24A1DE">
+  <div class="modal-body">
+   <div class="modalhead">
+    <h3 id="tgPlayerTitle">✈️ Telegram Bot Video Player</h3>
+    <button class="close" onclick="closeTgPlayer()">✕</button>
+   </div>
+   <div class="yt-frame-wrap" id="tgFrameContainer"></div>
+   <div id="tgWidgetContainer" style="margin-top:10px;text-align:center"></div>
+   <div class="actions" style="justify-content:space-between;align-items:center">
+    <span style="font-size:12px;color:var(--muted)">Telegram Bot Video Player • 1DM Download ON</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+     <button type="button" class="idm-btn" onclick="launch1DMFromModal('tg')">📥 1DM Download</button>
+     <a id="gotoTelegramLink" class="tg-btn" href="https://t.me/" target="_blank" rel="noopener">✈️ Open in Telegram Bot ↗</a>
+     <button type="button" class="secondary" onclick="closeTgPlayer()">बंद करें</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- Direct File Viewer + README Modal -->
+<div class="overlay" id="directFileViewOverlay">
+ <div class="modal" style="max-width:720px;border-color:#42f59b">
+  <div class="modal-body">
+   <div class="modalhead">
+    <h3 id="dfViewTitle">📄 Direct File &amp; README.md</h3>
+    <button class="close" onclick="closeDirectFileModal()">✕</button>
+   </div>
+   <div class="readme-header-strip">
+    <span>📂 <b>Direct File:</b> <code id="dfFileNameBadge">file.html</code></span>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+     <button type="button" class="mini-action" onclick="downloadActiveDirectFile()">📥 Direct File डाउनलोड</button>
+     <button type="button" class="mini-readme" onclick="downloadActiveDirectFileReadme()">📘 README.md डाउनलोड</button>
+    </div>
+   </div>
+   <h4 style="margin:6px 0;color:var(--amber);font-size:13px">📘 इस Direct File का README.md:</h4>
+   <div id="dfReadmeBody" class="readme-box" style="margin-bottom:12px"></div>
+   <div id="dfAdminEditWrap" style="display:none;background:var(--panel-2);padding:12px;border-radius:12px;border:1px dashed var(--cyan)">
+    <label style="font-size:12px;color:var(--cyan);font-weight:700;display:block;margin-bottom:5px">👑 Direct File का README.md अपडेट करें:</label>
+    <textarea id="dfReadmeEditArea" rows="4" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--panel);color:var(--text)"></textarea>
+    <div class="actions">
+     <button type="button" class="primary" onclick="saveDirectFileReadmeEdit()">✓ README.md सेव करें</button>
     </div>
    </div>
   </div>
@@ -493,7 +564,6 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
   </div>
  </div>
 </div>
-
 
 <!-- GitHub README.md Viewer & Editor Modal -->
 <div class="overlay" id="readmeViewOverlay">
@@ -572,7 +642,17 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11px;lin
       </select>
      </div>
     </div>
-    <div class="field"><label>🎬 मुख्य YouTube URL (वैकल्पिक)</label><input id="nbYoutubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=... या Playlist URL"></div>
+    <div class="quick-grid" style="margin-top:8px">
+     <div class="field" style="margin:0"><label>✈️ Telegram Bot Video URL (वेबसाइट पर चलेगा)</label><input id="nbTelegramUrl" type="url" placeholder="https://t.me/your_bot/123 या Bot Stream URL"></div>
+     <div class="field" style="margin:0"><label>🎬 मुख्य YouTube URL (वैकल्पिक)</label><input id="nbYoutubeUrl" type="url" placeholder="https://www.youtube.com/watch?v=..."></div>
+    </div>
+    <div class="pdf-below-video-box">
+     <b style="color:var(--emerald);font-size:12px">📄 वीडियो के ठीक नीचे PDF Upload / Link Add:</b>
+     <div class="quick-grid" style="margin-top:6px">
+      <div class="field" style="margin:0"><label>📤 PDF फ़ाइल अपलोड करें (.pdf)</label><input id="nbPdfFile" type="file" accept="application/pdf,.pdf" onchange="handlePdfFilePick(event, 'nbPdfUrl')"></div>
+      <div class="field" style="margin:0"><label>🔗 PDF / Google Drive Link</label><input id="nbPdfUrl" placeholder="https://drive.google.com/... या .pdf लिंक"></div>
+     </div>
+    </div>
     <div class="field"><label>📂 Direct Google Drive Link (बैच फ़ोल्डर लिंक)</label><input id="nbDriveUrl" type="url" placeholder="https://drive.google.com/drive/folders/..."></div>
     <div class="field"><label>🐙 GitHub Repository / Folder URL (README Active)</label><input id="nbGithubUrl" type="url" placeholder="https://github.com/username/repo"></div>
     <div class="field"><label>📘 README.md सामग्री (GitHub Active File)</label><textarea id="nbReadme" rows="3" placeholder="# Batch Name&#10;यहाँ README.md के मुख्य निर्देश, सिलेबस और Drive लिंक लिखें..."></textarea></div>
@@ -658,25 +738,27 @@ const defaultBatches = [
   slug: "vikrant-study",
   htmlFile: "vikrant-study.html",
   isFree: true,
+  telegramUrl: "https://t.me/",
   youtubeUrl: "https://www.youtube.com",
   driveUrl: "https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS",
   githubUrl: "https://github.com/vikrant440",
   readmeActive: true,
-  readmeContent: "# VIKRANT STUDY — All-in-One Learning Hub\n\n- **Direct Drive:** KGS PDF, Gyan Bindu, PW Mind Map & NCERT\n- **Video Player:** VS Player & In-App YouTube Support\n- **Side Folders:** UPSC STUDY & BPSC STUDY Active",
-  notes: "सभी छात्रों के लिए निःशुल्क KGS PDF, Gyan Bindu, PW Mind Map और NCERT Direct Drive नोट्स उपलब्ध हैं।",
+  readmeContent: "# VIKRANT STUDY — All-in-One Learning Hub\n\n- **Telegram Bot Video:** Play Telegram Bot videos directly inside this website\n- **1DM Download:** ON for all video items & batches\n- **Direct Drive:** KGS PDF, Gyan Bindu, PW Mind Map & NCERT",
+  notes: "सभी छात्रों के लिए निःशुल्क KGS PDF, Gyan Bindu, PW Mind Map, Telegram Bot क्लासेस और NCERT Direct Drive नोट्स उपलब्ध हैं।",
   logoUrl: "",
   name: "VIKRANT STUDY",
   category: "Other",
-  desc: "KGS PDF, Gyan Bindu, PW Mind Map, NCERT और Direct Google Drive नोट्स",
+  desc: "KGS PDF, Telegram Bot Classes, 1DM Download ON, PW Mind Map और Direct Google Drive नोट्स",
   initial: "VS",
   items: [
-   {id:"vs_1", title:"PW Mind Map Notes (Direct Drive)", sub:"Google Drive फ़ोल्डर", videoType:"vsplayer", videoUrl:"", youtubeUrl:"", pdfUrl:"https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS", webUrl:"https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS", notes:"सभी विषयों के Mind Maps"}
+   {id:"vs_1", title:"PW Mind Map Notes (Direct Drive)", sub:"Google Drive फ़ोल्डर", videoType:"vsplayer", videoUrl:"", telegramUrl:"", youtubeUrl:"", pdfUrl:"https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS", webUrl:"https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS", notes:"सभी विषयों के Mind Maps"}
   ]
  },
  {
   slug: "upsc-study",
   htmlFile: "upsc-study.html",
   isFree: true,
+  telegramUrl: "https://t.me/",
   youtubeUrl: "https://www.youtube.com",
   driveUrl: "https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS",
   githubUrl: "https://github.com/vikrant440",
@@ -689,15 +771,16 @@ const defaultBatches = [
   desc: "UPSC CSE — GS Mind Maps, History & Geography Optional, Prelims & Mains PYQ",
   initial: "UPSC",
   items: [
-   {id:"upsc_f1", title:"UPSC Complete Guide & Syllabus PDF", sub:"Official Pattern & Strategy", videoType:"vsplayer", videoUrl:"", youtubeUrl:"", pdfUrl:"https://drive.google.com/file/d/18hbvgPKCOq-WQOXQCCZPhi63qd2PdeUA/view?usp=drivesdk", webUrl:"https://drive.google.com/file/d/18hbvgPKCOq-WQOXQCCZPhi63qd2PdeUA/view?usp=drivesdk", notes:"Prelims + Mains + Optional Complete Guide"},
-   {id:"upsc_f2", title:"UPSC Prelims PYQ Master (2019–2023)", sub:"Solved Previous Year Papers", videoType:"vsplayer", videoUrl:"", youtubeUrl:"", pdfUrl:"https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk", webUrl:"https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk", notes:"GS Paper-I PYQ"},
-   {id:"upsc_f3", title:"History & Geography Optional Mind Maps", sub:"Ancient, Modern, Indian & Physical Geography", videoType:"vsplayer", videoUrl:"", youtubeUrl:"", pdfUrl:"https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk", webUrl:"https://drive.google.com/file/d/1KjH1HI70XPF9mmLcL-qeNlyjQI1NCt3l/view?usp=drivesdk", notes:"Optional Paper I & II Notes"}
+   {id:"upsc_f1", title:"UPSC Complete Guide & Syllabus PDF", sub:"Official Pattern & Strategy", videoType:"vsplayer", videoUrl:"", telegramUrl:"", youtubeUrl:"", pdfUrl:"https://drive.google.com/file/d/18hbvgPKCOq-WQOXQCCZPhi63qd2PdeUA/view?usp=drivesdk", webUrl:"https://drive.google.com/file/d/18hbvgPKCOq-WQOXQCCZPhi63qd2PdeUA/view?usp=drivesdk", notes:"Prelims + Mains + Optional Complete Guide"},
+   {id:"upsc_f2", title:"UPSC Prelims PYQ Master (2019–2023)", sub:"Solved Previous Year Papers", videoType:"vsplayer", videoUrl:"", telegramUrl:"", youtubeUrl:"", pdfUrl:"https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk", webUrl:"https://drive.google.com/file/d/18VJOs4jEDmaE4h94MbUAAKJFVe8p2B3z/view?usp=drivesdk", notes:"GS Paper-I PYQ"},
+   {id:"upsc_f3", title:"History & Geography Optional Mind Maps", sub:"Ancient, Modern, Indian & Physical Geography", videoType:"vsplayer", videoUrl:"", telegramUrl:"", youtubeUrl:"", pdfUrl:"https://drive.google.com/file/d/18UGO8qMFpwFJU_HMyXkyzUx2groSAbLS/view?usp=drivesdk", webUrl:"https://drive.google.com/file/d/1KjH1HI70XPF9mmLcL-qeNlyjQI1NCt3l/view?usp=drivesdk", notes:"Optional Paper I & II Notes"}
   ]
  },
  {
   slug: "bpsc-study",
   htmlFile: "bpsc-study.html",
   isFree: true,
+  telegramUrl: "https://t.me/",
   youtubeUrl: "https://www.youtube.com",
   driveUrl: "https://drive.google.com/drive/",
   githubUrl: "https://github.com/vikrant440",
@@ -710,17 +793,18 @@ const defaultBatches = [
   desc: "70th / 71st BPSC — बिहार विशेष (Bihar GK), Prelims, Mains व PYQ फ़ोल्डर",
   initial: "BPSC",
   items: [
-   {id:"bpsc_f1", title:"BPSC Official Question Booklets & PYQ", sub:"Prelims & Mains Archive", videoType:"vsplayer", videoUrl:"", youtubeUrl:"", pdfUrl:"https://bpsc.bihar.gov.in/hi/question-booklets-2/", webUrl:"https://bpsc.bihar.gov.in/", notes:"BPSC Official Archive"},
-   {id:"bpsc_f2", title:"Bihar Special GK & Current Affairs Folder", sub:"बिहार इतिहास, भूगोल, बजट व आर्थिक सर्वेक्षण", videoType:"vsplayer", videoUrl:"", youtubeUrl:"", pdfUrl:"https://drive.google.com/drive/", webUrl:"https://drive.google.com/drive/", notes:"Bihar Special Complete Notes"}
+   {id:"bpsc_f1", title:"BPSC Official Question Booklets & PYQ", sub:"Prelims & Mains Archive", videoType:"vsplayer", videoUrl:"", telegramUrl:"", youtubeUrl:"", pdfUrl:"https://bpsc.bihar.gov.in/hi/question-booklets-2/", webUrl:"https://bpsc.bihar.gov.in/", notes:"BPSC Official Archive"},
+   {id:"bpsc_f2", title:"Bihar Special GK & Current Affairs Folder", sub:"बिहार इतिहास, भूगोल, बजट व आर्थिक सर्वेक्षण", videoType:"vsplayer", videoUrl:"", telegramUrl:"", youtubeUrl:"", pdfUrl:"https://drive.google.com/drive/", webUrl:"https://drive.google.com/drive/", notes:"Bihar Special Complete Notes"}
   ]
  },
- { slug: "lucent-gk", htmlFile: "lucent-gk.html", isFree: true, youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "Lucent सामान्य ज्ञान के सभी अध्यायों के नोट्स और क्लासेस।", logoUrl: "", name: "Lucent GK (लुसेंट सामान्य ज्ञान)", category: "Lucent Books", desc: "इतिहास, भूगोल, संविधान, अर्थव्यवस्था, विविध व कंप्यूटर", initial: "LGK", items: [] },
- { slug: "lucent-science", htmlFile: "lucent-science.html", isFree: true, youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Lucent General Science (सामान्य विज्ञान)", category: "Lucent Books", desc: "भौतिक विज्ञान, रसायन विज्ञान व जीव विज्ञान", initial: "LSC", items: [] },
- { slug: "lucent-vastunisth", htmlFile: "lucent-vastunisth.html", isFree: true, youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Lucent Vastunisth (वस्तुनिष्ठ सामान्य ज्ञान)", category: "Lucent Books", desc: "अध्यायवार वस्तुनिष्ठ प्रश्न (Objective MCQ) और प्रैक्टिस सेट", initial: "LVS", items: [] },
+ { slug: "lucent-gk", htmlFile: "lucent-gk.html", isFree: true, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "Lucent सामान्य ज्ञान के सभी अध्यायों के नोट्स और क्लासेस।", logoUrl: "", name: "Lucent GK (लुसेंट सामान्य ज्ञान)", category: "Lucent Books", desc: "इतिहास, भूगोल, संविधान, अर्थव्यवस्था, विविध व कंप्यूटर", initial: "LGK", items: [] },
+ { slug: "lucent-science", htmlFile: "lucent-science.html", isFree: true, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Lucent General Science (सामान्य विज्ञान)", category: "Lucent Books", desc: "भौतिक विज्ञान, रसायन विज्ञान व जीव विज्ञान", initial: "LSC", items: [] },
+ { slug: "lucent-vastunisth", htmlFile: "lucent-vastunisth.html", isFree: true, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Lucent Vastunisth (वस्तुनिष्ठ सामान्य ज्ञान)", category: "Lucent Books", desc: "अध्यायवार वस्तुनिष्ठ प्रश्न (Objective MCQ) और प्रैक्टिस सेट", initial: "LVS", items: [] },
  {
   slug: "upsc-new-papers",
   htmlFile: "upsc-new-papers.html",
   isFree: true,
+  telegramUrl: "",
   youtubeUrl: "",
   driveUrl: "https://drive.google.com/drive/",
   notes: "UPSC Prelims व Mains के नवीनतम प्रश्न पत्र (Hindi & English Medium)।",
@@ -730,14 +814,15 @@ const defaultBatches = [
   desc: "UPSC नए प्रश्न पत्र — हिंदी और अंग्रेजी माध्यम",
   initial: "UPSC",
   items: [
-   {id:"unp_hi", title:"UPSC New Papers — हिंदी (Hindi Medium)", sub:"नए प्रश्न पत्र (Hindi)", videoType:"vsplayer", videoUrl:"", youtubeUrl:"", pdfUrl:"https://www.upsc.gov.in/examinations/previous-question-papers", webUrl:"https://www.upsc.gov.in/", notes:""},
-   {id:"unp_en", title:"UPSC New Papers — English (English Medium)", sub:"Latest Question Papers (English)", videoType:"vsplayer", videoUrl:"", youtubeUrl:"", pdfUrl:"https://www.upsc.gov.in/examinations/previous-question-papers", webUrl:"https://www.upsc.gov.in/previous-exam-details/", notes:""}
+   {id:"unp_hi", title:"UPSC New Papers — हिंदी (Hindi Medium)", sub:"नए प्रश्न पत्र (Hindi)", videoType:"vsplayer", videoUrl:"", telegramUrl:"", youtubeUrl:"", pdfUrl:"https://www.upsc.gov.in/examinations/previous-question-papers", webUrl:"https://www.upsc.gov.in/", notes:""},
+   {id:"unp_en", title:"UPSC New Papers — English (English Medium)", sub:"Latest Question Papers (English)", videoType:"vsplayer", videoUrl:"", telegramUrl:"", youtubeUrl:"", pdfUrl:"https://www.upsc.gov.in/examinations/previous-question-papers", webUrl:"https://www.upsc.gov.in/previous-exam-details/", notes:""}
   ]
  },
  {
   slug: "bpsc-exam",
   htmlFile: "bpsc-exam.html",
   isFree: true,
+  telegramUrl: "",
   youtubeUrl: "",
   driveUrl: "https://drive.google.com/drive/",
   notes: "",
@@ -747,14 +832,15 @@ const defaultBatches = [
   desc: "BPSC Prelims, Mains, Previous Year Questions व नोट्स",
   initial: "BPSC",
   items: [
-   {id:"bp_1", title:"BPSC Previous Year Question Booklets", sub:"पिछले वर्षों के प्रश्न पत्र", videoType:"vsplayer", videoUrl:"", youtubeUrl:"", pdfUrl:"https://bpsc.bihar.gov.in/hi/question-booklets-2/", webUrl:"https://bpsc.bihar.gov.in/", notes:""}
+   {id:"bp_1", title:"BPSC Previous Year Question Booklets", sub:"पिछले वर्षों के प्रश्न पत्र", videoType:"vsplayer", videoUrl:"", telegramUrl:"", youtubeUrl:"", pdfUrl:"https://bpsc.bihar.gov.in/hi/question-booklets-2/", webUrl:"https://bpsc.bihar.gov.in/", notes:""}
   ]
  },
- { slug: "railway-all-exams", htmlFile: "railway-all-exams.html", isFree: true, youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Railway All Exams (NTPC, Group D, ALP, JE)", category: "Government Exams", desc: "रेलवे की सभी परीक्षाओं के Previous Year Questions व क्लासेस", initial: "RLY", items: [] },
+ { slug: "railway-all-exams", htmlFile: "railway-all-exams.html", isFree: true, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Railway All Exams (NTPC, Group D, ALP, JE)", category: "Government Exams", desc: "रेलवे की सभी परीक्षाओं के Previous Year Questions व क्लासेस", initial: "RLY", items: [] },
  {
   slug: "class-10-12-pyq",
   htmlFile: "class-10-12-pyq.html",
   isFree: true,
+  telegramUrl: "",
   youtubeUrl: "",
   driveUrl: "https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1",
   notes: "",
@@ -764,28 +850,30 @@ const defaultBatches = [
   desc: "कक्षा 10 और 12 (CBSE व Bihar Board) के Previous Year Questions",
   initial: "10/12",
   items: [
-   {id:"pyq_cb10", title:"CBSE Class 10 Previous Year Questions", sub:"Sample & Board Papers", videoType:"vsplayer", videoUrl:"", youtubeUrl:"", pdfUrl:"https://www.cbse.gov.in/cbsenew/samplepaper.html", webUrl:"", notes:""},
-   {id:"pyq_bh10", title:"Bihar Board Class 10 PYQ & Model Papers", sub:"मैट्रिक प्रश्न पत्र", videoType:"vsplayer", videoUrl:"", youtubeUrl:"", pdfUrl:"https://biharboardonline.com/modelpapermatric.html", webUrl:"", notes:""}
+   {id:"pyq_cb10", title:"CBSE Class 10 Previous Year Questions", sub:"Sample & Board Papers", videoType:"vsplayer", videoUrl:"", telegramUrl:"", youtubeUrl:"", pdfUrl:"https://www.cbse.gov.in/cbsenew/samplepaper.html", webUrl:"", notes:""},
+   {id:"pyq_bh10", title:"Bihar Board Class 10 PYQ & Model Papers", sub:"मैट्रिक प्रश्न पत्र", videoType:"vsplayer", videoUrl:"", telegramUrl:"", youtubeUrl:"", pdfUrl:"https://biharboardonline.com/modelpapermatric.html", webUrl:"", notes:""}
   ]
  },
- { slug: "target-board", htmlFile: "target-board.html", isFree: false, youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "TARGET BOARD", category: "School", desc: "Target Board क्लासेस और नोट्स", initial: "TB", items: [] },
- { slug: "career-will", htmlFile: "career-will.html", isFree: false, youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Career Will", category: "Government Exams", desc: "करियर विल बैच और PYQ", initial: "CW", items: [] },
- { slug: "physics-wallah", htmlFile: "physics-wallah.html", isFree: false, youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Physics Wallah", category: "School", desc: "PW स्कूल व प्रतियोगी बैच", initial: "PW", items: [] },
- { slug: "utkarsh-class", htmlFile: "utkarsh-class.html", isFree: false, youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "UTKARSH CLASS", category: "School", desc: "उत्कर्ष क्लासेस बैच", initial: "UT", items: [] },
- { slug: "mission-jeet", htmlFile: "mission-jeet.html", isFree: true, youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Mission Jeet", category: "Government Exams", desc: "मिशन जीत कोर्सेज", initial: "MJ", items: [] },
- { slug: "rwa", htmlFile: "rwa.html", isFree: false, youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "RWA", category: "School", desc: "रोजगार विद अंकित बैच", initial: "RWA", items: [] },
- { slug: "vidykul", htmlFile: "vidykul.html", isFree: false, youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "VIDYKUL", category: "School", desc: "विद्याकुल स्कूल बैच", initial: "VK", items: [] },
- { slug: "pw-books", htmlFile: "pw-books.html", isFree: true, youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "PW Books", category: "School", desc: "PW किताबें व नोट्स", initial: "PB", items: [] },
- { slug: "khan-global", htmlFile: "khan-global.html", isFree: false, youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Khan Global", category: "Government Exams", desc: "खान ग्लोबल स्टडीज", initial: "KG", items: [] },
- { slug: "gyan-bindu", htmlFile: "gyan-bindu.html", isFree: false, youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "GYAN BINDU", category: "Government Exams", desc: "ज्ञान बिंदु GS अकादमी", initial: "GB", items: [] },
- { slug: "study-iq", htmlFile: "study-iq.html", isFree: false, youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Study IQ", category: "Government Exams", desc: "स्टडी IQ तैयारी", initial: "IQ", items: [] },
- { slug: "unacademy", htmlFile: "unacademy.html", isFree: false, youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Unacademy", category: "JEE / NEET", desc: "अनएकेडमी बैच", initial: "UA", items: [] }
+ { slug: "target-board", htmlFile: "target-board.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "TARGET BOARD", category: "School", desc: "Target Board क्लासेस और नोट्स", initial: "TB", items: [] },
+ { slug: "career-will", htmlFile: "career-will.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Career Will", category: "Government Exams", desc: "करियर विल बैच और PYQ", initial: "CW", items: [] },
+ { slug: "physics-wallah", htmlFile: "physics-wallah.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Physics Wallah", category: "School", desc: "PW स्कूल व प्रतियोगी बैच", initial: "PW", items: [] },
+ { slug: "utkarsh-class", htmlFile: "utkarsh-class.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "UTKARSH CLASS", category: "School", desc: "उत्कर्ष क्लासेस बैच", initial: "UT", items: [] },
+ { slug: "mission-jeet", htmlFile: "mission-jeet.html", isFree: true, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Mission Jeet", category: "Government Exams", desc: "मिशन जीत कोर्सेज", initial: "MJ", items: [] },
+ { slug: "rwa", htmlFile: "rwa.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "RWA", category: "School", desc: "रोजगार विद अंकित बैच", initial: "RWA", items: [] },
+ { slug: "vidykul", htmlFile: "vidykul.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "VIDYKUL", category: "School", desc: "विद्याकुल स्कूल बैच", initial: "VK", items: [] },
+ { slug: "pw-books", htmlFile: "pw-books.html", isFree: true, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "PW Books", category: "School", desc: "PW किताबें व नोट्स", initial: "PB", items: [] },
+ { slug: "khan-global", htmlFile: "khan-global.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Khan Global", category: "Government Exams", desc: "खान ग्लोबल स्टडीज", initial: "KG", items: [] },
+ { slug: "gyan-bindu", htmlFile: "gyan-bindu.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "GYAN BINDU", category: "Government Exams", desc: "ज्ञान बिंदु GS अकादमी", initial: "GB", items: [] },
+ { slug: "study-iq", htmlFile: "study-iq.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Study IQ", category: "Government Exams", desc: "स्टडी IQ तैयारी", initial: "IQ", items: [] },
+ { slug: "unacademy", htmlFile: "unacademy.html", isFree: false, telegramUrl: "", youtubeUrl: "", driveUrl: "https://drive.google.com/drive/", notes: "", logoUrl: "", name: "Unacademy", category: "JEE / NEET", desc: "अनएकेडमी बैच", initial: "UA", items: [] }
 ];
 
+/* Exact Existing Storage Keys Preserved — Zero Data Loss */
 const OWNER_PIN_KEY = "vs_owner_pin_secure_v1";
 const OWNER_STATE_KEY = "vs_is_owner_secure_v1";
 const LOCAL_BATCHES_KEY = "vs_local_batches_html_v7";
 const LOCAL_BOOKS_KEY = "vs_local_books_merged_v4";
+const DIRECT_FILES_KEY = "vs_direct_files_readme_v1";
 const FAV_BATCHES_KEY = "vs_favourite_batches_v1";
 const REPORT_KEY = "vs_report_merged_v1";
 const USERS_DB_KEY = "vs_phone_users_v1";
@@ -803,8 +891,12 @@ let bookFilter = "all";
 let currentSection = "batches";
 let batches = [];
 let allBooks = [];
+let directFiles = [];
 let favSlugs = [];
 let activeBatchSlug = null;
+let activeDirectFileId = null;
+let lastActiveYtUrl = "";
+let lastActiveTgUrl = "";
 
 /* Favourite Batches Management */
 function getFavKey(){
@@ -828,7 +920,88 @@ function toggleFavourite(slug){
  render();
 }
 
-/* YouTube Helper & In-App Player + Go to YouTube */
+/* 1DM App Video Download Option (ON) */
+function downloadWith1DM(videoUrl, title){
+ const target = safeUrl(videoUrl);
+ if (!target) return alert("डाउनलोड करने के लिए कोई वीडियो लिंक उपलब्ध नहीं है।");
+ if (navigator.clipboard && navigator.clipboard.writeText) {
+  navigator.clipboard.writeText(target).catch(()=>{});
+ }
+ const stripped = target.replace(/^https?:\/\//i, "");
+ const idmIntentUrl = `intent://${stripped}#Intent;scheme=https;package=idm.internet.download.manager;end`;
+ alert(`📥 1DM Download ON\n\nवीडियो लिंक कॉपी हो गया है:\n${target}\n\n1DM ऐप खुल रहा है...`);
+ const a = document.createElement("a");
+ a.href = idmIntentUrl;
+ a.rel = "noopener";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(() => {
+  window.open(target, "_blank", "noopener");
+ }, 900);
+}
+function launch1DMFromModal(kind){
+ const url = kind === "tg" ? lastActiveTgUrl : lastActiveYtUrl;
+ downloadWith1DM(url, kind === "tg" ? "Telegram Video" : "YouTube Video");
+}
+
+/* PDF File Upload Helper (Converts local PDF to Data URL or keeps link) */
+function handlePdfFilePick(event, targetInputId){
+ const file = event.target.files && event.target.files[0];
+ const inp = document.getElementById(targetInputId);
+ if (!file || !inp) return;
+ if (file.size > 4 * 1024 * 1024) {
+  inp.value = file.name;
+  alert(`"${file.name}" (4MB से बड़ी PDF) चुनी गई है — कृपया इसका Google Drive / Direct URL डालें या फ़ाइल नाम सेव रखें।`);
+  return;
+ }
+ const reader = new FileReader();
+ reader.onload = ev => {
+  inp.value = String(ev.target.result || "");
+  alert(`PDF "${file.name}" जुड़ गई है!`);
+ };
+ reader.readAsDataURL(file);
+}
+
+/* Telegram Bot Video Player (In-App + Open in Telegram Bot + 1DM Download) */
+function openInAppTelegram(url, title){
+ const cleanUrl = safeUrl(url);
+ if (!cleanUrl) return alert("सही Telegram Bot Video URL या Stream Link डालें।");
+ lastActiveTgUrl = cleanUrl;
+ document.getElementById("tgPlayerTitle").textContent = `✈️ ${title || "Telegram Bot Video"}`;
+ document.getElementById("gotoTelegramLink").href = cleanUrl;
+ const frameBox = document.getElementById("tgFrameContainer");
+ const widgetBox = document.getElementById("tgWidgetContainer");
+ frameBox.innerHTML = "";
+ widgetBox.innerHTML = "";
+
+ const isDirectMedia = /\.(mp4|webm|ogg|m3u8)(\?.*)?$/i.test(cleanUrl) || (/stream|video|dl|watch|cdn/i.test(cleanUrl) && !cleanUrl.includes("t.me/"));
+ const tgPostMatch = cleanUrl.match(/^https?:\/\/(?:t\.me|telegram\.me)\/([a-zA-Z0-9_]+)\/(\d+)/i);
+
+ if (isDirectMedia) {
+  frameBox.style.display = "block";
+  frameBox.innerHTML = `<video src="${esc(cleanUrl)}" controls autoplay playsinline style="background:#000"></video>`;
+ } else if (tgPostMatch) {
+  frameBox.style.display = "none";
+  const channelOrBot = tgPostMatch[1];
+  const msgId = tgPostMatch[2];
+  const embedIframeUrl = `https://t.me/${encodeURIComponent(channelOrBot)}/${encodeURIComponent(msgId)}?embed=1&userpic=false`;
+  widgetBox.innerHTML = `
+   <iframe src="${embedIframeUrl}" style="width:100%;min-height:380px;border:1px solid var(--line);border-radius:14px;background:#0b1526" allow="autoplay; fullscreen"></iframe>
+   <p style="font-size:11.5px;color:var(--muted);margin:8px 0 0">यदि प्राइवेट बॉट वीडियो एम्बेड न हो तो नीचे <b>Open in Telegram Bot ↗</b> या <b>📥 1DM Download</b> दबाएँ।</p>`;
+ } else {
+  frameBox.style.display = "block";
+  frameBox.innerHTML = `<iframe src="${esc(cleanUrl)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+ }
+ document.getElementById("tgPlayerOverlay").style.display = "block";
+}
+function closeTgPlayer(){
+ document.getElementById("tgFrameContainer").innerHTML = "";
+ document.getElementById("tgWidgetContainer").innerHTML = "";
+ document.getElementById("tgPlayerOverlay").style.display = "none";
+}
+
+/* YouTube Helper & In-App Player + Go to YouTube + 1DM Download */
 function extractYouTubeId(url){
  const str = String(url || "").trim();
  if (!str) return "";
@@ -845,6 +1018,7 @@ function extractYouTubePlaylist(url){
 function openInAppYouTube(url, title){
  const cleanUrl = safeUrl(url);
  if (!cleanUrl) return alert("सही YouTube URL नहीं मिला।");
+ lastActiveYtUrl = cleanUrl;
  const vidId = extractYouTubeId(cleanUrl);
  const listId = extractYouTubePlaylist(cleanUrl);
  let embedSrc = "";
@@ -873,12 +1047,153 @@ function buildVsPlayerUrl(videoUrl){
  return `${VS_PLAYER_BASE}?url=${encodeURIComponent(clean)}`;
 }
 
+/* Direct File + README Management (Add, View, Edit README, Download, Remove) */
+function loadDirectFiles(){
+ try {
+  const saved = JSON.parse(localStorage.getItem(DIRECT_FILES_KEY) || "null");
+  if (Array.isArray(saved)) {
+   directFiles = saved;
+   return;
+  }
+ } catch(e){}
+ directFiles = [
+  {
+   id: "df_default_1",
+   fileName: "vikrant-study-guide.md",
+   title: "VIKRANT STUDY Master Guide",
+   fileUrl: "https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS",
+   telegramUrl: "https://t.me/",
+   fileContent: "",
+   readmeContent: "# 📘 VIKRANT STUDY — Direct File & README\n\n- **Status:** Active\n- **Telegram Bot Video:** Supported in-app\n- **1DM Download:** ON\n- **Direct Drive:** All NCERT, KGS, Gyan Bindu & PYQ PDFs"
+  }
+ ];
+}
+function saveDirectFiles(){
+ localStorage.setItem(DIRECT_FILES_KEY, JSON.stringify(directFiles));
+ if (isOwner) {
+  fetch(`${FIREBASE_DB_URL}/vikrant_portal/direct_files.json`, {
+   method: "PUT",
+   headers: { "Content-Type": "application/json" },
+   body: JSON.stringify(directFiles)
+  }).catch(()=>{});
+ }
+}
+function handleDirectFileUpload(e){
+ e.preventDefault();
+ const fileInput = document.getElementById("dfUploadInput");
+ const titleInput = document.getElementById("dfTitleInput").value.trim();
+ const urlInput = safeUrl(document.getElementById("dfUrlInput").value.trim());
+ const tgInput = safeUrl(document.getElementById("dfTgUrlInput").value.trim());
+ const readmeInput = document.getElementById("dfReadmeInput").value.trim();
+ const file = fileInput && fileInput.files && fileInput.files[0];
+
+ if (!file && !titleInput && !urlInput) {
+  return alert("कृपया कोई फ़ाइल चुनें या फ़ाइल का नाम/लिंक और README लिखें।");
+ }
+
+ const finalizeAdd = (fName, fContent) => {
+  const finalName = fName || (titleInput ? toSlug(titleInput) + ".html" : "direct-file-" + Date.now() + ".txt");
+  const finalTitle = titleInput || finalName;
+  const finalReadme = readmeInput || `# 📘 ${finalTitle}\n\n- **File Name:** \`${finalName}\`\n- **Added Date:** ${todayKey()}\n- **Description:** Direct File added to VIKRANT STUDY with README.md`;
+  directFiles.unshift({
+   id: "df_" + Date.now(),
+   fileName: finalName,
+   title: finalTitle,
+   fileUrl: urlInput,
+   telegramUrl: tgInput,
+   fileContent: fContent || "",
+   readmeContent: finalReadme
+  });
+  saveDirectFiles();
+  e.target.reset();
+  renderDirectory(document.getElementById("search").value.toLowerCase().trim());
+  alert(`"${finalName}" और इसका README.md सफलतापूर्वक Direct Add हो गया!`);
+ };
+
+ if (file) {
+  const reader = new FileReader();
+  reader.onload = ev => finalizeAdd(file.name, String(ev.target.result || ""));
+  reader.readAsText(file);
+ } else {
+  finalizeAdd("", "");
+ }
+}
+function removeDirectFile(dfId){
+ if (!confirm("क्या आप इस Direct File और इसके README.md को हटाना चाहते हैं?")) return;
+ directFiles = directFiles.filter(f => f.id !== dfId);
+ saveDirectFiles();
+ renderDirectory(document.getElementById("search").value.toLowerCase().trim());
+}
+function openDirectFileModal(dfId){
+ const f = directFiles.find(x => x.id === dfId);
+ if (!f) return;
+ activeDirectFileId = dfId;
+ document.getElementById("dfViewTitle").textContent = `📄 ${f.title} — README.md`;
+ document.getElementById("dfFileNameBadge").textContent = f.fileName;
+ document.getElementById("dfReadmeBody").textContent = f.readmeContent || `# ${f.title}\nकोई README विवरण नहीं।`;
+ const editWrap = document.getElementById("dfAdminEditWrap");
+ editWrap.style.display = "block";
+ document.getElementById("dfReadmeEditArea").value = f.readmeContent || "";
+ document.getElementById("directFileViewOverlay").style.display = "block";
+}
+function closeDirectFileModal(){
+ document.getElementById("directFileViewOverlay").style.display = "none";
+ activeDirectFileId = null;
+}
+function saveDirectFileReadmeEdit(){
+ if (!activeDirectFileId) return;
+ const f = directFiles.find(x => x.id === activeDirectFileId);
+ if (!f) return;
+ f.readmeContent = document.getElementById("dfReadmeEditArea").value.trim();
+ saveDirectFiles();
+ document.getElementById("dfReadmeBody").textContent = f.readmeContent;
+ renderDirectory(document.getElementById("search").value.toLowerCase().trim());
+ alert("Direct File का README.md अपडेट हो गया!");
+}
+function downloadActiveDirectFile(){
+ const f = directFiles.find(x => x.id === activeDirectFileId);
+ if (!f) return;
+ if (f.fileUrl && !f.fileContent) {
+  window.open(f.fileUrl, "_blank", "noopener");
+  return;
+ }
+ const content = f.fileContent || f.readmeContent || f.title;
+ const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+ const a = document.createElement("a");
+ a.href = URL.createObjectURL(blob);
+ a.download = f.fileName || "direct-file.txt";
+ a.click();
+}
+function downloadActiveDirectFileReadme(){
+ const f = directFiles.find(x => x.id === activeDirectFileId);
+ if (!f) return;
+ const blob = new Blob([f.readmeContent || `# ${f.title}`], { type: "text/markdown;charset=utf-8" });
+ const a = document.createElement("a");
+ a.href = URL.createObjectURL(blob);
+ a.download = `${toSlug(f.fileName)}-README.md`;
+ a.click();
+}
+
+/* Direct Batch Remove (No Data Loss for other batches) */
+function removeBatchDirect(slug){
+ if (!isOwner) return;
+ const b = batches.find(x => x.slug === slug);
+ if (!b) return;
+ if (!confirm(`क्या आप वाकई "${b.name}" (${getBatchHtmlFile(b)}) फ़ाइल/बैच को हटाना चाहते हैं?`)) return;
+ batches = batches.filter(x => x.slug !== slug);
+ const localB = JSON.parse(localStorage.getItem(LOCAL_BATCHES_KEY) || "{}");
+ delete localB[slug];
+ localStorage.setItem(LOCAL_BATCHES_KEY, JSON.stringify(localB));
+ fetch(`${FIREBASE_DB_URL}/vikrant_portal/batches/${encodeURIComponent(slug)}.json`, { method: "DELETE" }).catch(()=>{});
+ closeBatch();
+ render();
+}
 
 /* GitHub README.md Active Viewer, Editor & Downloader */
 let activeReadmeSlug = null;
 function getDefaultReadmeText(b){
  if (b.readmeContent && b.readmeContent.trim()) return b.readmeContent;
- return `# ${b.name}\n\n- **File Folder:** \`${getBatchHtmlFile(b)}\`\n- **Category:** ${b.category}\n- **Description:** ${b.desc}\n- **Direct Drive:** ${b.driveUrl || "Not Set"}\n- **GitHub Status:** README.md Active`;
+ return `# ${b.name}\n\n- **File Folder:** \`${getBatchHtmlFile(b)}\`\n- **Category:** ${b.category}\n- **Description:** ${b.desc}\n- **Telegram Bot:** ${b.telegramUrl || "Not Set"}\n- **Direct Drive:** ${b.driveUrl || "Not Set"}\n- **GitHub Status:** README.md Active`;
 }
 function openReadmeModal(slug){
  const b = batches.find(x => x.slug === slug);
@@ -1046,8 +1361,8 @@ function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","
 function safeUrl(u){
  const val = String(u || "").trim();
  if (!val) return "";
- if (val.startsWith("data:image/svg+xml")) return val;
- if (/^[a-zA-Z0-9_\-./]+\.(html?|png|jpe?g|webp|gif|svg)(#.*)?$/i.test(val)) return val;
+ if (val.startsWith("data:image/svg+xml") || val.startsWith("data:application/pdf")) return val;
+ if (/^[a-zA-Z0-9_\-./]+\.(html?|pdf|png|jpe?g|webp|gif|svg)(#.*)?$/i.test(val)) return val;
  try { const x = new URL(val); return (x.protocol==="http:"||x.protocol==="https:") ? x.href : ""; } catch { return ""; }
 }
 function toSlug(name){ return String(name).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || ("batch-" + Date.now()); }
@@ -1092,9 +1407,13 @@ async function syncFromFirebase(){
        slug,
        htmlFile: getBatchHtmlFile(fbB),
        isFree: Boolean(fbB.isFree),
+       telegramUrl: fbB.telegramUrl || "",
        youtubeUrl: fbB.youtubeUrl || "",
        driveUrl: fbB.driveUrl || "",
-       notes: fbB.notes || "", githubUrl: fbB.githubUrl || "", readmeActive: fbB.readmeActive !== false, readmeContent: fbB.readmeContent || "",
+       notes: fbB.notes || "",
+       githubUrl: fbB.githubUrl || "",
+       readmeActive: fbB.readmeActive !== false,
+       readmeContent: fbB.readmeContent || "",
        logoUrl: fbB.logoUrl || "",
        items: Array.isArray(fbB.items) ? fbB.items : []
       });
@@ -1108,6 +1427,10 @@ async function syncFromFirebase(){
    if (Array.isArray(data.books)) {
     allBooks = data.books;
     localStorage.setItem(LOCAL_BOOKS_KEY, JSON.stringify(allBooks));
+   }
+   if (Array.isArray(data.direct_files)) {
+    directFiles = data.direct_files;
+    localStorage.setItem(DIRECT_FILES_KEY, JSON.stringify(directFiles));
    }
    updateTrackerBar();
    render();
@@ -1158,11 +1481,11 @@ function updateAuthUI(){
  if (currentUser && currentUser.phone) {
   btn.textContent = `👤 ${currentUser.name}`;
   btn.classList.add("logged-in");
-  banner.textContent = `👋 स्वागत है ${currentUser.name} (+91 ${currentUser.phone}) • ALL COURSES • FREE & FAVOURITE BATCHES`;
+  banner.textContent = `👋 स्वागत है ${currentUser.name} (+91 ${currentUser.phone}) • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON`;
  } else {
   btn.textContent = "📱 Login";
   btn.classList.remove("logged-in");
-  banner.textContent = "✨ ALL COURSES • FREE BATCHES • FAVOURITE BATCHES • VS PLAYER & YOUTUBE";
+  banner.textContent = "✨ ALL COURSES • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON • PDF UPLOAD + README";
  }
 }
 
@@ -1284,8 +1607,8 @@ function updateOwnerUI(){
  btn.classList.toggle("unlocked", isOwner);
  addBtn.style.display = isOwner ? "inline-grid" : "none";
  footer.innerHTML = isOwner
-  ? `VIKRANT STUDY • Admin Mode सक्रिय — केवल Admin ही <b>YouTube URL, Drive URL, Notes</b> और बैच जोड़/एडिट कर सकता है।`
-  : `VIKRANT STUDY • FIREBASE CLOUD • VS PLAYER • IN-APP YOUTUBE • DIRECT DRIVE & NOTES`;
+  ? `VIKRANT STUDY • Admin Mode सक्रिय — <b>Telegram Bot Video, 1DM Download ON, PDF Upload/Link &amp; README.md</b> अपडेट करें।`
+  : `VIKRANT STUDY • FIREBASE CLOUD • TELEGRAM BOT VIDEO • 1DM DOWNLOAD ON • PDF UPLOAD & README`;
 }
 
 function toggleOwnerMode(){
@@ -1328,9 +1651,13 @@ function loadData(){
   ...b,
   htmlFile: getBatchHtmlFile(b),
   isFree: Boolean(b.isFree),
+  telegramUrl: b.telegramUrl || "",
   youtubeUrl: b.youtubeUrl || "",
   driveUrl: b.driveUrl || "",
-  notes: b.notes || "", githubUrl: b.githubUrl || "https://github.com/", readmeActive: true, readmeContent: b.readmeContent || "",
+  notes: b.notes || "",
+  githubUrl: b.githubUrl || "https://github.com/",
+  readmeActive: true,
+  readmeContent: b.readmeContent || "",
   logoUrl: b.logoUrl || "",
   items: b.items || []
  }));
@@ -1339,9 +1666,13 @@ function loadData(){
   ...localB[slug],
   htmlFile: getBatchHtmlFile(localB[slug]),
   isFree: Boolean(localB[slug].isFree),
+  telegramUrl: localB[slug].telegramUrl || "",
   youtubeUrl: localB[slug].youtubeUrl || "",
   driveUrl: localB[slug].driveUrl || "",
-  notes: localB[slug].notes || "", githubUrl: localB[slug].githubUrl || "https://github.com/", readmeActive: localB[slug].readmeActive !== false, readmeContent: localB[slug].readmeContent || "",
+  notes: localB[slug].notes || "",
+  githubUrl: localB[slug].githubUrl || "https://github.com/",
+  readmeActive: localB[slug].readmeActive !== false,
+  readmeContent: localB[slug].readmeContent || "",
   logoUrl: localB[slug].logoUrl || "",
   items: localB[slug].items || []
  }));
@@ -1350,6 +1681,7 @@ function loadData(){
  const savedLocalBooks = JSON.parse(localStorage.getItem(LOCAL_BOOKS_KEY) || "null");
  allBooks = Array.isArray(savedLocalBooks) ? savedLocalBooks : defaultOnePlaceBooks;
 
+ loadDirectFiles();
  loadFavourites();
  loadStudyReport();
  render();
@@ -1396,7 +1728,7 @@ function render(){
 
  const filtered = batches.filter(b => {
   const htmlPath = getBatchHtmlFile(b);
-  const searchPool = `${b.name} ${htmlPath} ${b.desc} ${b.notes || ""} ${(b.items||[]).map(i=>i.title).join(" ")}`;
+  const searchPool = `${b.name} ${htmlPath} ${b.desc} ${b.notes || ""} ${b.telegramUrl || ""} ${(b.items||[]).map(i=>i.title).join(" ")}`;
   let matchCat = true;
   if (filter === "FREE_BATCHES") matchCat = Boolean(b.isFree);
   else if (filter === "FAV_BATCHES") matchCat = favSlugs.includes(b.slug);
@@ -1409,6 +1741,8 @@ function render(){
   const htmlPath = getBatchHtmlFile(b);
   const driveLink = safeUrl(b.driveUrl);
   const ytLink = safeUrl(b.youtubeUrl);
+  const tgLink = safeUrl(b.telegramUrl);
+  const firstVideo = tgLink || ytLink || safeUrl((b.items||[]).find(i => i.telegramUrl || i.youtubeUrl || i.videoUrl)?.telegramUrl || (b.items||[]).find(i => i.telegramUrl || i.youtubeUrl || i.videoUrl)?.youtubeUrl || (b.items||[]).find(i => i.telegramUrl || i.youtubeUrl || i.videoUrl)?.videoUrl || "");
   const hasNotes = Boolean((b.notes || "").trim());
   const isFav = favSlugs.includes(b.slug);
 
@@ -1422,6 +1756,8 @@ function render(){
       <p>${esc(b.desc)}</p>
       <div class="meta">
        ${b.isFree ? `<span class="tag free">🆓 FREE</span>` : `<span class="tag">${esc(b.category)}</span>`}
+       ${tgLink ? `<span class="tag tg">✈️ TG Bot</span>` : ""}
+       <span class="tag" style="color:#fdba74;border-color:#f9731688">📥 1DM ON</span>
        ${isOwner ? `<span class="tag file">📄 ${esc(htmlPath)}</span>` : ""}
        <span class="tag book">📦 ${itemCount} Items</span>
       </div>
@@ -1440,10 +1776,12 @@ function render(){
     <span>📂 Resources</span>
     <div class="bar-btns">
      <button type="button" class="mini-readme" onclick="openReadmeModal('${esc(b.slug)}')">📘 README.md</button>
+     ${tgLink ? `<button type="button" class="mini-tg" onclick="openInAppTelegram('${esc(tgLink)}','${esc(b.name)}')">✈️ TG Video</button>` : ""}
      ${ytLink ? `<button type="button" class="mini-yt" onclick="openInAppYouTube('${esc(ytLink)}','${esc(b.name)}')">▶ YouTube</button>` : ""}
+     ${firstVideo ? `<button type="button" class="mini-1dm" onclick="downloadWith1DM('${esc(firstVideo)}','${esc(b.name)}')">📥 1DM</button>` : ""}
      ${driveLink ? `<a class="mini-drive" href="${esc(driveLink)}" target="_blank" rel="noopener">📂 Drive ↗</a>` : ""}
      ${hasNotes ? `<button type="button" class="mini-notes" onclick="openNotesModal('${esc(b.slug)}')">📝 Notes</button>` : ""}
-     <button type="button" class="mini-action" onclick="switchSection('books')">📚 Books ↗</button>
+     <button type="button" class="mini-action" onclick="switchSection('directory')">📄 Files ↗</button>
     </div>
    </div>
   </article>`;
@@ -1550,20 +1888,66 @@ function renderDirectory(q){
   return txt.toLowerCase().includes(q);
  });
 
+ const filteredDirectFiles = directFiles.filter(f =>
+  (`${f.title} ${f.fileName} ${f.readmeContent || ""}`).toLowerCase().includes(q)
+ );
+
  document.getElementById("directorySection").innerHTML = `
   <div class="panel-box"><div class="panel-inner">
-   <h3>📁 सभी फ़ाइल, YouTube, Notes और Direct Google Drive फ़ोल्डर (${list.length})</h3>
+   <h3>⚡ Direct Add &amp; Remove File (README.md फ़ीचर के साथ)</h3>
+   <div class="quick-add-box" style="margin-top:8px;margin-bottom:14px">
+    <b style="color:var(--emerald);font-size:13px">+ नई Direct File जोड़ें और साथ में README.md लिखें:</b>
+    <form onsubmit="handleDirectFileUpload(event)" style="margin-top:8px">
+     <div class="quick-grid">
+      <div class="field" style="margin:0"><label>📂 फ़ाइल चुनें (HTML, PDF, TXT, MD)</label><input id="dfUploadInput" type="file"></div>
+      <div class="field" style="margin:0"><label>फ़ाइल का शीर्षक / नाम *</label><input id="dfTitleInput" placeholder="जैसे: BPSC Notes File"></div>
+     </div>
+     <div class="quick-grid" style="margin-top:8px">
+      <div class="field" style="margin:0"><label>🔗 Direct File / Drive URL (वैकल्पिक)</label><input id="dfUrlInput" type="url" placeholder="https://drive.google.com/..."></div>
+      <div class="field" style="margin:0"><label>✈️ Telegram Bot Video URL (वेबसाइट पर चलेगा)</label><input id="dfTgUrlInput" type="url" placeholder="https://t.me/your_bot/123"></div>
+     </div>
+     <div class="field" style="margin:8px 0 0"><label>📘 Add a README (इस Direct File का README.md विवरण)</label><textarea id="dfReadmeInput" rows="3" placeholder="# File README&#10;यहाँ इस फ़ाइल के बारे में जानकारी, निर्देश या नोट्स लिखें..."></textarea></div>
+     <div class="actions">
+      <button type="submit" class="emerald-btn">+ Direct File &amp; README जोड़ें</button>
+     </div>
+    </form>
+   </div>
+
+   <div class="folder-list" style="margin-bottom:16px">
+    ${filteredDirectFiles.length ? filteredDirectFiles.map(df => `
+     <div class="folder-item">
+      <div class="folder-info">
+       <div class="folder-icon">📄</div>
+       <div class="folder-text">
+        <b>${esc(df.title)}</b>
+        <small>फ़ाइल: <code>${esc(df.fileName)}</code> • README.md Active</small>
+       </div>
+      </div>
+      <div class="folder-actions">
+       <button class="badge-btn" style="border-color:#a855f788;background:#a855f722;color:#e9d5ff" onclick="openDirectFileModal('${esc(df.id)}')">📘 README &amp; File</button>
+       ${df.telegramUrl ? `<button class="badge-btn badge-tg" onclick="openInAppTelegram('${esc(df.telegramUrl)}','${esc(df.title)}')">✈️ TG Video</button>` : ""}
+       ${df.telegramUrl ? `<button class="badge-btn badge-1dm" onclick="downloadWith1DM('${esc(df.telegramUrl)}','${esc(df.title)}')">📥 1DM</button>` : ""}
+       ${df.fileUrl ? `<a class="badge-btn badge-book" href="${esc(df.fileUrl)}" target="_blank">🔗 Open Link ↗</a>` : ""}
+       <button class="badge-btn badge-del" onclick="removeDirectFile('${esc(df.id)}')">✕ Remove File</button>
+      </div>
+     </div>
+    `).join("") : `<p style="color:var(--muted);font-size:12.5px">अभी कोई Direct File नहीं जुड़ी है — ऊपर से तुरंत जोड़ें।</p>`}
+   </div>
+
+   <h3>📁 सभी बैच फ़ाइलें, Telegram Bot Video, 1DM Download व Direct Drive (${list.length})</h3>
    <table class="dir-table">
     <tr>
      <th>क्र.</th>
      <th>बैच / कोर्स नाम</th>
      ${isOwner ? `<th>फ़ाइल नाम</th>` : ""}
-     <th>Direct Links</th>
+     <th>Direct Links &amp; Actions</th>
     </tr>
     ${list.map((b, idx) => {
      const htmlPath = getBatchHtmlFile(b);
      const dUrl = safeUrl(b.driveUrl);
      const yUrl = safeUrl(b.youtubeUrl);
+     const tgUrl = safeUrl(b.telegramUrl);
+     const v1dm = tgUrl || yUrl;
      return `
      <tr>
       <td>${idx+1}</td>
@@ -1572,11 +1956,14 @@ function renderDirectory(q){
       <td style="display:flex;gap:5px;flex-wrap:wrap">
        <a class="badge-btn badge-book" href="${esc(htmlPath)}">📄 Folder Page ↗</a>
        <button class="badge-btn" style="border-color:#a855f788;background:#a855f722;color:#e9d5ff" onclick="openReadmeModal('${esc(b.slug)}')">📘 README.md</button>
+       ${tgUrl ? `<button class="badge-btn badge-tg" onclick="openInAppTelegram('${esc(tgUrl)}','${esc(b.name)}')">✈️ TG Video</button>` : ""}
        ${yUrl ? `<button class="badge-btn badge-yt" onclick="openInAppYouTube('${esc(yUrl)}','${esc(b.name)}')">▶ YouTube</button>` : ""}
+       ${v1dm ? `<button class="badge-btn badge-1dm" onclick="downloadWith1DM('${esc(v1dm)}','${esc(b.name)}')">📥 1DM</button>` : ""}
        ${dUrl ? `<a class="badge-btn" href="${esc(dUrl)}" target="_blank">📂 Drive ↗</a>` : ""}
        ${b.notes ? `<button class="badge-btn badge-pdf" onclick="openNotesModal('${esc(b.slug)}')">📝 Notes</button>` : ""}
        ${isOwner ? `<button class="badge-btn badge-pdf" onclick="openBatch('${esc(b.slug)}')">✏️ Edit</button>` : ""}
        ${isOwner ? `<button class="badge-btn badge-book" onclick="downloadBatchHtml('${esc(b.slug)}')">💾 Save</button>` : ""}
+       ${isOwner ? `<button class="badge-btn badge-del" onclick="removeBatchDirect('${esc(b.slug)}')">✕ Remove</button>` : ""}
       </td>
      </tr>`;
     }).join("")}
@@ -1595,6 +1982,7 @@ function renderPyqAndUpsc(){
      const htmlPath = getBatchHtmlFile(b);
      const dUrl = safeUrl(b.driveUrl);
      const yUrl = safeUrl(b.youtubeUrl);
+     const tgUrl = safeUrl(b.telegramUrl);
      return `
      <div class="folder-item">
       <div class="folder-info">
@@ -1605,6 +1993,7 @@ function renderPyqAndUpsc(){
        </div>
       </div>
       <div class="folder-actions">
+       ${tgUrl ? `<button class="badge-btn badge-tg" onclick="openInAppTelegram('${esc(tgUrl)}','${esc(b.name)}')">✈️ TG Video</button>` : ""}
        ${yUrl ? `<button class="badge-btn badge-yt" onclick="openInAppYouTube('${esc(yUrl)}','${esc(b.name)}')">▶ YouTube</button>` : ""}
        ${dUrl ? `<a class="badge-btn" href="${esc(dUrl)}" target="_blank">📂 Drive ↗</a>` : ""}
        <a class="badge-btn badge-book" href="${esc(htmlPath)}">बैच खोलें ↗</a>
@@ -1662,7 +2051,9 @@ function createNewBatch(e){
  const name = document.getElementById("nbName").value.trim();
  const rawPath = document.getElementById("nbHtmlPath").value.trim();
  const isFree = document.getElementById("nbIsFree").value === "true";
+ const telegramUrl = safeUrl(document.getElementById("nbTelegramUrl").value.trim());
  const youtubeUrl = safeUrl(document.getElementById("nbYoutubeUrl").value.trim());
+ const pdfBelowVideo = safeUrl(document.getElementById("nbPdfUrl").value.trim());
  const driveUrl = safeUrl(document.getElementById("nbDriveUrl").value.trim());
  const githubUrl = safeUrl(document.getElementById("nbGithubUrl").value.trim()) || "https://github.com/";
  const readmeContent = document.getElementById("nbReadme").value.trim();
@@ -1674,7 +2065,19 @@ function createNewBatch(e){
  if (batches.some(b => b.slug === slug)) return alert("इस नाम का बैच पहले से मौजूद है!");
  const htmlFile = normalizeHtmlPath(rawPath, slug);
  const logoUrl = safeUrl(rawLogo) || "";
- const newBatch = { slug, htmlFile, isFree, youtubeUrl, driveUrl, githubUrl, readmeActive: true, readmeContent, notes, logoUrl, name, category, desc, initial: name.slice(0,3).toUpperCase(), items: [] };
+ const initialItems = pdfBelowVideo ? [{
+  id: "item_" + Date.now(),
+  title: name + " — Attached PDF",
+  sub: "वीडियो के नीचे जोड़ी गई PDF",
+  videoType: "vsplayer",
+  videoUrl: "",
+  telegramUrl,
+  youtubeUrl,
+  pdfUrl: pdfBelowVideo,
+  webUrl: driveUrl,
+  notes: ""
+ }] : [];
+ const newBatch = { slug, htmlFile, isFree, telegramUrl, youtubeUrl, driveUrl, githubUrl, readmeActive: true, readmeContent, notes, logoUrl, name, category, desc, initial: name.slice(0,3).toUpperCase(), items: initialItems };
  batches.push(newBatch);
  saveBatchLocally(newBatch);
  document.getElementById("newBatchForm").reset();
@@ -1689,7 +2092,9 @@ function updateBatchHtmlFile(e, slug){
  const b = batches.find(x => x.slug === slug);
  if (!b) return;
  const rawInput = document.getElementById("editHtmlPath").value.trim();
+ const rawTgInput = document.getElementById("editTelegramPath").value.trim();
  const rawYtInput = document.getElementById("editYoutubePath").value.trim();
+ const rawPdfBelowInput = document.getElementById("editPdfBelowVideo").value.trim();
  const rawDriveInput = document.getElementById("editDrivePath").value.trim();
  const rawGithubInput = document.getElementById("editGithubPath").value.trim();
  const rawReadmeInput = document.getElementById("editReadmePath").value.trim();
@@ -1699,7 +2104,23 @@ function updateBatchHtmlFile(e, slug){
  if (!rawInput) return alert("कृपया फ़ाइल का सही नाम लिखें।");
  b.htmlFile = normalizeHtmlPath(rawInput, slug);
  b.isFree = isFreeVal;
+ b.telegramUrl = safeUrl(rawTgInput);
  b.youtubeUrl = safeUrl(rawYtInput);
+ if (safeUrl(rawPdfBelowInput)) {
+  b.items = Array.isArray(b.items) ? b.items : [];
+  b.items.unshift({
+   id: "pdf_" + Date.now(),
+   title: `${b.name} — PDF Notes`,
+   sub: "वीडियो के ठीक नीचे जोड़ी गई PDF",
+   videoType: "vsplayer",
+   videoUrl: "",
+   telegramUrl: b.telegramUrl,
+   youtubeUrl: b.youtubeUrl,
+   pdfUrl: safeUrl(rawPdfBelowInput),
+   webUrl: safeUrl(rawDriveInput),
+   notes: ""
+  });
+ }
  b.driveUrl = safeUrl(rawDriveInput);
  b.githubUrl = safeUrl(rawGithubInput) || "https://github.com/";
  b.readmeActive = true;
@@ -1709,7 +2130,7 @@ function updateBatchHtmlFile(e, slug){
  saveBatchLocally(b);
  openBatch(slug);
  render();
- alert(`"${b.name}" के YouTube URL, Drive URL, Notes और Firebase डेटा अपडेट हो गए!`);
+ alert(`"${b.name}" के Telegram Bot Video, PDF, Drive, README और Firebase डेटा अपडेट हो गए!`);
 }
 
 function importExistingHtmlFile(event, slug){
@@ -1729,6 +2150,7 @@ function importExistingHtmlFile(event, slug){
      b.items = parsed.items;
      if (parsed.desc) b.desc = parsed.desc;
      if (typeof parsed.isFree === "boolean") b.isFree = parsed.isFree;
+     if (parsed.telegramUrl) b.telegramUrl = parsed.telegramUrl;
      if (parsed.youtubeUrl) b.youtubeUrl = parsed.youtubeUrl;
      if (parsed.driveUrl) b.driveUrl = parsed.driveUrl;
      if (parsed.notes) b.notes = parsed.notes;
@@ -1754,15 +2176,16 @@ function addItemToBatch(e, slug){
  const title = document.getElementById("itTitle").value.trim();
  const sub = document.getElementById("itSub").value.trim();
  const videoType = document.getElementById("itVideoType").value;
+ const telegramUrl = safeUrl(document.getElementById("itTelegram").value.trim());
  const videoUrl = safeUrl(document.getElementById("itVideo").value.trim());
  const youtubeUrl = safeUrl(document.getElementById("itYoutube").value.trim());
  const pdfUrl = safeUrl(document.getElementById("itPdf").value.trim());
  const webUrl = safeUrl(document.getElementById("itWeb").value.trim());
  const notes = document.getElementById("itNotes").value.trim();
- if (!title || (!videoUrl && !youtubeUrl && !pdfUrl && !webUrl && !notes)) {
-  return alert("कृपया टॉपिक का नाम और YouTube URL, VS Player Video, Drive या Notes में से कम से कम एक जानकारी डालें।");
+ if (!title || (!telegramUrl && !videoUrl && !youtubeUrl && !pdfUrl && !webUrl && !notes)) {
+  return alert("कृपया टॉपिक का नाम और Video, PDF Upload/Link, Drive या Notes में से कम से कम एक जानकारी डालें।");
  }
- b.items.push({ id: "item_" + Date.now(), title, sub, videoType, videoUrl, youtubeUrl, pdfUrl, webUrl, notes });
+ b.items.push({ id: "item_" + Date.now(), title, sub, videoType, telegramUrl, videoUrl, youtubeUrl, pdfUrl, webUrl, notes });
  saveBatchLocally(b);
  openBatch(slug);
  render();
@@ -1778,13 +2201,14 @@ function removeItemFromBatch(slug, itemId){
  render();
 }
 
-/* Generates Standalone Sub-Batch HTML File with All Features (YouTube In-App + Go to YouTube, VS Player, Drive, Notes, Favourites, Free, Firebase) */
+/* Generates Standalone Sub-Batch HTML File with Telegram Bot Video + 1DM Download ON + PDF Below Video + README */
 function buildBatchHtmlContent(b){
  const htmlPath = getBatchHtmlFile(b);
  const onlyFileName = getOnlyFileName(htmlPath);
  const logoSrc = getBatchLogoUrl(b);
  const driveSrc = safeUrl(b.driveUrl);
  const ytSrc = safeUrl(b.youtubeUrl);
+ const tgSrc = safeUrl(b.telegramUrl);
  const backLink = htmlPath.includes("/") ? "../index.html" : "index.html";
  const embeddedJson = JSON.stringify({
   slug: b.slug,
@@ -1792,9 +2216,13 @@ function buildBatchHtmlContent(b){
   desc: b.desc,
   isFree: Boolean(b.isFree),
   htmlFile: htmlPath,
+  telegramUrl: tgSrc,
   youtubeUrl: ytSrc,
   driveUrl: driveSrc,
-  notes: b.notes || "", githubUrl: b.githubUrl || "https://github.com/", readmeActive: true, readmeContent: b.readmeContent || "",
+  notes: b.notes || "",
+  githubUrl: b.githubUrl || "https://github.com/",
+  readmeActive: true,
+  readmeContent: b.readmeContent || "",
   logoUrl: logoSrc,
   items: b.items || []
  });
@@ -1821,13 +2249,15 @@ body{margin:0;background:#080e1a;color:#f5f9ff;font-family:system-ui,-apple-syst
 .btn-lock{background:#121e33;color:#8fa3bd;border-color:#2b425e;font-size:11px;padding:6px 10px}
 .btn-green{background:#113d29;color:#82ffc2;border-color:#2b8559}
 .btn-yt{background:#450a0a;color:#fca5a5;border-color:#991b1b}
+.btn-tg{background:#0c2d42;color:#7dd3fc;border-color:#24A1DE}
+.btn-1dm{background:#431407;color:#fdba74;border-color:#f97316}
 .btn-del{background:#3b1420;color:#ff9eb5;border-color:#75273d}
 .edit-panel{display:none;background:#0b1424;border:1.5px dashed #55d8ff88;padding:14px;border-radius:16px;margin-bottom:16px}
 .edit-panel input,.edit-panel textarea,.edit-panel select{width:100%;padding:9px;margin:5px 0 10px;border-radius:9px;border:1px solid #324b69;background:#070e1a;color:#fff}
 .yt-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:30;padding:16px;overflow:auto}
 .yt-box{max-width:780px;margin:4vh auto;background:#0f192b;border:1.5px solid #55d8ff;border-radius:18px;padding:16px}
 .yt-wrap{position:relative;padding-top:56.25%;background:#000;border-radius:12px;overflow:hidden;margin:10px 0}
-.yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-wrap iframe,.yt-wrap video{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 </head>
 <body>
@@ -1849,28 +2279,41 @@ body{margin:0;background:#080e1a;color:#f5f9ff;font-family:system-ui,-apple-syst
    </div>
   </div>
   <div id="headerQuickLinks" style="display:flex;gap:8px;flex-wrap:wrap">
-   <button class="btn" style="border-color:#a855f788;background:#2e1065;color:#e9d5ff" type="button" onclick="toggleSubReadme()">📘 README.md (GitHub)</button>
+   <button class="btn" style="border-color:#a855f788;background:#2e1065;color:#e9d5ff" type="button" onclick="toggleSubReadme()">📘 README.md</button>
+   ${tgSrc ? `<button class="btn btn-tg" type="button" onclick="playTg('${esc(tgSrc)}','${esc(b.name)}')">✈️ Telegram Video</button>` : ""}
    ${ytSrc ? `<button class="btn btn-yt" type="button" onclick="playYt('${esc(ytSrc)}','${esc(b.name)}')">▶ YouTube Class</button>` : ""}
+   ${(tgSrc || ytSrc) ? `<button class="btn btn-1dm" type="button" onclick="dl1DM('${esc(tgSrc || ytSrc)}')">📥 1DM Download</button>` : ""}
    ${driveSrc ? `<a class="btn btn-green" href="${esc(driveSrc)}" target="_blank">📂 Direct Google Drive ↗</a>` : ""}
   </div>
  </div>
 
- <div id="subReadmeDisplay" style="background:#160f29;border:1.5px solid #a855f788;padding:14px;border-radius:14px;margin-bottom:14px;font-size:13px;color:#e9d5ff;white-space:pre-wrap"><b>📘 README.md (GitHub Active):</b>\n${esc(getDefaultReadmeText(b))}</div>
+ <div id="subReadmeDisplay" style="background:#160f29;border:1.5px solid #a855f788;padding:14px;border-radius:14px;margin-bottom:14px;font-size:13px;color:#e9d5ff;white-space:pre-wrap"><b>📘 README.md (Active):</b>\n${esc(getDefaultReadmeText(b))}</div>
  <div id="batchNotesDisplay">${b.notes ? `<div class="notes-banner"><b>📝 Batch Notes:</b>\n${esc(b.notes)}</div>` : ""}</div>
 
  <div class="edit-panel" id="editPanel">
-  <b style="color:#55d8ff">👑 Admin Only: "${esc(onlyFileName)}" में YouTube URL, Drive URL और Notes जोड़ें:</b>
+  <b style="color:#55d8ff">👑 Admin Only: "${esc(onlyFileName)}" में वीडियो, उसके नीचे PDF Upload/Link और README जोड़ें:</b>
+  <input id="bTgInput" value="${esc(tgSrc)}" placeholder="✈️ Telegram Bot Video URL (https://t.me/...)">
   <input id="bYtInput" value="${esc(ytSrc)}" placeholder="🎬 Batch YouTube URL">
+  <div style="background:#0f192b;border:1px solid #34d399;padding:10px;border-radius:10px;margin-bottom:10px">
+   <b style="color:#42f59b;font-size:12px">📄 वीडियो के ठीक नीचे PDF Upload / Link Add:</b>
+   <input type="file" accept="application/pdf,.pdf" onchange="pickSubPdf(event)">
+   <input id="bPdfBelowInput" placeholder="🔗 PDF Link या Upload की गई PDF यहाँ आएगी">
+  </div>
   <input id="bDriveInput" value="${esc(driveSrc)}" placeholder="📂 Direct Google Drive Folder URL">
+  <textarea id="bReadmeInput" rows="3" placeholder="📘 README.md लिखें...">${esc(getDefaultReadmeText(b))}</textarea>
   <textarea id="bNotesInput" rows="2" placeholder="📝 Batch Notes लिखें...">${esc(b.notes || "")}</textarea>
-  <input id="bLogoInput" value="${esc(logoSrc)}" placeholder="🖼️ Logo URL">
-  <button class="btn btn-green" type="button" onclick="updateBatchMeta()" style="margin-bottom:12px">✓ YouTube, Drive व Notes अपडेट करें</button>
+  <button class="btn btn-green" type="button" onclick="updateBatchMeta()" style="margin-bottom:12px">✓ वीडियो, PDF, Drive व README अपडेट करें</button>
   <form onsubmit="addNewItem(event)">
    <input id="tTitle" required placeholder="टॉपिक / क्लास का नाम *">
    <input id="tSub" placeholder="विवरण (वैकल्पिक)">
+   <input id="tTelegram" type="url" placeholder="✈️ Telegram Bot Video URL (वेबसाइट पर चलेगा)">
    <input id="tYoutube" type="url" placeholder="🎬 YouTube Video URL (ऐप में चलेगा + Go to YouTube)">
    <input id="tVideo" type="url" placeholder="🎥 VS Player Video URL (https://vikrant440.github.io/VP-Player/)">
-   <input id="tPdf" type="url" placeholder="📄 PDF / Notes URL (https://...)">
+   <div style="background:#0f192b;border:1px solid #34d399;padding:10px;border-radius:10px;margin-bottom:10px">
+    <b style="color:#42f59b;font-size:12px">📄 वीडियो के नीचे PDF Upload / Link Add:</b>
+    <input type="file" accept="application/pdf,.pdf" onchange="pickItemPdf(event)">
+    <input id="tPdf" placeholder="📄 PDF Link या Upload की गई PDF">
+   </div>
    <input id="tWeb" type="url" placeholder="📂 Direct Drive URL (https://...)">
    <textarea id="tNotes" rows="2" placeholder="📝 टॉपिक Notes (वैकल्पिक)"></textarea>
    <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -1886,13 +2329,16 @@ body{margin:0;background:#080e1a;color:#f5f9ff;font-family:system-ui,-apple-syst
 <div class="yt-modal" id="ytModal">
  <div class="yt-box">
   <div style="display:flex;justify-content:space-between;align-items:center">
-   <b id="ytTitle">🎬 YouTube Player</b>
+   <b id="ytTitle">🎬 Video Player</b>
    <button class="btn btn-del" onclick="closeYt()">✕</button>
   </div>
   <div class="yt-wrap" id="ytFrameBox"></div>
   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-   <span style="font-size:12px;color:#a4b5cc">ऐप के अंदर वीडियो चल रहा है</span>
-   <a id="ytGotoBtn" class="btn btn-yt" href="https://www.youtube.com" target="_blank">📺 Go to YouTube ↗</a>
+   <span style="font-size:12px;color:#a4b5cc">वेबसाइट के अंदर वीडियो चल रहा है</span>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn btn-1dm" type="button" onclick="dl1DM(window._lastSubVideo || '')">📥 1DM Download</button>
+    <a id="ytGotoBtn" class="btn btn-yt" href="https://www.youtube.com" target="_blank">🔗 Open External ↗</a>
+   </div>
   </div>
  </div>
 </div>
@@ -1906,18 +2352,55 @@ const STATE_KEY = "vs_is_owner_secure_v1";
 const FAV_KEY = "vs_favourite_batches_v1";
 const BATCH_DATA = /*VS_BATCH_DATA_START*/ ${embeddedJson} /*VS_BATCH_DATA_END*/;
 let isAdmin = localStorage.getItem(STATE_KEY) === "true";
+window._lastSubVideo = "";
 
 function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function dl1DM(u){
+ if(!u) return alert("वीडियो लिंक नहीं मिला।");
+ if(navigator.clipboard) navigator.clipboard.writeText(u).catch(()=>{});
+ window.location.href = "intent://" + u.replace(/^https?:\\/\\//i,"") + "#Intent;scheme=https;package=idm.internet.download.manager;end";
+}
+function pickSubPdf(e){
+ const f = e.target.files && e.target.files[0];
+ if(!f) return;
+ const r = new FileReader();
+ r.onload = ev => { document.getElementById("bPdfBelowInput").value = String(ev.target.result || ""); };
+ r.readAsDataURL(f);
+}
+function pickItemPdf(e){
+ const f = e.target.files && e.target.files[0];
+ if(!f) return;
+ const r = new FileReader();
+ r.onload = ev => { document.getElementById("tPdf").value = String(ev.target.result || ""); };
+ r.readAsDataURL(f);
+}
 function getYtId(u){
  const m = String(u||"").match(/(?:youtube\\.com\\/(?:[^\\/]+\\/.+\\/|(?:v|e(?:mbed)?|shorts|live)\\/|.*[?&]v=)|youtu\\.be\\/)([^"&?\\/\\s]{11})/i);
  return m && m[1] ? m[1] : "";
 }
 function playYt(url, title){
+ window._lastSubVideo = url;
  const id = getYtId(url);
  if (!id) { window.open(url, "_blank"); return; }
  document.getElementById("ytTitle").textContent = "🎬 " + (title || "YouTube Class");
  document.getElementById("ytFrameBox").innerHTML = '<iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
  document.getElementById("ytGotoBtn").href = url;
+ document.getElementById("ytGotoBtn").textContent = "📺 Go to YouTube ↗";
+ document.getElementById("ytModal").style.display = "block";
+}
+function playTg(url, title){
+ window._lastSubVideo = url;
+ document.getElementById("ytTitle").textContent = "✈️ " + (title || "Telegram Bot Video");
+ document.getElementById("ytGotoBtn").href = url;
+ document.getElementById("ytGotoBtn").textContent = "✈️ Open in Telegram Bot ↗";
+ const tgMatch = String(url||"").match(/^https?:\\/\\/(?:t\\.me|telegram\\.me)\\/([a-zA-Z0-9_]+)\\/(\\d+)/i);
+ if (/\\.(mp4|webm|m3u8)(\\?.*)?$/i.test(url)) {
+  document.getElementById("ytFrameBox").innerHTML = '<video src="' + esc(url) + '" controls autoplay playsinline></video>';
+ } else if (tgMatch) {
+  document.getElementById("ytFrameBox").innerHTML = '<iframe src="https://t.me/' + tgMatch[1] + '/' + tgMatch[2] + '?embed=1" allow="autoplay; fullscreen"></iframe>';
+ } else {
+  document.getElementById("ytFrameBox").innerHTML = '<iframe src="' + esc(url) + '" allow="autoplay; fullscreen"></iframe>';
+ }
  document.getElementById("ytModal").style.display = "block";
 }
 function toggleSubReadme(){ const el = document.getElementById("subReadmeDisplay"); if(el) el.style.display = el.style.display === "none" ? "block" : "none"; }
@@ -1951,8 +2434,10 @@ async function syncFirebaseBatch(){
   const d = await r.json();
   if (d && Array.isArray(d.items)) {
    BATCH_DATA.items = d.items;
+   if (d.telegramUrl !== undefined) BATCH_DATA.telegramUrl = d.telegramUrl;
    if (d.youtubeUrl !== undefined) BATCH_DATA.youtubeUrl = d.youtubeUrl;
    if (d.driveUrl !== undefined) BATCH_DATA.driveUrl = d.driveUrl;
+   if (d.readmeContent !== undefined) BATCH_DATA.readmeContent = d.readmeContent;
    if (d.notes !== undefined) BATCH_DATA.notes = d.notes;
    renderList();
   }
@@ -1972,14 +2457,20 @@ async function saveToFirebase(){
 
 function updateBatchMeta(){
  if (!isAdmin) return;
+ BATCH_DATA.telegramUrl = document.getElementById("bTgInput").value.trim();
  BATCH_DATA.youtubeUrl = document.getElementById("bYtInput").value.trim();
+ const pdfVal = document.getElementById("bPdfBelowInput").value.trim();
+ if (pdfVal) {
+  BATCH_DATA.items.unshift({ id: "pdf_" + Date.now(), title: BATCH_DATA.name + " — PDF", sub: "वीडियो के नीचे जोड़ी गई PDF", telegramUrl: BATCH_DATA.telegramUrl, youtubeUrl: BATCH_DATA.youtubeUrl, videoUrl: "", pdfUrl: pdfVal, webUrl: "", notes: "" });
+ }
  BATCH_DATA.driveUrl = document.getElementById("bDriveInput").value.trim();
+ BATCH_DATA.readmeContent = document.getElementById("bReadmeInput").value.trim();
  BATCH_DATA.notes = document.getElementById("bNotesInput").value.trim();
- BATCH_DATA.logoUrl = document.getElementById("bLogoInput").value.trim();
- if (BATCH_DATA.logoUrl) document.getElementById("batchLogoImg").src = BATCH_DATA.logoUrl;
+ document.getElementById("subReadmeDisplay").innerHTML = '<b>📘 README.md (Active):</b>\\n' + esc(BATCH_DATA.readmeContent);
  document.getElementById("batchNotesDisplay").innerHTML = BATCH_DATA.notes ? '<div class="notes-banner"><b>📝 Batch Notes:</b>\\n' + esc(BATCH_DATA.notes) + '</div>' : '';
  saveToFirebase();
- alert("YouTube, Drive व Notes अपडेट हो गए!");
+ renderList();
+ alert("वीडियो, PDF, Drive व README अपडेट हो गए!");
 }
 
 function toggleBatchAdmin(){
@@ -2005,6 +2496,7 @@ function renderList(){
  }
  box.innerHTML = BATCH_DATA.items.map((it, idx) => {
   const vsLink = it.videoUrl ? (VS_PLAYER_BASE + "?url=" + encodeURIComponent(it.videoUrl)) : "";
+  const vDl = it.telegramUrl || it.youtubeUrl || it.videoUrl || "";
   return \`
   <div class="item">
    <div style="flex:1;min-width:220px">
@@ -2013,11 +2505,13 @@ function renderList(){
     \${it.notes ? \`<div style="margin-top:6px;font-size:12px;color:#fde68a">📝 \${esc(it.notes)}</div>\` : ""}
    </div>
    <div style="display:flex;gap:8px;flex-wrap:wrap">
+    \${it.telegramUrl ? \`<button class="btn btn-tg" onclick="playTg('\${esc(it.telegramUrl)}','\${esc(it.title)}')">✈️ TG Video</button>\` : ""}
     \${it.youtubeUrl ? \`<button class="btn btn-yt" onclick="playYt('\${esc(it.youtubeUrl)}','\${esc(it.title)}')">▶ YouTube</button>\` : ""}
+    \${vDl ? \`<button class="btn btn-1dm" onclick="dl1DM('\${esc(vDl)}')">📥 1DM</button>\` : ""}
     \${vsLink ? \`<a class="btn" href="\${esc(vsLink)}" target="_blank">🎬 VS Player ↗</a>\` : ""}
-    \${it.pdfUrl ? \`<a class="btn" href="\${esc(it.pdfUrl)}" target="_blank">📄 PDF / Notes ↗</a>\` : ""}
+    \${it.pdfUrl ? \`<a class="btn" href="\${esc(it.pdfUrl)}" target="_blank" download="\${esc(it.title)}.pdf">📄 PDF / Notes ↗</a>\` : ""}
     \${it.webUrl ? \`<a class="btn btn-green" href="\${esc(it.webUrl)}" target="_blank">📂 Direct Drive ↗</a>\` : ""}
-    \${isAdmin ? \`<button class="btn btn-del" onclick="delItem(\${idx})">✕ हटाएँ</button>\` : ""}
+    \${isAdmin ? \`<button class="btn btn-del" onclick="delItem(\${idx})">✕ Remove</button>\` : ""}
    </div>
   </div>\`;
  }).join("");
@@ -2028,13 +2522,14 @@ function addNewItem(e){
  if (!isAdmin) return;
  const title = document.getElementById("tTitle").value.trim();
  const sub = document.getElementById("tSub").value.trim();
+ const telegramUrl = document.getElementById("tTelegram").value.trim();
  const youtubeUrl = document.getElementById("tYoutube").value.trim();
  const videoUrl = document.getElementById("tVideo").value.trim();
  const pdfUrl = document.getElementById("tPdf").value.trim();
  const webUrl = document.getElementById("tWeb").value.trim();
  const notes = document.getElementById("tNotes").value.trim();
- if(!title || (!youtubeUrl && !videoUrl && !pdfUrl && !webUrl && !notes)) return alert("नाम और कम से कम एक लिंक या नोट्स डालें।");
- BATCH_DATA.items.push({ id: "item_" + Date.now(), title, sub, youtubeUrl, videoUrl, pdfUrl, webUrl, notes });
+ if(!title || (!telegramUrl && !youtubeUrl && !videoUrl && !pdfUrl && !webUrl && !notes)) return alert("नाम और कम से कम एक लिंक या नोट्स डालें।");
+ BATCH_DATA.items.push({ id: "item_" + Date.now(), title, sub, telegramUrl, youtubeUrl, videoUrl, pdfUrl, webUrl, notes });
  saveToFirebase();
  e.target.reset();
  renderList();
@@ -2089,6 +2584,7 @@ function openBatch(slug){
  if (!b) return;
  activeBatchSlug = slug;
  const htmlPath = getBatchHtmlFile(b);
+ const tgPath = safeUrl(b.telegramUrl);
  const ytPath = safeUrl(b.youtubeUrl);
  const drivePath = safeUrl(b.driveUrl);
  const logoPath = b.logoUrl || "";
@@ -2101,19 +2597,29 @@ function openBatch(slug){
    <a class="primary" href="${esc(htmlPath)}">🌐 ${esc(htmlPath)} खोलें ↗</a>
    <button type="button" class="emerald-btn" onclick="downloadBatchHtml('${esc(b.slug)}')">💾 ${esc(onlyFileName)} डाउनलोड करें</button>
    <button type="button" class="secondary" onclick="copyBatchHtml('${esc(b.slug)}')">📋 कोड कॉपी करें</button>
+   <button type="button" class="danger-btn" onclick="removeBatchDirect('${esc(b.slug)}')">✕ Remove Batch</button>
   </div>
 
   <form onsubmit="updateBatchHtmlFile(event,'${esc(b.slug)}')" class="quick-add-box" style="margin-bottom:12px">
-   <b style="color:var(--amber);font-size:12.5px">👑 केवल Admin: YouTube URL, Direct Drive URL, Notes और Free Status बदलें:</b>
-   <div class="quick-grid" style="margin-top:8px">
-    <div class="field" style="margin:0">
-     <label>🎬 Batch YouTube URL</label>
-     <input id="editYoutubePath" type="url" value="${esc(ytPath)}" placeholder="https://www.youtube.com/...">
+   <b style="color:var(--amber);font-size:12.5px">👑 केवल Admin: Telegram Bot Video, उसके नीचे PDF Upload/Link, README और Free Status बदलें:</b>
+   <div class="field" style="margin:8px 0 0">
+    <label>✈️ Batch Telegram Bot Video URL (वेबसाइट पर चलेगा)</label>
+    <input id="editTelegramPath" type="url" value="${esc(tgPath)}" placeholder="https://t.me/your_bot/123 या Bot Stream URL">
+   </div>
+   <div class="field" style="margin:8px 0 0">
+    <label>🎬 Batch YouTube URL</label>
+    <input id="editYoutubePath" type="url" value="${esc(ytPath)}" placeholder="https://www.youtube.com/...">
+   </div>
+   <div class="pdf-below-video-box">
+    <b style="color:var(--emerald);font-size:12px">📄 वीडियो के ठीक नीचे PDF Upload / Link Add:</b>
+    <div class="quick-grid" style="margin-top:6px">
+     <div class="field" style="margin:0"><label>📤 PDF फ़ाइल अपलोड करें (.pdf)</label><input id="editPdfFilePick" type="file" accept="application/pdf,.pdf" onchange="handlePdfFilePick(event,'editPdfBelowVideo')"></div>
+     <div class="field" style="margin:0"><label>🔗 PDF / Google Drive Link</label><input id="editPdfBelowVideo" placeholder="https://... या अपलोड की गई PDF"></div>
     </div>
-    <div class="field" style="margin:0">
-     <label>📂 Direct Google Drive Folder Link</label>
-     <input id="editDrivePath" type="url" value="${esc(drivePath)}" placeholder="https://drive.google.com/drive/folders/...">
-    </div>
+   </div>
+   <div class="field" style="margin:8px 0 0">
+    <label>📂 Direct Google Drive Folder Link</label>
+    <input id="editDrivePath" type="url" value="${esc(drivePath)}" placeholder="https://drive.google.com/drive/folders/...">
    </div>
    <div class="field" style="margin:8px 0 0">
     <label>🐙 GitHub Repository URL (README Active)</label>
@@ -2154,20 +2660,25 @@ function openBatch(slug){
   </form>
 
   <div class="quick-add-box">
-   <b style="color:var(--cyan);font-size:13px">👑 "${esc(onlyFileName)}" में नया लेक्चर, YouTube URL, VS Player Video, Drive या Notes जोड़ें</b>
+   <b style="color:var(--cyan);font-size:13px">👑 "${esc(onlyFileName)}" में नया लेक्चर, वीडियो और उसके ठीक नीचे PDF Upload / Link जोड़ें</b>
    <form onsubmit="addItemToBatch(event,'${esc(b.slug)}')" style="margin-top:8px">
     <div class="quick-grid">
      <div class="field" style="margin:0"><label>टॉपिक / क्लास नाम *</label><input id="itTitle" required placeholder="जैसे: Lecture 01 - History"></div>
      <div class="field" style="margin:0"><label>विवरण</label><input id="itSub" placeholder="नोट्स / वीडियो विवरण"></div>
     </div>
+    <div class="field" style="margin:8px 0 0"><label>✈️ Telegram Bot Video URL (वेबसाइट पर चलेगा)</label><input id="itTelegram" type="url" placeholder="https://t.me/your_bot/123 या Bot Stream Video URL"></div>
     <div class="quick-grid" style="margin-top:8px">
      <div class="field" style="margin:0"><label>🎬 YouTube URL (ऐप में चलेगा + Go to YouTube)</label><input id="itYoutube" type="url" placeholder="https://www.youtube.com/watch?v=..."></div>
      <div class="field" style="margin:0"><label>🎥 VS Player Video URL</label><input id="itVideo" type="url" placeholder="https://... (VP-Player में खुलेगा)"></div>
     </div>
-    <div class="quick-grid" style="margin-top:8px">
-     <div class="field" style="margin:0"><label>📄 PDF / Notes URL</label><input id="itPdf" type="url" placeholder="https://..."></div>
-     <div class="field" style="margin:0"><label>📂 Direct Google Drive URL</label><input id="itWeb" type="url" placeholder="https://drive.google.com/..."></div>
+    <div class="pdf-below-video-box">
+     <b style="color:var(--emerald);font-size:12px">📄 वीडियो के ठीक नीचे PDF Upload / Link Add:</b>
+     <div class="quick-grid" style="margin-top:6px">
+      <div class="field" style="margin:0"><label>📤 PDF फ़ाइल अपलोड करें (.pdf)</label><input id="itPdfFile" type="file" accept="application/pdf,.pdf" onchange="handlePdfFilePick(event,'itPdf')"></div>
+      <div class="field" style="margin:0"><label>📄 PDF / Notes Link</label><input id="itPdf" placeholder="https://... या अपलोड की गई PDF"></div>
+     </div>
     </div>
+    <div class="field" style="margin:8px 0 0"><label>📂 Direct Google Drive URL</label><input id="itWeb" type="url" placeholder="https://drive.google.com/..."></div>
     <input type="hidden" id="itVideoType" value="vsplayer">
     <div class="field" style="margin:8px 0 0"><label>📝 टॉपिक Notes (वैकल्पिक)</label><textarea id="itNotes" rows="2" placeholder="इस क्लास के महत्वपूर्ण नोट्स..."></textarea></div>
     <div class="actions"><button type="submit" class="primary">+ जोड़ें और Firebase पर सिंक करें</button></div>
@@ -2176,10 +2687,11 @@ function openBatch(slug){
 
   <div class="folder-list">` + (b.items && b.items.length ? b.items.map(it => {
    const vsPlayLink = it.videoUrl ? buildVsPlayerUrl(it.videoUrl) : "";
+   const vDlLink = it.telegramUrl || it.youtubeUrl || it.videoUrl || "";
    return `
   <div class="folder-item">
    <div class="folder-info">
-    <div class="folder-icon">${it.youtubeUrl ? "▶️" : (it.videoUrl ? "🎬" : (it.pdfUrl ? "📄" : "📂"))}</div>
+    <div class="folder-icon">${it.telegramUrl ? "✈️" : (it.youtubeUrl ? "▶️" : (it.videoUrl ? "🎬" : (it.pdfUrl ? "📄" : "📂")))}</div>
     <div class="folder-text">
      <b>${esc(it.title)}</b>
      <small>${esc(it.sub || "")}</small>
@@ -2187,9 +2699,11 @@ function openBatch(slug){
     </div>
    </div>
    <div class="folder-actions">
+    ${it.telegramUrl ? `<button type="button" class="badge-btn badge-tg" onclick="openInAppTelegram('${esc(it.telegramUrl)}','${esc(it.title)}')">✈️ TG Video</button>` : ""}
     ${it.youtubeUrl ? `<button type="button" class="badge-btn badge-yt" onclick="openInAppYouTube('${esc(it.youtubeUrl)}','${esc(it.title)}')">▶ YouTube</button>` : ""}
+    ${vDlLink ? `<button type="button" class="badge-btn badge-1dm" onclick="downloadWith1DM('${esc(vDlLink)}','${esc(it.title)}')">📥 1DM</button>` : ""}
     ${vsPlayLink ? `<a class="badge-btn" href="${esc(vsPlayLink)}" target="_blank">🎬 VS Player ↗</a>` : ""}
-    ${it.pdfUrl ? `<a class="badge-btn badge-pdf" href="${esc(it.pdfUrl)}" target="_blank">📄 PDF ↗</a>` : ""}
+    ${it.pdfUrl ? `<a class="badge-btn badge-pdf" href="${esc(it.pdfUrl)}" target="_blank" download="${esc(it.title)}.pdf">📄 PDF ↗</a>` : ""}
     ${it.webUrl ? `<a class="badge-btn badge-book" href="${esc(it.webUrl)}" target="_blank">📂 Drive ↗</a>` : ""}
     <button class="badge-btn badge-del" onclick="removeItemFromBatch('${esc(b.slug)}','${esc(it.id)}')">✕ Remove</button>
    </div>
