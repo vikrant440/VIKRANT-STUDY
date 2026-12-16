@@ -129,23 +129,6 @@
     .mcq-opt.correct { background: rgba(16, 185, 129, 0.25); border-color: #10b981; }
     .mcq-opt.wrong { background: rgba(239, 68, 68, 0.25); border-color: #ef4444; }
 
-    /* SSC CHSL Quiz & Set Styles */
-    .bseb-portal-box { background: var(--bg-card); border: 1px solid var(--accent-1); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
-    .bseb-set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 12px; margin-top: 12px; }
-    .bseb-set-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .bseb-quiz-wrap { display: grid; grid-template-columns: 1fr 275px; gap: 16px; margin-top: 12px; }
-    @media (max-width: 860px) { .bseb-quiz-wrap { grid-template-columns: 1fr; } }
-    .bseb-opt-row { background: var(--bg-input); border: 2px solid var(--border); border-radius: 11px; padding: 12px 15px; cursor: pointer; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; transition: 0.18s; }
-    .bseb-opt-row:hover { border-color: var(--accent-1); background: var(--bg-card-hover); }
-    .bseb-opt-row.selected { border-color: var(--accent-1); background: rgba(56, 189, 248, 0.15); }
-    .bseb-opt-row.correct { border-color: #22c55e; background: rgba(34, 197, 94, 0.18); }
-    .bseb-opt-row.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.18); }
-    .bseb-palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
-    .bseb-pbtn { aspect-ratio: 1; border-radius: 7px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-main); font-weight: 700; font-size: 0.8rem; cursor: pointer; }
-    .bseb-pbtn.active { border: 2px solid var(--accent-1); }
-    .bseb-pbtn.ans { background: #22c55e; color: #090d16; border-color: #22c55e; }
-    .bseb-pbtn.skip { background: #fbbf24; color: #090d16; border-color: #fbbf24; }
-
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(4px); display: none; place-items: center; z-index: 1000; padding: 15px; }
     .modal-backdrop.open { display: grid; }
     .modal { background: var(--bg-card); border: 1px solid var(--accent-1); border-radius: 15px; width: 100%; max-width: 550px; max-height: 90vh; overflow-y: auto; padding: 18px; }
@@ -167,7 +150,7 @@
     <div class="brand-logo">VS</div>
     <div>
       <h1>Vikrant Study — RRB NTPC, SSC CHSL & VS Notes</h1>
-      <span>परीक्षा हब • 2017–2025 PYQ लिंक • कस्टम 1-Line / Multiple व्यू व थीम</span>
+      <span>परीक्षा हब • SSC CHSL (2025–2017 PYQ लिंक) • कस्टम 1-Line / Multiple व्यू व थीम</span>
     </div>
   </div>
 
@@ -207,7 +190,7 @@
 <div class="sub-bar">
   <div class="breadcrumb" id="breadcrumb"></div>
   <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-    <input type="text" id="searchInput" placeholder="🔍 सेट, वर्ष (2017-2025) या फ़ाइल खोजें..." style="width:225px;" oninput="renderCurrentView()" />
+    <input type="text" id="searchInput" placeholder="🔍 वर्ष (2017-2025) या फ़ाइल खोजें..." style="width:225px;" oninput="renderCurrentView()" />
     <label class="btn btn-warn" style="cursor:pointer;">
       📕 Direct PDF <input type="file" accept="application/pdf,.pdf" multiple style="display:none;" onchange="handleDirectPdfAdd(this)" />
     </label>
@@ -236,7 +219,7 @@
 <main id="appMain"></main>
 
 <footer>
-  Vikrant Study — RRB NTPC, SSC CHSL (2017–2025 PYQ लिंक + 20 Mock Sets), VS Notes एवं कस्टम 1-Line / Multiple व्यू
+  Vikrant Study — RRB NTPC, SSC CHSL (2025–2017 PYQ फ़ोल्डर व लिंक), VS Notes एवं कस्टम 1-Line / Multiple व्यू
 </footer>
 
 <div id="vsToast" class="vs-toast"></div>
@@ -349,272 +332,42 @@
   function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
   /* =========================================================================
-     SSC CHSL 20 MOCK SETS + 2026 CURRENT AFFAIRS (IN HINDI)
+     SSC CHSL 2025–2017 NEW FOLDERS & LINKS (1 TO 20 SETS REMOVED)
      ========================================================================= */
-  const chslReasoningPool = [
-    { q: "14 : 210 :: 18 : ? — सही संख्या चुनें।", o: ["324", "342", "360", "306"], a: 1, y: "CHSL PYQ 2024", exp: "n × (n + 1): 14×15=210, वैसे ही 18×19=342।" },
-    { q: "श्रृंखला पूरी करें: 7, 13, 25, 49, 97, ?", o: ["191", "193", "195", "189"], a: 1, y: "CHSL PYQ 2025", exp: "प्रत्येक पद में (×2 - 1): 97×2 - 1 = 193।" },
-    { q: "यदि '+' का अर्थ '÷', '÷' का अर्थ '-', '-' का अर्थ '×' और '×' का अर्थ '+' है, तो 36 + 6 - 3 × 5 ÷ 3 = ?", o: ["20", "24", "18", "22"], a: 0, y: "CHSL PYQ 2024", exp: "36÷6×3 + 5 - 3 = 18 + 5 - 3 = 20।" },
-    { q: "विषम शब्द चुनें:", o: ["टोक्यो", "पेरिस", "बर्लिन", "न्यूयॉर्क"], a: 3, y: "CHSL PYQ 2022", exp: "न्यूयॉर्क शहर है, जबकि बाकी तीन देशों की राजधानियाँ हैं।" },
-    { q: "3:40 बजे घड़ी की दोनों सुइयों के बीच कितने डिग्री का कोण बनेगा?", o: ["130°", "120°", "125°", "140°"], a: 0, y: "CHSL PYQ 2021", exp: "|30×3 - 5.5×40| = |90 - 220| = 130°।" }
-  ];
-  const chslGkPool = [
-    { q: "[Current Affairs 2026] ICC पुरुष T20 विश्व कप 2026 की सह-मेजबानी किन देशों ने की?", o: ["भारत और श्रीलंका", "ऑस्ट्रेलिया और न्यूजीलैंड", "इंग्लैंड और आयरलैंड", "दक्षिण अफ्रीका और जिम्बाब्वे"], a: 0, y: "CA 2026", exp: "ICC पुरुष T20 विश्व कप 2026 भारत और श्रीलंका द्वारा आयोजित किया गया।" },
-    { q: "[Current Affairs 2026] खेलो इंडिया यूथ गेम्स 2026 का आयोजन कहाँ हुआ?", o: ["हैदराबाद (तेलंगाना)", "भोपाल", "चेन्नई", "गुवाहाटी"], a: 0, y: "CA 2026", exp: "खेलो इंडिया यूथ गेम्स 2026 हैदराबाद में आयोजित हुआ।" },
-    { q: "भारतीय संविधान के किस अनुच्छेद में 'अस्पृश्यता का अंत' है?", o: ["अनुच्छेद 17", "अनुच्छेद 15", "अनुच्छेद 19", "अनुच्छेद 21"], a: 0, y: "CHSL PYQ 2023", exp: "अनुच्छेद 17 अस्पृश्यता का अंत करता है।" },
-    { q: "सत्त्रिया शास्त्रीय नृत्य किस राज्य से संबंधित है?", o: ["असम", "मणिपुर", "ओडिशा", "केरल"], a: 0, y: "CHSL PYQ 2024", exp: "सत्त्रिया असम का शास्त्रीय नृत्य है।" },
-    { q: "[Current Affairs 2026] वर्ष 2026 में ब्रिक्स (BRICS) शिखर सम्मेलन की अध्यक्षता किसने की?", o: ["भारत", "ब्राजील", "रूस", "दक्षिण अफ्रीका"], a: 0, y: "CA 2026", exp: "2026 में ब्रिक्स शिखर सम्मेलन की मेजबानी और अध्यक्षता भारत ने की।" }
-  ];
-  const chslMathsPool = [
-    { q: "यदि x + 1/x = 5 है, तो x³ + 1/x³ का मान क्या होगा?", o: ["110", "125", "140", "115"], a: 0, y: "CHSL PYQ 2024", exp: "5³ - 3(5) = 125 - 15 = 110।" },
-    { q: "A किसी कार्य को 12 दिन और B 18 दिन में करता है। दोनों मिलकर कार्य कितने दिन में करेंगे?", o: ["7.2 दिन", "6.5 दिन", "8 दिन", "7.5 दिन"], a: 0, y: "CHSL PYQ 2023", exp: "36 / (3 + 2) = 36 / 5 = 7.2 दिन।" },
-    { q: "20% और 10% की दो क्रमिक छूटों के समतुल्य एकल छूट क्या होगी?", o: ["28%", "30%", "25%", "27%"], a: 0, y: "CHSL PYQ 2024", exp: "20 + 10 - (20×10)/100 = 28%।" },
-    { q: "₹8,000 पर 10% वार्षिक दर से 2 वर्ष का चक्रवृद्धि ब्याज कितना होगा?", o: ["₹1,680", "₹1,600", "₹1,720", "₹1,540"], a: 0, y: "CHSL PYQ 2021", exp: "2 वर्ष का प्रभावी CI = 21% => 8000 का 21% = ₹1,680।" },
-    { q: "एक वर्ग का विकर्ण 10√2 सेमी है। वर्ग का परिमाप क्या होगा?", o: ["40 सेमी", "20 सेमी", "40√2 सेमी", "30 सेमी"], a: 0, y: "CHSL PYQ 2025", exp: "भुजा = 10 सेमी, परिमाप = 4 × 10 = 40 सेमी।" }
-  ];
-  const chslEnglishPool = [
-    { q: "Select the SYNONYM of 'BENEVOLENT':", o: ["Generous", "Cruel", "Selfish", "Hostile"], a: 0, y: "CHSL PYQ 2024", exp: "Benevolent means kind and generous (परोपकारी)." },
-    { q: "Select the ANTONYM of 'EPHEMERAL':", o: ["Permanent", "Transient", "Fleeting", "Brief"], a: 0, y: "CHSL PYQ 2025", exp: "Ephemeral means short-lived; opposite is Permanent." },
-    { q: "Idiom: 'To burn the midnight oil'", o: ["To work or study late into the night", "To waste money", "To start a fire", "To quarrel"], a: 0, y: "CHSL PYQ 2023", exp: "देर रात तक मेहनत करना या पढ़ना।" },
-    { q: "One-word substitution: 'A person who speaks many languages'", o: ["Polyglot", "Monolingual", "Introvert", "Altruist"], a: 0, y: "CHSL PYQ 2022", exp: "Polyglot = बहुभाषी।" },
-    { q: "Idiom: 'Once in a blue moon'", o: ["Very rarely", "Every month", "During eclipse", "Frequently"], a: 0, y: "CHSL PYQ 2025", exp: "Once in a blue moon = बहुत कम / कभी-कभार।" }
+  const chslYearEntries = [
+    { year: 2025, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook" },
+    { year: 2024, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook" },
+    { year: 2023, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook" },
+    { year: 2022, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook" },
+    { year: 2021, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook" },
+    { year: 2020, url: "https://docs.aglasem.com/org/ssc/ssc-chsl/question-paper?utm_source=chatgpt.com", src: "AglaSem" },
+    { year: 2019, url: "https://docs.aglasem.com/org/ssc/ssc-chsl/question-paper?utm_source=chatgpt.com", src: "AglaSem" },
+    { year: 2018, url: "https://docs.aglasem.com/org/ssc/ssc-chsl/question-paper?utm_source=chatgpt.com", src: "AglaSem" },
+    { year: 2017, url: "https://docs.aglasem.com/org/ssc/ssc-chsl/question-paper?utm_source=chatgpt.com", src: "AglaSem" }
   ];
 
-  function generateChslSetQuestions(setNum) {
-    const out = [];
-    const buildSec = (pool, subj, startIdx) => {
-      for (let i = 0; i < 25; i++) {
-        const base = pool[(i + setNum) % pool.length];
-        const shift = (setNum + i) % 4;
-        const opts = [];
-        let ansIdx = 0;
-        for (let k = 0; k < 4; k++) {
-          const orig = (k + shift) % 4;
-          opts.push(base.o[orig]);
-          if (orig === base.a) ansIdx = k;
-        }
-        out.push({ id: startIdx + i + 1, subject: subj, q: setNum === 1 ? base.q : `[Set ${setNum}] ${base.q}`, options: opts, ans: ansIdx, year: base.y, exp: base.exp });
-      }
-    };
-    buildSec(chslReasoningPool, "Reasoning (रीजनिंग)", 0);
-    buildSec(chslGkPool, "GK & 2026 CA", 25);
-    buildSec(chslMathsPool, "Maths (गणित)", 50);
-    buildSec(chslEnglishPool, "English Language", 75);
-    return out;
-  }
-
-  const chslCurrentAffairsHindi = [
-    { cat: "बजट 2026-27", title: "केंद्रीय बजट 2026-27 के मुख्य बिंदु", pts: ["1 फरवरी 2026 को प्रस्तुत बजट में गरीब, युवा, अन्नदाता और नारी पर विशेष फोकस रखा गया।", "बुनियादी ढांचे, रेलवे, डिजिटल पब्लिक इंफ्रास्ट्रक्चर, AI और सेमीकंडक्टर को बढ़ावा दिया गया।", "राष्ट्रीय हरित हाइड्रोजन मिशन और MSME क्रेडिट गारंटी को मजबूती मिली।"] },
-    { cat: "खेल व पुरस्कार 2026", title: "खेल एवं पुरस्कार 2026 (हिंदी नोट्स)", pts: ["ICC पुरुष T20 विश्व कप 2026 की मेजबानी भारत और श्रीलंका ने संयुक्त रूप से की।", "खेलो इंडिया यूथ गेम्स 2026 का आयोजन हैदराबाद (तेलंगाना) में हुआ।", "77वें गणतंत्र दिवस 2026 के अवसर पर पद्म पुरस्कारों की घोषणा की गई।"] },
-    { cat: "विज्ञान, रक्षा व राष्ट्रीय 2026", title: "ISRO, रक्षा अभ्यास एवं प्रमुख नियुक्तियां 2026", pts: ["ISRO ने गगनयान मिशन के अंतर्गत 'व्योममित्र' के साथ परीक्षण उड़ान की दिशा में कदम बढ़ाया।", "भारतीय नौसेना ने विशाखापत्तनम में बहुपक्षीय अभ्यास 'मिलन (MILAN) 2026' आयोजित किया।", "2026 में ब्रिक्स (BRICS) शिखर सम्मेलन की अध्यक्षता भारत ने की और 16वें वित्त आयोग की सिफारिशें प्रभावी हुईं।"] }
-  ];
-
-  let chslState = {
-    viewMode: "hub", activeTab: "mock", setNum: 1, qIdx: 0, questions: [], answers: [], skipped: [], revealAns: false,
-    secLeft: 3600, timer: null, scores: JSON.parse(localStorage.getItem("vikrant_chsl_20sets_scores") || "{}"), caFilter: ""
-  };
-
-  function startChslSet(sNum) {
-    clearInterval(chslState.timer);
-    chslState.setNum = sNum; chslState.questions = generateChslSetQuestions(sNum); chslState.qIdx = 0;
-    chslState.answers = new Array(100).fill(null); chslState.skipped = new Array(100).fill(false);
-    chslState.revealAns = false; chslState.secLeft = 3600; chslState.viewMode = "quiz";
-    chslState.timer = setInterval(() => {
-      chslState.secLeft--;
-      const el = document.getElementById("chslLiveTimer");
-      if (el) {
-        const m = Math.floor(chslState.secLeft / 60), s = chslState.secLeft % 60;
-        el.textContent = `⏱️ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-      }
-      if (chslState.secLeft <= 0) { clearInterval(chslState.timer); finishChslTest(); }
-    }, 1000);
-    renderCurrentView();
-  }
-
-  function finishChslTest() {
-    clearInterval(chslState.timer);
-    let correct = 0, wrong = 0, skipped = 0;
-    for (let i = 0; i < 100; i++) {
-      if (chslState.answers[i] === null) skipped++;
-      else if (chslState.answers[i] === chslState.questions[i].ans) correct++;
-      else wrong++;
-    }
-    const net = (correct * 2) - (wrong * 0.5);
-    const grade = net >= 160 ? "A+" : net >= 135 ? "A" : net >= 105 ? "B" : net >= 75 ? "C" : "D";
-    chslState.scores[chslState.setNum] = { score: net.toFixed(2), grade, correct, wrong, skipped };
-    localStorage.setItem("vikrant_chsl_20sets_scores", JSON.stringify(chslState.scores));
-    chslState.viewMode = "result"; renderCurrentView();
-  }
-
-  function renderChslHubHTML() {
-    const caTabActive = chslState.activeTab === "ca";
-    const topBar = `
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-        <button class="btn ${!caTabActive ? 'btn-primary' : ''}" onclick="chslState.activeTab='mock'; chslState.viewMode='hub'; renderCurrentView();">📝 SSC CHSL 20 Mock Sets (100 Qs/Set)</button>
-        <button class="btn ${caTabActive ? 'btn-warn' : ''}" onclick="chslState.activeTab='ca'; renderCurrentView();">📰 2026 Current Affairs Notes (हिंदी में)</button>
-      </div>
-    `;
-
-    if (caTabActive) {
-      const qTxt = (chslState.caFilter || "").toLowerCase().trim();
-      const filteredCa = chslCurrentAffairsHindi.filter(item => !qTxt || (item.title + " " + item.cat + " " + item.pts.join(" ")).toLowerCase().includes(qTxt));
-      return `
-        <div class="bseb-portal-box">
-          <h2 style="color:var(--accent-5);">📰 SSC CHSL 2026 — करेंट अफेयर्स नोट्स (हिंदी में)</h2>
-          ${topBar}
-          <input type="text" placeholder="🔍 2026 करेंट अफेयर्स खोजें..." value="${chslState.caFilter}" oninput="chslState.caFilter=this.value; renderCurrentView();" style="max-width:400px; margin-bottom:12px;" />
-          <div class="grid layout-auto">
-            ${filteredCa.map((c, i) => `
-              <div class="card c-${i % 8}">
-                <div class="card-body">
-                  <span style="font-size:0.72rem; color:var(--accent-5); font-weight:700;">${c.cat}</span>
-                  <div class="card-title">${c.title}</div>
-                  <ul style="padding-left:18px; font-size:0.82rem; color:var(--text-muted); display:flex; flex-direction:column; gap:6px; margin-top:6px;">
-                    ${c.pts.map(p => `<li>${p}</li>`).join("")}
-                  </ul>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `;
-    }
-
-    if (chslState.viewMode === "quiz") {
-      const qObj = chslState.questions[chslState.qIdx], ch = chslState.answers[chslState.qIdx], letters = ["A", "B", "C", "D"];
-      const m = Math.floor(chslState.secLeft / 60), s = chslState.secLeft % 60;
-      const optsHtml = qObj.options.map((o, idx) => {
-        let cls = "bseb-opt-row";
-        if (chslState.revealAns && idx === qObj.ans) cls += " correct";
-        else if (chslState.revealAns && idx === ch && ch !== qObj.ans) cls += " wrong";
-        else if (idx === ch) cls += " selected";
-        return `<div class="${cls}" onclick="chslState.answers[chslState.qIdx]=(chslState.answers[chslState.qIdx]===${idx}?null:${idx}); chslState.skipped[chslState.qIdx]=false; renderCurrentView();"><strong>${letters[idx]}</strong><span style="flex:1;">${o}</span></div>`;
-      }).join("");
-
-      let palHtml = "";
-      for (let i = 0; i < 100; i++) {
-        let pCls = "bseb-pbtn";
-        if (i === chslState.qIdx) pCls += " active";
-        if (chslState.answers[i] !== null) pCls += " ans";
-        else if (chslState.skipped[i]) pCls += " skip";
-        palHtml += `<button class="${pCls}" onclick="chslState.qIdx=${i}; chslState.revealAns=false; renderCurrentView();">${i + 1}</button>`;
-      }
-
-      return `
-        <div class="bseb-portal-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid var(--border); padding-bottom:10px;">
-            <div><button class="btn btn-sm" onclick="clearInterval(chslState.timer); chslState.viewMode='hub'; renderCurrentView();">← सभी 20 सेट्स</button> <strong>SSC CHSL Mock Set #${chslState.setNum}</strong></div>
-            <div id="chslLiveTimer" class="timer-pill" style="color:var(--accent-5); border-color:var(--accent-5);">⏱️ ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}</div>
-          </div>
-          <div class="bseb-quiz-wrap">
-            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:18px;">
-              <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:0.82rem; color:var(--accent-1);"><strong>प्रश्न ${chslState.qIdx + 1} / 100 (${qObj.subject})</strong><span>${qObj.year}</span></div>
-              <div style="font-size:1.05rem; font-weight:700; margin-bottom:16px;">${qObj.q}</div>
-              <div>${optsHtml}</div>
-              ${chslState.revealAns ? `<div class="readme-box" style="border-left-color:#22c55e; margin-top:10px;"><strong>सही उत्तर: (${letters[qObj.ans]}) ${qObj.options[qObj.ans]}</strong><div style="margin-top:4px; color:var(--text-muted);">व्याख्या: ${qObj.exp}</div></div>` : ""}
-              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
-                <button class="btn" onclick="if(chslState.qIdx>0){chslState.qIdx--; chslState.revealAns=false; renderCurrentView();}" ${chslState.qIdx===0?"disabled":""}>⬅️ Back</button>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button class="btn btn-warn" onclick="chslState.answers[chslState.qIdx]=null; chslState.skipped[chslState.qIdx]=true; if(chslState.qIdx<99)chslState.qIdx++; chslState.revealAns=false; renderCurrentView();">⏭️ Skip</button>
-                  <button class="btn" onclick="chslState.revealAns=!chslState.revealAns; renderCurrentView();">${chslState.revealAns ? "🙈 Hide" : "👁️ Answer"}</button>
-                  <button class="btn btn-primary" onclick="if(chslState.qIdx<99){chslState.qIdx++; chslState.revealAns=false; renderCurrentView();}else{finishChslTest();}">Next ➡️</button>
-                  <button class="btn btn-success" onclick="finishChslTest()">✅ Submit</button>
-                </div>
-              </div>
-            </div>
-            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:12px; height:fit-content;">
-              <strong style="font-size:0.84rem; color:var(--accent-1);">प्रश्न पैलेट (1–100)</strong>
-              <div class="bseb-palette" style="max-height:280px; overflow-y:auto;">${palHtml}</div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    if (chslState.viewMode === "result") {
-      const r = chslState.scores[chslState.setNum] || { score: "0.00", grade: "D", correct: 0, wrong: 0, skipped: 100 };
-      return `
-        <div class="bseb-portal-box" style="text-align:center;">
-          <h2 style="color:var(--accent-1);">📊 SSC CHSL Mock Set #${chslState.setNum} — परिणाम</h2>
-          <div style="font-size:2.2rem; font-weight:800; color:var(--accent-4); margin:10px 0;">${r.score} / 200 (Grade ${r.grade})</div>
-          <p style="font-size:0.9rem; color:var(--text-muted);">✅ सही (+2): ${r.correct} | ❌ गलत (-0.50): ${r.wrong} | ⏭️ छोड़े गए: ${r.skipped}</p>
-          <div style="display:flex; gap:10px; justify-content:center; margin-top:14px;">
-            <button class="btn btn-primary" onclick="startChslSet(${chslState.setNum})">🔄 पुनः प्रयास करें</button>
-            <button class="btn" onclick="chslState.viewMode='hub'; renderCurrentView();">📚 सभी 20 सेट्स देखें</button>
-          </div>
-        </div>
-      `;
-    }
-
-    let setsCards = "";
-    for (let s = 1; s <= 20; s++) {
-      const prev = chslState.scores[s];
-      setsCards += `
-        <div class="bseb-set-card">
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="color:var(--accent-1);">📋 SSC CHSL Mock Set #${s}</strong><span style="font-size:0.72rem; color:var(--text-muted);">100 MCQs</span></div>
-            <p style="font-size:0.78rem; color:var(--text-muted);">PYQ (2017–2025) + CA 2026 • +2 / -0.50</p>
-            ${prev ? `<div style="font-size:0.78rem; color:var(--accent-4); margin-top:5px; font-weight:700;">✔ स्कोर: ${prev.score}/200 (Grade ${prev.grade})</div>` : ""}
-          </div>
-          <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="startChslSet(${s})">▶ सेट ${s} शुरू करें</button>
-        </div>
-      `;
-    }
-
-    return `<div class="bseb-portal-box"><h2 style="color:var(--accent-1);">🏛️ SSC CHSL 2026 Mock Test Portal — 20 सेट्स एवं 2026 करेंट अफेयर्स</h2>${topBar}<div class="bseb-set-grid">${setsCards}</div></div>`;
-  }
-
-  /* =========================================================================
-     SSC CHSL 2025–2017 PYQ LINKS & OTHER EXAMS DEFAULT DATA (NO DUPLICATE YEARS)
-     ========================================================================= */
-  const chslPyqYears = [
-    { year: 2025, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook PYQ" },
-    { year: 2024, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook PYQ" },
-    { year: 2023, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook PYQ" },
-    { year: 2022, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook PYQ" },
-    { year: 2021, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook PYQ" },
-    { year: 2020, url: "https://docs.aglasem.com/org/ssc/ssc-chsl/question-paper?utm_source=chatgpt.com", src: "AglaSem Question Paper" },
-    { year: 2019, url: "https://docs.aglasem.com/org/ssc/ssc-chsl/question-paper?utm_source=chatgpt.com", src: "AglaSem Question Paper" },
-    { year: 2018, url: "https://docs.aglasem.com/org/ssc/ssc-chsl/question-paper?utm_source=chatgpt.com", src: "AglaSem Question Paper" },
-    { year: 2017, url: "https://docs.aglasem.com/org/ssc/ssc-chsl/question-paper?utm_source=chatgpt.com", src: "AglaSem Question Paper" }
-  ];
-
-  // पिक्चर 1 के अनुसार सेट 1-9 में वर्ष दोहराव (repetition) हटाया गया — हर वर्ष (2025 से 2017) केवल एक ही बार!
-  const chslSets = [
-    ...chslPyqYears.map((item, idx) => ({
-      id: `f_chsl_s${idx + 1}`,
-      parentId: "f_chsl",
-      name: `SSC CHSL PYQ सेट ${idx + 1} (${item.year} पेपर)`,
-      icon: "📋",
-      pic: "",
-      readme: `SSC CHSL ${item.year} पिछले वर्ष के प्रश्न पत्र (${item.src}) — अंदर खोलें या सीधा लिंक देखें।`
-    })),
-    ...Array.from({ length: 11 }, (_, j) => {
-      const sNum = j + 10;
-      return {
-        id: `f_chsl_s${sNum}`,
-        parentId: "f_chsl",
-        name: `SSC CHSL स्पेशल प्रैक्टिस सेट ${sNum} (मॉडल पेपर #${sNum})`,
-        icon: "📝",
-        pic: "",
-        readme: `SSC CHSL 2026 परीक्षा पैटर्न आधारित विशेष प्रैक्टिस सेट #${sNum}।`
-      };
-    })
-  ];
-
-  const chslPyqFiles = chslPyqYears.map((item, idx) => ({
-    id: `fl_chsl_pyq_${item.year}`,
-    folderId: `f_chsl_s${idx + 1}`,
-    title: `SSC CHSL ${item.year} Previous Year Question Paper (${item.src})`,
-    type: "link_drive",
-    url: item.url,
+  const chslYearFolders = chslYearEntries.map(entry => ({
+    id: `f_chsl_yr_${entry.year}`,
+    parentId: "f_chsl",
+    name: `SSC CHSL ${entry.year}`,
+    icon: "📁",
     pic: "",
-    readme: `${item.year} के सभी शिफ्ट के प्रश्न पत्र एवं उत्तर कुंजी (${item.src})।`
+    readme: `SSC CHSL ${entry.year} प्रश्न पत्र लिंक (${entry.src})`
   }));
 
-  const ntpcSets = Array.from({ length: 10 }, (_, i) => ({
-    id: `f_ntpc_s${i + 1}`, parentId: "f_ntpc", name: `RRB NTPC प्रैक्टिस सेट ${i + 1} (Set ${i + 1})`, icon: "🚂", pic: "",
-    readme: `RRB NTPC CBT-1 / CBT-2 प्रैक्टिस सेट ${i + 1} — सामान्य जागरूकता, गणित और रीजनिंग।`
+  const chslYearFiles = chslYearEntries.map(entry => ({
+    id: `fl_chsl_yr_${entry.year}`,
+    folderId: `f_chsl_yr_${entry.year}`,
+    title: `SSC CHSL ${entry.year} Previous Year Paper (${entry.src})`,
+    type: "link_drive",
+    url: entry.url,
+    pic: "",
+    readme: `SSC CHSL ${entry.year} लिंक (${entry.src})`
+  }));
+
+  const ntpcFolders = Array.from({ length: 10 }, (_, i) => ({
+    id: `f_ntpc_s${i + 1}`, parentId: "f_ntpc", name: `RRB NTPC प्रैक्टिस ${i + 1}`, icon: "🚂", pic: "",
+    readme: `RRB NTPC CBT-1 / CBT-2 प्रैक्टिस ${i + 1}।`
   }));
 
   const DEFAULT_STATE = {
@@ -625,15 +378,15 @@
     timerEnabled: true,
     timerMinutes: 90,
     folders: [
-      { id: "f_ntpc", parentId: "root", name: "1. RRB NTPC परीक्षा हब (10 प्रैक्टिस सेट)", icon: "🚂", pic: "", readme: "RRB NTPC परीक्षा का संपूर्ण विवरण (हिंदी में) + 10 प्रैक्टिस सेट।", specialView: "ntpc_detail" },
-      { id: "f_chsl", parentId: "root", name: "2. SSC CHSL परीक्षा हब (2017–2025 PYQ + 20 Mock Sets)", icon: "🏛️", pic: "", readme: "SSC CHSL 2025 से 2017 तक के पिछले वर्ष के पेपर लिंक, 20 मॉक सेट एवं 2026 करेंट अफेयर्स नोट्स।", specialView: "chsl_detail" },
-      { id: "f_vs_notes", parentId: "root", name: "3. VS Notes (YouTube लेक्चर & Telegram लिंक)", icon: "📓", pic: "", readme: "VS Notes फ़ोल्डर — Telegram चैनल लिंक और YouTube वीडियो लेक्चर।" },
-      { id: "f_other", parentId: "root", name: "4. अन्य अध्ययन सामग्री (PDF, Links & Custom Files)", icon: "🗂️", pic: "", readme: "यहाँ सीधे PDF, फ़ाइलें और लिंक जोड़ें या 1-Line / Multiple व्यू में देखें।" },
-      ...ntpcSets,
-      ...chslSets
+      { id: "f_ntpc", parentId: "root", name: "1. RRB NTPC परीक्षा हब", icon: "🚂", pic: "", readme: "RRB NTPC परीक्षा का संपूर्ण विवरण (हिंदी में) एवं प्रैक्टिस फ़ोल्डर।", specialView: "ntpc_detail" },
+      { id: "f_chsl", parentId: "root", name: "2. SSC CHSL परीक्षा हब (2025–2017)", icon: "🏛️", pic: "", readme: "SSC CHSL 2025 से 2017 तक के नए फ़ोल्डर और लिंक्स (1 से 20 सेट हटाए गए हैं)।", specialView: "chsl_detail" },
+      { id: "f_vs_notes", parentId: "root", name: "3. VS Notes (YouTube & Telegram)", icon: "📓", pic: "", readme: "VS Notes फ़ोल्डर — Telegram चैनल लिंक और YouTube वीडियो लेक्चर।" },
+      { id: "f_other", parentId: "root", name: "4. अन्य अध्ययन सामग्री (PDF & Links)", icon: "🗂️", pic: "", readme: "यहाँ सीधे PDF, फ़ाइलें और लिंक जोड़ें या 1-Line / Multiple व्यू में देखें।" },
+      ...ntpcFolders,
+      ...chslYearFolders
     ],
     files: [
-      ...chslPyqFiles,
+      ...chslYearFiles,
       { id: "fl_vs_yt", folderId: "f_vs_notes", title: "VS Notes YouTube क्लास (In-App Video Player)", type: "link_yt", url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ", pic: "", readme: "यूट्यूब वीडियो लेक्चर।" },
       { id: "fl_vs_tg", folderId: "f_vs_notes", title: "VS Notes Telegram चैनल लिंक", type: "link_tg", url: "https://t.me/vikrantstudy", pic: "", readme: "टेलीग्राम चैनल लिंक।" }
     ]
@@ -643,28 +396,46 @@
     const saved = localStorage.getItem("vikrant_other_exams_app_v1");
     if (saved) {
       const parsed = JSON.parse(saved);
-      // बिना किसी डेटा लॉस के 2017–2025 PYQ फ़ोल्डर और लिंक को सुरक्षित रूप से सिंक करें
-      chslSets.forEach(defFld => {
-        const existing = (parsed.folders || []).find(f => f.id === defFld.id);
-        if (existing) {
-          existing.name = defFld.name; // बिना दोहराव वाला नाम अपडेट करें
-          if (!existing.readme) existing.readme = defFld.readme;
-        } else {
-          parsed.folders.push(defFld);
+      parsed.folders = parsed.folders || [];
+      parsed.files = parsed.files || [];
+
+      // 1 से 20 पुराने सेट फ़ोल्डर व उनकी फ़ाइलें हटाएं (बिना किसी अन्य डेटा लॉस के)
+      const oldSetFolderIds = new Set(
+        parsed.folders
+          .filter(f => f.parentId === "f_chsl" && /^f_chsl_s\d+$/.test(f.id))
+          .map(f => f.id)
+      );
+      if (oldSetFolderIds.size > 0) {
+        parsed.folders = parsed.folders.filter(f => !oldSetFolderIds.has(f.id));
+        parsed.files = parsed.files.filter(fl => !oldSetFolderIds.has(fl.folderId));
+      }
+
+      // मुख्य SSC CHSL फ़ोल्डर का विवरण अपडेट करें
+      const mainChsl = parsed.folders.find(f => f.id === "f_chsl");
+      if (mainChsl) {
+        mainChsl.name = "2. SSC CHSL परीक्षा हब (2025–2017)";
+        mainChsl.readme = "SSC CHSL 2025 से 2017 तक के नए फ़ोल्डर और लिंक्स।";
+      }
+
+      // 2025 से 2017 तक के नए फ़ोल्डर व लिंक सुरक्षित जोड़ें
+      chslYearFolders.forEach(yrFld => {
+        if (!parsed.folders.some(f => f.id === yrFld.id)) {
+          parsed.folders.push(structuredClone(yrFld));
         }
       });
-      chslPyqFiles.forEach(defFl => {
-        if (!(parsed.files || []).some(fl => fl.id === defFl.id)) {
-          parsed.files.push(defFl);
+      chslYearFiles.forEach(yrFl => {
+        if (!parsed.files.some(fl => fl.id === yrFl.id)) {
+          parsed.files.push(structuredClone(yrFl));
         }
       });
+
       return parsed;
     }
     return structuredClone(DEFAULT_STATE);
   }
 
   let appState = loadSafeState();
-  saveState(); // मर्ज किए गए डेटा को तुरंत सुरक्षित सहेजें
+  saveState();
 
   let isAdmin = false;
   let currentFolderId = "root";
@@ -759,14 +530,14 @@
     if (folder.specialView === "chsl_detail") {
       return `
         <div class="panel">
-          <h2>🏛️ SSC CHSL — परीक्षा विवरण, 2017–2025 PYQ फ़ोल्डर एवं 20 Mock Sets</h2>
+          <h2>🏛️ SSC CHSL — परीक्षा विवरण एवं 2025–2017 PYQ लिंक</h2>
           <table>
             <tr><th>चरण / विषय</th><th>विवरण (Hindi)</th></tr>
             <tr><td><strong>परीक्षा पैटर्न</strong></td><td><strong>Tier-I</strong> (100 प्रश्न, 200 अंक, 60 मिनट — Reasoning, GK & CA, Maths, English) एवं <strong>Tier-II</strong>।</td></tr>
             <tr><td><strong>अंक योजना</strong></td><td>सही उत्तर पर <strong>+2.00 अंक</strong> तथा गलत उत्तर पर <strong>-0.50 अंक</strong> की नेगेटिव मार्किंग।</td></tr>
+            <tr><td><strong>वर्षवार फ़ोल्डर (2025–2017)</strong></td><td>ऊपर दिए गए सभी वर्षवार फ़ोल्डरों में सीधे प्रश्न पत्र के लिंक उपलब्ध हैं।</td></tr>
           </table>
         </div>
-        ${renderChslHubHTML()}
       `;
     }
     return "";
@@ -839,7 +610,6 @@
         <div class="grid ${layoutCls}">
       `;
       childFolders.forEach((f, idx) => {
-        // अगर फ़ोल्डर के अंदर कोई सीधा लिंक है तो त्वरित बटन भी दिखाएं
         const firstLinkFile = appState.files.find(fl => fl.folderId === f.id && fl.url);
         html += `
           <div class="card c-${idx % 8}">
