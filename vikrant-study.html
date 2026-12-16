@@ -3,29 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vikrant Study — RRB NTPC, SSC CHSL, VS Notes एवं अन्य अध्ययन फ़ाइलें</title>
+  <title>Vikrant Study — RRB NTPC, SSC CHSL, VS Notes एवं कस्टम अध्ययन हब</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-main: #090d16; --bg-card: #111827; --bg-card-hover: #1a2336; --bg-input: #0f172a;
       --text-main: #f8fafc; --text-muted: #94a3b8; --border: #1e293b;
       --accent-1: #38bdf8; --accent-2: #818cf8; --accent-3: #f472b6; --accent-4: #34d399; --accent-5: #fbbf24;
-      --danger: #ef4444; --grad: linear-gradient(135deg, #38bdf8, #818cf8, #f472b6);
+      --danger: #ef4444; --grad: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
     }
     [data-theme="emerald"] {
       --bg-main: #06110e; --bg-card: #0c1f1a; --bg-card-hover: #132e27; --bg-input: #081713;
       --accent-1: #10b981; --accent-2: #06b6d4; --accent-3: #a3e635; --accent-4: #f59e0b; --accent-5: #38bdf8;
-      --grad: linear-gradient(135deg, #10b981, #06b6d4, #a3e635);
     }
     [data-theme="royal"] {
       --bg-main: #0f0a14; --bg-card: #1b1224; --bg-card-hover: #261933; --bg-input: #140c1c;
       --accent-1: #f59e0b; --accent-2: #f43f5e; --accent-3: #c084fc; --accent-4: #38bdf8; --accent-5: #10b981;
-      --grad: linear-gradient(135deg, #f59e0b, #f43f5e, #c084fc);
     }
     [data-theme="obsidian"] {
       --bg-main: #0b0b0f; --bg-card: #16161e; --bg-card-hover: #21212c; --bg-input: #101016;
       --accent-1: #ec4899; --accent-2: #8b5cf6; --accent-3: #06b6d4; --accent-4: #10b981; --accent-5: #f59e0b;
-      --grad: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif; }
@@ -38,27 +35,28 @@
     }
     .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }
     .brand-logo { width: 42px; height: 42px; border-radius: 12px; background: var(--grad); display: grid; place-items: center; font-weight: 900; color: #090d16; font-size: 18px; flex-shrink: 0; }
-    .brand h1 { font-size: 1.18rem; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
-    .brand span { font-size: 0.74rem; color: var(--text-muted); display: block; }
+    .brand h1 { font-size: 1.15rem; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+    .brand span { font-size: 0.73rem; color: var(--text-muted); display: block; }
 
-    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .timer-pill { display: flex; align-items: center; gap: 7px; background: var(--bg-input); border: 1px solid var(--accent-1); padding: 5px 11px; border-radius: 10px; font-weight: 700; }
+    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .timer-pill { display: flex; align-items: center; gap: 6px; background: var(--bg-input); border: 1px solid var(--accent-1); padding: 5px 10px; border-radius: 10px; font-weight: 700; }
     .timer-pill.off { display: none; }
-    .timer-time { font-family: monospace; font-size: 1rem; color: var(--accent-1); }
+    .timer-time { font-family: monospace; font-size: 0.98rem; color: var(--accent-1); }
 
     .btn {
-      padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main);
-      cursor: pointer; font-size: 0.81rem; font-weight: 600; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+      padding: 7px 11px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main);
+      cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
     }
     .btn:hover:not(:disabled) { background: var(--bg-card-hover); border-color: var(--accent-1); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--grad); color: #090d16; border: none; font-weight: 700; }
-    .btn-danger { background: rgba(239, 68, 68, 0.16); border-color: var(--danger); color: #fca5a5; }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); border-color: var(--danger); color: #fca5a5; }
+    .btn-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.35); border-color: #f87171; }
     .btn-success { background: rgba(16, 185, 129, 0.18); border-color: var(--accent-4); color: #6ee7b7; }
     .btn-warn { background: rgba(251, 191, 36, 0.16); border-color: var(--accent-5); color: #fde68a; }
-    .btn-sm { padding: 5px 9px; font-size: 0.75rem; }
+    .btn-sm { padding: 5px 9px; font-size: 0.74rem; }
 
-    select, input, textarea { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main); padding: 7px 10px; border-radius: 9px; font-size: 0.84rem; width: 100%; }
+    select, input, textarea { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main); padding: 7px 10px; border-radius: 9px; font-size: 0.83rem; width: 100%; }
     select:focus, input:focus, textarea:focus { outline: none; border-color: var(--accent-1); }
 
     .sub-bar {
@@ -69,7 +67,16 @@
     .breadcrumb span { cursor: pointer; color: var(--accent-1); font-weight: 600; }
     .breadcrumb span:last-child { color: var(--text-main); cursor: default; }
 
-    main { padding: 18px; max-width: 1440px; width: 100%; margin: 0 auto; flex: 1; }
+    /* Admin Direct Quick Bar */
+    .admin-quick-bar {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+      border-bottom: 1px solid var(--accent-1);
+      padding: 10px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .quick-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    main { padding: 18px; max-width: 1460px; width: 100%; margin: 0 auto; flex: 1; }
 
     /* 1-Line Row एवं Multiple File Grid कस्टमाइज़ेशन */
     .grid { display: grid; gap: 14px; margin-top: 12px; }
@@ -81,7 +88,7 @@
     @media (max-width: 580px) { .grid.layout-multi-2, .grid.layout-multi-3, .grid.layout-multi-4 { grid-template-columns: 1fr; } }
 
     .grid.layout-oneline { display: flex; flex-direction: column; gap: 8px; }
-    .grid.layout-oneline .card { flex-direction: row; align-items: center; padding: 8px 12px; border-radius: 10px; }
+    .grid.layout-oneline .card { flex-direction: row; align-items: center; padding: 8px 12px; border-radius: 10px; border-top: 1px solid var(--border); border-left: 4px solid var(--accent-1); }
     .grid.layout-oneline .card-thumb { width: 44px; height: 44px; font-size: 1.35rem; border-radius: 8px; flex-shrink: 0; }
     .grid.layout-oneline .card-thumb .badge { display: none; }
     .grid.layout-oneline .card-body { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 0 0 12px; gap: 12px; flex-wrap: wrap; }
@@ -92,7 +99,7 @@
 
     .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: 0.22s; display: flex; flex-direction: column; }
     .card:hover { transform: translateY(-2px); border-color: var(--accent-1); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); }
-    .card-thumb { width: 100%; height: 112px; font-size: 2.1rem; background: var(--bg-input); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .card-thumb { width: 100%; height: 108px; font-size: 2.1rem; background: var(--bg-input); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
     .card-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .badge { position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 20px; font-size: 0.68rem; font-weight: 700; background: rgba(9, 13, 22, 0.88); color: var(--accent-1); border: 1px solid var(--accent-1); }
     .card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
@@ -160,19 +167,28 @@
     <div class="brand-logo">VS</div>
     <div>
       <h1>Vikrant Study — RRB NTPC, SSC CHSL & VS Notes</h1>
-      <span>अन्य परीक्षा हब • 20 Mock Sets & 2026 CA • कस्टम 1-Line / Multiple व्यू</span>
+      <span>परीक्षा हब • 2017–2025 PYQ लिंक • कस्टम 1-Line / Multiple व्यू व थीम</span>
     </div>
   </div>
 
   <div class="header-controls">
-    <!-- 1-Line या Multiple File Show Option -->
+    <!-- यूज़र कस्टमाइज़ेशन: 1-Line या Multiple File Show Option -->
     <select id="viewModeSelect" style="width:auto;" onchange="changeViewMode(this.value)" title="फ़ोल्डर और फ़ाइल दिखाने का तरीका">
-      <option value="oneline">📏 1-Line व्यू (One-Line List)</option>
+      <option value="oneline">📏 1-Line व्यू (एक लाइन में)</option>
       <option value="auto" selected>🗂️ Multiple फ़ाइल (Auto Grid)</option>
       <option value="multi-2">🗂️ Multiple (2 एक साथ)</option>
       <option value="multi-3">🗂️ Multiple (3 एक साथ)</option>
       <option value="multi-4">🗂️ Multiple (4 एक साथ)</option>
     </select>
+
+    <!-- यूज़र कस्टमाइज़ेशन: Main Theme + Custom Color -->
+    <select id="themeSelect" style="width:auto;" onchange="changeTheme(this.value)" title="मुख्य थीम बदलें">
+      <option value="cyber">🎨 साइबर डार्क</option>
+      <option value="emerald">🎨 एमराल्ड डार्क</option>
+      <option value="royal">🎨 रॉयल डार्क</option>
+      <option value="obsidian">🎨 ओब्सीडियन डार्क</option>
+    </select>
+    <input type="color" id="customAccentPicker" value="#38bdf8" style="width:36px; height:33px; padding:2px; cursor:pointer;" onchange="changeCustomAccent(this.value)" title="अपना कस्टम थीम रंग चुनें" />
 
     <div id="timerBox" class="timer-pill">
       <span>⏱️</span>
@@ -180,13 +196,6 @@
       <button class="btn btn-sm" onclick="toggleTimerRun()" id="timerRunBtn">▶</button>
       <button class="btn btn-sm" onclick="resetTimer()">↺</button>
     </div>
-
-    <select id="themeSelect" style="width:auto;" onchange="changeTheme(this.value)" title="थीम कस्टमाइज़ करें">
-      <option value="cyber">🎨 साइबर डार्क</option>
-      <option value="emerald">🎨 एमराल्ड डार्क</option>
-      <option value="royal">🎨 रॉयल डार्क</option>
-      <option value="obsidian">🎨 ओब्सीडियन डार्क</option>
-    </select>
 
     <button class="btn admin-only" onclick="openTimerModal()">⏱️ टाइमर</button>
     <button class="btn admin-only" onclick="openBackupModal()">💾 बैकअप</button>
@@ -198,22 +207,36 @@
 <div class="sub-bar">
   <div class="breadcrumb" id="breadcrumb"></div>
   <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-    <input type="text" id="searchInput" placeholder="🔍 सेट, नोट्स या फ़ाइल खोजें..." style="width:205px;" oninput="renderCurrentView()" />
+    <input type="text" id="searchInput" placeholder="🔍 सेट, वर्ष (2017-2025) या फ़ाइल खोजें..." style="width:225px;" oninput="renderCurrentView()" />
     <label class="btn btn-warn" style="cursor:pointer;">
-      📕 Direct PDF <input type="file" accept="application/pdf,.pdf" style="display:none;" onchange="handleDirectPdfAdd(this)" />
+      📕 Direct PDF <input type="file" accept="application/pdf,.pdf" multiple style="display:none;" onchange="handleDirectPdfAdd(this)" />
     </label>
     <label class="btn btn-success admin-only" style="cursor:pointer;">
-      📂 Direct File <input type="file" style="display:none;" onchange="handleDirectFileAdd(this)" />
+      📂 Direct Multi-Files <input type="file" multiple style="display:none;" onchange="handleDirectFileAdd(this)" />
     </label>
     <button class="btn btn-primary admin-only" onclick="openFolderModal()">📁 + नया फ़ोल्डर</button>
     <button class="btn btn-success admin-only" onclick="openFileModal()">🔗 + लिंक / फ़ाइल</button>
   </div>
 </div>
 
+<!-- एडमिन डायरेक्ट कंट्रोल बार (Direct Folder + Link Add और Bulk Delete) -->
+<div class="admin-quick-bar admin-only">
+  <div class="quick-group">
+    <strong style="color:var(--accent-1); font-size:0.82rem;">⚡ एडमिन डायरेक्ट फ़ोल्डर + लिंक:</strong>
+    <input type="text" id="directFldName" placeholder="फ़ोल्डर का नाम (उदा. SSC CHSL 2026)" style="width:190px;" />
+    <input type="text" id="directFldLink" placeholder="सीधा लिंक URL (https://...)" style="width:230px;" />
+    <button class="btn btn-primary btn-sm" onclick="addDirectFolderWithLink()">➕ फ़ोल्डर व लिंक जोड़ें</button>
+  </div>
+  <div class="quick-group">
+    <button class="btn btn-danger btn-sm" onclick="deleteCurrentFolderAllFiles()">🗑️ इस फ़ोल्डर की सभी फ़ाइलें हटाएं</button>
+    <button class="btn btn-danger btn-sm" onclick="deleteCurrentFolderSubfolders()">🗑️ सभी सब-फ़ोल्डर हटाएं</button>
+  </div>
+</div>
+
 <main id="appMain"></main>
 
 <footer>
-  Vikrant Study — RRB NTPC, SSC CHSL (20 Mock Sets & 2026 CA), VS Notes एवं कस्टम फ़ाइल मैनेजर (1-Line एवं Multiple View)
+  Vikrant Study — RRB NTPC, SSC CHSL (2017–2025 PYQ लिंक + 20 Mock Sets), VS Notes एवं कस्टम 1-Line / Multiple व्यू
 </footer>
 
 <div id="vsToast" class="vs-toast"></div>
@@ -530,7 +553,7 @@
         <div class="bseb-set-card">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="color:var(--accent-1);">📋 SSC CHSL Mock Set #${s}</strong><span style="font-size:0.72rem; color:var(--text-muted);">100 MCQs</span></div>
-            <p style="font-size:0.78rem; color:var(--text-muted);">PYQ (2020–2026) + CA 2026 • +2 / -0.50</p>
+            <p style="font-size:0.78rem; color:var(--text-muted);">PYQ (2017–2025) + CA 2026 • +2 / -0.50</p>
             ${prev ? `<div style="font-size:0.78rem; color:var(--accent-4); margin-top:5px; font-weight:700;">✔ स्कोर: ${prev.score}/200 (Grade ${prev.grade})</div>` : ""}
           </div>
           <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="startChslSet(${s})">▶ सेट ${s} शुरू करें</button>
@@ -542,32 +565,75 @@
   }
 
   /* =========================================================================
-     OTHER EXAMS & FILES DEFAULT DATA (NTPC + CHSL + VS NOTES + CUSTOM FILES)
+     SSC CHSL 2025–2017 PYQ LINKS & OTHER EXAMS DEFAULT DATA (NO DUPLICATE YEARS)
      ========================================================================= */
+  const chslPyqYears = [
+    { year: 2025, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook PYQ" },
+    { year: 2024, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook PYQ" },
+    { year: 2023, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook PYQ" },
+    { year: 2022, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook PYQ" },
+    { year: 2021, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook PYQ" },
+    { year: 2020, url: "https://docs.aglasem.com/org/ssc/ssc-chsl/question-paper?utm_source=chatgpt.com", src: "AglaSem Question Paper" },
+    { year: 2019, url: "https://docs.aglasem.com/org/ssc/ssc-chsl/question-paper?utm_source=chatgpt.com", src: "AglaSem Question Paper" },
+    { year: 2018, url: "https://docs.aglasem.com/org/ssc/ssc-chsl/question-paper?utm_source=chatgpt.com", src: "AglaSem Question Paper" },
+    { year: 2017, url: "https://docs.aglasem.com/org/ssc/ssc-chsl/question-paper?utm_source=chatgpt.com", src: "AglaSem Question Paper" }
+  ];
+
+  // पिक्चर 1 के अनुसार सेट 1-9 में वर्ष दोहराव (repetition) हटाया गया — हर वर्ष (2025 से 2017) केवल एक ही बार!
+  const chslSets = [
+    ...chslPyqYears.map((item, idx) => ({
+      id: `f_chsl_s${idx + 1}`,
+      parentId: "f_chsl",
+      name: `SSC CHSL PYQ सेट ${idx + 1} (${item.year} पेपर)`,
+      icon: "📋",
+      pic: "",
+      readme: `SSC CHSL ${item.year} पिछले वर्ष के प्रश्न पत्र (${item.src}) — अंदर खोलें या सीधा लिंक देखें।`
+    })),
+    ...Array.from({ length: 11 }, (_, j) => {
+      const sNum = j + 10;
+      return {
+        id: `f_chsl_s${sNum}`,
+        parentId: "f_chsl",
+        name: `SSC CHSL स्पेशल प्रैक्टिस सेट ${sNum} (मॉडल पेपर #${sNum})`,
+        icon: "📝",
+        pic: "",
+        readme: `SSC CHSL 2026 परीक्षा पैटर्न आधारित विशेष प्रैक्टिस सेट #${sNum}।`
+      };
+    })
+  ];
+
+  const chslPyqFiles = chslPyqYears.map((item, idx) => ({
+    id: `fl_chsl_pyq_${item.year}`,
+    folderId: `f_chsl_s${idx + 1}`,
+    title: `SSC CHSL ${item.year} Previous Year Question Paper (${item.src})`,
+    type: "link_drive",
+    url: item.url,
+    pic: "",
+    readme: `${item.year} के सभी शिफ्ट के प्रश्न पत्र एवं उत्तर कुंजी (${item.src})।`
+  }));
+
   const ntpcSets = Array.from({ length: 10 }, (_, i) => ({
     id: `f_ntpc_s${i + 1}`, parentId: "f_ntpc", name: `RRB NTPC प्रैक्टिस सेट ${i + 1} (Set ${i + 1})`, icon: "🚂", pic: "",
     readme: `RRB NTPC CBT-1 / CBT-2 प्रैक्टिस सेट ${i + 1} — सामान्य जागरूकता, गणित और रीजनिंग।`
-  }));
-  const chslSets = Array.from({ length: 20 }, (_, i) => ({
-    id: `f_chsl_s${i + 1}`, parentId: "f_chsl", name: `SSC CHSL PYQ सेट ${i + 1} (${2025 - (i % 11)} पैटर्न)`, icon: "📋", pic: "",
-    readme: `SSC CHSL PYQ सेट #${i + 1}।`
   }));
 
   const DEFAULT_STATE = {
     adminPass: "admin123",
     theme: "cyber",
+    customAccent: "#38bdf8",
     viewMode: "auto", // 'oneline' | 'auto' | 'multi-2' | 'multi-3' | 'multi-4'
     timerEnabled: true,
     timerMinutes: 90,
     folders: [
       { id: "f_ntpc", parentId: "root", name: "1. RRB NTPC परीक्षा हब (10 प्रैक्टिस सेट)", icon: "🚂", pic: "", readme: "RRB NTPC परीक्षा का संपूर्ण विवरण (हिंदी में) + 10 प्रैक्टिस सेट।", specialView: "ntpc_detail" },
-      { id: "f_chsl", parentId: "root", name: "2. SSC CHSL परीक्षा हब (20 Mock Sets + 2026 CA)", icon: "🏛️", pic: "", readme: "SSC CHSL के 20 मॉक सेट (100 MCQ/सेट, +2 / -0.50 मार्किंग, ग्रेडिंग) एवं 2026 करेंट अफेयर्स नोट्स (हिंदी में)।", specialView: "chsl_detail" },
+      { id: "f_chsl", parentId: "root", name: "2. SSC CHSL परीक्षा हब (2017–2025 PYQ + 20 Mock Sets)", icon: "🏛️", pic: "", readme: "SSC CHSL 2025 से 2017 तक के पिछले वर्ष के पेपर लिंक, 20 मॉक सेट एवं 2026 करेंट अफेयर्स नोट्स।", specialView: "chsl_detail" },
       { id: "f_vs_notes", parentId: "root", name: "3. VS Notes (YouTube लेक्चर & Telegram लिंक)", icon: "📓", pic: "", readme: "VS Notes फ़ोल्डर — Telegram चैनल लिंक और YouTube वीडियो लेक्चर।" },
       { id: "f_other", parentId: "root", name: "4. अन्य अध्ययन सामग्री (PDF, Links & Custom Files)", icon: "🗂️", pic: "", readme: "यहाँ सीधे PDF, फ़ाइलें और लिंक जोड़ें या 1-Line / Multiple व्यू में देखें।" },
       ...ntpcSets,
       ...chslSets
     ],
     files: [
+      ...chslPyqFiles,
       { id: "fl_vs_yt", folderId: "f_vs_notes", title: "VS Notes YouTube क्लास (In-App Video Player)", type: "link_yt", url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ", pic: "", readme: "यूट्यूब वीडियो लेक्चर।" },
       { id: "fl_vs_tg", folderId: "f_vs_notes", title: "VS Notes Telegram चैनल लिंक", type: "link_tg", url: "https://t.me/vikrantstudy", pic: "", readme: "टेलीग्राम चैनल लिंक।" }
     ]
@@ -575,22 +641,31 @@
 
   function loadSafeState() {
     const saved = localStorage.getItem("vikrant_other_exams_app_v1");
-    if (saved) return JSON.parse(saved);
-    const oldV3 = localStorage.getItem("vikrant_study_unified_v3");
-    if (oldV3) {
-      const parsed = JSON.parse(oldV3);
-      const state = structuredClone(DEFAULT_STATE);
-      (parsed.files || []).forEach(fl => {
-        if (!["f_mock_paper", "f_mcq_c10"].includes(fl.folderId) && !state.files.some(x => x.id === fl.id)) {
-          state.files.push(fl);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      // बिना किसी डेटा लॉस के 2017–2025 PYQ फ़ोल्डर और लिंक को सुरक्षित रूप से सिंक करें
+      chslSets.forEach(defFld => {
+        const existing = (parsed.folders || []).find(f => f.id === defFld.id);
+        if (existing) {
+          existing.name = defFld.name; // बिना दोहराव वाला नाम अपडेट करें
+          if (!existing.readme) existing.readme = defFld.readme;
+        } else {
+          parsed.folders.push(defFld);
         }
       });
-      return state;
+      chslPyqFiles.forEach(defFl => {
+        if (!(parsed.files || []).some(fl => fl.id === defFl.id)) {
+          parsed.files.push(defFl);
+        }
+      });
+      return parsed;
     }
     return structuredClone(DEFAULT_STATE);
   }
 
   let appState = loadSafeState();
+  saveState(); // मर्ज किए गए डेटा को तुरंत सुरक्षित सहेजें
+
   let isAdmin = false;
   let currentFolderId = "root";
   let viewerObj = null;
@@ -598,7 +673,17 @@
   let timerRef = null;
 
   function saveState() { localStorage.setItem("vikrant_other_exams_app_v1", JSON.stringify(appState)); }
-  function changeTheme(t) { appState.theme = t; document.documentElement.setAttribute("data-theme", t); saveState(); showToast("थीम बदल दी गई है"); }
+  function changeTheme(t) {
+    appState.theme = t;
+    document.documentElement.setAttribute("data-theme", t);
+    document.documentElement.style.removeProperty("--accent-1");
+    saveState(); showToast("थीम बदल दी गई है");
+  }
+  function changeCustomAccent(hex) {
+    appState.customAccent = hex;
+    document.documentElement.style.setProperty("--accent-1", hex);
+    saveState(); showToast("🎨 कस्टम थीम रंग लागू किया गया");
+  }
   function changeViewMode(mode) {
     appState.viewMode = mode; saveState(); renderCurrentView();
     showToast(mode === "oneline" ? "📏 1-Line व्यू चालू किया गया" : "🗂️ Multiple फ़ाइल व्यू चालू किया गया");
@@ -609,7 +694,7 @@
       isAdmin = false; document.body.classList.add("locked"); document.getElementById("adminToggleBtn").textContent = "🔒 एडमिन अनलॉक"; renderCurrentView();
     } else {
       openDialog({ title: "🔒 एडमिन मोड अनलॉक करें", message: "पासवर्ड दर्ज करें (डिफ़ॉल्ट: admin123):", showInput: true, showCancel: true, onConfirm: (p) => {
-        if (p === appState.adminPass) { isAdmin = true; document.body.classList.remove("locked"); document.getElementById("adminToggleBtn").textContent = "🔓 एडमिन खुला है"; renderCurrentView(); }
+        if (p === appState.adminPass) { isAdmin = true; document.body.classList.remove("locked"); document.getElementById("adminToggleBtn").textContent = "🔓 एडमिन खुला है"; renderCurrentView(); showToast("✅ एडमिन मोड अनलॉक हो गया!"); }
         else showToast("❌ गलत पासवर्ड!");
       }});
     }
@@ -640,7 +725,7 @@
     const bc = document.getElementById("breadcrumb"), chain = [];
     let c = appState.folders.find(x => x.id === currentFolderId);
     while (c) { chain.unshift(c); c = appState.folders.find(x => x.id === c.parentId); }
-    let h = `<span onclick="goHome()">🏠 Other Exams & Files होम</span>`;
+    let h = `<span onclick="goHome()">🏠 Vikrant Study होम</span>`;
     chain.forEach(f => { h += ` / <span onclick="openFolder('${f.id}')">${f.icon} ${f.name}</span>`; });
     bc.innerHTML = h;
   }
@@ -674,7 +759,7 @@
     if (folder.specialView === "chsl_detail") {
       return `
         <div class="panel">
-          <h2>🏛️ SSC CHSL — परीक्षा विवरण एवं 20 Mock Sets / 2026 Current Affairs</h2>
+          <h2>🏛️ SSC CHSL — परीक्षा विवरण, 2017–2025 PYQ फ़ोल्डर एवं 20 Mock Sets</h2>
           <table>
             <tr><th>चरण / विषय</th><th>विवरण (Hindi)</th></tr>
             <tr><td><strong>परीक्षा पैटर्न</strong></td><td><strong>Tier-I</strong> (100 प्रश्न, 200 अंक, 60 मिनट — Reasoning, GK & CA, Maths, English) एवं <strong>Tier-II</strong>।</td></tr>
@@ -730,6 +815,7 @@
               <button class="btn btn-sm admin-only" onclick="editFolder('${currFolder.id}')">✏️ एडिट</button>
               <button class="btn btn-sm btn-success admin-only" onclick="openFolderModal()">📁 + सब-फ़ोल्डर</button>
               <button class="btn btn-sm btn-primary admin-only" onclick="openFileModal()">🔗 + लिंक / फ़ाइल</button>
+              <button class="btn btn-sm btn-danger admin-only" onclick="deleteFolder('${currFolder.id}')">🗑️ फ़ोल्डर डिलीट</button>
             </div>
           </div>
           <div class="readme-box">${currFolder.readme}</div>
@@ -737,12 +823,24 @@
       `;
     }
 
-    if (currFolder && currFolder.specialView) html += renderSpecialView(currFolder);
-
+    // सभी फ़ोल्डर (All Folders) दिखाने का सेक्शन सबसे ऊपर
     const childFolders = appState.folders.filter(f => f.parentId === currentFolderId && f.name.toLowerCase().includes(q));
     if (childFolders.length > 0) {
-      html += `<h3 style="color:var(--accent-1); margin-top:10px;">📁 फ़ोल्डर (${childFolders.length})</h3><div class="grid ${layoutCls}">`;
+      html += `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:6px;">
+          <h3 style="color:var(--accent-1);">📁 सभी फ़ोल्डर (${childFolders.length})</h3>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button class="btn btn-sm ${appState.viewMode==='oneline'?'btn-primary':''}" onclick="changeViewMode('oneline')">📏 1-Line</button>
+            <button class="btn btn-sm ${appState.viewMode==='multi-2'?'btn-primary':''}" onclick="changeViewMode('multi-2')">2x</button>
+            <button class="btn btn-sm ${appState.viewMode==='multi-3'?'btn-primary':''}" onclick="changeViewMode('multi-3')">3x</button>
+            <button class="btn btn-sm ${appState.viewMode==='auto'?'btn-primary':''}" onclick="changeViewMode('auto')">Auto Grid</button>
+          </div>
+        </div>
+        <div class="grid ${layoutCls}">
+      `;
       childFolders.forEach((f, idx) => {
+        // अगर फ़ोल्डर के अंदर कोई सीधा लिंक है तो त्वरित बटन भी दिखाएं
+        const firstLinkFile = appState.files.find(fl => fl.folderId === f.id && fl.url);
         html += `
           <div class="card c-${idx % 8}">
             <div class="card-thumb" onclick="openFolder('${f.id}')" style="cursor:pointer;">
@@ -756,9 +854,10 @@
               </div>
               <div class="card-actions">
                 <button class="btn btn-sm btn-primary" onclick="openFolder('${f.id}')">📂 खोलें</button>
+                ${firstLinkFile ? `<a href="${firstLinkFile.url}" target="_blank" class="btn btn-sm btn-success">↗️ सीधा लिंक</a>` : ""}
                 <button class="btn btn-sm" onclick="openReadmeModal('${f.name.replace(/'/g, "")}', '${encodeURIComponent(f.readme || '')}', '${encodeURIComponent(f.pic || '')}')">📖 विवरण</button>
-                <button class="btn btn-sm admin-only" onclick="editFolder('${f.id}')">✏️</button>
-                <button class="btn btn-sm btn-danger admin-only" onclick="deleteFolder('${f.id}')">🗑️</button>
+                <button class="btn btn-sm admin-only" onclick="editFolder('${f.id}')" title="फ़ोल्डर एडिट करें">✏️</button>
+                <button class="btn btn-sm btn-danger admin-only" onclick="deleteFolder('${f.id}')" title="फ़ोल्डर डिलीट करें">🗑️ डिलीट</button>
               </div>
             </div>
           </div>
@@ -767,6 +866,7 @@
       html += `</div>`;
     }
 
+    // इस फ़ोल्डर की फ़ाइलें एवं लिंक
     const folderFiles = appState.files.filter(f => f.folderId === currentFolderId && (f.title.toLowerCase().includes(q) || (f.readme && f.readme.toLowerCase().includes(q))));
     if (folderFiles.length > 0) {
       html += `<h3 style="margin-top:20px; color:var(--accent-3);">📄 फ़ाइलें, PDF एवं लिंक (${folderFiles.length})</h3><div class="grid ${layoutCls}">`;
@@ -790,14 +890,18 @@
                 ${fl.url ? `<a href="${fl.url}" target="_blank" class="btn btn-sm btn-success">↗️ लिंक खोलें</a>` : ""}
                 ${fl.url ? `<button class="btn btn-sm btn-primary" onclick='openViewer(${JSON.stringify(fl).replace(/'/g, "&apos;")})'>🖥️ ऐप में देखें</button>` : ""}
                 <button class="btn btn-sm" onclick="openReadmeModal('${fl.title.replace(/'/g, "")}', '${encodeURIComponent(fl.readme || '')}', '${encodeURIComponent(fl.pic || '')}')">📖</button>
-                <button class="btn btn-sm admin-only" onclick="editFile('${fl.id}')">✏️</button>
-                <button class="btn btn-sm btn-danger admin-only" onclick="deleteFile('${fl.id}')">🗑️</button>
+                <button class="btn btn-sm admin-only" onclick="editFile('${fl.id}')" title="फ़ाइल एडिट करें">✏️</button>
+                <button class="btn btn-sm btn-danger admin-only" onclick="deleteFile('${fl.id}')" title="फ़ाइल डिलीट करें">🗑️ डिलीट</button>
               </div>
             </div>
           </div>
         `;
       });
       html += `</div>`;
+    }
+
+    if (currFolder && currFolder.specialView) {
+      html += `<div style="margin-top:20px;">${renderSpecialView(currFolder)}</div>`;
     }
 
     main.innerHTML = html;
@@ -809,18 +913,73 @@
     btn.parentElement.querySelectorAll(".mcq-opt").forEach((b, idx) => { b.disabled = true; if (idx + 1 === ans) b.classList.add("correct"); else if (idx + 1 === chosen) b.classList.add("wrong"); });
   }
 
+  /* =========================================================================
+     ADMIN DIRECT FOLDER + LINK ADD & MULTI-FILE UPLOAD / BULK DELETE
+     ========================================================================= */
+  function addDirectFolderWithLink() {
+    const name = document.getElementById("directFldName").value.trim();
+    const link = document.getElementById("directFldLink").value.trim();
+    if (!name) { showToast("⚠️ कृपया फ़ोल्डर का नाम लिखें!"); return; }
+    const newFldId = "fld_" + Date.now();
+    appState.folders.push({
+      id: newFldId,
+      parentId: currentFolderId,
+      name: name,
+      icon: "📁",
+      pic: "",
+      readme: link ? `डायरेक्ट फ़ोल्डर और लिंक: ${link}` : `डायरेक्ट फ़ोल्डर: ${name}`
+    });
+    if (link) {
+      let fType = "link_drive";
+      if (link.includes("youtube.com") || link.includes("youtu.be")) fType = "link_yt";
+      else if (link.includes("t.me")) fType = "link_tg";
+      appState.files.push({
+        id: "fl_" + (Date.now() + 1),
+        folderId: newFldId,
+        title: `${name} — सीधा लिंक`,
+        type: fType,
+        url: link,
+        pic: "",
+        readme: `डायरेक्ट लिंक: ${link}`
+      });
+    }
+    document.getElementById("directFldName").value = "";
+    document.getElementById("directFldLink").value = "";
+    saveState(); renderCurrentView();
+    showToast(`✅ फ़ोल्डर '${name}'${link ? " और लिंक" : ""} जुड़ गया!`);
+  }
+
   function handleDirectPdfAdd(input) {
-    const f = input.files[0]; if (!f) return;
-    const r = new FileReader();
-    r.onload = e => { appState.files.push({ id: "pdf_" + Date.now(), folderId: currentFolderId, title: f.name, type: "link_drive", url: e.target.result, pic: "", readme: `Direct PDF: ${f.name}` }); saveState(); renderCurrentView(); input.value = ""; showToast(`📕 PDF '${f.name}' जुड़ गई!`); };
-    r.readAsDataURL(f);
+    const files = Array.from(input.files || []);
+    if (!files.length) return;
+    let done = 0;
+    files.forEach((f, idx) => {
+      const r = new FileReader();
+      r.onload = e => {
+        appState.files.push({ id: "pdf_" + Date.now() + "_" + idx, folderId: currentFolderId, title: f.name, type: "link_drive", url: e.target.result, pic: "", readme: `Direct PDF: ${f.name}` });
+        done++;
+        if (done === files.length) { saveState(); renderCurrentView(); input.value = ""; showToast(`📕 ${files.length} PDF फ़ाइलें जुड़ गईं!`); }
+      };
+      r.readAsDataURL(f);
+    });
   }
+
   function handleDirectFileAdd(input) {
-    const f = input.files[0]; if (!f) return;
-    const r = new FileReader();
-    r.onload = e => { const dataUrl = e.target.result; appState.files.push({ id: "fl_" + Date.now(), folderId: currentFolderId, title: f.name, type: f.type.includes("video") ? "video_local" : "link_drive", url: dataUrl, pic: f.type.includes("image") ? dataUrl : "", readme: `फ़ाइल: ${f.name}` }); saveState(); renderCurrentView(); input.value = ""; showToast(`✅ '${f.name}' जुड़ गई!`); };
-    r.readAsDataURL(f);
+    const files = Array.from(input.files || []);
+    if (!files.length) return;
+    let done = 0;
+    files.forEach((f, idx) => {
+      const r = new FileReader();
+      r.onload = e => {
+        const dataUrl = e.target.result;
+        appState.files.push({ id: "fl_" + Date.now() + "_" + idx, folderId: currentFolderId, title: f.name, type: f.type.includes("video") ? "video_local" : "link_drive", url: dataUrl, pic: f.type.includes("image") ? dataUrl : "", readme: `फ़ाइल: ${f.name}` });
+        done++;
+        if (done === files.length) { saveState(); renderCurrentView(); input.value = ""; showToast(`✅ ${files.length} फ़ाइलें जुड़ गईं!`); }
+      };
+      r.readAsDataURL(f);
+    });
   }
+
   function handleModalFileUpload(input) {
     const f = input.files[0]; if (!f) return;
     if (!document.getElementById("fileTitle").value) document.getElementById("fileTitle").value = f.name;
@@ -838,9 +997,59 @@
     const icon = document.getElementById("fIcon").value.trim() || "📁", pic = document.getElementById("fPic").value.trim(), readme = document.getElementById("fReadme").value;
     if (id) Object.assign(appState.folders.find(x => x.id === id), { name, icon, pic, readme });
     else appState.folders.push({ id: "fld_" + Date.now(), parentId: currentFolderId, name, icon, pic, readme });
-    saveState(); closeModal("folderModal"); renderCurrentView();
+    saveState(); closeModal("folderModal"); renderCurrentView(); showToast("✅ फ़ोल्डर सहेजा गया!");
   }
-  function deleteFolder(id) { openDialog({ title: "फ़ोल्डर हटाएं?", message: "क्या आप वाकई इस फ़ोल्डर को हटाना चाहते हैं?", showCancel: true, onConfirm: () => { appState.folders = appState.folders.filter(f => f.id !== id && f.parentId !== id); appState.files = appState.files.filter(f => f.folderId !== id); saveState(); renderCurrentView(); } }); }
+
+  function removeFolderRecursive(targetId) {
+    const children = appState.folders.filter(f => f.parentId === targetId);
+    children.forEach(c => removeFolderRecursive(c.id));
+    appState.folders = appState.folders.filter(f => f.id !== targetId);
+    appState.files = appState.files.filter(fl => fl.folderId !== targetId);
+  }
+
+  function deleteFolder(id) {
+    const fld = appState.folders.find(f => f.id === id);
+    openDialog({
+      title: "🗑️ फ़ोल्डर डिलीट करें?",
+      message: `क्या आप वाकई "${fld ? fld.name : "इस फ़ोल्डर"}" और इसके अंदर की सभी फ़ाइलों को हटाना चाहते हैं?`,
+      showCancel: true,
+      onConfirm: () => {
+        const wasInside = currentFolderId === id;
+        const parentId = fld ? fld.parentId : "root";
+        removeFolderRecursive(id);
+        if (wasInside) currentFolderId = parentId || "root";
+        saveState(); renderCurrentView(); showToast("🗑️ फ़ोल्डर हटा दिया गया!");
+      }
+    });
+  }
+
+  function deleteCurrentFolderSubfolders() {
+    const subs = appState.folders.filter(f => f.parentId === currentFolderId);
+    if (!subs.length) { showToast("इस स्थान पर कोई सब-फ़ोल्डर नहीं है।"); return; }
+    openDialog({
+      title: "🗑️ सभी सब-फ़ोल्डर हटाएं?",
+      message: `क्या आप यहाँ मौजूद सभी ${subs.length} फ़ोल्डरों को डिलीट करना चाहते हैं?`,
+      showCancel: true,
+      onConfirm: () => {
+        subs.forEach(s => removeFolderRecursive(s.id));
+        saveState(); renderCurrentView(); showToast(`🗑️ ${subs.length} फ़ोल्डर हटा दिए गए!`);
+      }
+    });
+  }
+
+  function deleteCurrentFolderAllFiles() {
+    const fls = appState.files.filter(f => f.folderId === currentFolderId);
+    if (!fls.length) { showToast("इस फ़ोल्डर में हटाने के लिए कोई फ़ाइल नहीं है।"); return; }
+    openDialog({
+      title: "🗑️ सभी फ़ाइलें हटाएं?",
+      message: `क्या आप इस फ़ोल्डर की सभी ${fls.length} फ़ाइलें और लिंक डिलीट करना चाहते हैं?`,
+      showCancel: true,
+      onConfirm: () => {
+        appState.files = appState.files.filter(f => f.folderId !== currentFolderId);
+        saveState(); renderCurrentView(); showToast(`🗑️ ${fls.length} फ़ाइलें हटा दी गईं!`);
+      }
+    });
+  }
 
   document.getElementById("fileType").addEventListener("change", function () { document.getElementById("mcqFields").style.display = this.value === "mcq_item" ? "block" : "none"; });
   function openFileModal() { document.getElementById("editFileId").value = ""; document.getElementById("fileTitle").value = ""; document.getElementById("fileType").value = "link_drive"; document.getElementById("fileUrl").value = ""; document.getElementById("filePic").value = ""; document.getElementById("fileReadme").value = ""; document.getElementById("mcqFields").style.display = "none"; document.getElementById("fileModal").classList.add("open"); }
@@ -851,9 +1060,17 @@
     const mcqOpts = document.getElementById("mcqOpts").value.split(",").map(s => s.trim()).filter(Boolean), mcqAns = parseInt(document.getElementById("mcqAns").value, 10) || 1;
     if (id) Object.assign(appState.files.find(x => x.id === id), { title, type, url, pic, readme, mcqOpts, mcqAns });
     else appState.files.push({ id: "fl_" + Date.now(), folderId: currentFolderId, title, type, url, pic, readme, mcqOpts, mcqAns });
-    saveState(); closeModal("fileModal"); renderCurrentView();
+    saveState(); closeModal("fileModal"); renderCurrentView(); showToast("✅ फ़ाइल / लिंक सहेजा गया!");
   }
-  function deleteFile(id) { openDialog({ title: "फ़ाइल हटाएं?", message: "क्या आप वाकई इस फ़ाइल को हटाना चाहते हैं?", showCancel: true, onConfirm: () => { appState.files = appState.files.filter(f => f.id !== id); saveState(); renderCurrentView(); } }); }
+  function deleteFile(id) {
+    const fl = appState.files.find(f => f.id === id);
+    openDialog({
+      title: "🗑️ फ़ाइल डिलीट करें?",
+      message: `क्या आप वाकई "${fl ? fl.title : "इस फ़ाइल"}" को हटाना चाहते हैं?`,
+      showCancel: true,
+      onConfirm: () => { appState.files = appState.files.filter(f => f.id !== id); saveState(); renderCurrentView(); showToast("🗑️ फ़ाइल हटा दी गई!"); }
+    });
+  }
 
   function openReadmeModal(title, encText, encPic) {
     document.getElementById("readmeTitle").textContent = "📖 " + title;
@@ -863,12 +1080,16 @@
     document.getElementById("readmeModal").classList.add("open");
   }
   function openBackupModal() { document.getElementById("backupModal").classList.add("open"); }
-  function exportJson() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" })); a.download = "other_exams_backup.json"; a.click(); }
-  function importJson(input) { const f = input.files[0]; if (!f) return; const r = new FileReader(); r.onload = e => { try { appState = JSON.parse(e.target.result); saveState(); renderCurrentView(); closeModal("backupModal"); } catch {} }; r.readAsText(f); }
-  function resetState() { closeModal("backupModal"); openDialog({ title: "रीसेट करें?", message: "क्या आप डिफ़ॉल्ट डेटा पर रीसेट करना चाहते हैं?", showCancel: true, onConfirm: () => { appState = structuredClone(DEFAULT_STATE); saveState(); renderCurrentView(); } }); }
+  function exportJson() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" })); a.download = "vikrant_study_backup.json"; a.click(); }
+  function importJson(input) { const f = input.files[0]; if (!f) return; const r = new FileReader(); r.onload = e => { try { appState = JSON.parse(e.target.result); saveState(); renderCurrentView(); closeModal("backupModal"); showToast("✅ बैकअप रीस्टोर हो गया!"); } catch {} }; r.readAsText(f); }
+  function resetState() { closeModal("backupModal"); openDialog({ title: "रीसेट करें?", message: "क्या आप डिफ़ॉल्ट डेटा पर रीसेट करना चाहते हैं?", showCancel: true, onConfirm: () => { appState = structuredClone(DEFAULT_STATE); saveState(); renderCurrentView(); showToast("🔄 डिफ़ॉल्ट डेटा पर रीसेट किया गया"); } }); }
 
   window.onload = function () {
     document.documentElement.setAttribute("data-theme", appState.theme || "cyber");
+    if (appState.customAccent) {
+      document.documentElement.style.setProperty("--accent-1", appState.customAccent);
+      document.getElementById("customAccentPicker").value = appState.customAccent;
+    }
     document.getElementById("themeSelect").value = appState.theme || "cyber";
     document.getElementById("viewModeSelect").value = appState.viewMode || "auto";
     renderTimer();
