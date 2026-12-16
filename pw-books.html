@@ -1,717 +1,1738 @@
+```html
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en" data-theme="amoled-colorful">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PW Library - Physics Wallah (Live)</title>
-<style>
-  :root {
-    --bg: #050505;
-    --card: #121215;
-    --border: #27272a;
-    --accent: #7c3aed;
-    --accent-light: #a78bfa;
-    --green: #10b981;
-    --blue: #2563eb;
-    --tg: #0088cc;
-    --red: #ef4444;
-    --amber: #f59e0b;
-    --text: #f8fafc;
-    --muted: #a1a1aa;
-  }
-  body.theme-slate { --bg: #0f172a; --card: #1e293b; --border: #334155; --accent: #8b5cf6; }
-  body.theme-emerald { --bg: #041c17; --card: #0a2e26; --border: #134e4a; --accent: #10b981; }
-  body.theme-light { --bg: #f1f5f9; --card: #ffffff; --border: #cbd5e1; --accent: #6d28d9; --text: #0f172a; --muted: #475569; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PW Books — Vikrant Library | Digital Book Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 75px; transition: background 0.25s, color 0.25s; }
+    <style>
+        /* ==================== THEME TOKENS ==================== */
+        :root, [data-theme="amoled-colorful"] {
+            --bg-main: #000000;
+            --bg-surface: #0b0d14;
+            --bg-surface-2: #141826;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-color: #1e2438;
+            --accent-primary: #06b6d4;
+            --accent-secondary: #a855f7;
+            --accent-tertiary: #10b981;
+            --accent-hover: #0891b2;
+            --card-shadow: 0 8px 28px rgba(6, 182, 212, 0.08);
+            --glow-gradient: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899);
+        }
 
-  /* Topbar */
-  .topbar {
-    position: sticky; top: 0; z-index: 30;
-    background: var(--card); border-bottom: 1px solid var(--border);
-    padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .pw-badge {
-    width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #000;
-    display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px;
-    border: 2px solid var(--accent); flex-shrink: 0;
-  }
-  .brand h1 { font-size: 16px; font-weight: 800; color: var(--accent-light); }
-  body.theme-light .brand h1 { color: var(--accent); }
-  .brand small { display: block; font-size: 10px; color: var(--muted); font-weight: 600; }
+        [data-theme="neon-cyber"] {
+            --bg-main: #030712;
+            --bg-surface: #090d16;
+            --bg-surface-2: #111827;
+            --text-primary: #f0fdf4;
+            --text-secondary: #86efac;
+            --border-color: #14532d;
+            --accent-primary: #10b981;
+            --accent-secondary: #06b6d4;
+            --accent-tertiary: #f59e0b;
+            --accent-hover: #059669;
+            --card-shadow: 0 8px 26px rgba(16, 185, 129, 0.12);
+            --glow-gradient: linear-gradient(135deg, #10b981, #06b6d4, #3b82f6);
+        }
 
-  .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-  .btn-sm {
-    background: var(--bg); color: var(--text); border: 1px solid var(--border);
-    padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
-  }
-  .btn-admin.active { background: #f59e0b; color: #000; border-color: #f59e0b; }
-  .btn-add { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn-pass { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border-color: rgba(245, 158, 11, 0.4); }
-  .btn-del { background: #ef4444; color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; border: none; font-weight: 600; }
+        [data-theme="royal-indigo"] {
+            --bg-main: #090514;
+            --bg-surface: #120b24;
+            --bg-surface-2: #1d1338;
+            --text-primary: #faf5ff;
+            --text-secondary: #c4b5fd;
+            --border-color: #2e1d59;
+            --accent-primary: #a855f7;
+            --accent-secondary: #ec4899;
+            --accent-tertiary: #38bdf8;
+            --accent-hover: #9333ea;
+            --card-shadow: 0 8px 28px rgba(168, 85, 247, 0.14);
+            --glow-gradient: linear-gradient(135deg, #a855f7, #ec4899, #f59e0b);
+        }
 
-  /* Theme Dots */
-  .theme-dots { display: flex; gap: 5px; align-items: center; background: var(--bg); padding: 4px 7px; border-radius: 20px; border: 1px solid var(--border); }
-  .t-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #94a3b8; cursor: pointer; }
+        [data-theme="clean-light"] {
+            --bg-main: #f4f7fb;
+            --bg-surface: #ffffff;
+            --bg-surface-2: #eef2f7;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border-color: #dbe3ee;
+            --accent-primary: #4f46e5;
+            --accent-secondary: #06b6d4;
+            --accent-tertiary: #10b981;
+            --accent-hover: #4338ca;
+            --card-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+            --glow-gradient: linear-gradient(135deg, #4f46e5, #06b6d4, #10b981);
+        }
 
-  /* Search & Category Chips */
-  .search-wrap { padding: 12px 15px 4px; max-width: 1000px; margin: auto; display: flex; gap: 8px; }
-  .search-wrap input {
-    flex: 1; background: var(--card); border: 1px solid var(--border);
-    color: var(--text); padding: 10px 14px; border-radius: 10px; font-size: 14px; outline: none;
-  }
-  .chips-bar { padding: 8px 15px 2px; max-width: 1000px; margin: auto; display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; }
-  .chips-bar::-webkit-scrollbar { display: none; }
-  .chip {
-    padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600;
-    background: var(--card); border: 1px solid var(--border); color: var(--muted); cursor: pointer; white-space: nowrap;
-  }
-  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            transition: background-color 0.25s ease, color 0.25s ease;
+            overflow-x: hidden;
+        }
 
-  /* Container & Grid */
-  .container { padding: 12px 15px; max-width: 1000px; margin: auto; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
 
-  /* Folder Card */
-  .hub-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
-  }
-  .hub-card:hover { border-color: var(--accent); }
-  .hub-top { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
-  .hub-icon {
-    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 14px; color: #fff; background: var(--accent);
-  }
-  .hub-info { flex: 1; }
-  .hub-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
-  .hub-desc { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
-  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tag { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(124, 58, 237, 0.16); color: var(--accent-light); font-weight: 600; }
-  body.theme-light .tag { color: var(--accent); }
-  .tag-count { background: rgba(16, 185, 129, 0.15); color: #10b981; }
-  .arrow-btn {
-    width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center; color: var(--muted); font-weight: bold;
-  }
-  .hub-footer {
-    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
-    padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted);
-  }
-  .quick-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-  .q-btn {
-    padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 600;
-    text-decoration: none; color: #fff; background: var(--blue); border: none;
-  }
+        .surface-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.25s ease;
+        }
 
-  /* Entry Card */
-  .entry-card {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  }
-  .entry-left { flex: 1; cursor: pointer; display: flex; align-items: center; gap: 12px; }
-  .entry-icon {
-    width: 38px; height: 38px; border-radius: 9px; background: rgba(124, 58, 237, 0.16);
-    display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; font-weight: 700;
-  }
-  .entry-icon.tg { background: rgba(0, 136, 204, 0.18); color: #38bdf8; }
-  .entry-icon.pdf { background: rgba(239, 68, 68, 0.16); color: #f87171; }
-  .entry-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
-  .entry-meta { font-size: 11px; color: var(--muted); }
+        .surface-card:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.16);
+        }
 
-  /* Viewer */
-  .viewer-box {
-    width: 100%; height: 74vh; min-height: 420px; background: #0f172a; border-radius: 12px;
-    overflow: hidden; border: 1px solid var(--border); margin-bottom: 12px;
-  }
-  .viewer-box iframe { width: 100%; height: 100%; border: none; background: #fff; }
-  .private-notice {
-    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    padding: 28px 18px; text-align: center; margin-bottom: 12px;
-  }
-  .private-notice h3 { font-size: 16px; margin-bottom: 8px; color: #38bdf8; }
-  .private-notice p { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 14px; }
-  .hint-box {
-    font-size: 12px; color: var(--muted); background: var(--card);
-    border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px; margin-bottom: 10px;
-  }
-  .btn-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
-  .btn-full {
-    flex: 1; min-width: 140px; padding: 11px; border-radius: 10px; border: none;
-    font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; text-align: center; text-decoration: none;
-  }
+        .surface-2 {
+            background-color: var(--bg-surface-2);
+            border: 1px solid var(--border-color);
+        }
 
-  /* Admin Only Visibility */
-  .admin-only { display: none !important; }
-  body.is-admin .admin-only { display: inline-flex !important; }
+        .text-muted {
+            color: var(--text-secondary);
+        }
 
-  /* Modal */
-  .modal-bg {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.78);
-    display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
-  }
-  .modal-bg.open { display: flex; }
-  .modal {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; width: 100%; max-width: 440px; padding: 18px;
-    max-height: 90vh; overflow-y: auto;
-  }
-  .modal h2 { font-size: 16px; margin-bottom: 12px; }
-  .form-group { margin-bottom: 10px; }
-  .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
-  .form-group input, .form-group select {
-    width: 100%; background: var(--bg); border: 1px solid var(--border);
-    color: var(--text); padding: 9px 10px; border-radius: 8px; font-size: 14px;
-  }
-  .form-tip { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
-  .empty { text-align: center; color: var(--muted); padding: 40px 10px; font-size: 14px; }
-  .status-bar { text-align: center; font-size: 11px; padding: 6px; background: var(--card); color: #10b981; display: none; font-weight: 600; border-bottom: 1px solid var(--border); }
-</style>
+        .btn-vibrant {
+            background: var(--glow-gradient);
+            color: #ffffff;
+            border: none;
+        }
+        .btn-vibrant:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn-accent {
+            background-color: var(--accent-primary);
+            color: #ffffff;
+        }
+        .btn-accent:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .gradient-text {
+            background: var(--glow-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .book-cover-box {
+            aspect-ratio: 3 / 4;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade {
+            animation: fadeUp 0.25s ease-out forwards;
+        }
+    </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-<div id="statusBar" class="status-bar">लोड हो रहा है...</div>
-
-<div class="topbar">
-  <div class="brand">
-    <button id="backBtn" class="btn-sm" style="display:none;" onclick="goBack()">←</button>
-    <div class="pw-badge">PW</div>
-    <div>
-      <h1 id="headerTitle">PW LIBRARY</h1>
-      <small id="headerSub">PDF • BOOKS • TELEGRAM • DRIVE</small>
-    </div>
-  </div>
-  <div class="top-actions">
-    <div class="theme-dots" title="Theme बदलें">
-      <div class="t-dot" style="background:#050505" onclick="setTheme('')" title="AMOLED Dark"></div>
-      <div class="t-dot" style="background:#0f172a" onclick="setTheme('theme-slate')" title="Slate Dark"></div>
-      <div class="t-dot" style="background:#064e3b" onclick="setTheme('theme-emerald')" title="Emerald Dark"></div>
-      <div class="t-dot" style="background:#f8fafc" onclick="setTheme('theme-light')" title="Light Mode"></div>
-    </div>
-    <button id="changePassBtn" class="btn-sm btn-pass admin-only" onclick="openPasswordModal()">🔑 पासवर्ड बदलें</button>
-    <button id="adminAddBtn" class="btn-sm btn-add admin-only" onclick="openAddModal()">+ जोड़ें</button>
-    <button id="adminBtn" class="btn-sm btn-admin" onclick="toggleAdmin()">🔒 Admin</button>
-  </div>
-</div>
-
-<div id="searchWrap" class="search-wrap">
-  <input type="text" id="searchInput" placeholder="फोल्डर, PDF, Book या Telegram लिंक खोजें..." oninput="render()">
-</div>
-
-<div id="catBar" class="chips-bar"></div>
-
-<div id="app" class="container"></div>
-
-<!-- Add / Password Modal -->
-<div id="modalBg" class="modal-bg">
-  <div class="modal">
-    <h2 id="modalTitle">नया जोड़ें</h2>
-    <div id="modalBody"></div>
-    <div class="btn-row">
-      <button class="btn-full" style="background:#475569;" onclick="closeModal()">रद्द करें</button>
-      <button id="modalSaveBtn" class="btn-full" style="background:var(--accent);" onclick="handleModalSave()">सेव करें (Live)</button>
-    </div>
-  </div>
-</div>
-
-<script>
-// Firebase Realtime Database URL
-const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
-const DEFAULT_ADMIN_PASS = "1234";
-
-const defaultHubs = [
-  {
-    id: 'pwb_1', short: 'JEE', color: '#7c3aed',
-    title: 'PW Arjuna & Lakshya JEE Modules',
-    desc: 'Physics, Chemistry & Maths Study Modules & Drive Folders',
-    cat: 'JEE',
-    driveUrl: 'https://drive.google.com/',
-    items: []
-  },
-  {
-    id: 'pwb_2', short: 'NEET', color: '#059669',
-    title: 'PW Yakeen & Arjuna NEET Modules',
-    desc: 'Biology, Physics & Chemistry Study Modules & Drive Folders',
-    cat: 'NEET',
-    driveUrl: 'https://drive.google.com/',
-    items: []
-  },
-  {
-    id: 'pwb_3', short: 'SSC', color: '#2563eb',
-    title: 'PW SSC / Railway / Defence Hub',
-    desc: 'Maths, Reasoning, English & General Awareness Study Folders',
-    cat: 'Govt Exams',
-    driveUrl: 'https://drive.google.com/',
-    items: []
-  },
-  {
-    id: 'pwb_4', short: 'UPSC', color: '#d97706',
-    title: 'PW OnlyIAS UPSC & BPSC Hub',
-    desc: 'Polity, History, Geography, Economy & Bihar Study Folders',
-    cat: 'UPSC / BPSC',
-    driveUrl: 'https://drive.google.com/',
-    items: []
-  }
-];
-
-let hubs = [];
-let adminPass = localStorage.getItem('pw_clean_admin_pass') || DEFAULT_ADMIN_PASS;
-let modalMode = 'add';
-let state = { view: 'hubs', hubId: null, itemId: null, isAdmin: false, theme: '', selectedCat: 'All' };
-
-function showStatus(msg, isError = false) {
-  const bar = document.getElementById('statusBar');
-  bar.innerText = msg;
-  bar.style.color = isError ? '#ef4444' : '#10b981';
-  bar.style.display = 'block';
-  clearTimeout(window._statusTimer);
-  window._statusTimer = setTimeout(() => { bar.style.display = 'none'; }, 3500);
-}
-
-// लिंक का प्रकार पहचानना (Telegram / Google Drive / Direct PDF)
-function analyzeLink(rawUrl) {
-  const url = (rawUrl || '').trim();
-  const isDark = state.theme !== 'theme-light';
-
-  // 1. Telegram Private Channel Post (t.me/c/12345/678)
-  const tgPrivate = url.match(/t\.me\/c\/(\d+)\/(\d+)/i);
-  if (tgPrivate) {
-    return {
-      kind: 'tg-private',
-      icon: '✈️',
-      iconClass: 'tg',
-      label: 'Telegram (Private)',
-      embedUrl: '',
-      openUrl: `https://t.me/c/${tgPrivate[1]}/${tgPrivate[2]}`,
-      openBtnText: '✈️ Telegram में खोलें',
-      openBtnColor: '#0088cc'
-    };
-  }
-
-  // 2. Telegram Public Post (t.me/username/123 या t.me/s/username/123)
-  const tgPublic = url.match(/t\.me\/(?:s\/)?([a-zA-Z0-9_]+)\/(\d+)/i);
-  if (tgPublic) {
-    const channel = tgPublic[1];
-    const postId = tgPublic[2];
-    return {
-      kind: 'tg-public',
-      icon: '✈️',
-      iconClass: 'tg',
-      label: 'Telegram PDF / Post',
-      embedUrl: `https://t.me/${channel}/${postId}?embed=1${isDark ? '&dark=1' : ''}`,
-      openUrl: `https://t.me/${channel}/${postId}`,
-      openBtnText: '✈️ Telegram में खोलें',
-      openBtnColor: '#0088cc'
-    };
-  }
-
-  // 3. Telegram Public Channel (बिना पोस्ट नंबर के)
-  const tgChannel = url.match(/t\.me\/(?:s\/)?([a-zA-Z0-9_]+)\/?$/i);
-  if (tgChannel) {
-    return {
-      kind: 'tg-channel',
-      icon: '✈️',
-      iconClass: 'tg',
-      label: 'Telegram Channel',
-      embedUrl: `https://t.me/s/${tgChannel[1]}`,
-      openUrl: `https://t.me/${tgChannel[1]}`,
-      openBtnText: '✈️ Telegram में खोलें',
-      openBtnColor: '#0088cc'
-    };
-  }
-
-  // 4. Google Drive File (PDF / Book)
-  const driveMatch = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-  if (driveMatch) {
-    return {
-      kind: 'drive',
-      icon: '📕',
-      iconClass: 'pdf',
-      label: 'Google Drive PDF',
-      embedUrl: `https://drive.google.com/file/d/${driveMatch[1]}/preview`,
-      openUrl: url,
-      openBtnText: '🔗 Drive में खोलें',
-      openBtnColor: '#059669'
-    };
-  }
-
-  // 5. Direct .pdf लिंक
-  if (/\.pdf(\?.*)?$/i.test(url)) {
-    return {
-      kind: 'pdf',
-      icon: '📄',
-      iconClass: 'pdf',
-      label: 'PDF Book',
-      embedUrl: `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(url)}`,
-      openUrl: url,
-      openBtnText: '📥 PDF डाउनलोड / खोलें',
-      openBtnColor: '#059669'
-    };
-  }
-
-  // 6. सामान्य लिंक
-  return {
-    kind: 'web',
-    icon: '📁',
-    iconClass: '',
-    label: 'Web / Drive Link',
-    embedUrl: url,
-    openUrl: url,
-    openBtnText: '🔗 ब्राउज़र में खोलें',
-    openBtnColor: '#2563eb'
-  };
-}
-
-// Firebase से Admin Password लोड करना
-async function loadAdminConfigFromFirebase() {
-  try {
-    const res = await fetch(`${FIREBASE_DB_URL}/pw_clean_config.json`);
-    const cfg = await res.json();
-    if (cfg && typeof cfg.adminPass === 'string' && cfg.adminPass.length > 0) {
-      adminPass = cfg.adminPass;
-      localStorage.setItem('pw_clean_admin_pass', adminPass);
-    }
-  } catch (e) {}
-}
-
-async function saveAdminConfigToFirebase(newPass) {
-  try {
-    const res = await fetch(`${FIREBASE_DB_URL}/pw_clean_config.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ adminPass: newPass, updatedAt: new Date().toISOString() })
-    });
-    return res.ok;
-  } catch (e) {
-    return false;
-  }
-}
-
-async function loadFromFirebase() {
-  try {
-    document.getElementById('app').innerHTML = `<div class="empty">फोल्डर लोड हो रहे हैं...</div>`;
-    await loadAdminConfigFromFirebase();
-    const res = await fetch(`${FIREBASE_DB_URL}/pw_clean_hubs.json`);
-    const data = await res.json();
-    if (data && Array.isArray(data)) {
-      hubs = data.map(h => ({ ...h, items: h.items || [] }));
-    } else {
-      hubs = defaultHubs;
-      await saveToFirebase();
-    }
-    render();
-  } catch (err) {
-    hubs = defaultHubs;
-    render();
-    showStatus("❌ Firebase से कनेक्ट नहीं हो सका। इंटरनेट चेक करें।", true);
-  }
-}
-
-async function saveToFirebase() {
-  try {
-    showStatus("लाइव सेव हो रहा है...");
-    const res = await fetch(`${FIREBASE_DB_URL}/pw_clean_hubs.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(hubs)
-    });
-    if (res.ok) showStatus("✅ सभी डिवाइस पर लाइव अपडेट हो गया!");
-    else showStatus("❌ सेव नहीं हुआ (Firebase Rules चेक करें)", true);
-  } catch (err) {
-    showStatus("❌ नेटवर्क एरर!", true);
-  }
-}
-
-function setTheme(themeClass) {
-  state.theme = themeClass;
-  document.body.className = (state.isAdmin ? 'is-admin ' : '') + themeClass;
-  localStorage.setItem('pw_clean_theme', themeClass);
-  if (state.view === 'viewer') render();
-}
-const savedTheme = localStorage.getItem('pw_clean_theme');
-if (savedTheme !== null) setTheme(savedTheme);
-
-function toggleAdmin() {
-  if (state.isAdmin) {
-    state.isAdmin = false;
-    document.body.classList.remove('is-admin');
-    document.getElementById('adminBtn').innerText = '🔒 Admin';
-    document.getElementById('adminBtn').classList.remove('active');
-    render();
-  } else {
-    const pass = prompt('एडमिन पासवर्ड डालें:');
-    if (pass === adminPass) {
-      state.isAdmin = true;
-      document.body.classList.add('is-admin');
-      document.getElementById('adminBtn').innerText = '🔓 Admin ON';
-      document.getElementById('adminBtn').classList.add('active');
-      render();
-    } else if (pass !== null) {
-      alert('गलत पासवर्ड!');
-    }
-  }
-}
-
-function setCategory(cat) {
-  state.selectedCat = cat;
-  render();
-}
-
-function openItem(id) {
-  state.itemId = id;
-  state.view = 'viewer';
-  render();
-}
-
-function render() {
-  const app = document.getElementById('app');
-  const backBtn = document.getElementById('backBtn');
-  const headerTitle = document.getElementById('headerTitle');
-  const adminAddBtn = document.getElementById('adminAddBtn');
-  const searchWrap = document.getElementById('searchWrap');
-  const catBar = document.getElementById('catBar');
-  const q = document.getElementById('searchInput').value.toLowerCase();
-
-  backBtn.style.display = state.view === 'hubs' ? 'none' : 'inline-block';
-  searchWrap.style.display = state.view === 'viewer' ? 'none' : 'flex';
-  catBar.style.display = state.view === 'hubs' ? 'flex' : 'none';
-
-  if (state.view === 'hubs') {
-    headerTitle.innerText = 'PW LIBRARY';
-    adminAddBtn.innerText = '+ फोल्डर';
-
-    const cats = ['All', ...new Set(hubs.map(h => h.cat || 'General'))];
-    catBar.innerHTML = cats.map(c => `
-      <div class="chip ${state.selectedCat === c ? 'active' : ''}" onclick="setCategory('${c}')">${c}</div>
-    `).join('');
-
-    const list = hubs.filter(h => {
-      const matchCat = state.selectedCat === 'All' || (h.cat || 'General') === state.selectedCat;
-      const matchQ = h.title.toLowerCase().includes(q) || (h.desc || '').toLowerCase().includes(q);
-      return matchCat && matchQ;
-    });
-
-    if (!list.length) { app.innerHTML = `<div class="empty">कोई फोल्डर नहीं मिला।</div>`; return; }
-
-    app.innerHTML = `<div class="grid">` + list.map(h => `
-      <div class="hub-card">
-        <div class="hub-top" onclick="openHub('${h.id}')">
-          <div class="hub-icon" style="background:${h.color || '#7c3aed'}">${h.short || 'PW'}</div>
-          <div class="hub-info">
-            <div class="hub-title">${h.title}</div>
-            <div class="hub-desc">${h.desc || ''}</div>
-            <div class="tags">
-              <span class="tag">${h.cat || 'General'}</span>
-              <span class="tag tag-count">📁 ${(h.items || []).length} Files</span>
+    <!-- ==================== TOP HEADER (PW BOOKS) ==================== -->
+    <header class="sticky top-0 z-40 surface-card border-x-0 border-t-0 rounded-none backdrop-blur-xl bg-opacity-90">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-2">
+            <!-- Left: PW Books Logo -->
+            <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="resetFilters()">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-purple-600 to-pink-500 p-[2px] shadow-lg shadow-purple-500/20">
+                    <div class="w-full h-full rounded-[10px] bg-black flex items-center justify-center text-white font-extrabold text-xs sm:text-sm tracking-tighter">
+                        PW
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-400 via-indigo-400 to-pink-400 bg-clip-text text-transparent">
+                        PW Books
+                    </span>
+                    <span id="adminBadge" class="hidden text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/40">
+                        Admin
+                    </span>
+                </div>
             </div>
-          </div>
-          <div class="arrow-btn">›</div>
-        </div>
-        <div class="hub-footer">
-          <span>📚 PDF / Telegram</span>
-          <div class="quick-links">
-            ${h.driveUrl ? `<a class="q-btn" href="${h.driveUrl}" target="_blank" rel="noopener">Drive ↗</a>` : ''}
-            <button class="btn-del admin-only" onclick="deleteHub('${h.id}')">हटाएं</button>
-          </div>
-        </div>
-      </div>
-    `).join('') + `</div>`;
-  }
-  else if (state.view === 'items') {
-    const hub = hubs.find(h => h.id === state.hubId);
-    headerTitle.innerText = hub.title;
-    adminAddBtn.innerText = '+ PDF / TG लिंक';
 
-    const list = (hub.items || []).filter(i => i.title.toLowerCase().includes(q));
-    if (!list.length) {
-      app.innerHTML = `<div class="empty">इस फोल्डर में अभी कोई PDF या Telegram लिंक नहीं है। Admin Mode में "+ PDF / TG लिंक" से जोड़ें।</div>`;
-      return;
-    }
+            <!-- Right: Navigation Pills (Streak, Dashboard, Review, Mistakes, Saved, Theme, Admin) -->
+            <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+                <!-- Streak / Total Pill -->
+                <div class="surface-2 px-2.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 shrink-0 text-amber-400" title="Total Library Items">
+                    <span>🔥</span>
+                    <span id="totalBooksCount">0</span>
+                </div>
 
-    app.innerHTML = list.map(i => {
-      const info = analyzeLink(i.url);
-      return `
-        <div class="entry-card">
-          <div class="entry-left" onclick="openItem('${i.id}')">
-            <div class="entry-icon ${info.iconClass}">${info.icon}</div>
+                <!-- Dashboard -->
+                <button onclick="openStatsOverview()" class="surface-2 hover:border-cyan-400 px-3 py-1.5 rounded-full text-xs font-semibold hidden md:flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="activity" class="w-3.5 h-3.5 text-cyan-400"></i>
+                    <span>Dashboard</span>
+                </button>
+
+                <!-- Review -->
+                <button onclick="setMainTab('offline')" class="surface-2 hover:border-purple-400 px-3 py-1.5 rounded-full text-xs font-semibold hidden lg:flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="layers" class="w-3.5 h-3.5 text-purple-400"></i>
+                    <span>Review</span>
+                </button>
+
+                <!-- Mistakes / Notes -->
+                <button onclick="filterByClass('Notes')" class="surface-2 hover:border-amber-400 px-3 py-1.5 rounded-full text-xs font-semibold hidden lg:flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>Mistakes</span>
+                </button>
+
+                <!-- Saved -->
+                <button onclick="setMainTab('saved')" class="surface-2 hover:border-pink-400 px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="bookmark" class="w-3.5 h-3.5 text-pink-400"></i>
+                    <span>Saved (<span id="savedCountTop">0</span>)</span>
+                </button>
+
+                <!-- User Customize Theme Button -->
+                <button onclick="openModal('customizerModal')" class="surface-2 hover:border-cyan-400 px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 shrink-0 transition" title="Customize Dark & Colorful Themes">
+                    <i data-lucide="palette" class="w-3.5 h-3.5 text-cyan-400"></i>
+                    <span class="hidden sm:inline">Theme</span>
+                </button>
+
+                <!-- Admin Button -->
+                <button onclick="handleAdminButtonClick()" id="adminHeaderBtn" class="px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 shrink-0 transition bg-gradient-to-r from-amber-500/20 to-rose-500/20 border border-amber-500/40 text-amber-300 hover:border-amber-400">
+                    <i data-lucide="shield" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span id="adminBtnText">Admin</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT (VIKRANT LIBRARY) ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-5">
+
+        <!-- Hero Section: Vikrant Library Writing -->
+        <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <div class="entry-title">${i.title}</div>
-              <div class="entry-meta">${info.label} • 📅 ${i.date || 'आज'}</div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-400 border border-cyan-500/25 mb-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                    <span>Digital Study Hub</span>
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight gradient-text">
+                    Vikrant Library
+                </h1>
+                <p class="text-xs sm:text-sm text-muted mt-0.5">
+                    Browse study modules, open Telegram &amp; Google Drive links, or read offline book packages
+                </p>
             </div>
-          </div>
-          <button class="btn-del admin-only" onclick="deleteItem('${i.id}')">हटाएं</button>
+
+            <!-- View Switcher: One-Line List vs Multi-File Grid -->
+            <div class="flex flex-wrap items-center gap-2">
+                <div class="surface-2 p-1 rounded-2xl flex items-center gap-1">
+                    <button onclick="setViewMode('oneline')" id="viewOneLineBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+                        <i data-lucide="list" class="w-4 h-4"></i>
+                        <span>One-Line View</span>
+                    </button>
+                    <button onclick="setViewMode('grid')" id="viewGridBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition">
+                        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                        <span>Multi-File Grid</span>
+                    </button>
+                </div>
+
+                <!-- Quick Admin Add Button (Visible when Admin is unlocked) -->
+                <button onclick="openModal('adminPanelModal')" id="quickAdminAddBtn" class="hidden btn-vibrant px-4 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-purple-500/20 transition">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>Add Book / Folder</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Primary Action Pills (Import Package, All Books, My Shelf, Offline) -->
+        <section class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button onclick="document.getElementById('quickJsonImport').click()" class="px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 shrink-0 bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/20 hover:brightness-110 transition">
+                <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                <span>Import .vikrant Package</span>
+            </button>
+            <input type="file" id="quickJsonImport" accept=".vikrant,.json,.pwx" class="hidden" onchange="importLibraryBackup(event)">
+
+            <button onclick="setMainTab('all')" id="tabAll" class="px-4 py-2 rounded-full text-xs font-bold shrink-0 transition">
+                All Books
+            </button>
+
+            <button onclick="setMainTab('saved')" id="tabSaved" class="px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 shrink-0 transition">
+                <i data-lucide="heart" class="w-3.5 h-3.5 text-pink-400"></i>
+                <span>My Shelf (<span id="savedCountTab">0</span>)</span>
+            </button>
+
+            <button onclick="setMainTab('offline')" id="tabOffline" class="px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 shrink-0 transition">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span>Offline (<span id="offlineCountTab">0</span>)</span>
+            </button>
+        </section>
+
+        <!-- One-Line Horizontal Folder Strip -->
+        <section class="space-y-2">
+            <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-muted flex items-center gap-1.5">
+                    <i data-lucide="folder-kanban" class="w-3.5 h-3.5 text-cyan-400"></i>
+                    <span>Folders &amp; Direct Links (One-Line Strip)</span>
+                </span>
+                <button onclick="openAdminFolderDirect()" id="inlineAddFolderBtn" class="hidden text-xs font-bold text-cyan-400 hover:underline flex items-center gap-1">
+                    <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+                    <span>+ New Folder</span>
+                </button>
+            </div>
+            <div id="folderStrip" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+                <!-- Dynamic Colorful Folder Pills -->
+            </div>
+        </section>
+
+        <!-- Search & Filters -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <div class="md:col-span-7 relative">
+                <i data-lucide="search" class="w-4 h-4 text-cyan-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="searchInput" oninput="renderBooks()" placeholder="Search books, notes, authors, or file formats..." class="w-full surface-card pl-10 pr-4 py-2.5 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+            </div>
+            <div class="md:col-span-3">
+                <select id="sourceFilter" onchange="renderBooks()" class="w-full surface-card px-3.5 py-2.5 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <option value="all">All Sources &amp; Formats</option>
+                    <option value="telegram">📱 Telegram Book Link</option>
+                    <option value="drive">📁 Google Drive Link</option>
+                    <option value="file">📄 Uploaded Book File (PDF/EPUB/DOC)</option>
+                    <option value="link">🔗 Direct Web Link</option>
+                </select>
+            </div>
+            <div class="md:col-span-2">
+                <select id="classFilter" onchange="renderBooks()" class="w-full surface-card px-3.5 py-2.5 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-pink-500">
+                    <option value="all">All Classes</option>
+                    <option value="Class XI">Class XI</option>
+                    <option value="Class XII">Class XII</option>
+                    <option value="Competitive">Competitive</option>
+                    <option value="Notes">Handwritten Notes</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Admin Quick Action Bar (Active when logged in) -->
+        <section id="adminQuickBar" class="hidden surface-card border-rose-500/40 bg-gradient-to-r from-rose-500/10 via-purple-500/10 to-cyan-500/10 p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-3 animate-fade">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-500 to-amber-500 text-white flex items-center justify-center shrink-0 shadow">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <p class="text-sm font-bold text-rose-400">Admin Control Mode Active</p>
+                    <p class="text-xs text-muted">Direct add/remove files, upload book formats &amp; cover pics, manage folders, or change password.</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="openModal('adminPanelModal')" class="btn-vibrant px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    <span>Add Book / Folder</span>
+                </button>
+                <button onclick="openAdminPasswordTab()" class="surface-2 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 hover:border-amber-400">
+                    <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-400"></i>
+                    <span>Change Password</span>
+                </button>
+                <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-400 hover:bg-rose-500/30">
+                    Logout
+                </button>
+            </div>
+        </section>
+
+        <!-- Books Display Container -->
+        <section id="booksContainer" class="min-h-[320px]">
+            <!-- Populated by JavaScript -->
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="surface-card border-x-0 border-b-0 rounded-none mt-10 py-4 px-4 text-center text-xs text-muted">
+        <p><span class="font-bold text-cyan-400">PW Books</span> • <span class="font-bold text-purple-400">Vikrant Library</span> — Dark &amp; Colorful Digital Study Repository</p>
+    </footer>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- 1. User Theme & Layout Customizer Modal -->
+    <div id="customizerModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="surface-card w-full max-w-md rounded-3xl p-5 sm:p-6 space-y-5 animate-fade">
+            <div class="flex items-center justify-between border-b border-slate-700/50 pb-3">
+                <h3 class="text-lg font-extrabold flex items-center gap-2">
+                    <i data-lucide="palette" class="w-5 h-5 text-cyan-400"></i>
+                    <span>Customize Theme &amp; Layout</span>
+                </h3>
+                <button onclick="closeModal('customizerModal')" class="p-1.5 rounded-full surface-2 hover:text-rose-400">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Theme Selection -->
+            <div class="space-y-2">
+                <label class="text-xs font-bold uppercase tracking-wider text-muted">Select Color Theme</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="applyTheme('amoled-colorful')" class="theme-opt surface-2 p-3 rounded-2xl text-left flex items-center gap-2.5 border-2" data-theme-val="amoled-colorful">
+                        <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-black via-cyan-500 to-purple-500 border border-cyan-400/50 shadow shrink-0"></span>
+                        <div>
+                            <p class="text-xs font-bold">AMOLED Colorful</p>
+                            <p class="text-[10px] text-muted">Pure Black + Neon</p>
+                        </div>
+                    </button>
+                    <button onclick="applyTheme('neon-cyber')" class="theme-opt surface-2 p-3 rounded-2xl text-left flex items-center gap-2.5 border-2" data-theme-val="neon-cyber">
+                        <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-slate-950 via-emerald-500 to-cyan-400 border border-emerald-400/50 shadow shrink-0"></span>
+                        <div>
+                            <p class="text-xs font-bold">Cyber Emerald</p>
+                            <p class="text-[10px] text-muted">Dark Green Glow</p>
+                        </div>
+                    </button>
+                    <button onclick="applyTheme('royal-indigo')" class="theme-opt surface-2 p-3 rounded-2xl text-left flex items-center gap-2.5 border-2" data-theme-val="royal-indigo">
+                        <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-purple-950 via-fuchsia-500 to-amber-400 border border-purple-400/50 shadow shrink-0"></span>
+                        <div>
+                            <p class="text-xs font-bold">Royal Violet</p>
+                            <p class="text-[10px] text-muted">Purple &amp; Pink Dark</p>
+                        </div>
+                    </button>
+                    <button onclick="applyTheme('clean-light')" class="theme-opt surface-2 p-3 rounded-2xl text-left flex items-center gap-2.5 border-2" data-theme-val="clean-light">
+                        <span class="w-6 h-6 rounded-full bg-white border border-slate-300 shadow shrink-0"></span>
+                        <div>
+                            <p class="text-xs font-bold">Clean Light</p>
+                            <p class="text-[10px] text-muted">Daylight Mode</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Columns Setting -->
+            <div class="space-y-2">
+                <label class="text-xs font-bold uppercase tracking-wider text-muted">Books Per Row (Multi-File Grid)</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="setGridCols(2)" class="col-opt surface-2 py-2 rounded-xl text-xs font-bold" data-cols="2">2 Columns</button>
+                    <button onclick="setGridCols(3)" class="col-opt surface-2 py-2 rounded-xl text-xs font-bold" data-cols="3">3 Columns</button>
+                    <button onclick="setGridCols(4)" class="col-opt surface-2 py-2 rounded-xl text-xs font-bold" data-cols="4">4 Columns (PW)</button>
+                </div>
+            </div>
+
+            <!-- Font Size Setting -->
+            <div class="space-y-2">
+                <label class="text-xs font-bold uppercase tracking-wider text-muted">Interface Text Size</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="setFontScale('small')" class="font-opt surface-2 py-2 rounded-xl text-xs font-bold" data-font="small">Compact</button>
+                    <button onclick="setFontScale('normal')" class="font-opt surface-2 py-2 rounded-xl text-xs font-bold" data-font="normal">Default</button>
+                    <button onclick="setFontScale('large')" class="font-opt surface-2 py-2 rounded-xl text-xs font-bold" data-font="large">Large</button>
+                </div>
+            </div>
+
+            <button onclick="closeModal('customizerModal')" class="w-full btn-vibrant py-2.5 rounded-2xl text-sm font-bold shadow-lg">
+                Apply Preferences
+            </button>
         </div>
-      `;
-    }).join('');
-  }
-  else if (state.view === 'viewer') {
-    const hub = hubs.find(h => h.id === state.hubId);
-    const item = (hub.items || []).find(i => i.id === state.itemId);
-    const info = analyzeLink(item.url);
-    headerTitle.innerText = item.title;
+    </div>
 
-    if (info.kind === 'tg-private') {
-      app.innerHTML = `
-        <div class="private-notice">
-          <h3>🔒 यह प्राइवेट Telegram चैनल का लिंक है</h3>
-          <p>Telegram के सुरक्षा नियमों के कारण प्राइवेट चैनल की PDF सीधे ऐप के अंदर नहीं खुलती। इसे देखने के लिए नीचे दिए गए बटन से Telegram में खोलें (या चैनल को Public करें)।</p>
-          <a class="btn-full" style="display:inline-block; background:${info.openBtnColor};" href="${info.openUrl}" target="_blank" rel="noopener">${info.openBtnText}</a>
+    <!-- 2. Admin Login Modal -->
+    <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="surface-card w-full max-w-sm rounded-3xl p-6 space-y-4 animate-fade">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold flex items-center gap-2">
+                    <i data-lucide="lock" class="w-5 h-5 text-amber-400"></i>
+                    <span>Admin Unlock</span>
+                </h3>
+                <button onclick="closeModal('adminLoginModal')" class="p-1.5 rounded-full surface-2">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p class="text-xs text-muted">Enter your admin password to add/delete books, upload direct files &amp; covers, or manage folders.</p>
+            <div>
+                <input type="password" id="adminPasswordInput" onkeydown="if(event.key==='Enter') verifyAdminLogin()" placeholder="Enter admin password..." class="w-full surface-2 px-4 py-3 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
+                <p class="text-[11px] text-muted mt-1.5">Default Password: <code class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono">admin123</code> (changeable inside)</p>
+            </div>
+            <button onclick="verifyAdminLogin()" class="w-full btn-vibrant py-2.5 rounded-2xl text-sm font-bold">
+                Unlock Admin Panel
+            </button>
         </div>
-      `;
-      return;
-    }
+    </div>
 
-    app.innerHTML = `
-      <div class="viewer-box">
-        <iframe src="${info.embedUrl}" allowfullscreen></iframe>
-      </div>
-      <div style="font-size:16px; font-weight:700; margin-bottom:6px;">${item.title}</div>
-      ${info.kind === 'tg-public' ? `<div class="hint-box">💡 यह Telegram पोस्ट सीधे ऐप में लोड हुई है। अगर PDF डाउनलोड करनी हो तो नीचे "Telegram में खोलें" पर टैप करें।</div>` : ''}
-      <div class="btn-row">
-        <a class="btn-full" style="background:${info.openBtnColor};" href="${info.openUrl}" target="_blank" rel="noopener">${info.openBtnText}</a>
-        <button class="btn-full" style="background:var(--accent);" onclick="render()">🔄 रीलोड करें</button>
-      </div>
-    `;
-  }
-}
+    <!-- 3. Full Admin Control Panel Modal -->
+    <div id="adminPanelModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="surface-card w-full max-w-2xl rounded-3xl p-5 sm:p-6 space-y-5 my-auto animate-fade max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-700/50 pb-3">
+                <h3 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-cyan-400"></i>
+                    <span>Vikrant Library — Admin Manager</span>
+                </h3>
+                <button onclick="closeModal('adminPanelModal')" class="p-1.5 rounded-full surface-2 hover:text-rose-400">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
 
-function openHub(id) { state.hubId = id; state.view = 'items'; document.getElementById('searchInput').value = ''; render(); }
-function goBack() {
-  if (state.view === 'viewer') state.view = 'items';
-  else if (state.view === 'items') state.view = 'hubs';
-  render();
-}
+            <!-- Admin Sub-Tabs -->
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar surface-2 p-1 rounded-2xl">
+                <button onclick="switchAdminTab('addBook')" id="admTabAddBook" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition">
+                    📚 Add Book / File
+                </button>
+                <button onclick="switchAdminTab('folders')" id="admTabFolders" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition">
+                    📁 Folders &amp; Links
+                </button>
+                <button onclick="switchAdminTab('security')" id="admTabSecurity" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition">
+                    🔐 Password &amp; Backup
+                </button>
+            </div>
 
-async function deleteHub(id) {
-  if (!state.isAdmin) return;
-  if (confirm('क्या आप इस पूरे फोल्डर को हटाना चाहते हैं?')) {
-    hubs = hubs.filter(h => h.id !== id);
-    render();
-    await saveToFirebase();
-  }
-}
+            <!-- Tab 1: Add Book / Direct File / Cover Pic / Telegram / Drive -->
+            <div id="admSectionAddBook" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Book / File Title *</label>
+                        <input type="text" id="bookTitleInput" placeholder="e.g. Physics Part I (Class XI)" class="w-full surface-2 px-3.5 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Author / Publisher *</label>
+                        <input type="text" id="bookAuthorInput" placeholder="e.g. NCERT / Dr. Manish Raj (MR Sir)" class="w-full surface-2 px-3.5 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                    </div>
+                </div>
 
-async function deleteItem(id) {
-  if (!state.isAdmin) return;
-  if (confirm('क्या आप इस फाइल/लिंक को हटाना चाहते हैं?')) {
-    const hub = hubs.find(h => h.id === state.hubId);
-    hub.items = (hub.items || []).filter(i => i.id !== id);
-    render();
-    await saveToFirebase();
-  }
-}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Folder / Category *</label>
+                        <select id="bookFolderSelect" class="w-full surface-2 px-3.5 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Class / Badge Tag</label>
+                        <input type="text" id="bookClassInput" value="Class XII" placeholder="e.g. Class XI, Class XII, Competitive" class="w-full surface-2 px-3.5 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                    </div>
+                </div>
 
-function openAddModal() {
-  if (!state.isAdmin) return;
-  modalMode = 'add';
-  const title = document.getElementById('modalTitle');
-  const body = document.getElementById('modalBody');
-  const saveBtn = document.getElementById('modalSaveBtn');
-  saveBtn.innerText = 'सेव करें (Live)';
+                <!-- 4 Direct Source Options -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold">Select Book Source / Format *</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button type="button" onclick="selectSourceType('telegram')" id="srcBtnTelegram" class="src-type-btn surface-2 p-2.5 rounded-xl text-xs font-bold border-2 flex flex-col items-center gap-1">
+                            <span class="text-base">📱</span>
+                            <span>Telegram Link</span>
+                        </button>
+                        <button type="button" onclick="selectSourceType('drive')" id="srcBtnDrive" class="src-type-btn surface-2 p-2.5 rounded-xl text-xs font-bold border-2 flex flex-col items-center gap-1">
+                            <span class="text-base">📁</span>
+                            <span>Google Drive</span>
+                        </button>
+                        <button type="button" onclick="selectSourceType('file')" id="srcBtnFile" class="src-type-btn surface-2 p-2.5 rounded-xl text-xs font-bold border-2 flex flex-col items-center gap-1">
+                            <span class="text-base">📄</span>
+                            <span>Direct File Upload</span>
+                        </button>
+                        <button type="button" onclick="selectSourceType('link')" id="srcBtnLink" class="src-type-btn surface-2 p-2.5 rounded-xl text-xs font-bold border-2 flex flex-col items-center gap-1">
+                            <span class="text-base">🔗</span>
+                            <span>Direct Web URL</span>
+                        </button>
+                    </div>
+                </div>
 
-  if (state.view === 'hubs') {
-    title.innerText = 'नया फोल्डर जोड़ें';
-    body.innerHTML = `
-      <div class="form-group"><label>फोल्डर का नाम</label><input id="f_title" placeholder="जैसे: PW Lakshya JEE"></div>
-      <div class="form-group"><label>छोटा कोड (Icon पर दिखेगा)</label><input id="f_short" placeholder="जैसे: JEE, NEET" maxlength="5"></div>
-      <div class="form-group"><label>विवरण (Description)</label><input id="f_desc" placeholder="जैसे: Study Modules & PDF Books"></div>
-      <div class="form-group"><label>कैटेगरी</label><input id="f_cat" value="General"></div>
-      <div class="form-group"><label>Google Drive लिंक (वैकल्पिक)</label><input id="f_drive" placeholder="https://drive.google.com/..."></div>
-    `;
-  } else if (state.view === 'items') {
-    title.innerText = 'PDF / Book या Telegram लिंक जोड़ें';
-    body.innerHTML = `
-      <div class="form-group"><label>किताब / PDF का नाम</label><input id="f_ititle" placeholder="जैसे: Geography Optional Notes PDF"></div>
-      <div class="form-group">
-        <label>लिंक (Google Drive / Direct PDF / Telegram)</label>
-        <input id="f_iurl" placeholder="https://t.me/VikrantStudy/664 या Drive लिंक">
-        <div class="form-tip">✅ Telegram Public लिंक, Google Drive PDF लिंक और Direct .pdf लिंक सभी सीधे ऐप में खुलेंगे।</div>
-      </div>
-    `;
-  }
-  document.getElementById('modalBg').classList.add('open');
-}
+                <!-- URL Input -->
+                <div id="urlInputWrapper">
+                    <label id="urlInputLabel" class="block text-xs font-bold mb-1">Telegram Book Link *</label>
+                    <input type="url" id="bookUrlInput" placeholder="https://t.me/channelname/123" class="w-full surface-2 px-3.5 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                </div>
 
-function openPasswordModal() {
-  if (!state.isAdmin) return;
-  modalMode = 'password';
-  const title = document.getElementById('modalTitle');
-  const body = document.getElementById('modalBody');
-  const saveBtn = document.getElementById('modalSaveBtn');
+                <!-- Direct Book File Format Upload -->
+                <div id="fileUploadWrapper" class="hidden space-y-2">
+                    <label class="block text-xs font-bold mb-1">Upload Book File (PDF, EPUB, TXT, HTML, DOC/DOCX, PPT/PPTX, ZIP/CBZ) *</label>
+                    <input type="file" id="bookFileInput" accept=".pdf,.epub,.txt,.html,.htm,.doc,.docx,.ppt,.pptx,.zip,.cbz,application/pdf,text/plain,text/html" onchange="handleDirectBookFileSelect(event)" class="w-full surface-2 px-3.5 py-2 rounded-xl text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-cyan-500 file:text-black">
+                    <div id="selectedFileFormatBadge" class="hidden text-[11px] font-bold text-emerald-400 flex items-center gap-1.5">
+                        <i data-lucide="file-check" class="w-3.5 h-3.5"></i>
+                        <span id="selectedFileFormatText">File selected</span>
+                    </div>
+                    <p class="text-[11px] text-muted">Stored persistently offline in your browser's IndexedDB database for instant access.</p>
+                </div>
 
-  title.innerText = '🔑 Admin पासवर्ड बदलें';
-  saveBtn.innerText = 'पासवर्ड सेव करें';
-  body.innerHTML = `
-    <div class="form-group"><label>वर्तमान Admin पासवर्ड</label><input type="password" id="f_old_pass" placeholder="वर्तमान पासवर्ड डालें"></div>
-    <div class="form-group"><label>नया Admin पासवर्ड</label><input type="password" id="f_new_pass" placeholder="नया पासवर्ड (कम से कम 4 अक्षर)"></div>
-    <div class="form-group"><label>नया पासवर्ड दोबारा डालें</label><input type="password" id="f_confirm_pass" placeholder="नया पासवर्ड कन्फ़र्म करें"></div>
-  `;
-  document.getElementById('modalBg').classList.add('open');
-}
+                <!-- Direct Cover Pic Upload + URL + Colorful Card Gradient -->
+                <div class="surface-2 p-3.5 rounded-2xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-bold">Book Cover Pic (Direct Image Upload or URL)</label>
+                        <button type="button" id="clearCoverPicBtn" onclick="clearUploadedCoverPic()" class="hidden text-[11px] font-bold text-rose-400 hover:underline">Remove Pic</button>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div id="coverPreviewThumb" class="w-14 h-20 rounded-xl bg-gradient-to-br from-cyan-600 via-blue-700 to-indigo-900 border border-white/15 flex items-center justify-center text-white text-[10px] font-extrabold text-center overflow-hidden shrink-0 shadow">
+                            <span>COVER</span>
+                        </div>
+                        <div class="flex-1 space-y-2 min-w-0">
+                            <input type="file" id="bookCoverPicInput" accept="image/png,image/jpeg,image/webp,image/gif" onchange="handleDirectCoverPicUpload(event)" class="w-full surface-card px-2.5 py-1.5 rounded-xl text-xs file:mr-2.5 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-purple-600 file:text-white">
+                            <input type="url" id="bookCoverUrlInput" oninput="previewCoverFromUrl()" placeholder="Or paste external cover image URL..." class="w-full surface-card px-3 py-1.5 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-muted mb-1">Colorful Card Cover Gradient (Fallback if no image uploaded)</label>
+                        <select id="bookColorThemeInput" onchange="updateCoverPreviewGradient()" class="w-full surface-card px-3 py-2 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                            <option value="from-cyan-600 via-blue-700 to-indigo-950">Electric Cyan &amp; Deep Blue (Physics XI)</option>
+                            <option value="from-amber-500 via-orange-600 to-rose-800">Vibrant Amber &amp; Sunset (Physics XII)</option>
+                            <option value="from-fuchsia-600 via-purple-700 to-indigo-950">Neon Magenta &amp; Violet (Lakshya JEE)</option>
+                            <option value="from-emerald-500 via-teal-700 to-cyan-950">Emerald &amp; Teal Glow (Biology / Hacks)</option>
+                            <option value="from-rose-600 via-pink-700 to-purple-950">Crimson Rose &amp; Berry (Med Easy 2.0)</option>
+                        </select>
+                    </div>
+                </div>
 
-function closeModal() {
-  document.getElementById('modalBg').classList.remove('open');
-  modalMode = 'add';
-}
+                <button onclick="addNewBook()" class="w-full btn-vibrant py-3 rounded-2xl text-sm font-extrabold shadow-lg flex items-center justify-center gap-2">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>Publish to Vikrant Library</span>
+                </button>
+            </div>
 
-async function handleModalSave() {
-  if (modalMode === 'password') {
-    const oldPass = document.getElementById('f_old_pass').value;
-    const newPass = document.getElementById('f_new_pass').value.trim();
-    const confirmPass = document.getElementById('f_confirm_pass').value.trim();
+            <!-- Tab 2: Folders & Direct Folder Links -->
+            <div id="admSectionFolders" class="hidden space-y-4">
+                <div class="surface-2 p-4 rounded-2xl space-y-3">
+                    <h4 class="text-sm font-bold text-cyan-400">Create New Folder / Direct Link</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Folder Name *</label>
+                            <input type="text" id="newFolderName" placeholder="e.g. Class XII Notes or Telegram Channel" class="w-full surface-card px-3.5 py-2 rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Folder Icon (Emoji)</label>
+                            <input type="text" id="newFolderIcon" value="📂" placeholder="📂, ⚛️, 🧪, 🧬, 📱" class="w-full surface-card px-3.5 py-2 rounded-xl text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold mb-1">Direct External Folder Link (Optional — Drive / Telegram URL)</label>
+                        <input type="url" id="newFolderLink" placeholder="https://drive.google.com/... or https://t.me/..." class="w-full surface-card px-3.5 py-2 rounded-xl text-sm">
+                    </div>
+                    <button onclick="addNewFolder()" class="btn-vibrant px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="folder-plus" class="w-4 h-4"></i>
+                        <span>Add Folder</span>
+                    </button>
+                </div>
 
-    if (oldPass !== adminPass) return alert('वर्तमान पासवर्ड गलत है!');
-    if (newPass.length < 4) return alert('नया पासवर्ड कम से कम 4 अक्षरों का होना चाहिए!');
-    if (newPass !== confirmPass) return alert('नया पासवर्ड और कन्फ़र्म पासवर्ड मेल नहीं खाते!');
+                <div class="space-y-2">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-muted">Active Folders</h4>
+                    <div id="adminFolderList" class="space-y-2 max-h-56 overflow-y-auto">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
 
-    adminPass = newPass;
-    localStorage.setItem('pw_clean_admin_pass', adminPass);
-    const synced = await saveAdminConfigToFirebase(adminPass);
-    closeModal();
-    if (synced) {
-      showStatus("✅ Admin पासवर्ड सफलतापूर्वक बदल गया (Live Synced)!");
-    } else {
-      showStatus("✅ Admin पासवर्ड बदल गया (Local Save)!");
-    }
-    return;
-  }
+            <!-- Tab 3: Change Password & Backup -->
+            <div id="admSectionSecurity" class="hidden space-y-4">
+                <div class="surface-2 p-4 rounded-2xl space-y-3">
+                    <h4 class="text-sm font-bold flex items-center gap-1.5 text-amber-400">
+                        <i data-lucide="key-round" class="w-4 h-4"></i>
+                        <span>Change Admin Password</span>
+                    </h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold mb-1">New Password</label>
+                            <input type="password" id="newAdminPass1" placeholder="Enter new password" class="w-full surface-card px-3.5 py-2 rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold mb-1">Confirm Password</label>
+                            <input type="password" id="newAdminPass2" placeholder="Re-enter password" class="w-full surface-card px-3.5 py-2 rounded-xl text-sm">
+                        </div>
+                    </div>
+                    <button onclick="changeAdminPassword()" class="btn-vibrant px-4 py-2 rounded-xl text-xs font-bold">
+                        Save New Password
+                    </button>
+                </div>
 
-  if (state.view === 'hubs') {
-    const title = document.getElementById('f_title').value.trim();
-    if (!title) return alert('फोल्डर का नाम लिखना ज़रूरी है!');
-    hubs.unshift({
-      id: 'pwb_' + Date.now(),
-      title,
-      short: (document.getElementById('f_short').value.trim() || 'PW').toUpperCase(),
-      color: '#7c3aed',
-      desc: document.getElementById('f_desc').value.trim() || 'Study Material & PDF Books',
-      cat: document.getElementById('f_cat').value.trim() || 'General',
-      driveUrl: document.getElementById('f_drive').value.trim(),
-      items: []
-    });
-  } else if (state.view === 'items') {
-    const title = document.getElementById('f_ititle').value.trim();
-    const url = document.getElementById('f_iurl').value.trim();
-    if (!title || !url) return alert('नाम और लिंक दोनों भरें!');
-    const hub = hubs.find(h => h.id === state.hubId);
-    if (!hub.items) hub.items = [];
-    hub.items.unshift({
-      id: 'bk_' + Date.now(),
-      title,
-      url,
-      date: new Date().toLocaleDateString('hi-IN')
-    });
-  }
-  closeModal();
-  render();
-  await saveToFirebase();
-}
+                <div class="surface-2 p-4 rounded-2xl space-y-3">
+                    <h4 class="text-sm font-bold text-emerald-400">Library Backup &amp; Reset</h4>
+                    <p class="text-xs text-muted">Download your entire Vikrant Library catalog as a <code class="font-mono text-cyan-400">.vikrant</code> file or restore default sample books.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="exportLibraryBackup()" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-blue-600 text-white flex items-center gap-1.5">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Export .vikrant Package</span>
+                        </button>
+                        <button onclick="resetToDefaultLibrary()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-400 hover:bg-rose-500/30">
+                            Reset Sample Books
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-loadFromFirebase();
-</script>
+    <!-- 4. In-App Book Reader Modal -->
+    <div id="readerModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex flex-col p-2 sm:p-5">
+        <div class="surface-card w-full max-w-5xl mx-auto flex-1 rounded-3xl flex flex-col overflow-hidden animate-fade">
+            <div class="px-4 py-3 border-b border-slate-700/60 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                    <h3 id="readerTitle" class="text-sm sm:text-base font-extrabold truncate">Book Preview</h3>
+                    <p id="readerSubtitle" class="text-xs text-cyan-400 truncate">Vikrant Library In-App Reader</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a id="readerExternalBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-vibrant px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1">
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        <span>Open / Download</span>
+                    </a>
+                    <button onclick="closeReader()" class="p-2 rounded-xl surface-2 hover:text-rose-400">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-1 bg-black relative">
+                <iframe id="readerIframe" class="w-full h-full border-0" src="about:blank"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white text-xs sm:text-sm font-bold shadow-2xl border border-cyan-500/40 flex items-center gap-2">
+        <span id="toastMsg">Notification</span>
+    </div>
+
+    <script>
+        /* ==================== STORAGE KEYS & DEFAULT DATA ==================== */
+        const STORAGE_KEYS = {
+            BOOKS: 'pw_vikrant_books_v2',
+            FOLDERS: 'pw_vikrant_folders_v2',
+            SAVED: 'pw_vikrant_saved_v2',
+            ADMIN_PASS: 'pw_vikrant_admin_pass_v2',
+            ADMIN_SESSION: 'pw_vikrant_admin_logged_v2',
+            PREFS: 'pw_vikrant_prefs_v2'
+        };
+
+        const DEFAULT_FOLDERS = [
+            { id: 'all', name: 'All Books', icon: '📚', link: '', color: 'from-cyan-500 to-blue-600' },
+            { id: 'physics', name: 'Physics', icon: '⚛️', link: '', color: 'from-blue-500 to-indigo-600' },
+            { id: 'chemistry', name: 'Chemistry', icon: '🧪', link: '', color: 'from-purple-500 to-pink-600' },
+            { id: 'biology', name: 'Biology', icon: '🧬', link: '', color: 'from-emerald-500 to-teal-600' },
+            { id: 'maths', name: 'Mathematics', icon: '📐', link: '', color: 'from-amber-500 to-orange-600' },
+            { id: 'telegram-hub', name: 'Telegram Channel', icon: '📱', link: 'https://t.me/telegram', color: 'from-sky-500 to-cyan-600' },
+            { id: 'pyq-hacks', name: 'PYQ & Hacks', icon: '⚡', link: '', color: 'from-rose-500 to-pink-600' }
+        ];
+
+        const DEFAULT_BOOKS = [
+            {
+                id: 'bk-1',
+                title: 'Physics Part I (Class XI)',
+                author: 'NCERT • Textbook for Class XI',
+                folderId: 'physics',
+                classTag: 'Class XI',
+                sourceType: 'drive',
+                url: 'https://ncert.nic.in/textbook/pdf/keph1dd.zip',
+                coverUrl: '',
+                gradient: 'from-cyan-600 via-blue-800 to-slate-950',
+                badgeText: 'PHYSICS PART I'
+            },
+            {
+                id: 'bk-2',
+                title: 'Physics Part II (Class XI)',
+                author: 'NCERT • Textbook for Class XI',
+                folderId: 'physics',
+                classTag: 'Class XI',
+                sourceType: 'drive',
+                url: 'https://ncert.nic.in/textbook/pdf/keph2dd.zip',
+                coverUrl: '',
+                gradient: 'from-sky-600 via-indigo-800 to-slate-950',
+                badgeText: 'PHYSICS PART II'
+            },
+            {
+                id: 'bk-3',
+                title: 'Physics Part I (Class XII)',
+                author: 'NCERT • Textbook for Class XII',
+                folderId: 'physics',
+                classTag: 'Class XII',
+                sourceType: 'link',
+                url: 'https://ncert.nic.in/textbook.php',
+                coverUrl: '',
+                gradient: 'from-amber-500 via-orange-600 to-amber-950',
+                badgeText: 'PHYSICS XII PART I'
+            },
+            {
+                id: 'bk-4',
+                title: 'Physics Part II (Class XII)',
+                author: 'NCERT • Textbook for Class XII',
+                folderId: 'physics',
+                classTag: 'Class XII',
+                sourceType: 'link',
+                url: 'https://ncert.nic.in/textbook.php',
+                coverUrl: '',
+                gradient: 'from-orange-500 via-amber-600 to-stone-950',
+                badgeText: 'PHYSICS XII PART II'
+            },
+            {
+                id: 'bk-5',
+                title: 'Physics Med Easy 2.0 (Digital Book)',
+                author: 'Dr. Manish Raj (MR Sir) • Handwritten Notes',
+                folderId: 'physics',
+                classTag: 'Notes',
+                sourceType: 'telegram',
+                url: 'https://t.me/telegram',
+                coverUrl: '',
+                gradient: 'from-rose-600 via-amber-600 to-zinc-950',
+                badgeText: 'MED EASY 2.0'
+            },
+            {
+                id: 'bk-6',
+                title: 'Lakshya JEE Physics (Digital Module)',
+                author: 'PW • Class XII JEE Comprehensive Module',
+                folderId: 'physics',
+                classTag: 'Competitive',
+                sourceType: 'telegram',
+                url: 'https://t.me/telegram',
+                coverUrl: '',
+                gradient: 'from-fuchsia-600 via-purple-800 to-indigo-950',
+                badgeText: 'LAKSHYA JEE'
+            },
+            {
+                id: 'bk-7',
+                title: 'Last 3 Years Solved Papers (2023-2026)',
+                author: 'PW • CBSE & State Board Examination',
+                folderId: 'pyq-hacks',
+                classTag: 'Class XII',
+                sourceType: 'drive',
+                url: 'https://ncert.nic.in/textbook.php',
+                coverUrl: '',
+                gradient: 'from-blue-600 via-indigo-800 to-amber-700',
+                badgeText: 'SOLVED PAPERS'
+            },
+            {
+                id: 'bk-8',
+                title: "Topper's Answer Sheet & Last Minute Hacks",
+                author: 'PW • Exam Strategy & Quick Revision',
+                folderId: 'pyq-hacks',
+                classTag: 'Class XII',
+                sourceType: 'telegram',
+                url: 'https://t.me/telegram',
+                coverUrl: '',
+                gradient: 'from-emerald-500 via-teal-700 to-slate-950',
+                badgeText: 'LAST MINUTE HACKS'
+            }
+        ];
+
+        /* ==================== INDEXEDDB FOR OFFLINE FILES ==================== */
+        const DB_NAME = 'PW_Vikrant_Library_DB';
+        const STORE_NAME = 'files';
+
+        function openFileDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(DB_NAME, 1);
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME);
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveFileBlob(id, fileBlob) {
+            const db = await openFileDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                tx.objectStore(STORE_NAME).put(fileBlob, id);
+                tx.oncomplete = () => resolve(true);
+                tx.onerror = () => reject(tx.error);
+            });
+        }
+
+        async function getFileBlob(id) {
+            const db = await openFileDB();
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_NAME, 'readonly');
+                const req = tx.objectStore(STORE_NAME).get(id);
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function deleteFileBlob(id) {
+            try {
+                const db = await openFileDB();
+                const tx = db.transaction(STORE_NAME, 'readwrite');
+                tx.objectStore(STORE_NAME).delete(id);
+            } catch (e) {}
+        }
+
+        /* ==================== APP STATE ==================== */
+        let books = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKS)) || DEFAULT_BOOKS;
+        let folders = JSON.parse(localStorage.getItem(STORAGE_KEYS.FOLDERS)) || DEFAULT_FOLDERS;
+        let savedIds = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAVED)) || ['bk-1', 'bk-5'];
+        let isAdmin = sessionStorage.getItem(STORAGE_KEYS.ADMIN_SESSION) === 'true';
+
+        let prefs = JSON.parse(localStorage.getItem(STORAGE_KEYS.PREFS)) || {
+            theme: 'amoled-colorful',
+            viewMode: 'grid',
+            gridCols: 4,
+            fontScale: 'normal'
+        };
+
+        let activeMainTab = 'all';
+        let activeFolderId = 'all';
+        let selectedSourceType = 'telegram';
+        let currentBlobUrl = null;
+        let uploadedCoverDataUrl = '';
+        let detectedBookFileMeta = { ext: 'PDF', mime: 'application/pdf', name: '' };
+
+        /* ==================== INITIALIZATION ==================== */
+        function initApp() {
+            if (!localStorage.getItem(STORAGE_KEYS.ADMIN_PASS)) {
+                localStorage.setItem(STORAGE_KEYS.ADMIN_PASS, 'admin123');
+            }
+            applyTheme(prefs.theme, false);
+            setFontScale(prefs.fontScale, false);
+            setGridCols(prefs.gridCols, false);
+            setViewMode(prefs.viewMode, false);
+            updateAdminUI();
+            renderFolders();
+            renderBooks();
+            selectSourceType('telegram');
+            lucide.createIcons();
+        }
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEYS.BOOKS, JSON.stringify(books));
+            localStorage.setItem(STORAGE_KEYS.FOLDERS, JSON.stringify(folders));
+            localStorage.setItem(STORAGE_KEYS.SAVED, JSON.stringify(savedIds));
+            localStorage.setItem(STORAGE_KEYS.PREFS, JSON.stringify(prefs));
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMsg').textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+        }
+
+        /* ==================== THEME & LAYOUT CUSTOMIZER ==================== */
+        function applyTheme(themeName, persist = true) {
+            prefs.theme = themeName;
+            document.documentElement.setAttribute('data-theme', themeName);
+            document.querySelectorAll('.theme-opt').forEach(btn => {
+                if (btn.dataset.themeVal === themeName) {
+                    btn.classList.add('border-cyan-400', 'ring-2', 'ring-cyan-400/25');
+                } else {
+                    btn.classList.remove('border-cyan-400', 'ring-2', 'ring-cyan-400/25');
+                }
+            });
+            if (persist) {
+                saveState();
+                showToast('Theme updated');
+            }
+        }
+
+        function setGridCols(cols, persist = true) {
+            prefs.gridCols = cols;
+            document.querySelectorAll('.col-opt').forEach(btn => {
+                if (Number(btn.dataset.cols) === cols) {
+                    btn.classList.add('btn-vibrant');
+                } else {
+                    btn.classList.remove('btn-vibrant');
+                }
+            });
+            if (persist) {
+                saveState();
+                renderBooks();
+            }
+        }
+
+        function setFontScale(scale, persist = true) {
+            prefs.fontScale = scale;
+            document.documentElement.style.fontSize = scale === 'small' ? '14px' : scale === 'large' ? '17.5px' : '15.5px';
+            document.querySelectorAll('.font-opt').forEach(btn => {
+                if (btn.dataset.font === scale) {
+                    btn.classList.add('btn-vibrant');
+                } else {
+                    btn.classList.remove('btn-vibrant');
+                }
+            });
+            if (persist) saveState();
+        }
+
+        function setViewMode(mode, persist = true) {
+            prefs.viewMode = mode;
+            const oneBtn = document.getElementById('viewOneLineBtn');
+            const gridBtn = document.getElementById('viewGridBtn');
+            if (mode === 'oneline') {
+                oneBtn.classList.add('btn-vibrant');
+                gridBtn.classList.remove('btn-vibrant');
+            } else {
+                gridBtn.classList.add('btn-vibrant');
+                oneBtn.classList.remove('btn-vibrant');
+            }
+            if (persist) {
+                saveState();
+                renderBooks();
+            }
+        }
+
+        /* ==================== TABS & FOLDERS ==================== */
+        function setMainTab(tab) {
+            activeMainTab = tab;
+            ['tabAll', 'tabSaved', 'tabOffline'].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.remove('btn-vibrant', 'shadow-lg');
+                el.classList.add('surface-card');
+            });
+            const activeEl = document.getElementById(tab === 'all' ? 'tabAll' : tab === 'saved' ? 'tabSaved' : 'tabOffline');
+            activeEl.classList.remove('surface-card');
+            activeEl.classList.add('btn-vibrant', 'shadow-lg');
+            renderBooks();
+        }
+
+        function filterByClass(cls) {
+            document.getElementById('classFilter').value = cls;
+            renderBooks();
+            showToast(`Filtered by: ${cls}`);
+        }
+
+        function openStatsOverview() {
+            const offlineCount = books.filter(b => b.sourceType === 'file' || b.sourceType === 'pdf').length;
+            showToast(`📊 Vikrant Library: ${books.length} Books • ${folders.length - 1} Folders • ${offlineCount} Offline Files`);
+        }
+
+        function resetFilters() {
+            activeMainTab = 'all';
+            activeFolderId = 'all';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('sourceFilter').value = 'all';
+            document.getElementById('classFilter').value = 'all';
+            setMainTab('all');
+            renderFolders();
+        }
+
+        function renderFolders() {
+            const strip = document.getElementById('folderStrip');
+            const folderSelect = document.getElementById('bookFolderSelect');
+            const adminList = document.getElementById('adminFolderList');
+
+            strip.innerHTML = '';
+            folderSelect.innerHTML = '';
+            adminList.innerHTML = '';
+
+            const pillColors = [
+                'from-cyan-500 to-blue-600',
+                'from-purple-500 to-pink-600',
+                'from-emerald-500 to-teal-600',
+                'from-amber-500 to-orange-600',
+                'from-indigo-500 to-violet-600',
+                'from-rose-500 to-pink-600'
+            ];
+
+            folders.forEach((folder, idx) => {
+                const isSelected = activeFolderId === folder.id;
+                const count = folder.id === 'all'
+                    ? books.length
+                    : books.filter(b => b.folderId === folder.id).length;
+                const grad = folder.color || pillColors[idx % pillColors.length];
+
+                const pill = document.createElement('div');
+                pill.className = `flex items-center gap-1.5 px-3.5 py-2 rounded-2xl text-xs font-bold shrink-0 cursor-pointer transition select-none ${
+                    isSelected
+                        ? `bg-gradient-to-r ${grad} text-white shadow-lg`
+                        : 'surface-card hover:border-cyan-400'
+                }`;
+
+                pill.innerHTML = `
+                    <span>${folder.icon || '📁'}</span>
+                    <span>${folder.name}</span>
+                    <span class="text-[10px] px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-black/30 text-white' : 'surface-2 text-cyan-400'}">${count}</span>
+                    ${folder.link ? `<a href="${folder.link}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Open Direct Folder Link" class="ml-1 p-1 rounded-full ${isSelected ? 'bg-white/25 hover:bg-white/40' : 'bg-cyan-500/20 text-cyan-400 hover:bg-cyan-500/30'}"><i data-lucide="external-link" class="w-3 h-3"></i></a>` : ''}
+                `;
+                pill.onclick = () => {
+                    activeFolderId = folder.id;
+                    renderFolders();
+                    renderBooks();
+                };
+                strip.appendChild(pill);
+
+                if (folder.id !== 'all') {
+                    const opt = document.createElement('option');
+                    opt.value = folder.id;
+                    opt.textContent = `${folder.icon} ${folder.name}`;
+                    folderSelect.appendChild(opt);
+
+                    const row = document.createElement('div');
+                    row.className = 'surface-card p-2.5 rounded-xl flex items-center justify-between gap-2 text-xs';
+                    row.innerHTML = `
+                        <div class="min-w-0">
+                            <p class="font-bold truncate">${folder.icon} ${folder.name}</p>
+                            ${folder.link ? `<a href="${folder.link}" target="_blank" class="text-[11px] text-cyan-400 truncate block">${folder.link}</a>` : `<span class="text-[11px] text-muted">Internal library folder</span>`}
+                        </div>
+                        <button onclick="deleteFolder('${folder.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white font-bold shrink-0 transition">
+                            Delete
+                        </button>
+                    `;
+                    adminList.appendChild(row);
+                }
+            });
+            lucide.createIcons();
+        }
+
+        /* ==================== RENDER BOOKS (ONE-LINE vs MULTI-GRID) ==================== */
+        function getSourceBadge(book) {
+            const type = book.sourceType;
+            switch (type) {
+                case 'telegram':
+                    return { label: 'Telegram', cls: 'bg-sky-500/20 text-sky-300 border-sky-400/40' };
+                case 'drive':
+                    return { label: 'Google Drive', cls: 'bg-amber-500/20 text-amber-300 border-amber-400/40' };
+                case 'file':
+                case 'pdf': {
+                    const ext = (book.fileExt || 'PDF').toUpperCase();
+                    return { label: `${ext} File`, cls: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40' };
+                }
+                default:
+                    return { label: 'Direct Link', cls: 'bg-purple-500/20 text-purple-300 border-purple-400/40' };
+            }
+        }
+
+        function renderBooks() {
+            const container = document.getElementById('booksContainer');
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const srcFilter = document.getElementById('sourceFilter').value;
+            const clsFilter = document.getElementById('classFilter').value;
+
+            document.getElementById('totalBooksCount').textContent = books.length;
+            document.getElementById('savedCountTop').textContent = savedIds.length;
+            document.getElementById('savedCountTab').textContent = savedIds.length;
+            document.getElementById('offlineCountTab').textContent = books.filter(b => b.sourceType === 'file' || b.sourceType === 'pdf').length;
+
+            ['tabAll', 'tabSaved', 'tabOffline'].forEach(id => {
+                const el = document.getElementById(id);
+                const match = (id === 'tabAll' && activeMainTab === 'all') ||
+                              (id === 'tabSaved' && activeMainTab === 'saved') ||
+                              (id === 'tabOffline' && activeMainTab === 'offline');
+                el.classList.toggle('btn-vibrant', match);
+                el.classList.toggle('surface-card', !match);
+            });
+
+            const filtered = books.filter(book => {
+                const isOfflineFile = book.sourceType === 'file' || book.sourceType === 'pdf';
+                if (activeMainTab === 'saved' && !savedIds.includes(book.id)) return false;
+                if (activeMainTab === 'offline' && !isOfflineFile) return false;
+                if (activeFolderId !== 'all' && book.folderId !== activeFolderId) return false;
+                if (srcFilter !== 'all') {
+                    if (srcFilter === 'file' && !isOfflineFile) return false;
+                    if (srcFilter !== 'file' && book.sourceType !== srcFilter) return false;
+                }
+                if (clsFilter !== 'all' && book.classTag !== clsFilter) return false;
+                if (query) {
+                    const hay = `${book.title} ${book.author} ${book.classTag} ${book.fileExt || ''}`.toLowerCase();
+                    if (!hay.includes(query)) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="surface-card rounded-3xl p-10 text-center space-y-3">
+                        <div class="w-14 h-14 rounded-2xl surface-2 mx-auto flex items-center justify-center text-2xl">📭</div>
+                        <h3 class="text-lg font-extrabold">No Books Found</h3>
+                        <p class="text-xs sm:text-sm text-muted max-w-md mx-auto">Try clearing your search filters or open Admin Mode to upload books, PDFs, or Telegram links.</p>
+                        <button onclick="resetFilters()" class="btn-vibrant px-4 py-2 rounded-xl text-xs font-bold">Show All Books</button>
+                    </div>
+                `;
+                return;
+            }
+
+            if (prefs.viewMode === 'oneline') {
+                renderOneLineList(container, filtered);
+            } else {
+                renderMultiGrid(container, filtered);
+            }
+            lucide.createIcons();
+        }
+
+        function renderOneLineList(container, list) {
+            container.className = 'space-y-2.5';
+            container.innerHTML = list.map(book => {
+                const isSaved = savedIds.includes(book.id);
+                const src = getSourceBadge(book);
+                const folderObj = folders.find(f => f.id === book.folderId);
+
+                return `
+                <div class="surface-card rounded-2xl p-2.5 sm:p-3 flex items-center justify-between gap-3 animate-fade">
+                    <div class="flex items-center gap-3 min-w-0 flex-1 cursor-pointer" onclick="openBookItem('${book.id}')">
+                        <div class="w-11 h-14 rounded-xl bg-gradient-to-br ${book.gradient || 'from-cyan-600 to-purple-800'} flex items-center justify-center text-white font-extrabold text-[10px] text-center p-1 shrink-0 shadow-md overflow-hidden border border-white/10">
+                            ${book.coverUrl
+                                ? `<img src="${book.coverUrl}" alt="${book.title}" class="w-full h-full object-cover" onerror="this.style.display='none'">`
+                                : `<span class="leading-tight line-clamp-2">${book.badgeText || 'BOOK'}</span>`
+                            }
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md surface-2 text-cyan-300">${book.classTag || 'Study'}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md border ${src.cls}">${src.label}</span>
+                                ${folderObj ? `<span class="text-[10px] text-muted hidden sm:inline">• ${folderObj.icon} ${folderObj.name}</span>` : ''}
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold truncate">${book.title}</h4>
+                            <p class="text-xs text-muted truncate">${book.author}</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="openBookItem('${book.id}')" class="btn-vibrant px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1 shadow">
+                            <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                            <span class="hidden sm:inline">Read</span>
+                        </button>
+                        <button onclick="toggleSaveBook('${book.id}')" class="p-2 rounded-xl surface-2 hover:border-pink-400 transition" title="Save to My Shelf">
+                            <i data-lucide="heart" class="w-4 h-4 ${isSaved ? 'fill-pink-500 text-pink-500' : ''}"></i>
+                        </button>
+                        ${isAdmin ? `
+                        <button onclick="removeBook('${book.id}')" class="p-2 rounded-xl bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white transition" title="Delete Book">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>` : ''}
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function renderMultiGrid(container, list) {
+            const colClass = prefs.gridCols === 2
+                ? 'grid-cols-2 sm:grid-cols-2 md:grid-cols-2'
+                : prefs.gridCols === 3
+                ? 'grid-cols-2 sm:grid-cols-3 md:grid-cols-3'
+                : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4';
+
+            container.className = `grid ${colClass} gap-3 sm:gap-4`;
+            container.innerHTML = list.map(book => {
+                const isSaved = savedIds.includes(book.id);
+                const src = getSourceBadge(book);
+
+                return `
+                <div class="surface-card rounded-2xl sm:rounded-3xl p-2.5 sm:p-3 flex flex-col justify-between group animate-fade">
+                    <div>
+                        <!-- Colorful Cover Container -->
+                        <div onclick="openBookItem('${book.id}')" class="book-cover-box rounded-xl sm:rounded-2xl bg-gradient-to-br ${book.gradient || 'from-cyan-600 via-blue-800 to-slate-950'} cursor-pointer shadow-lg border border-white/10">
+                            ${book.coverUrl
+                                ? `<img src="${book.coverUrl}" alt="${book.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.style.display='none'">`
+                                : `
+                                <div class="w-full h-full p-3 sm:p-4 flex flex-col justify-between text-white relative">
+                                    <div class="flex justify-between items-start">
+                                        <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md bg-black/40 backdrop-blur-md border border-white/15">PW • VIKRANT</span>
+                                    </div>
+                                    <div class="my-auto text-center space-y-2">
+                                        <div class="w-12 h-12 sm:w-14 sm:h-14 mx-auto rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center border border-white/25 shadow-xl group-hover:scale-110 transition">
+                                            <i data-lucide="book-open-check" class="w-6 h-6 sm:w-7 sm:h-7 text-white"></i>
+                                        </div>
+                                        <p class="font-extrabold text-xs sm:text-sm tracking-wide uppercase drop-shadow line-clamp-2">${book.badgeText || book.title}</p>
+                                    </div>
+                                    <div class="text-[9px] sm:text-[10px] text-white/85 text-center border-t border-white/20 pt-1.5 truncate font-medium">
+                                        ${book.author}
+                                    </div>
+                                </div>
+                                `
+                            }
+
+                            <!-- Top-Right Action Buttons -->
+                            <div class="absolute top-2 right-2 flex items-center gap-1.5" onclick="event.stopPropagation()">
+                                <button onclick="openBookItem('${book.id}')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/75 text-cyan-300 border border-white/20 backdrop-blur-md shadow-md flex items-center justify-center hover:scale-110 transition" title="Open / Download">
+                                    <i data-lucide="${book.sourceType === 'telegram' ? 'send' : 'download'}" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button onclick="toggleSaveBook('${book.id}')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/75 text-white border border-white/20 backdrop-blur-md shadow-md flex items-center justify-center hover:scale-110 transition" title="Save to Shelf">
+                                    <i data-lucide="heart" class="w-3.5 h-3.5 ${isSaved ? 'fill-pink-500 text-pink-500' : ''}"></i>
+                                </button>
+                            </div>
+
+                            <!-- Bottom-Left Source Format Pill -->
+                            <span class="absolute bottom-2 left-2 text-[9px] sm:text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-black/75 text-white border border-white/15 backdrop-blur-md">
+                                ${src.label}
+                            </span>
+                        </div>
+
+                        <!-- Book Metadata -->
+                        <div class="mt-2.5 space-y-1">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="inline-block text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-lg surface-2 text-cyan-400">
+                                    ${book.classTag || 'Class XII'}
+                                </span>
+                                ${isAdmin ? `
+                                <button onclick="removeBook('${book.id}')" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white transition flex items-center gap-1" title="Delete Book">
+                                    <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                    <span>Delete</span>
+                                </button>` : ''}
+                            </div>
+                            <h3 onclick="openBookItem('${book.id}')" class="text-xs sm:text-sm font-bold leading-snug line-clamp-2 cursor-pointer hover:text-cyan-400 transition">
+                                ${book.title}
+                            </h3>
+                            <p class="text-[11px] text-muted truncate">${book.author}</p>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        /* ==================== BOOK READER & SAVE ACTIONS ==================== */
+        function toggleSaveBook(id) {
+            if (savedIds.includes(id)) {
+                savedIds = savedIds.filter(item => item !== id);
+                showToast('Removed from My Shelf');
+            } else {
+                savedIds.push(id);
+                showToast('Saved to My Shelf ❤️');
+            }
+            saveState();
+            renderBooks();
+        }
+
+        async function openBookItem(id) {
+            const book = books.find(b => b.id === id);
+            if (!book) return;
+
+            if (book.sourceType === 'file' || book.sourceType === 'pdf') {
+                try {
+                    const blob = await getFileBlob(book.id);
+                    if (!blob) {
+                        showToast('Offline file not found on this device');
+                        return;
+                    }
+                    if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+                    currentBlobUrl = URL.createObjectURL(blob);
+
+                    const ext = (book.fileExt || 'PDF').toUpperCase();
+                    const previewable = ['PDF', 'TXT', 'HTML', 'HTM'].includes(ext);
+
+                    if (previewable) {
+                        openReader(book.title, `Offline ${ext} Document • Vikrant Library`, currentBlobUrl, currentBlobUrl, book.fileName || `${book.title}.${ext.toLowerCase()}`);
+                    } else {
+                        const a = document.createElement('a');
+                        a.href = currentBlobUrl;
+                        a.download = book.fileName || `${book.title}.${ext.toLowerCase()}`;
+                        document.body.appendChild(a);
+                        a.click();
+                        a.remove();
+                        showToast(`📥 Downloading ${ext} book file...`);
+                    }
+                } catch (err) {
+                    showToast('Error opening local book file');
+                }
+                return;
+            }
+
+            if (book.sourceType === 'telegram') {
+                window.open(book.url, '_blank', 'noopener,noreferrer');
+                showToast('Opening Telegram book link...');
+                return;
+            }
+
+            if (book.sourceType === 'drive') {
+                let previewUrl = book.url;
+                if (previewUrl.includes('drive.google.com') && previewUrl.includes('/view')) {
+                    previewUrl = previewUrl.replace('/view', '/preview');
+                }
+                openReader(book.title, 'Google Drive / Cloud Preview', previewUrl, book.url);
+                return;
+            }
+
+            window.open(book.url, '_blank', 'noopener,noreferrer');
+        }
+
+        function openReader(title, sub, iframeSrc, externalHref, downloadName = '') {
+            document.getElementById('readerTitle').textContent = title;
+            document.getElementById('readerSubtitle').textContent = sub;
+            document.getElementById('readerIframe').src = iframeSrc;
+            const extBtn = document.getElementById('readerExternalBtn');
+            extBtn.href = externalHref;
+            if (downloadName) {
+                extBtn.setAttribute('download', downloadName);
+            } else {
+                extBtn.removeAttribute('download');
+            }
+            openModal('readerModal');
+        }
+
+        function closeReader() {
+            document.getElementById('readerIframe').src = 'about:blank';
+            closeModal('readerModal');
+        }
+
+        /* ==================== ADMIN AUTH & MANAGEMENT ==================== */
+        function handleAdminButtonClick() {
+            if (isAdmin) {
+                openModal('adminPanelModal');
+            } else {
+                document.getElementById('adminPasswordInput').value = '';
+                openModal('adminLoginModal');
+            }
+        }
+
+        function verifyAdminLogin() {
+            const entered = document.getElementById('adminPasswordInput').value;
+            const actual = localStorage.getItem(STORAGE_KEYS.ADMIN_PASS) || 'admin123';
+            if (entered === actual) {
+                isAdmin = true;
+                sessionStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, 'true');
+                closeModal('adminLoginModal');
+                updateAdminUI();
+                renderBooks();
+                showToast('Admin Mode Unlocked!');
+            } else {
+                showToast('❌ Incorrect password');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            sessionStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+            updateAdminUI();
+            renderBooks();
+            showToast('Admin Mode Locked');
+        }
+
+        function updateAdminUI() {
+            document.getElementById('adminBadge').classList.toggle('hidden', !isAdmin);
+            document.getElementById('quickAdminAddBtn').classList.toggle('hidden', !isAdmin);
+            document.getElementById('inlineAddFolderBtn').classList.toggle('hidden', !isAdmin);
+            document.getElementById('adminQuickBar').classList.toggle('hidden', !isAdmin);
+            document.getElementById('adminBtnText').textContent = isAdmin ? 'Admin Panel' : 'Admin';
+        }
+
+        function switchAdminTab(tab) {
+            const sections = {
+                addBook: 'admSectionAddBook',
+                folders: 'admSectionFolders',
+                security: 'admSectionSecurity'
+            };
+            const tabs = {
+                addBook: 'admTabAddBook',
+                folders: 'admTabFolders',
+                security: 'admTabSecurity'
+            };
+            Object.keys(sections).forEach(k => {
+                document.getElementById(sections[k]).classList.toggle('hidden', k !== tab);
+                document.getElementById(tabs[k]).classList.toggle('btn-vibrant', k === tab);
+            });
+        }
+
+        function openAdminFolderDirect() {
+            openModal('adminPanelModal');
+            switchAdminTab('folders');
+        }
+
+        function openAdminPasswordTab() {
+            openModal('adminPanelModal');
+            switchAdminTab('security');
+        }
+
+        function selectSourceType(type) {
+            selectedSourceType = type;
+            document.querySelectorAll('.src-type-btn').forEach(btn => {
+                btn.classList.remove('border-cyan-400', 'bg-cyan-500/15');
+            });
+            const map = {
+                telegram: { btn: 'srcBtnTelegram', label: 'Telegram Book / Channel Link *', ph: 'https://t.me/channelname/123' },
+                drive: { btn: 'srcBtnDrive', label: 'Google Drive File Link *', ph: 'https://drive.google.com/file/d/.../view' },
+                file: { btn: 'srcBtnFile', label: '', ph: '' },
+                link: { btn: 'srcBtnLink', label: 'Direct Web / PDF URL *', ph: 'https://example.com/book.pdf' }
+            };
+            document.getElementById(map[type].btn).classList.add('border-cyan-400', 'bg-cyan-500/15');
+
+            if (type === 'file') {
+                document.getElementById('urlInputWrapper').classList.add('hidden');
+                document.getElementById('fileUploadWrapper').classList.remove('hidden');
+            } else {
+                document.getElementById('urlInputWrapper').classList.remove('hidden');
+                document.getElementById('fileUploadWrapper').classList.add('hidden');
+                document.getElementById('urlInputLabel').textContent = map[type].label;
+                document.getElementById('bookUrlInput').placeholder = map[type].ph;
+            }
+        }
+
+        function handleDirectBookFileSelect(event) {
+            const file = event.target.files[0];
+            const badge = document.getElementById('selectedFileFormatBadge');
+            const badgeText = document.getElementById('selectedFileFormatText');
+            if (!file) {
+                badge.classList.add('hidden');
+                return;
+            }
+            const parts = file.name.split('.');
+            const ext = parts.length > 1 ? parts.pop().toUpperCase() : 'FILE';
+            detectedBookFileMeta = { ext, mime: file.type, name: file.name };
+
+            const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+            badgeText.textContent = `Format: ${ext} • ${file.name} (${sizeMB} MB)`;
+            badge.classList.remove('hidden');
+
+            const titleInput = document.getElementById('bookTitleInput');
+            if (!titleInput.value.trim()) {
+                titleInput.value = file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ');
+            }
+        }
+
+        function handleDirectCoverPicUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 360;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    uploadedCoverDataUrl = canvas.toDataURL('image/jpeg', 0.84);
+                    document.getElementById('bookCoverUrlInput').value = '';
+                    renderCoverPreviewThumb(uploadedCoverDataUrl);
+                    document.getElementById('clearCoverPicBtn').classList.remove('hidden');
+                    showToast('🖼️ Cover pic uploaded');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function previewCoverFromUrl() {
+            const url = document.getElementById('bookCoverUrlInput').value.trim();
+            if (url) {
+                uploadedCoverDataUrl = '';
+                document.getElementById('bookCoverPicInput').value = '';
+                renderCoverPreviewThumb(url);
+                document.getElementById('clearCoverPicBtn').classList.remove('hidden');
+            } else if (!uploadedCoverDataUrl) {
+                clearUploadedCoverPic();
+            }
+        }
+
+        function updateCoverPreviewGradient() {
+            if (!uploadedCoverDataUrl && !document.getElementById('bookCoverUrlInput').value.trim()) {
+                const grad = document.getElementById('bookColorThemeInput').value;
+                const thumb = document.getElementById('coverPreviewThumb');
+                thumb.className = `w-14 h-20 rounded-xl bg-gradient-to-br ${grad} border border-white/15 flex items-center justify-center text-white text-[10px] font-extrabold text-center overflow-hidden shrink-0 shadow`;
+                thumb.innerHTML = '<span>COVER</span>';
+            }
+        }
+
+        function renderCoverPreviewThumb(src) {
+            const thumb = document.getElementById('coverPreviewThumb');
+            thumb.innerHTML = `<img src="${src}" alt="Preview" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML='<span>ERR</span>'">`;
+        }
+
+        function clearUploadedCoverPic() {
+            uploadedCoverDataUrl = '';
+            document.getElementById('bookCoverPicInput').value = '';
+            document.getElementById('bookCoverUrlInput').value = '';
+            document.getElementById('clearCoverPicBtn').classList.add('hidden');
+            updateCoverPreviewGradient();
+        }
+
+        async function addNewBook() {
+            const title = document.getElementById('bookTitleInput').value.trim();
+            const author = document.getElementById('bookAuthorInput').value.trim() || 'PW Books • Vikrant Library';
+            const folderId = document.getElementById('bookFolderSelect').value || 'physics';
+            const classTag = document.getElementById('bookClassInput').value.trim() || 'Class XII';
+            const coverUrlInput = document.getElementById('bookCoverUrlInput').value.trim();
+            const finalCover = uploadedCoverDataUrl || coverUrlInput;
+            const gradient = document.getElementById('bookColorThemeInput').value;
+
+            if (!title) {
+                showToast('Please enter a book title');
+                return;
+            }
+
+            const newId = 'bk-' + Date.now();
+            let finalUrl = '';
+            let fileExt = '';
+            let fileName = '';
+
+            if (selectedSourceType === 'file') {
+                const fileInput = document.getElementById('bookFileInput');
+                const file = fileInput.files[0];
+                if (!file) {
+                    showToast('Please select a book file to upload');
+                    return;
+                }
+                try {
+                    await saveFileBlob(newId, file);
+                    finalUrl = 'indexeddb://' + newId;
+                    fileExt = detectedBookFileMeta.ext || 'FILE';
+                    fileName = file.name;
+                } catch (e) {
+                    showToast('Failed to store file offline');
+                    return;
+                }
+            } else {
+                finalUrl = document.getElementById('bookUrlInput').value.trim();
+                if (!finalUrl) {
+                    showToast('Please enter a valid URL');
+                    return;
+                }
+            }
+
+            books.unshift({
+                id: newId,
+                title,
+                author,
+                folderId,
+                classTag,
+                sourceType: selectedSourceType,
+                fileExt,
+                fileName,
+                url: finalUrl,
+                coverUrl: finalCover,
+                gradient,
+                badgeText: title.slice(0, 22).toUpperCase()
+            });
+
+            saveState();
+            renderFolders();
+            renderBooks();
+
+            document.getElementById('bookTitleInput').value = '';
+            document.getElementById('bookUrlInput').value = '';
+            document.getElementById('bookFileInput').value = '';
+            document.getElementById('selectedFileFormatBadge').classList.add('hidden');
+            clearUploadedCoverPic();
+
+            closeModal('adminPanelModal');
+            showToast('✅ Added to Vikrant Library!');
+        }
+
+        async function removeBook(id) {
+            const target = books.find(b => b.id === id);
+            if (!target) return;
+            if (target.sourceType === 'file' || target.sourceType === 'pdf') {
+                await deleteFileBlob(id);
+            }
+            books = books.filter(b => b.id !== id);
+            savedIds = savedIds.filter(sid => sid !== id);
+            saveState();
+            renderFolders();
+            renderBooks();
+            showToast('🗑️ Book removed');
+        }
+
+        function addNewFolder() {
+            const name = document.getElementById('newFolderName').value.trim();
+            const icon = document.getElementById('newFolderIcon').value.trim() || '📂';
+            const link = document.getElementById('newFolderLink').value.trim();
+
+            if (!name) {
+                showToast('Please enter a folder name');
+                return;
+            }
+
+            const gradients = [
+                'from-cyan-500 to-blue-600',
+                'from-purple-500 to-pink-600',
+                'from-emerald-500 to-teal-600',
+                'from-amber-500 to-orange-600'
+            ];
+
+            folders.push({
+                id: 'fld-' + Date.now(),
+                name,
+                icon,
+                link,
+                color: gradients[folders.length % gradients.length]
+            });
+            saveState();
+            renderFolders();
+
+            document.getElementById('newFolderName').value = '';
+            document.getElementById('newFolderLink').value = '';
+            showToast('📁 Folder added!');
+        }
+
+        function deleteFolder(folderId) {
+            if (folderId === 'all') return;
+            folders = folders.filter(f => f.id !== folderId);
+            if (activeFolderId === folderId) activeFolderId = 'all';
+            saveState();
+            renderFolders();
+            renderBooks();
+            showToast('Folder removed');
+        }
+
+        function changeAdminPassword() {
+            const p1 = document.getElementById('newAdminPass1').value.trim();
+            const p2 = document.getElementById('newAdminPass2').value.trim();
+            if (p1.length < 4) {
+                showToast('Password must be at least 4 characters');
+                return;
+            }
+            if (p1 !== p2) {
+                showToast('Passwords do not match');
+                return;
+            }
+            localStorage.setItem(STORAGE_KEYS.ADMIN_PASS, p1);
+            document.getElementById('newAdminPass1').value = '';
+            document.getElementById('newAdminPass2').value = '';
+            showToast('🔐 Admin password updated!');
+        }
+
+        /* ==================== BACKUP EXPORT / IMPORT ==================== */
+        function exportLibraryBackup() {
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                brand: 'PW Books - Vikrant Library',
+                folders,
+                books: books.filter(b => b.sourceType !== 'file' && b.sourceType !== 'pdf')
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'vikrant_library_package.vikrant';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Exported .vikrant library package');
+        }
+
+        function importLibraryBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (Array.isArray(data.folders)) folders = data.folders;
+                    if (Array.isArray(data.books)) books = data.books;
+                    saveState();
+                    renderFolders();
+                    renderBooks();
+                    showToast('✅ Library package imported!');
+                } catch (err) {
+                    showToast('❌ Invalid package file');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function resetToDefaultLibrary() {
+            books = [...DEFAULT_BOOKS];
+            folders = [...DEFAULT_FOLDERS];
+            saveState();
+            renderFolders();
+            renderBooks();
+            showToast('Sample books restored');
+        }
+
+        /* ==================== MODAL HELPERS ==================== */
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            if (id === 'adminPanelModal') switchAdminTab('addBook');
+            lucide.createIcons();
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
 </body>
 </html>
+```
