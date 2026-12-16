@@ -17,21 +17,24 @@
     --red: #ef4444;
     --text: #f8fafc;
     --muted: #a1a1aa;
+    --font-scale: 1;
+    --radius: 14px;
   }
   /* Multiple Dark & Colour Themes */
   body.theme-slate { --bg: #0f172a; --card: #1e293b; --card-soft: #0f172a; --border: #334155; --accent: #38bdf8; }
   body.theme-emerald { --bg: #041c17; --card: #0a2e26; --card-soft: #06211c; --border: #134e4a; --accent: #10b981; }
   body.theme-crimson { --bg: #0f070a; --card: #1c1015; --card-soft: #140a0e; --border: #3b1c26; --accent: #f43f5e; }
   body.theme-purple { --bg: #0e071a; --card: #1a102e; --card-soft: #120a21; --border: #3b2166; --accent: #a855f7; }
+  body.theme-amber { --bg: #0d0904; --card: #1c1509; --card-soft: #140f06; --border: #3d2e12; --accent: #f59e0b; }
 
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 80px; transition: background 0.25s, color 0.25s; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 85px; transition: background 0.25s, color 0.25s; font-size: calc(14px * var(--font-scale)); }
 
   /* Topbar */
   .topbar {
     position: sticky; top: 0; z-index: 40;
     background: var(--card); border-bottom: 1px solid var(--border);
-    padding: 12px 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
   }
   .brand { display: flex; align-items: center; gap: 10px; }
   .brand-badge {
@@ -40,129 +43,190 @@
     display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px;
     border: 1.5px solid var(--accent); flex-shrink: 0;
   }
-  .brand h1 { font-size: 16px; font-weight: 800; color: var(--accent); }
+  .brand h1 { font-size: 15px; font-weight: 800; color: var(--accent); }
   .brand small { display: block; font-size: 10px; color: var(--muted); font-weight: 600; }
 
   .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .btn-sm {
     background: var(--bg); color: var(--text); border: 1px solid var(--border);
     padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
   }
+  .btn-sm:hover { border-color: var(--accent); }
   .btn-admin.active { background: #f59e0b; color: #000; border-color: #f59e0b; }
   .btn-add { background: var(--accent); border-color: var(--accent); color: #050505; font-weight: 700; }
-  .btn-del { background: var(--red); border-color: var(--red); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; border: none; }
+  .btn-edit { background: var(--blue); border: none; color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: 600; }
+  .btn-del { background: var(--red); border: none; color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: 600; }
 
   /* Theme Dots */
   .theme-dots { display: flex; gap: 5px; align-items: center; background: var(--bg); padding: 4px 7px; border-radius: 20px; border: 1px solid var(--border); }
-  .t-dot { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid #fff; cursor: pointer; transition: transform 0.15s; }
+  .t-dot { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid #fff; cursor: pointer; transition: transform 0.15s; }
   .t-dot:hover { transform: scale(1.2); }
 
-  /* Search */
-  .search-wrap { padding: 12px 15px 4px; max-width: 1000px; margin: auto; display: flex; gap: 8px; }
-  .search-wrap input {
-    flex: 1; background: var(--card); border: 1px solid var(--border);
+  /* Controls & Layout Switch */
+  .controls-bar {
+    padding: 12px 15px 4px; max-width: 1100px; margin: auto;
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  }
+  .controls-bar input {
+    flex: 1; min-width: 200px; background: var(--card); border: 1px solid var(--border);
     color: var(--text); padding: 10px 14px; border-radius: 10px; font-size: 14px; outline: none;
   }
+  .controls-bar input:focus { border-color: var(--accent); }
+  .layout-switch {
+    display: flex; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  }
+  .layout-btn {
+    background: transparent; border: none; color: var(--muted); padding: 8px 11px;
+    font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .layout-btn.active { background: var(--accent); color: #050505; }
 
-  /* Container */
-  .container { padding: 12px 15px; max-width: 1000px; margin: auto; }
+  .container { padding: 12px 15px; max-width: 1100px; margin: auto; }
 
-  /* Featured Study Material, App, Books, PDF & Telegram Box (Dark Styled) */
+  /* Telegram Bot Quick Bar */
+  .tg-banner {
+    background: rgba(0, 136, 204, 0.14); border: 1px solid rgba(0, 136, 204, 0.4);
+    border-radius: 10px; padding: 8px 14px; margin: 10px 15px 0; max-width: 1070px; margin-left: auto; margin-right: auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+
+  /* Featured Study Material Box */
   .featured-box {
-    text-align: center; margin-bottom: 20px; padding: 20px 16px;
+    text-align: center; margin-bottom: 18px; padding: 18px 14px;
     background: var(--card); border-radius: 14px; border: 1px dashed var(--accent);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
   }
-  .featured-box h3 { margin-top: 0; color: var(--accent); font-size: 18px; margin-bottom: 6px; }
-  .featured-box p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
+  .featured-box h3 { margin-top: 0; color: var(--accent); font-size: 17px; margin-bottom: 6px; }
+  .featured-box p { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
   .f-btn {
-    display: inline-block; padding: 11px 18px; text-decoration: none;
-    font-weight: 700; border-radius: 8px; margin: 5px; font-size: 13.5px; color: #ffffff;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.25); transition: transform 0.15s;
+    display: inline-block; padding: 9px 15px; text-decoration: none;
+    font-weight: 700; border-radius: 8px; margin: 4px; font-size: 13px; color: #ffffff;
   }
-  .f-btn:hover { transform: translateY(-2px); }
 
-  /* Grid & Hub Cards */
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 14px; }
+  /* Folder / Hub Layout Modes */
+  .layout-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+  .layout-oneline { display: flex; flex-direction: column; gap: 8px; }
+  .layout-oneline .hub-card {
+    flex-direction: row; align-items: center; justify-content: space-between;
+    padding: 10px 14px; border-radius: 10px; gap: 12px;
+  }
+  .layout-oneline .hub-top { flex: 1; align-items: center; min-width: 0; }
+  .layout-oneline .hub-desc, .layout-oneline .arrow-btn { display: none; }
+  .layout-oneline .hub-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
+  .layout-oneline .hub-footer { border-top: none; padding-top: 0; flex-shrink: 0; }
+  .layout-oneline .hub-footer > span { display: none; }
+
+  .layout-dense { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
+  .layout-dense .hub-card { padding: 10px; gap: 8px; }
+  .layout-dense .hub-top { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .layout-dense .hub-desc, .layout-dense .arrow-btn, .layout-dense .hub-footer > span { display: none; }
+  .layout-dense .hub-title { font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
   .hub-card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+    border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 12px;
   }
   .hub-card:hover { border-color: var(--accent); }
   .hub-top { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
   .hub-icon {
-    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+    width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 13px; color: #fff; background: #1d4e89;
+    font-weight: 800; font-size: 13px; color: #fff; background: #1d4e89; overflow: hidden;
   }
-  .hub-info { flex: 1; }
-  .hub-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
-  .hub-desc { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
-  .tags { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tag { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(56, 189, 248, 0.14); color: var(--accent); font-weight: 600; }
+  .hub-icon img { width: 100%; height: 100%; object-fit: cover; }
+  .hub-info { flex: 1; min-width: 0; }
+  .hub-title { font-size: calc(15px * var(--font-scale)); font-weight: 700; margin-bottom: 3px; }
+  .hub-desc { font-size: calc(12px * var(--font-scale)); color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
+  .tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .tag { font-size: 10.5px; padding: 2px 7px; border-radius: 6px; background: rgba(56, 189, 248, 0.14); color: var(--accent); font-weight: 600; }
   .tag-count { background: rgba(16, 185, 129, 0.15); color: #10b981; }
   .arrow-btn {
     width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: center; color: var(--muted);
+    display: flex; align-items: center; justify-content: center; color: var(--muted); flex-shrink: 0;
   }
   .hub-footer {
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted);
+    padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted); flex-wrap: wrap;
   }
-  .quick-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .quick-links { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
   .q-btn {
-    padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 600;
-    text-decoration: none; color: #fff; background: var(--blue); border: none;
+    padding: 4px 9px; border-radius: 7px; font-size: 11px; font-weight: 600;
+    text-decoration: none; color: #fff; background: var(--blue); border: none; cursor: pointer;
   }
   .q-btn.books { background: #059669; }
   .q-btn.tg { background: var(--tg); }
 
-  /* Item Card (PDF / Book / Telegram) */
+  /* Items Layout Modes */
+  .items-oneline { display: flex; flex-direction: column; gap: 8px; }
+  .items-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; }
+  .items-dense { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; }
+
   .item-card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+    border-radius: 12px; padding: 11px 13px;
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .item-left { flex: 1; cursor: pointer; }
-  .item-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-  .item-meta { font-size: 12px; color: var(--muted); }
+  .item-card:hover { border-color: var(--accent); }
+  .items-grid .item-card, .items-dense .item-card { flex-direction: column; align-items: stretch; }
+  .item-left { flex: 1; cursor: pointer; display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .item-thumb {
+    width: 44px; height: 44px; border-radius: 8px; background: var(--card-soft);
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+    flex-shrink: 0; overflow: hidden; border: 1px solid var(--border);
+  }
+  .item-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .item-text { flex: 1; min-width: 0; }
+  .item-title { font-size: calc(14px * var(--font-scale)); font-weight: 600; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .items-grid .item-title, .items-dense .item-title { white-space: normal; }
+  .item-meta { font-size: 11.5px; color: var(--muted); }
+  .item-actions { display: flex; gap: 5px; justify-content: flex-end; flex-shrink: 0; }
 
-  /* PDF / Drive Reader */
+  /* Viewer */
   .viewer-box {
-    width: 100%; aspect-ratio: 4/5; max-height: 76vh; background: #000; border-radius: 12px;
+    width: 100%; height: 74vh; background: #000; border-radius: 12px;
     overflow: hidden; border: 1px solid var(--border); margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: center;
   }
-  .viewer-box iframe { width: 100%; height: 100%; border: none; }
-  .btn-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .viewer-box iframe { width: 100%; height: 100%; border: none; background: #fff; }
+  .viewer-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .note-viewer {
+    width: 100%; height: 100%; background: var(--card); color: var(--text);
+    padding: 20px; overflow-y: auto; line-height: 1.7; font-size: calc(15px * var(--font-scale));
+    white-space: pre-wrap;
+  }
+  .btn-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
   .btn-full {
-    flex: 1; min-width: 140px; padding: 11px; border-radius: 10px; border: none;
-    font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; text-align: center; text-decoration: none;
+    flex: 1; min-width: 130px; padding: 10px; border-radius: 10px; border: none;
+    font-size: 13.5px; font-weight: 600; color: #fff; cursor: pointer; text-align: center; text-decoration: none;
   }
 
-  /* Admin Only Visibility */
   .admin-only { display: none !important; }
   body.is-admin .admin-only { display: inline-flex !important; }
 
-  /* Modal */
   .modal-bg {
     position: fixed; inset: 0; background: rgba(0,0,0,0.8);
-    display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+    display: none; align-items: center; justify-content: center; z-index: 50; padding: 14px;
   }
   .modal-bg.open { display: flex; }
   .modal {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; width: 100%; max-width: 440px; padding: 18px;
-    max-height: 90vh; overflow-y: auto;
+    border-radius: 14px; width: 100%; max-width: 470px; padding: 18px;
+    max-height: 92vh; overflow-y: auto;
   }
-  .modal h2 { font-size: 16px; margin-bottom: 12px; }
+  .modal h2 { font-size: 16px; margin-bottom: 12px; color: var(--accent); }
   .form-group { margin-bottom: 10px; }
   .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
-  .form-group input, .form-group select {
+  .form-group input, .form-group select, .form-group textarea {
     width: 100%; background: var(--bg); border: 1px solid var(--border);
-    color: var(--text); padding: 9px 10px; border-radius: 8px; font-size: 14px;
+    color: var(--text); padding: 9px 10px; border-radius: 8px; font-size: 13.5px; outline: none;
   }
-  .empty { text-align: center; color: var(--muted); padding: 40px 10px; font-size: 14px; }
-  .status-bar { text-align: center; font-size: 11px; padding: 6px; background: var(--card); color: #10b981; display: none; font-weight: 600; border-bottom: 1px solid var(--border); }
+  .form-group textarea { min-height: 110px; resize: vertical; }
+  .preview-img { max-width: 100%; max-height: 140px; border-radius: 8px; margin-top: 6px; border: 1px solid var(--border); display: block; }
+  .empty { text-align: center; color: var(--muted); padding: 35px 10px; font-size: 14px; }
+  .status-bar { text-align: center; font-size: 11.5px; padding: 6px; background: var(--card); color: #10b981; display: none; font-weight: 600; border-bottom: 1px solid var(--border); }
+  @media (max-width: 520px) {
+    .layout-oneline .hub-card { flex-wrap: wrap; }
+  }
 </style>
 </head>
 <body>
@@ -175,34 +239,49 @@
     <div class="brand-badge">RWA</div>
     <div>
       <h1 id="headerTitle">LUCENT SCIENCE & RWA HUB</h1>
-      <small id="headerSub">DRIVE LINK • BOOKS • PDF • TELEGRAM (LIVE)</small>
+      <small id="headerSub">PDF • NOTES • IMAGES • TELEGRAM (LIVE)</small>
     </div>
   </div>
   <div class="top-actions">
-    <div class="theme-dots" title="Dark & Colour Theme बदलें">
-      <div class="t-dot" style="background:#050505" onclick="setTheme('')" title="AMOLED Dark"></div>
-      <div class="t-dot" style="background:#0f172a" onclick="setTheme('theme-slate')" title="Slate Blue Dark"></div>
-      <div class="t-dot" style="background:#064e3b" onclick="setTheme('theme-emerald')" title="Emerald Dark"></div>
-      <div class="t-dot" style="background:#be123c" onclick="setTheme('theme-crimson')" title="Crimson Dark"></div>
-      <div class="t-dot" style="background:#6d28d9" onclick="setTheme('theme-purple')" title="Royal Purple Dark"></div>
+    <div class="theme-dots" title="Quick Theme बदलें">
+      <div class="t-dot" style="background:#050505" onclick="pickTheme('')" title="AMOLED Dark"></div>
+      <div class="t-dot" style="background:#0f172a" onclick="pickTheme('theme-slate')" title="Slate Dark"></div>
+      <div class="t-dot" style="background:#064e3b" onclick="pickTheme('theme-emerald')" title="Emerald Dark"></div>
+      <div class="t-dot" style="background:#be123c" onclick="pickTheme('theme-crimson')" title="Crimson Dark"></div>
+      <div class="t-dot" style="background:#6d28d9" onclick="pickTheme('theme-purple')" title="Purple Dark"></div>
     </div>
+    <button class="btn-sm" onclick="openCustomizeModal()">⚙️ Customize</button>
     <button id="adminAddBtn" class="btn-sm btn-add admin-only" onclick="openAddModal()">+ जोड़ें</button>
+    <button id="adminSettingsBtn" class="btn-sm admin-only" onclick="openAdminSettingsModal()">🔑 Settings</button>
     <button id="adminBtn" class="btn-sm btn-admin" onclick="toggleAdmin()">🔒 Admin</button>
   </div>
 </div>
 
-<div id="searchWrap" class="search-wrap">
+<!-- Telegram Bot Quick Bar -->
+<div class="tg-banner">
+  <span style="font-size:12.5px; font-weight:600;">🤖 <strong>Telegram Bot & Channel:</strong> सभी Science & RWA PDF सीधे Telegram पर पाएं</span>
+  <div style="display:flex; gap:6px;">
+    <a id="tgBotLinkBtn" class="q-btn tg" href="https://t.me/" target="_blank" rel="noopener">🤖 Telegram Bot खोलें ↗</a>
+    <button class="btn-edit admin-only" onclick="openAdminSettingsModal()">✏️ Bot लिंक बदलें</button>
+  </div>
+</div>
+
+<div id="controlsBar" class="controls-bar">
   <input type="text" id="searchInput" placeholder="Lucent Science, RWA Drive, Book, PDF या Telegram खोजें..." oninput="render()">
+  <div class="layout-switch" title="View Layout बदलें">
+    <button id="btnOneLine" class="layout-btn" onclick="setLayout('oneline')">☰ 1-Line</button>
+    <button id="btnMulti" class="layout-btn active" onclick="setLayout('grid')">⊞ Multi</button>
+    <button id="btnDense" class="layout-btn" onclick="setLayout('dense')">▦ Compact</button>
+  </div>
 </div>
 
 <div id="app" class="container"></div>
 
-<!-- Add Modal -->
 <div id="modalBg" class="modal-bg">
   <div class="modal">
     <h2 id="modalTitle">नया जोड़ें</h2>
     <div id="modalBody"></div>
-    <div class="btn-row">
+    <div class="btn-row" id="modalFooter">
       <button class="btn-full" style="background:#475569;" onclick="closeModal()">रद्द करें</button>
       <button class="btn-full" style="background:var(--accent); color:#050505;" onclick="saveModal()">सेव करें (Live)</button>
     </div>
@@ -210,13 +289,29 @@
 </div>
 
 <script>
-// Firebase Realtime Database URL (Lucent Science & RWA Books Hub के लिए अलग नोड '/lucent_science_rwa_hubs.json')
 const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
-const ADMIN_PASS = "1234";
+const DEFAULT_ADMIN_PASS = "1234";
+
+let userPrefs = JSON.parse(localStorage.getItem('rwa_sci_user_prefs') || '{}');
+userPrefs = {
+  theme: userPrefs.theme || '',
+  layout: userPrefs.layout || 'grid',
+  fontScale: userPrefs.fontScale || 1,
+  accentColor: userPrefs.accentColor || ''
+};
+
+let appConfig = {
+  adminPass: DEFAULT_ADMIN_PASS,
+  appTitle: "LUCENT SCIENCE & RWA HUB",
+  appSub: "PDF • NOTES • IMAGES • TELEGRAM (LIVE)",
+  mainTheme: "",
+  tgBotUrl: "https://t.me/",
+  tgChannelUrl: "https://t.me/RojgarwithAnkit"
+};
 
 const defaultHubs = [
   {
-    id: 'ls_1', short: 'SCI', color: '#01875f',
+    id: 'ls_1', short: 'SCI', color: '#01875f', coverImg: '',
     title: 'Lucent General Science (सामान्य विज्ञान) — Complete PDF & App',
     desc: 'भौतिक विज्ञान, रसायन विज्ञान एवं जीव विज्ञान संपूर्ण PDF नोट्स, ऐप व पुस्तक लिंक',
     cat: 'Lucent Science',
@@ -230,7 +325,7 @@ const defaultHubs = [
     ]
   },
   {
-    id: 'ls_2', short: 'RWA', color: '#2563eb',
+    id: 'ls_2', short: 'RWA', color: '#2563eb', coverImg: '',
     title: 'RWA (Rojgar With Ankit) Drive, Books & PDF Archive',
     desc: 'RWA सभी बैच के हस्तलिखित नोट्स, प्रैक्टिस सेट PDF, ई-बुक्स और Telegram चैनल',
     cat: 'RWA Study Hub',
@@ -242,7 +337,7 @@ const defaultHubs = [
     ]
   },
   {
-    id: 'ls_3', short: 'GK', color: '#d97706',
+    id: 'ls_3', short: 'GK', color: '#d97706', coverImg: '',
     title: 'Lucent General Knowledge (GK) & NCERT Books',
     desc: 'सामान्य ज्ञान, कंप्यूटर, विविध एवं सभी प्रतियोगी परीक्षाओं की PDF पुस्तकें',
     cat: 'GK & Books',
@@ -254,7 +349,15 @@ const defaultHubs = [
 ];
 
 let hubs = [];
-let state = { view: 'hubs', hubId: null, itemId: null, isAdmin: false, theme: '' };
+let state = {
+  view: 'hubs',
+  hubId: null,
+  itemId: null,
+  isAdmin: false,
+  modalMode: '',
+  editTargetId: null,
+  tempBase64Img: ''
+};
 
 function showStatus(msg, isError = false) {
   const bar = document.getElementById('statusBar');
@@ -264,28 +367,74 @@ function showStatus(msg, isError = false) {
   setTimeout(() => { bar.style.display = 'none'; }, 3500);
 }
 
-// Firebase से लाइव डेटा लोड करना
+function applyAppearance() {
+  const activeTheme = userPrefs.theme !== '' ? userPrefs.theme : (appConfig.mainTheme || '');
+  document.body.className = (state.isAdmin ? 'is-admin ' : '') + activeTheme;
+  document.documentElement.style.setProperty('--font-scale', userPrefs.fontScale || 1);
+  if (userPrefs.accentColor) {
+    document.documentElement.style.setProperty('--accent', userPrefs.accentColor);
+  } else {
+    document.documentElement.style.removeProperty('--accent');
+  }
+
+  document.getElementById('btnOneLine').classList.toggle('active', userPrefs.layout === 'oneline');
+  document.getElementById('btnMulti').classList.toggle('active', userPrefs.layout === 'grid');
+  document.getElementById('btnDense').classList.toggle('active', userPrefs.layout === 'dense');
+  document.getElementById('tgBotLinkBtn').href = appConfig.tgBotUrl || 'https://t.me/';
+  if (state.view === 'hubs') {
+    document.getElementById('headerTitle').innerText = appConfig.appTitle || 'LUCENT SCIENCE & RWA HUB';
+  }
+  document.getElementById('headerSub').innerText = appConfig.appSub || 'PDF • NOTES • IMAGES • TELEGRAM (LIVE)';
+}
+
+function pickTheme(themeClass) {
+  userPrefs.theme = themeClass;
+  localStorage.setItem('rwa_sci_user_prefs', JSON.stringify(userPrefs));
+  applyAppearance();
+}
+
+function setLayout(mode) {
+  userPrefs.layout = mode;
+  localStorage.setItem('rwa_sci_user_prefs', JSON.stringify(userPrefs));
+  applyAppearance();
+  render();
+}
+
 async function loadFromFirebase() {
   try {
     document.getElementById('app').innerHTML = `<div class="empty">लाइव डेटा लोड हो रहा है...</div>`;
-    const res = await fetch(`${FIREBASE_DB_URL}/lucent_science_rwa_hubs.json`);
-    const data = await res.json();
-    if (data && Array.isArray(data)) {
-      hubs = data.map(h => ({ ...h, items: h.items || [] }));
+    const [hubsRes, cfgRes] = await Promise.all([
+      fetch(`${FIREBASE_DB_URL}/lucent_science_rwa_hubs.json`),
+      fetch(`${FIREBASE_DB_URL}/lucent_science_config.json`)
+    ]);
+    const hubsData = await hubsRes.json();
+    const cfgData = await cfgRes.json();
+    if (cfgData && typeof cfgData === 'object') appConfig = { ...appConfig, ...cfgData };
+
+    if (hubsData && Array.isArray(hubsData)) {
+      hubs = hubsData.filter(Boolean).map(h => ({ ...h, items: Array.isArray(h.items) ? h.items.filter(Boolean) : [] }));
+      localStorage.setItem('rwa_sci_backup_hubs', JSON.stringify(hubs));
+    } else if (hubsData && typeof hubsData === 'object') {
+      hubs = Object.values(hubsData).filter(Boolean).map(h => ({ ...h, items: Array.isArray(h.items) ? h.items.filter(Boolean) : [] }));
+      localStorage.setItem('rwa_sci_backup_hubs', JSON.stringify(hubs));
     } else {
-      hubs = defaultHubs;
+      const localBackup = JSON.parse(localStorage.getItem('rwa_sci_backup_hubs') || 'null');
+      hubs = (localBackup && localBackup.length) ? localBackup : defaultHubs;
       await saveToFirebase();
     }
+    applyAppearance();
     render();
   } catch (err) {
-    hubs = defaultHubs;
+    const localBackup = JSON.parse(localStorage.getItem('rwa_sci_backup_hubs') || 'null');
+    hubs = (localBackup && localBackup.length) ? localBackup : defaultHubs;
+    applyAppearance();
     render();
-    showStatus("❌ Firebase से कनेक्ट नहीं हो सका। इंटरनेट या Rules चेक करें।", true);
+    showStatus("⚠️ ऑफलाइन बैकअप से डेटा लोड किया गया है।", true);
   }
 }
 
-// Firebase में लाइव सेव करना
 async function saveToFirebase() {
+  localStorage.setItem('rwa_sci_backup_hubs', JSON.stringify(hubs));
   try {
     showStatus("लाइव सेव हो रहा है...");
     const res = await fetch(`${FIREBASE_DB_URL}/lucent_science_rwa_hubs.json`, {
@@ -293,33 +442,39 @@ async function saveToFirebase() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(hubs)
     });
-    if (res.ok) showStatus("✅ सभी डिवाइस पर लाइव अपडेट हो गया!");
-    else showStatus("❌ सेव नहीं हुआ (Firebase Rules चेक करें)", true);
+    if (res.ok) showStatus("✅ सुरक्षित रूप से लाइव सेव हो गया (Zero Data Loss)!");
+    else showStatus("❌ सेव नहीं हुआ", true);
   } catch (err) {
-    showStatus("❌ नेटवर्क एरर!", true);
+    showStatus("❌ नेटवर्क एरर! लोकल बैकअप सुरक्षित है।", true);
   }
 }
 
-function setTheme(themeClass) {
-  state.theme = themeClass;
-  document.body.className = (state.isAdmin ? 'is-admin ' : '') + themeClass;
-  localStorage.setItem('lucent_rwa_dark_theme', themeClass);
+async function saveConfigToFirebase() {
+  try {
+    showStatus("सेटिंग्स सेव हो रही हैं...");
+    const res = await fetch(`${FIREBASE_DB_URL}/lucent_science_config.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(appConfig)
+    });
+    if (res.ok) showStatus("✅ एडमिन सेटिंग्स और थीम अपडेट हो गई!");
+  } catch (err) {
+    showStatus("❌ सेटिंग्स सेव नहीं हो सकीं", true);
+  }
 }
-const savedTheme = localStorage.getItem('lucent_rwa_dark_theme');
-if (savedTheme !== null) setTheme(savedTheme);
 
 function toggleAdmin() {
   if (state.isAdmin) {
     state.isAdmin = false;
-    document.body.classList.remove('is-admin');
+    applyAppearance();
     document.getElementById('adminBtn').innerText = '🔒 Admin';
     document.getElementById('adminBtn').classList.remove('active');
     render();
   } else {
-    const pass = prompt('एडमिन पासवर्ड डालें (डिफ़ॉल्ट: 1234):');
-    if (pass === ADMIN_PASS) {
+    const pass = prompt('एडमिन पासवर्ड डालें:');
+    if (pass === (appConfig.adminPass || DEFAULT_ADMIN_PASS)) {
       state.isAdmin = true;
-      document.body.classList.add('is-admin');
+      applyAppearance();
       document.getElementById('adminBtn').innerText = '🔓 Admin ON';
       document.getElementById('adminBtn').classList.add('active');
       render();
@@ -333,6 +488,8 @@ function getDrivePreview(url) {
   if (!url) return '';
   const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
   if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+  const idMatch = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  if (idMatch && url.includes('drive.google.com')) return `https://drive.google.com/file/d/${idMatch[1]}/preview`;
   return url;
 }
 
@@ -354,65 +511,58 @@ function render() {
   const backBtn = document.getElementById('backBtn');
   const headerTitle = document.getElementById('headerTitle');
   const adminAddBtn = document.getElementById('adminAddBtn');
-  const searchWrap = document.getElementById('searchWrap');
+  const controlsBar = document.getElementById('controlsBar');
   const searchInput = document.getElementById('searchInput');
   const q = searchInput.value.toLowerCase();
 
   backBtn.style.display = state.view === 'hubs' ? 'none' : 'inline-block';
-  searchWrap.style.display = state.view === 'viewer' ? 'none' : 'flex';
+  controlsBar.style.display = state.view === 'viewer' ? 'none' : 'flex';
 
   if (state.view === 'hubs') {
-    headerTitle.innerText = 'LUCENT SCIENCE & RWA HUB';
-    adminAddBtn.innerText = '+ नया फोल्डर/बुक';
+    headerTitle.innerText = appConfig.appTitle || 'LUCENT SCIENCE & RWA HUB';
+    adminAddBtn.innerText = '+ नया फोल्डर';
     searchInput.placeholder = 'Lucent Science, RWA Drive, Book, PDF या Telegram खोजें...';
 
-    // User's Study Material, App, RWA Drive, Book, PDF & Telegram Box (Dark Edition)
     const featuredBoxHtml = `
       <div class="featured-box">
         <h3>📚 अध्ययन सामग्री, मोबाइल ऐप, RWA Drive एवं पुस्तक लिंक</h3>
-        <p>नीचे दिए गए बटनों के माध्यम से आप मोबाइल ऐप डाउनलोड कर सकते हैं, RWA Drive व PDF नोट्स देख सकते हैं, Telegram से जुड़ सकते हैं या पुस्तक खरीद सकते हैं:</p>
+        <p>नीचे दिए गए बटनों से ऐप, RWA Drive, PDF नोट्स, Telegram या पुस्तक लिंक सीधे खोलें:</p>
         <div>
-          <a href="https://play.google.com/store/apps/details?id=com.educationalapps.lucentscience" target="_blank" rel="noopener noreferrer" class="f-btn" style="background:#01875f;">
-            📱 Play Store ऐप डाउनलोड करें
-          </a>
-          <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="f-btn" style="background:#2563eb;">
-            📁 RWA Google Drive खोलें
-          </a>
-          <a href="YOUR_PDF_LINK_HERE" target="_blank" rel="noopener noreferrer" class="f-btn" style="background:#d97706;">
-            📄 PDF / नोट्स खोलें
-          </a>
-          <a href="https://t.me/RojgarwithAnkit" target="_blank" rel="noopener noreferrer" class="f-btn" style="background:#0088cc;">
-            ✈️ Telegram चैनल से जुड़ें
-          </a>
-          <a href="https://www.amazon.in/s?k=Lucent+General+Science+in+Hindi" target="_blank" rel="noopener noreferrer" class="f-btn" style="background:#1e293b; border:1px solid #475569;">
-            🛒 ऑनलाइन पुस्तक खरीदें
-          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.educationalapps.lucentscience" target="_blank" rel="noopener noreferrer" class="f-btn" style="background:#01875f;">📱 Play Store ऐप</a>
+          <a href="https://drive.google.com/" target="_blank" rel="noopener noreferrer" class="f-btn" style="background:#2563eb;">📁 RWA Drive</a>
+          <a href="${appConfig.tgChannelUrl || 'https://t.me/RojgarwithAnkit'}" target="_blank" rel="noopener noreferrer" class="f-btn" style="background:#0088cc;">✈️ Telegram चैनल</a>
+          <a href="https://www.amazon.in/s?k=Lucent+General+Science+in+Hindi" target="_blank" rel="noopener noreferrer" class="f-btn" style="background:#d97706;">🛒 पुस्तक खरीदें</a>
         </div>
       </div>
     `;
 
     const list = hubs.filter(h => h.title.toLowerCase().includes(q) || (h.desc || '').toLowerCase().includes(q));
-    const gridHtml = list.length ? `<div class="grid">` + list.map(h => `
+    const layoutClass = userPrefs.layout === 'oneline' ? 'layout-oneline' : (userPrefs.layout === 'dense' ? 'layout-dense' : 'layout-grid');
+
+    const gridHtml = list.length ? `<div class="${layoutClass}">` + list.map(h => `
       <div class="hub-card">
         <div class="hub-top" onclick="openHub('${h.id}')">
-          <div class="hub-icon" style="background:${h.color || '#01875f'}">${h.short || 'RWA'}</div>
+          <div class="hub-icon" style="background:${h.color || '#01875f'}">
+            ${h.coverImg ? `<img src="${h.coverImg}" alt="">` : (h.short || 'RWA')}
+          </div>
           <div class="hub-info">
             <div class="hub-title">${h.title}</div>
             <div class="hub-desc">${h.desc || ''}</div>
             <div class="tags">
               <span class="tag">${h.cat || 'Books & PDF'}</span>
-              <span class="tag tag-count">📚 ${(h.items || []).length} फाइल्स / लिंक्स</span>
+              <span class="tag tag-count">📂 ${(h.items || []).length} फाइलें</span>
             </div>
           </div>
           <div class="arrow-btn">›</div>
         </div>
         <div class="hub-footer">
-          <span>📂 Drive • Book • PDF • TG</span>
+          <span>📂 Direct Open</span>
           <div class="quick-links">
             ${h.driveUrl ? `<a class="q-btn" href="${h.driveUrl}" target="_blank" rel="noopener">Drive ↗</a>` : ''}
-            ${h.booksUrl ? `<a class="q-btn books" href="${h.booksUrl}" target="_blank" rel="noopener">Book ↗</a>` : ''}
-            ${h.tgUrl ? `<a class="q-btn tg" href="${h.tgUrl}" target="_blank" rel="noopener">Telegram ↗</a>` : ''}
-            <button class="btn-del admin-only" onclick="deleteHub('${h.id}')">हटाएं</button>
+            ${h.booksUrl ? `<a class="q-btn books" href="${h.booksUrl}" target="_blank" rel="noopener">Link ↗</a>` : ''}
+            ${h.tgUrl ? `<a class="q-btn tg" href="${h.tgUrl}" target="_blank" rel="noopener">TG ↗</a>` : ''}
+            <button class="btn-edit admin-only" onclick="openEditHubModal('${h.id}')">✏️ Edit</button>
+            <button class="btn-del admin-only" onclick="deleteHub('${h.id}')">🗑️</button>
           </div>
         </div>
       </div>
@@ -422,40 +572,64 @@ function render() {
   }
   else if (state.view === 'items') {
     const hub = hubs.find(h => h.id === state.hubId);
+    if (!hub) { state.view = 'hubs'; render(); return; }
     headerTitle.innerText = hub.title;
-    adminAddBtn.innerText = '+ PDF / Book / Telegram';
-    searchInput.placeholder = 'PDF, Drive, Book या Telegram लिंक खोजें...';
+    adminAddBtn.innerText = '+ PDF / File / Pic';
+    searchInput.placeholder = 'इस फोल्डर में PDF, Note, Pic या लिंक खोजें...';
 
     const list = (hub.items || []).filter(i => i.title.toLowerCase().includes(q));
     if (!list.length) {
-      app.innerHTML = `<div class="empty">इस फोल्डर में अभी कोई PDF, Book या Telegram लिंक नहीं है।</div>`;
+      app.innerHTML = `<div class="empty">इस फोल्डर में अभी कोई फाइल नहीं है।</div>`;
       return;
     }
 
-    app.innerHTML = list.map(i => {
+    const itemLayoutClass = userPrefs.layout === 'oneline' ? 'items-oneline' : (userPrefs.layout === 'dense' ? 'items-dense' : 'items-grid');
+    app.innerHTML = `<div class="${itemLayoutClass}">` + list.map(i => {
       const icon = i.type === 'telegram' ? '✈️ Telegram लिंक'
-                 : i.type === 'drive' ? '📁 Google Drive (PDF/Folder)'
-                 : i.type === 'book_link' ? '🛒 Book / Purchase लिंक'
+                 : i.type === 'drive' ? '📁 Google Drive PDF'
+                 : i.type === 'book_link' ? '🔗 Direct वेब लिंक'
+                 : i.type === 'image' ? '🖼️ फोटो / इमेज'
+                 : i.type === 'note' ? '📝 बनाया गया नोट / PDF'
                  : '📕 Direct PDF फाइल';
+      const thumbHtml = (i.imageData || (i.type === 'image' && i.url))
+        ? `<img src="${i.imageData || i.url}" alt="">`
+        : (i.type === 'telegram' ? '✈️' : i.type === 'image' ? '🖼️' : i.type === 'note' ? '📝' : '📕');
       return `
         <div class="item-card">
           <div class="item-left" onclick="openItem('${i.id}')">
-            <div class="item-title">${i.title}</div>
-            <div class="item-meta">${icon} • 📅 ${i.date || 'आज'}</div>
+            <div class="item-thumb">${thumbHtml}</div>
+            <div class="item-text">
+              <div class="item-title">${i.title}</div>
+              <div class="item-meta">${icon} • 📅 ${i.date || 'आज'}</div>
+            </div>
           </div>
-          <button class="btn-del admin-only" onclick="deleteItem('${i.id}')">हटाएं</button>
+          <div class="item-actions">
+            <button class="btn-edit admin-only" onclick="openEditItemModal('${i.id}')">✏️</button>
+            <button class="btn-del admin-only" onclick="deleteItem('${i.id}')">🗑️</button>
+          </div>
         </div>
       `;
-    }).join('');
+    }).join('') + `</div>`;
   }
   else if (state.view === 'viewer') {
     const hub = hubs.find(h => h.id === state.hubId);
     const item = (hub.items || []).find(i => i.id === state.itemId);
+    if (!item) { state.view = 'items'; render(); return; }
     headerTitle.innerText = item.title;
 
     let embedHtml = '';
-    if (item.type === 'drive') {
+    if (item.type === 'image') {
+      embedHtml = `<img src="${item.imageData || item.url}" alt="${item.title}">`;
+    } else if (item.type === 'note') {
+      embedHtml = `<div class="note-viewer">
+        <h2 style="color:var(--accent); margin-bottom:12px; border-bottom:1px solid var(--border); padding-bottom:8px;">${item.title}</h2>
+        ${item.imageData ? `<img src="${item.imageData}" style="max-width:100%; max-height:280px; border-radius:10px; margin-bottom:14px; display:block;">` : ''}
+        <div>${(item.content || '').replace(/</g, '&lt;')}</div>
+      </div>`;
+    } else if (item.type === 'drive') {
       embedHtml = `<iframe src="${getDrivePreview(item.url)}" allowfullscreen></iframe>`;
+    } else if (item.url && item.url.startsWith('data:application/pdf')) {
+      embedHtml = `<iframe src="${item.url}"></iframe>`;
     } else {
       const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(item.url)}`;
       embedHtml = `<iframe src="${viewerUrl}"></iframe>`;
@@ -463,10 +637,12 @@ function render() {
 
     app.innerHTML = `
       <div class="viewer-box">${embedHtml}</div>
-      <div style="font-size:16px; font-weight:700; margin-bottom:6px;">${item.title}</div>
+      <div style="font-size:15px; font-weight:700; margin-bottom:6px;">${item.title}</div>
       <div class="btn-row">
-        <a class="btn-full" style="background:#059669;" href="${item.url}" target="_blank" rel="noopener">📥 बाहर खोलें / PDF डाउनलोड करें</a>
-        <button class="btn-full" style="background:var(--blue);" onclick="render()">🔄 रीडर रीलोड करें</button>
+        ${item.url ? `<a class="btn-full" style="background:#059669;" href="${item.url}" target="_blank" rel="noopener">📥 बाहर खोलें / डाउनलोड करें</a>` : ''}
+        ${item.type === 'note' ? `<button class="btn-full" style="background:#059669;" onclick="window.print()">🖨️ PDF सेव / प्रिंट करें</button>` : ''}
+        <button class="btn-full admin-only" style="background:#d97706;" onclick="openEditItemModal('${item.id}')">✏️ फाइल एडिट करें</button>
+        <button class="btn-full" style="background:var(--blue);" onclick="render()">🔄 रीलोड करें</button>
       </div>
     `;
   }
@@ -490,85 +666,316 @@ async function deleteHub(id) {
     await saveToFirebase();
   }
 }
+
 async function deleteItem(id) {
   if (!state.isAdmin) return;
-  if (confirm('क्या आप इस फाइल/लिंक को हटाना चाहते हैं?')) {
+  if (confirm('क्या आप इस फाइल को हटाना चाहते हैं?')) {
     const hub = hubs.find(h => h.id === state.hubId);
     hub.items = (hub.items || []).filter(i => i.id !== id);
+    if (state.view === 'viewer') state.view = 'items';
     render();
     await saveToFirebase();
   }
 }
 
+function handleImageUpload(input, previewId) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      const MAX_W = 800;
+      const scale = img.width > MAX_W ? MAX_W / img.width : 1;
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      state.tempBase64Img = canvas.toDataURL('image/jpeg', 0.75);
+      const prev = document.getElementById(previewId);
+      if (prev) { prev.src = state.tempBase64Img; prev.style.display = 'block'; }
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function handlePdfFileUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 1.8 * 1024 * 1024) {
+    alert('सीधा अपलोड केवल 1.8 MB तक की PDF के लिए है। बड़ी PDF के लिए Google Drive लिंक का उपयोग करें।');
+    input.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    document.getElementById('f_iurl').value = e.target.result;
+    if (!document.getElementById('f_ititle').value) {
+      document.getElementById('f_ititle').value = file.name.replace(/\.pdf$/i, '');
+    }
+    showStatus('✅ PDF फाइल तैयार है! अब सेव करें पर क्लिक करें।');
+  };
+  reader.readAsDataURL(file);
+}
+
 function openAddModal() {
   if (!state.isAdmin) return;
+  state.tempBase64Img = '';
   const title = document.getElementById('modalTitle');
   const body = document.getElementById('modalBody');
-
   if (state.view === 'hubs') {
-    title.innerText = 'नया RWA / Book फोल्डर जोड़ें';
-    body.innerHTML = `
-      <div class="form-group"><label>फोल्डर / पुस्तक का नाम</label><input id="f_title" placeholder="जैसे: Lucent Science / RWA Notes"></div>
-      <div class="form-group"><label>छोटा कोड (Icon पर दिखेगा)</label><input id="f_short" placeholder="जैसे: SCI, RWA, PDF, GK" maxlength="5"></div>
-      <div class="form-group"><label>विवरण (Description)</label><input id="f_desc" placeholder="जैसे: PDF नोट्स, Google Drive और Telegram लिंक"></div>
-      <div class="form-group"><label>कैटेगरी</label><input id="f_cat" value="Lucent & RWA"></div>
-      <div class="form-group"><label>RWA Google Drive लिंक (वैकल्पिक)</label><input id="f_drive" placeholder="https://drive.google.com/..."></div>
-      <div class="form-group"><label>Book / Purchase लिंक (वैकल्पिक)</label><input id="f_books" placeholder="https://..."></div>
-      <div class="form-group"><label>Telegram लिंक (वैकल्पिक)</label><input id="f_tg" placeholder="https://t.me/..."></div>
-    `;
+    state.modalMode = 'add_hub';
+    title.innerText = '📁 नया RWA / Science फोल्डर जोड़ें';
+    body.innerHTML = getHubFormHtml({});
   } else if (state.view === 'items') {
-    title.innerText = 'नई PDF / Drive / Book / Telegram लिंक जोड़ें';
-    body.innerHTML = `
-      <div class="form-group"><label>फाइल / पुस्तक / Telegram का नाम</label><input id="f_ititle" placeholder="जैसे: Biology PDF या Telegram Group"></div>
-      <div class="form-group"><label>प्रकार चुनें</label>
-        <select id="f_itype">
-          <option value="drive">📁 Google Drive (PDF या Folder लिंक)</option>
-          <option value="pdf">📕 Direct PDF लिंक</option>
-          <option value="telegram">✈️ Telegram लिंक (t.me/...)</option>
-          <option value="book_link">🛒 Book / Store लिंक</option>
-        </select>
-      </div>
-      <div class="form-group"><label>लिंक (URL) यहाँ पेस्ट करें</label><input id="f_iurl" placeholder="https://..."></div>
-    `;
+    state.modalMode = 'add_item';
+    title.innerText = '📄 नई PDF / File / Note / Pic जोड़ें';
+    body.innerHTML = getItemFormHtml({});
+    toggleItemFields();
   }
+  document.getElementById('modalBg').classList.add('open');
+}
+
+function openEditHubModal(id) {
+  if (!state.isAdmin) return;
+  const hub = hubs.find(h => h.id === id);
+  if (!hub) return;
+  state.modalMode = 'edit_hub';
+  state.editTargetId = id;
+  state.tempBase64Img = hub.coverImg || '';
+  document.getElementById('modalTitle').innerText = '✏️ फोल्डर एडिट करें';
+  document.getElementById('modalBody').innerHTML = getHubFormHtml(hub);
+  document.getElementById('modalBg').classList.add('open');
+}
+
+function openEditItemModal(id) {
+  if (!state.isAdmin) return;
+  const hub = hubs.find(h => h.id === state.hubId);
+  const item = (hub.items || []).find(i => i.id === id);
+  if (!item) return;
+  state.modalMode = 'edit_item';
+  state.editTargetId = id;
+  state.tempBase64Img = item.imageData || '';
+  document.getElementById('modalTitle').innerText = '✏️ फाइल / PDF / Note एडिट करें';
+  document.getElementById('modalBody').innerHTML = getItemFormHtml(item);
+  toggleItemFields();
+  document.getElementById('modalBg').classList.add('open');
+}
+
+function getHubFormHtml(h) {
+  return `
+    <div class="form-group"><label>फोल्डर का नाम*</label><input id="f_title" value="${(h.title || '').replace(/"/g, '&quot;')}" placeholder="जैसे: Lucent Physics / RWA Notes"></div>
+    <div class="form-group"><label>छोटा कोड (Icon Text)</label><input id="f_short" value="${h.short || ''}" placeholder="जैसे: SCI, RWA, PHY" maxlength="5"></div>
+    <div class="form-group"><label>कवर फोटो (Pic Add - वैकल्पिक)</label>
+      <input type="file" accept="image/*" onchange="handleImageUpload(this, 'hubImgPrev')">
+      <img id="hubImgPrev" class="preview-img" src="${h.coverImg || ''}" style="display:${h.coverImg ? 'block' : 'none'}">
+    </div>
+    <div class="form-group"><label>विवरण</label><input id="f_desc" value="${(h.desc || '').replace(/"/g, '&quot;')}" placeholder="संक्षिप्त विवरण"></div>
+    <div class="form-group"><label>कैटेगरी</label><input id="f_cat" value="${h.cat || 'Lucent & RWA'}"></div>
+    <div class="form-group"><label>Direct Drive लिंक</label><input id="f_drive" value="${h.driveUrl || ''}" placeholder="https://drive.google.com/..."></div>
+    <div class="form-group"><label>Direct Book / Web लिंक</label><input id="f_books" value="${h.booksUrl || ''}" placeholder="https://..."></div>
+    <div class="form-group"><label>Direct Telegram लिंक</label><input id="f_tg" value="${h.tgUrl || ''}" placeholder="https://t.me/..."></div>
+  `;
+}
+
+function getItemFormHtml(i) {
+  const t = i.type || 'drive';
+  return `
+    <div class="form-group"><label>फाइल / PDF / पोस्ट का नाम*</label><input id="f_ititle" value="${(i.title || '').replace(/"/g, '&quot;')}" placeholder="जैसे: Lucent Biology PDF"></div>
+    <div class="form-group"><label>प्रकार चुनें</label>
+      <select id="f_itype" onchange="toggleItemFields()">
+        <option value="drive" ${t === 'drive' ? 'selected' : ''}>📁 Google Drive PDF लिंक (App में सीधे दिखेगा)</option>
+        <option value="pdf" ${t === 'pdf' ? 'selected' : ''}>📕 Direct PDF लिंक या सीधा PDF अपलोड</option>
+        <option value="note" ${t === 'note' ? 'selected' : ''}>📝 Direct File / Note बनाएं (Write & Edit + Pic)</option>
+        <option value="image" ${t === 'image' ? 'selected' : ''}>🖼️ फोटो / इमेज (Pic Add)</option>
+        <option value="telegram" ${t === 'telegram' ? 'selected' : ''}>✈️ Telegram लिंक (t.me/...)</option>
+        <option value="book_link" ${t === 'book_link' ? 'selected' : ''}>🔗 अन्य डायरेक्ट लिंक (URL)</option>
+      </select>
+    </div>
+    <div class="form-group" id="grp_url"><label>लिंक (URL)</label><input id="f_iurl" value="${i.url || ''}" placeholder="https://..."></div>
+    <div class="form-group" id="grp_pdf_upload" style="display:none;"><label>या सीधी PDF फाइल चुनें (Max 1.8MB)</label>
+      <input type="file" accept="application/pdf" onchange="handlePdfFileUpload(this)">
+    </div>
+    <div class="form-group" id="grp_note" style="display:none;"><label>फाइल / नोट की सामग्री लिखें या एडिट करें</label>
+      <textarea id="f_icontent" placeholder="यहाँ पूरा नोट या लेख लिखें...">${i.content || ''}</textarea>
+    </div>
+    <div class="form-group" id="grp_pic"><label>फोटो / इमेज जोड़ें (Pic Add)</label>
+      <input type="file" accept="image/*" onchange="handleImageUpload(this, 'itemImgPrev')">
+      <img id="itemImgPrev" class="preview-img" src="${i.imageData || ''}" style="display:${i.imageData ? 'block' : 'none'}">
+    </div>
+  `;
+}
+
+function toggleItemFields() {
+  const typeEl = document.getElementById('f_itype');
+  if (!typeEl) return;
+  const val = typeEl.value;
+  document.getElementById('grp_url').style.display = (val === 'note') ? 'none' : 'block';
+  document.getElementById('grp_pdf_upload').style.display = (val === 'pdf') ? 'block' : 'none';
+  document.getElementById('grp_note').style.display = (val === 'note') ? 'block' : 'none';
+  document.getElementById('grp_pic').style.display = (val === 'image' || val === 'note') ? 'block' : 'none';
+}
+
+function openAdminSettingsModal() {
+  if (!state.isAdmin) return;
+  state.modalMode = 'admin_settings';
+  document.getElementById('modalTitle').innerText = '🔑 Admin Settings (Password, Telegram Bot & Main Theme)';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="form-group"><label>नया Admin Password</label>
+      <input id="s_pass" type="text" value="${appConfig.adminPass || DEFAULT_ADMIN_PASS}">
+    </div>
+    <div class="form-group"><label>🤖 Telegram Bot लिंक</label>
+      <input id="s_tgbot" value="${appConfig.tgBotUrl || ''}" placeholder="https://t.me/YourBot">
+    </div>
+    <div class="form-group"><label>✈️ मुख्य Telegram चैनल लिंक</label>
+      <input id="s_tgchan" value="${appConfig.tgChannelUrl || ''}" placeholder="https://t.me/...">
+    </div>
+    <div class="form-group"><label>🎨 ऐप की मुख्य थीम (Main Theme)</label>
+      <select id="s_maintheme">
+        <option value="" ${appConfig.mainTheme === '' ? 'selected' : ''}>AMOLED Pure Black</option>
+        <option value="theme-slate" ${appConfig.mainTheme === 'theme-slate' ? 'selected' : ''}>Slate Blue Dark</option>
+        <option value="theme-emerald" ${appConfig.mainTheme === 'theme-emerald' ? 'selected' : ''}>Emerald Dark</option>
+        <option value="theme-crimson" ${appConfig.mainTheme === 'theme-crimson' ? 'selected' : ''}>Crimson Dark</option>
+        <option value="theme-purple" ${appConfig.mainTheme === 'theme-purple' ? 'selected' : ''}>Royal Purple Dark</option>
+        <option value="theme-amber" ${appConfig.mainTheme === 'theme-amber' ? 'selected' : ''}>Amber Dark</option>
+      </select>
+    </div>
+    <div class="form-group"><label>ऐप का शीर्षक</label>
+      <input id="s_title" value="${(appConfig.appTitle || '').replace(/"/g, '&quot;')}">
+    </div>
+  `;
+  document.getElementById('modalBg').classList.add('open');
+}
+
+function openCustomizeModal() {
+  state.modalMode = 'customize';
+  document.getElementById('modalTitle').innerText = '⚙️ App Customize (अपनी पसंद से ऐप बदलें)';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="form-group"><label>📂 फोल्डर और फाइल View Mode</label>
+      <select id="u_layout">
+        <option value="oneline" ${userPrefs.layout === 'oneline' ? 'selected' : ''}>☰ One-Line View (एक लाइन में एक फाइल/फोल्डर)</option>
+        <option value="grid" ${userPrefs.layout === 'grid' ? 'selected' : ''}>⊞ Multi-Column View (एक लाइन में कई फाइलें/फोल्डर)</option>
+        <option value="dense" ${userPrefs.layout === 'dense' ? 'selected' : ''}>▦ Compact Grid (छोटे कार्ड्स)</option>
+      </select>
+    </div>
+    <div class="form-group"><label>🎨 आपकी निजी थीम</label>
+      <select id="u_theme">
+        <option value="" ${userPrefs.theme === '' ? 'selected' : ''}>AMOLED Pure Black</option>
+        <option value="theme-slate" ${userPrefs.theme === 'theme-slate' ? 'selected' : ''}>Slate Blue Dark</option>
+        <option value="theme-emerald" ${userPrefs.theme === 'theme-emerald' ? 'selected' : ''}>Emerald Dark</option>
+        <option value="theme-crimson" ${userPrefs.theme === 'theme-crimson' ? 'selected' : ''}>Crimson Dark</option>
+        <option value="theme-purple" ${userPrefs.theme === 'theme-purple' ? 'selected' : ''}>Royal Purple Dark</option>
+        <option value="theme-amber" ${userPrefs.theme === 'theme-amber' ? 'selected' : ''}>Amber Dark</option>
+      </select>
+    </div>
+    <div class="form-group"><label>🔤 अक्षरों का साइज़ (Font Size)</label>
+      <select id="u_font">
+        <option value="0.9" ${userPrefs.fontScale == 0.9 ? 'selected' : ''}>छोटा (Small)</option>
+        <option value="1" ${userPrefs.fontScale == 1 ? 'selected' : ''}>सामान्य (Normal)</option>
+        <option value="1.15" ${userPrefs.fontScale == 1.15 ? 'selected' : ''}>बड़ा (Large)</option>
+        <option value="1.3" ${userPrefs.fontScale == 1.3 ? 'selected' : ''}>बहुत बड़ा (Extra Large)</option>
+      </select>
+    </div>
+    <div class="form-group"><label>✨ हाईलाइट रंग (Accent Color)</label>
+      <select id="u_accent">
+        <option value="" ${userPrefs.accentColor === '' ? 'selected' : ''}>थीम डिफ़ॉल्ट</option>
+        <option value="#10b981" ${userPrefs.accentColor === '#10b981' ? 'selected' : ''}>Emerald Green</option>
+        <option value="#38bdf8" ${userPrefs.accentColor === '#38bdf8' ? 'selected' : ''}>Sky Blue</option>
+        <option value="#f59e0b" ${userPrefs.accentColor === '#f59e0b' ? 'selected' : ''}>Amber Gold</option>
+        <option value="#f43f5e" ${userPrefs.accentColor === '#f43f5e' ? 'selected' : ''}>Crimson Rose</option>
+      </select>
+    </div>
+  `;
   document.getElementById('modalBg').classList.add('open');
 }
 
 function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
 
 async function saveModal() {
-  if (state.view === 'hubs') {
+  const mode = state.modalMode;
+  if (mode === 'customize') {
+    userPrefs.layout = document.getElementById('u_layout').value;
+    userPrefs.theme = document.getElementById('u_theme').value;
+    userPrefs.fontScale = parseFloat(document.getElementById('u_font').value) || 1;
+    userPrefs.accentColor = document.getElementById('u_accent').value;
+    localStorage.setItem('rwa_sci_user_prefs', JSON.stringify(userPrefs));
+    closeModal();
+    applyAppearance();
+    render();
+    showStatus("✅ आपकी ऐप कस्टमाइज़ेशन सेव हो गई!");
+    return;
+  }
+
+  if (mode === 'admin_settings') {
+    const newPass = document.getElementById('s_pass').value.trim();
+    if (!newPass) return alert('पासवर्ड खाली नहीं हो सकता!');
+    appConfig.adminPass = newPass;
+    appConfig.tgBotUrl = document.getElementById('s_tgbot').value.trim() || 'https://t.me/';
+    appConfig.tgChannelUrl = document.getElementById('s_tgchan').value.trim() || appConfig.tgBotUrl;
+    appConfig.mainTheme = document.getElementById('s_maintheme').value;
+    appConfig.appTitle = document.getElementById('s_title').value.trim() || 'LUCENT SCIENCE & RWA HUB';
+    closeModal();
+    applyAppearance();
+    render();
+    await saveConfigToFirebase();
+    return;
+  }
+
+  if (mode === 'add_hub' || mode === 'edit_hub') {
     const title = document.getElementById('f_title').value.trim();
-    if (!title) return alert('नाम लिखना ज़रूरी है!');
-    hubs.unshift({
-      id: 'ls_' + Date.now(),
+    if (!title) return alert('फोल्डर का नाम लिखना ज़रूरी है!');
+    const hubPayload = {
       title,
       short: (document.getElementById('f_short').value.trim() || 'RWA').toUpperCase(),
-      color: '#01875f',
+      coverImg: state.tempBase64Img || '',
       desc: document.getElementById('f_desc').value.trim() || 'पुस्तकें, PDF एवं Telegram अध्ययन सामग्री',
       cat: document.getElementById('f_cat').value.trim() || 'Books',
       driveUrl: document.getElementById('f_drive').value.trim(),
       booksUrl: document.getElementById('f_books').value.trim(),
-      tgUrl: document.getElementById('f_tg').value.trim(),
-      items: []
-    });
-  } else if (state.view === 'items') {
+      tgUrl: document.getElementById('f_tg').value.trim()
+    };
+    if (mode === 'add_hub') {
+      hubs.unshift({ id: 'ls_' + Date.now(), color: '#01875f', ...hubPayload, items: [] });
+    } else {
+      const idx = hubs.findIndex(h => h.id === state.editTargetId);
+      if (idx !== -1) hubs[idx] = { ...hubs[idx], ...hubPayload };
+    }
+    closeModal();
+    render();
+    await saveToFirebase();
+  }
+  else if (mode === 'add_item' || mode === 'edit_item') {
     const title = document.getElementById('f_ititle').value.trim();
+    const type = document.getElementById('f_itype').value;
     const url = document.getElementById('f_iurl').value.trim();
-    if (!title || !url) return alert('नाम और लिंक दोनों भरें!');
+    const content = document.getElementById('f_icontent').value;
+
+    if (!title) return alert('फाइल का नाम लिखें!');
+    if (type !== 'note' && type !== 'image' && !url) return alert('कृपया लिंक (URL) या PDF फाइल दें!');
+    if (type === 'image' && !url && !state.tempBase64Img) return alert('कृपया फोटो चुनें या इमेज लिंक डालें!');
+
     const hub = hubs.find(h => h.id === state.hubId);
     if (!hub.items) hub.items = [];
-    hub.items.unshift({
-      id: 'lsi_' + Date.now(),
+    const itemPayload = {
       title,
-      type: document.getElementById('f_itype').value,
+      type,
       url,
+      content: type === 'note' ? content : '',
+      imageData: state.tempBase64Img || '',
       date: new Date().toLocaleDateString('hi-IN')
-    });
+    };
+    if (mode === 'add_item') {
+      hub.items.unshift({ id: 'lsi_' + Date.now(), ...itemPayload });
+    } else {
+      const idx = hub.items.findIndex(i => i.id === state.editTargetId);
+      if (idx !== -1) hub.items[idx] = { ...hub.items[idx], ...itemPayload };
+    }
+    closeModal();
+    render();
+    await saveToFirebase();
   }
-  closeModal();
-  render();
-  await saveToFirebase();
 }
 
 loadFromFirebase();
