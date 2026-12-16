@@ -126,7 +126,7 @@ button{touch-action:manipulation}
  text-align:center;
 }
 .gate-app-icon-box{
- width:84px;height:84px;margin:0 auto 10px;border-radius:22px;
+ width:92px;height:92px;margin:0 auto 10px;border-radius:22px;
  background:linear-gradient(135deg,#55d8ff,#9b6bff,#ffbe42);
  padding:3px;box-shadow:0 8px 24px #55d8ff44;overflow:hidden
 }
@@ -181,7 +181,7 @@ button{touch-action:manipulation}
  margin:18px 0;
 }
 .splash-logo{
- width:104px;height:104px;margin:0 auto 14px;border-radius:26px;
+ width:112px;height:112px;margin:0 auto 14px;border-radius:26px;
  background:linear-gradient(135deg,#55d8ff,#9b6bff,#ffbe42);
  padding:3px;box-shadow:0 8px 28px #55d8ff55;overflow:hidden
 }
@@ -214,7 +214,7 @@ button{touch-action:manipulation}
 }
 .brand{display:flex;align-items:center;gap:11px}
 .logo{
- width:48px;height:48px;border-radius:15px;
+ width:54px;height:54px;border-radius:15px;
  background:linear-gradient(135deg,#55d8ff,#9b6bff,#ffbe42);
  padding:2px;display:grid;place-items:center;
  box-shadow:0 4px 16px #55d8ff44;overflow:hidden;flex:none
@@ -306,10 +306,10 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px}
 .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 
 .avatar{
- width:56px;height:56px;flex:none;border-radius:16px;
- background:#ffffff;
+ width:64px;height:64px;flex:none;border-radius:16px;
+ background:#091322;
  border:1.5px solid var(--line);
- display:grid;place-items:center;font-size:14px;font-weight:900;color:#0f172a;
+ display:grid;place-items:center;font-size:12px;font-weight:900;color:#ffffff;
  overflow:hidden;position:relative;padding:2px;
  box-shadow:0 4px 12px rgba(0,0,0,.22)
 }
@@ -464,7 +464,7 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px}
  border:1px solid var(--line);flex-wrap:wrap
 }
 .folder-info{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
-.folder-icon{width:48px;height:48px;border-radius:12px;background:#ffffff;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;flex:none;overflow:hidden;padding:2px}
+.folder-icon{width:52px;height:52px;border-radius:12px;background:#091322;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;flex:none;overflow:hidden;padding:2px}
 .folder-icon img,.folder-icon svg{width:100%;height:100%;object-fit:cover;border-radius:10px}
 .folder-text b{display:block;font-size:13.5px}
 .folder-text small{font-size:11px;color:var(--muted)}
@@ -583,7 +583,7 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11.5px;l
   </div>
   <div>
    <h1>VIKRANT <span style="color:var(--cyan)">STUDY</span></h1>
-   <small>● FIREBASE LIVE • ONE LINE ONE APP • POSTS &amp; README</small>
+   <small>● FIREBASE LIVE • ONE APP NAME ICON • POSTS &amp; README</small>
   </div>
  </div>
  <div class="top-controls">
@@ -628,7 +628,7 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11.5px;l
  <section id="reportSection" style="display:none"></section>
 </main>
 
-<footer id="mainFooter">VIKRANT STUDY • FIREBASE CLOUD • ONE LINE ONE APP • POSTS &amp; README</footer>
+<footer id="mainFooter">VIKRANT STUDY • FIREBASE CLOUD • ONE APP NAME ICON • POSTS &amp; README</footer>
 
 <nav class="bottom" aria-label="मुख्य नेविगेशन">
  <button class="active" id="navBatches" type="button" onclick="switchSection('batches')"><b>⌂</b>सभी बैच</button>
@@ -775,7 +775,7 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11.5px;l
    <div class="field" style="margin-top:14px">
     <label>📱 Custom App Icon (फ़ाइल चुनें या URL डालें)</label>
     <input type="file" accept="image/*" onchange="handlePhotoFilePick(event,'customAppIconInput')">
-    <input id="customAppIconInput" placeholder="जैसे: icon.png या https://... (खाली = VS Logo)">
+    <input id="customAppIconInput" placeholder="जैसे: icon.png या https://... (खाली = One App Name Icon)">
    </div>
    <div class="field" style="margin-top:12px">
     <label>🖼️ Custom Background Image (जैसे: bestpic.jpg या https://...)</label>
@@ -860,45 +860,61 @@ const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.firebaseio.c
 const VS_PLAYER_BASE = "https://vikrant440.github.io/VP-Player/";
 const SEVA_CENTER_URL = "https://vikrant440.github.io/Vikrant-Digital-Seva-Center/";
 
-function makeOfficialSvg(bg1, bg2, topText, mainText, subText, accent){
+/* Single App Name Icon Generator (Shows One App/Batch Name Inside Icon) */
+function makeAppNameIconSvg(appName, bg1, bg2, accent){
+ const cleanName = String(appName || "VIKRANT STUDY").replace(/[<>&"]/g, "");
+ const words = cleanName.split(/\s+/).filter(Boolean);
+ let line1 = cleanName;
+ let line2 = "";
+ if (cleanName.length > 9 && words.length >= 2) {
+  line1 = words[0];
+  line2 = words.slice(1).join(" ");
+ } else if (cleanName.length > 10) {
+  line1 = cleanName.slice(0, 8);
+  line2 = cleanName.slice(8);
+ }
+ const f1 = line1.length > 8 ? 11 : (line1.length > 6 ? 13 : 16);
+ const f2 = line2.length > 8 ? 10 : (line2.length > 6 ? 12 : 14);
+ const textMarkup = line2
+  ? `<text x="50" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${f1}" fill="#ffffff">${line1}</text>
+     <text x="50" y="65" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${f2}" fill="${accent}">${line2}</text>`
+  : `<text x="50" y="56" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${f1}" fill="#ffffff">${line1}</text>`;
+
  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
   <rect width="100" height="100" rx="20" fill="url(#g)"/>
-  <circle cx="82" cy="18" r="14" fill="${accent}" fill-opacity="0.22"/>
-  <text x="50" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="10" fill="${accent}" letter-spacing="1">${topText}</text>
-  <text x="50" y="60" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${mainText.length > 4 ? 22 : 30}" fill="#ffffff">${mainText}</text>
-  <rect x="22" y="70" width="56" height="3.5" rx="2" fill="${accent}"/>
-  <text x="50" y="86" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="9.5" fill="#e2e8f0">${subText}</text>
+  <rect x="6" y="6" width="88" height="88" rx="16" fill="none" stroke="${accent}" stroke-width="2.5" stroke-opacity="0.65"/>
+  ${textMarkup}
  </svg>`;
  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
 
-const DEFAULT_VS_ICON = makeOfficialSvg("#0b192c", "#1e1136", "👑 APP ICON", "VS", "VIKRANT STUDY", "#ffbe42");
+const DEFAULT_VS_ICON = makeAppNameIconSvg("VIKRANT STUDY", "#0b192c", "#1e1136", "#55d8ff");
 
 const OFFICIAL_LOGOS = {
  "vikrant-study": DEFAULT_VS_ICON,
- "vikrant-digital-seva-center": makeOfficialSvg("#0b2942", "#134e4a", "📁 NEW FOLDER", "VDSC", "SEVA CENTER", "#42f59b"),
- "upsc-study": makeOfficialSvg("#0c2442", "#1e1b4b", "IAS • IPS • IFS", "UPSC", "UPSC STUDY", "#38bdf8"),
- "bpsc-study": makeOfficialSvg("#3b1708", "#7c2d12", "BIHAR PCS", "BPSC", "BPSC STUDY", "#fbbf24"),
- "lucent-gk": makeOfficialSvg("#7f1d1d", "#b91c1c", "LUCENT", "GK", "सामान्य ज्ञान", "#fde047"),
- "lucent-science": makeOfficialSvg("#064e3b", "#047857", "LUCENT", "SCI", "सामान्य विज्ञान", "#6ee7b7"),
- "lucent-vastunisth": makeOfficialSvg("#312e81", "#4338ca", "LUCENT", "MCQ", "वस्तुनिष्ठ GK", "#93c5fd"),
- "upsc-new-papers": makeOfficialSvg("#1e293b", "#0f172a", "GOVT OF INDIA", "UPSC", "IAS / IPS PYQ", "#fbbf24"),
- "bpsc-exam": makeOfficialSvg("#14532d", "#166534", "BIHAR PSC", "BPSC", "70th / 71st", "#fde047"),
- "railway-all-exams": makeOfficialSvg("#1e3a8a", "#1d4ed8", "INDIAN RAIL", "RRB", "NTPC • ALP • D", "#38bdf8"),
- "class-10-12-pyq": makeOfficialSvg("#4c1d95", "#6d28d9", "BOARD EXAM", "10/12", "CBSE & BSEB", "#f472b6"),
- "target-board": makeOfficialSvg("#991b1b", "#dc2626", "BIHAR BOARD", "TB", "TARGET BOARD", "#fde047"),
- "career-will": makeOfficialSvg("#0369a1", "#0284c7", "OFFICIAL APP", "CW", "CAREERWILL", "#7dd3fc"),
- "physics-wallah": makeOfficialSvg("#111827", "#1f2937", "ALAKH PANDEY", "PW", "PHYSICS WALLAH", "#38bdf8"),
- "utkarsh-class": makeOfficialSvg("#9a3412", "#c2410c", "JODHPUR", "UTK", "UTKARSH", "#fed7aa"),
- "mission-jeet": makeOfficialSvg("#065f46", "#059669", "BATCH", "MJ", "MISSION JEET", "#a7f3d0"),
- "rwa": makeOfficialSvg("#b45309", "#d97706", "ANKIT BHATI", "RWA", "ROJGAR", "#fef08a"),
- "vidykul": makeOfficialSvg("#1e40af", "#2563eb", "STATE BOARD", "VK", "VIDYAKUL", "#93c5fd"),
- "pw-books": makeOfficialSvg("#18181b", "#27272a", "PUBLICATION", "PWB", "PW BOOKS", "#fbbf24"),
- "khan-global": makeOfficialSvg("#0f766e", "#0d9488", "KHAN SIR", "KGS", "KHAN GLOBAL", "#5eead4"),
- "gyan-bindu": makeOfficialSvg("#581c87", "#7e22ce", "PATNA GS", "GB", "GYAN BINDU", "#e9d5ff"),
- "study-iq": makeOfficialSvg("#1d4ed8", "#1e3a8a", "EDUCATION", "IQ", "STUDY IQ", "#93c5fd"),
- "unacademy": makeOfficialSvg("#064e3b", "#059669", "LET'S CRACK IT", "UA", "UNACADEMY", "#34d399")
+ "vikrant-digital-seva-center": makeAppNameIconSvg("Vikrant Seva", "#0b2942", "#134e4a", "#42f59b"),
+ "upsc-study": makeAppNameIconSvg("UPSC STUDY", "#0c2442", "#1e1b4b", "#38bdf8"),
+ "bpsc-study": makeAppNameIconSvg("BPSC STUDY", "#3b1708", "#7c2d12", "#fbbf24"),
+ "lucent-gk": makeAppNameIconSvg("Lucent GK", "#7f1d1d", "#b91c1c", "#fde047"),
+ "lucent-science": makeAppNameIconSvg("Lucent Sci", "#064e3b", "#047857", "#6ee7b7"),
+ "lucent-vastunisth": makeAppNameIconSvg("Lucent MCQ", "#312e81", "#4338ca", "#93c5fd"),
+ "upsc-new-papers": makeAppNameIconSvg("UPSC PYQ", "#1e293b", "#0f172a", "#fbbf24"),
+ "bpsc-exam": makeAppNameIconSvg("BPSC PYQ", "#14532d", "#166534", "#fde047"),
+ "railway-all-exams": makeAppNameIconSvg("Railway", "#1e3a8a", "#1d4ed8", "#38bdf8"),
+ "class-10-12-pyq": makeAppNameIconSvg("10 & 12 PYQ", "#4c1d95", "#6d28d9", "#f472b6"),
+ "target-board": makeAppNameIconSvg("TARGET BOARD", "#991b1b", "#dc2626", "#fde047"),
+ "career-will": makeAppNameIconSvg("Career Will", "#0369a1", "#0284c7", "#7dd3fc"),
+ "physics-wallah": makeAppNameIconSvg("Physics Wallah", "#111827", "#1f2937", "#38bdf8"),
+ "utkarsh-class": makeAppNameIconSvg("UTKARSH", "#9a3412", "#c2410c", "#fed7aa"),
+ "mission-jeet": makeAppNameIconSvg("Mission Jeet", "#065f46", "#059669", "#a7f3d0"),
+ "rwa": makeAppNameIconSvg("RWA", "#b45309", "#d97706", "#fef08a"),
+ "vidykul": makeAppNameIconSvg("VIDYKUL", "#1e40af", "#2563eb", "#93c5fd"),
+ "pw-books": makeAppNameIconSvg("PW Books", "#18181b", "#27272a", "#fbbf24"),
+ "khan-global": makeAppNameIconSvg("Khan Global", "#0f766e", "#0d9488", "#5eead4"),
+ "gyan-bindu": makeAppNameIconSvg("GYAN BINDU", "#581c87", "#7e22ce", "#e9d5ff"),
+ "study-iq": makeAppNameIconSvg("Study IQ", "#1d4ed8", "#1e3a8a", "#93c5fd"),
+ "unacademy": makeAppNameIconSvg("Unacademy", "#064e3b", "#059669", "#34d399")
 };
 
 const defaultOnePlaceBooks = [
@@ -1088,7 +1104,6 @@ const BG_PIC_KEY = "vs_custom_bg_pic_v1";
 const APP_ICON_KEY = "vs_custom_app_icon_v1";
 const ADMIN_HIDDEN_OPTS_KEY = "vs_admin_hidden_pic12_opts_v1";
 
-/* Pic 1 & Pic 2 Options Hidden by Default; Admin Can Toggle Any Option */
 const DEFAULT_HIDDEN_OPTS = {
  resReadme: true,
  resTg: true,
@@ -1135,7 +1150,7 @@ function applyAppIcon(){
  const iconInput = document.getElementById("customAppIconInput");
  if (iconInput) iconInput.value = customIcon;
  const activeSrc = customIcon || DEFAULT_VS_ICON;
- const html = `<img src="${esc(activeSrc)}" alt="VIKRANT STUDY App Icon" onerror="this.onerror=null;this.src='${esc(DEFAULT_VS_ICON)}'">`;
+ const html = `<img src="${esc(activeSrc)}" alt="VIKRANT STUDY" onerror="this.onerror=null;this.src='${esc(DEFAULT_VS_ICON)}'">`;
  ["gateAppIconPreview", "splashAppIconPreview", "mainBrandLogo"].forEach(id => {
   const el = document.getElementById(id);
   if (el) el.innerHTML = html;
@@ -1797,12 +1812,12 @@ function getBatchLogoUrl(b){
  const custom = safeUrl(b.logoUrl);
  if (custom) return custom;
  if (OFFICIAL_LOGOS[b.slug]) return OFFICIAL_LOGOS[b.slug];
- return makeOfficialSvg("#0f172a", "#1e293b", "APP ICON", (b.initial || b.name.slice(0,3)).toUpperCase(), b.category || "BATCH", "#55d8ff");
+ return makeAppNameIconSvg(b.name || b.initial || "VIKRANT STUDY", "#0f172a", "#1e293b", "#55d8ff");
 }
 
 function renderBatchAvatar(b){
  const logoSrc = getBatchLogoUrl(b);
- const fallbackSvg = OFFICIAL_LOGOS[b.slug] || DEFAULT_VS_ICON;
+ const fallbackSvg = OFFICIAL_LOGOS[b.slug] || makeAppNameIconSvg(b.name || "VIKRANT STUDY", "#0b192c", "#1e1136", "#55d8ff");
  return `<img src="${esc(logoSrc)}" alt="${esc(b.name)}" onerror="this.onerror=null;this.src='${esc(fallbackSvg)}'">`;
 }
 
@@ -1908,7 +1923,7 @@ function updateOwnerUI(){
  addBtn.style.display = isOwner ? "inline-grid" : "none";
  footer.innerHTML = isOwner
   ? `VIKRANT STUDY • Admin Mode सक्रिय — <b>Pic 1 व Pic 2 Options Hide/Show, One Line One App, Folder Hide/Show &amp; README.md</b> अपडेट करें।`
-  : `VIKRANT STUDY • FIREBASE CLOUD • ONE LINE ONE APP • POSTS & README`;
+  : `VIKRANT STUDY • FIREBASE CLOUD • ONE APP NAME ICON • POSTS & README`;
 }
 
 function toggleOwnerMode(){
@@ -2188,7 +2203,7 @@ function renderOnePlaceBooks(q){
     ${list.length ? list.map(bk => `
      <div class="folder-item">
       <div class="folder-info">
-       <div class="folder-icon">📕</div>
+       <div class="folder-icon"><img src="${esc(makeAppNameIconSvg(bk.board, '#0b192c', '#1e1136', '#55d8ff'))}" alt="${esc(bk.board)}"></div>
        <div class="folder-text"><b>${esc(bk.title)}</b><small>बोर्ड / श्रेणी: ${esc(bk.board)}</small></div>
       </div>
       <div class="folder-actions">
@@ -2277,10 +2292,11 @@ function renderDirectory(q){
    <div class="folder-list" style="margin-bottom:16px">
     ${filteredDirectFiles.length ? filteredDirectFiles.map(df => {
      const photoSrc = safeUrl(df.photoUrl);
+     const fallbackIcon = makeAppNameIconSvg(df.title, "#0b192c", "#1e1136", "#55d8ff");
      return `
      <div class="folder-item">
       <div class="folder-info">
-       <div class="folder-icon">${photoSrc ? `<img src="${esc(photoSrc)}" alt="${esc(df.title)}">` : `<img src="${esc(DEFAULT_VS_ICON)}" alt="Icon">`}</div>
+       <div class="folder-icon"><img src="${esc(photoSrc || fallbackIcon)}" alt="${esc(df.title)}"></div>
        <div class="folder-text">
         <b>${esc(df.title)}</b>
         <small>फ़ाइल: <code>${esc(df.fileName)}</code> • README.md Active</small>
@@ -2616,7 +2632,7 @@ body{margin:0;background:#080e1a;color:#f5f9ff;font-family:system-ui,-apple-syst
 .back{color:#55d8ff;text-decoration:none;font-weight:800;font-size:14px}
 .head{background:linear-gradient(135deg,#111d30,#181530);border:1.5px solid #355880;padding:18px;border-radius:18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .head-left{display:flex;align-items:center;gap:14px}
-.b-logo{width:60px;height:60px;border-radius:16px;background:#ffffff;border:1.5px solid #55d8ff88;display:grid;place-items:center;overflow:hidden;flex:none;padding:2px}
+.b-logo{width:64px;height:64px;border-radius:16px;background:#091322;border:1.5px solid #55d8ff88;display:grid;place-items:center;overflow:hidden;flex:none;padding:2px}
 .b-logo img{width:100%;height:100%;object-fit:cover;border-radius:13px}
 .notes-banner{background:#101c30;border:1px solid #f59e0b66;padding:12px 14px;border-radius:14px;margin-bottom:14px;font-size:13px;color:#fde68a;white-space:pre-wrap}
 .item{background:#0f192b;border:1px solid #273b54;padding:14px;border-radius:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -3073,10 +3089,11 @@ function openBatch(slug){
   <div class="folder-list">` + (b.items && b.items.length ? b.items.map(it => {
    const vsPlayLink = it.videoUrl ? buildVsPlayerUrl(it.videoUrl) : "";
    const vDlLink = it.telegramUrl || it.youtubeUrl || it.videoUrl || "";
+   const itemIcon = makeAppNameIconSvg(it.title, "#0f172a", "#1e293b", "#55d8ff");
    return `
   <div class="folder-item">
    <div class="folder-info">
-    <div class="folder-icon">${it.telegramUrl ? "✈️" : (it.youtubeUrl ? "▶️" : (it.videoUrl ? "🎬" : (it.pdfUrl ? "📄" : "📂")))}</div>
+    <div class="folder-icon"><img src="${esc(itemIcon)}" alt="${esc(it.title)}"></div>
     <div class="folder-text">
      <b>${esc(it.title)}</b>
      <small>${esc(it.sub || "")}</small>
