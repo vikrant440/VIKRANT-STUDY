@@ -3,162 +3,212 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>स्टडी हब - Target Board + All-in-One ऐप (Live)</title>
+<title>VIKRANT STUDY - Target Board + All-in-One पोर्टल (Live)</title>
 <style>
   :root {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --border: #334155;
+    --bg: #000000; /* Main AMOLED Dark Theme */
+    --card: #111827;
+    --border: #1f2937;
     --accent: #7c5dfa;
     --green: #10b981;
     --red: #ef4444;
     --text: #f8fafc;
     --muted: #94a3b8;
+    --font-scale: 1;
   }
-  body.theme-dark { --bg: #09090b; --card: #18181b; --border: #27272a; }
-  body.theme-emerald { --bg: #06211c; --card: #0c332c; --border: #134e4a; }
+  body.theme-slate { --bg: #0f172a; --card: #1e293b; --border: #334155; }
+  body.theme-emerald { --bg: #041c18; --card: #0a2e28; --border: #134e4a; }
+  body.theme-purple { --bg: #130924; --card: #1e1038; --border: #3b1f6e; }
 
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding-bottom: 70px; transition: background 0.3s; }
+  body {
+    background: var(--bg); color: var(--text); padding-bottom: 80px;
+    transition: background 0.25s, color 0.25s;
+    font-size: calc(14px * var(--font-scale));
+  }
 
   /* Topbar */
   .topbar {
-    position: sticky; top: 0; z-index: 30;
-    background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(8px);
-    padding: 12px 14px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(9, 13, 22, 0.94); backdrop-filter: blur(10px);
+    padding: 10px 14px; border-bottom: 1px solid var(--border);
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
   }
   .brand { display: flex; align-items: center; gap: 8px; }
-  .brand h1 { font-size: 16px; font-weight: 800; color: #38bdf8; }
+  .brand h1 { font-size: 16px; font-weight: 800; color: #38bdf8; letter-spacing: 0.3px; }
   .brand small { display: block; font-size: 10px; color: var(--muted); }
   .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
   .btn-sm {
     background: var(--card); color: #fff; border: 1px solid var(--border);
     padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
   }
+  .btn-sm:hover { border-color: var(--accent); }
   .btn-admin.active { background: #f59e0b; color: #000; border-color: #f59e0b; }
   .btn-add { background: var(--accent); border-color: var(--accent); }
-  .btn-del { background: var(--red); border-color: var(--red); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; border: none; }
+  .btn-del { background: var(--red); color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; border: none; font-weight: 600; }
+  .btn-edit { background: #0284c7; color: #fff; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; border: none; font-weight: 600; }
 
-  /* Search */
-  .search-wrap { padding: 12px 14px 4px; max-width: 1000px; margin: auto; display: flex; gap: 8px; }
+  /* Search & Layout Controls */
+  .search-wrap { padding: 12px 14px 4px; max-width: 1100px; margin: auto; display: flex; gap: 8px; align-items: center; }
   .search-wrap input {
     flex: 1; background: var(--card); border: 1px solid var(--border);
     color: #fff; padding: 10px 14px; border-radius: 10px; font-size: 14px; outline: none;
   }
+  .search-wrap input:focus { border-color: var(--accent); }
 
-  /* Grid Container */
-  .container { padding: 12px 14px; max-width: 1000px; margin: auto; }
+  /* Container */
+  .container { padding: 12px 14px; max-width: 1100px; margin: auto; }
+
+  /* MULTI-LINE GRID VIEW (Default) */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
-
-  /* Hub Card */
   .hub-card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+    border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .hub-card:hover { border-color: var(--accent); }
+  .hub-banner-img {
+    width: 100%; height: 130px; object-fit: cover; border-radius: 10px;
+    border: 1px solid var(--border); cursor: pointer;
   }
   .hub-top { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
   .hub-icon {
-    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+    width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 14px; color: #fff; background: var(--accent);
+    font-weight: 800; font-size: 13px; color: #fff; background: var(--accent);
+    overflow: hidden;
   }
-  .hub-info { flex: 1; }
-  .hub-title { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
-  .hub-desc { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.3; }
+  .hub-icon img { width: 100%; height: 100%; object-fit: cover; }
+  .hub-info { flex: 1; min-width: 0; }
+  .hub-title { font-size: calc(15px * var(--font-scale)); font-weight: 700; margin-bottom: 3px; color: #f8fafc; }
+  .hub-desc { font-size: calc(12px * var(--font-scale)); color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
   .tags { display: flex; gap: 6px; flex-wrap: wrap; }
-  .tag { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: #0f172a; color: #38bdf8; border: 1px solid var(--border); }
+  .tag { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: rgba(0,0,0,0.4); color: #38bdf8; border: 1px solid var(--border); }
   .tag-count { color: #34d399; }
   .arrow-btn {
-    width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
-    background: transparent; color: #fff; display: flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border);
+    background: transparent; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
   .hub-footer {
-    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
     padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted);
   }
-  .quick-links { display: flex; gap: 6px; }
+  .quick-links { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
   .q-btn {
-    padding: 5px 10px; border-radius: 7px; font-size: 11px; font-weight: 600;
+    padding: 5px 9px; border-radius: 7px; font-size: 11px; font-weight: 600;
     text-decoration: none; color: #fff; background: #2563eb; cursor: pointer; border: none;
   }
   .q-btn.books { background: #059669; }
 
-  /* Item Card */
+  /* ONE-LINE COMPACT VIEW */
+  .grid.one-line { display: flex; flex-direction: column; gap: 8px; }
+  .grid.one-line .hub-card {
+    flex-direction: row; align-items: center; justify-content: space-between;
+    padding: 10px 12px; gap: 10px; border-radius: 10px;
+  }
+  .grid.one-line .hub-banner-img { display: none; }
+  .grid.one-line .hub-top { flex: 1; align-items: center; min-width: 0; }
+  .grid.one-line .hub-icon { width: 36px; height: 36px; border-radius: 8px; font-size: 11px; }
+  .grid.one-line .hub-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 0; font-size: 14px; }
+  .grid.one-line .hub-desc, .grid.one-line .tags, .grid.one-line .arrow-btn, .grid.one-line .hub-footer > span { display: none; }
+  .grid.one-line .hub-footer { border-top: none; padding-top: 0; flex-shrink: 0; }
+
+  /* Item Cards (Grid & One-Line) */
+  .items-wrap.multi-line { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+  .items-wrap.one-line { display: flex; flex-direction: column; gap: 8px; }
+
   .item-card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    border-radius: 12px; padding: 12px;
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
-  .item-left { flex: 1; cursor: pointer; }
-  .item-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-  .item-meta { font-size: 12px; color: var(--muted); }
+  .items-wrap.multi-line .item-card { flex-direction: column; align-items: flex-start; }
+  .item-thumb {
+    width: 100%; height: 135px; object-fit: cover; border-radius: 8px; margin-bottom: 8px;
+    border: 1px solid var(--border); cursor: pointer;
+  }
+  .items-wrap.one-line .item-thumb { width: 48px; height: 36px; margin-bottom: 0; flex-shrink: 0; }
+  .item-left { flex: 1; cursor: pointer; min-width: 0; width: 100%; }
+  .item-title { font-size: calc(14px * var(--font-scale)); font-weight: 600; margin-bottom: 3px; }
+  .items-wrap.one-line .item-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 0; }
+  .item-meta { font-size: 11px; color: var(--muted); }
+  .items-wrap.one-line .item-meta { display: none; }
+  .item-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
 
-  /* Target Board Full Embedded Grid inside Viewer */
+  /* Target Board / Batch Cards */
   .tb-header {
-    margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px;
+    margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px;
     display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
   }
-  .tb-header h2 { font-size: 18px; color: #22c55e; }
-  .tb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .tb-header h2 { font-size: 17px; color: #22c55e; }
+  .tb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+  .tb-grid.one-line { display: flex; flex-direction: column; gap: 8px; }
   .tb-card {
-    background: #131b26; border: 1px solid #232f42; border-radius: 12px; padding: 14px;
-    display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    display: flex; flex-direction: column; justify-content: space-between;
   }
-  .tb-card:hover { transform: translateY(-3px); border-color: #22c55e; }
+  .tb-grid.one-line .tb-card { flex-direction: row; align-items: center; padding: 10px 12px; gap: 10px; }
+  .tb-grid.one-line .tb-banner, .tb-grid.one-line .tb-info, .tb-grid.one-line .tb-price-row, .tb-grid.one-line .tb-badge-new { display: none; }
+  .tb-grid.one-line .tb-card-top { margin-bottom: 0; flex: 1; min-width: 0; }
+  .tb-grid.one-line .tb-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+  .tb-grid.one-line .tb-btns { display: flex; gap: 6px; flex-shrink: 0; }
+  .tb-grid.one-line .tb-btn { padding: 6px 10px; font-size: 11px; }
+
   .tb-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
   .tb-title { font-size: 15px; font-weight: 700; line-height: 1.4; color: #f1f5f9; }
   .tb-badge-new { background: #facc15; color: #0f172a; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; white-space: nowrap; }
-  .tb-banner { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; margin-bottom: 12px; background: #1e293b; }
+  .tb-banner { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; margin-bottom: 12px; background: #0f172a; }
   .tb-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .tb-lang { position: absolute; bottom: 8px; left: 8px; background: #22c55e; color: #fff; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
   .tb-info { font-size: 12px; color: #94a3b8; margin-bottom: 12px; line-height: 1.5; }
-  .tb-price-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; padding-top: 8px; border-top: 1px solid #1e293b; }
+  .tb-price-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; padding-top: 8px; border-top: 1px solid var(--border); }
   .tb-free { color: #22c55e; font-size: 16px; font-weight: 700; }
   .tb-old { color: #64748b; text-decoration: line-through; font-size: 12px; }
   .tb-free-tag { background: #16a34a; color: #fff; font-size: 10px; font-weight: 600; padding: 3px 7px; border-radius: 4px; margin-left: auto; }
   .tb-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .tb-btn { display: flex; align-items: center; justify-content: center; padding: 9px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; text-align: center; }
+  .tb-btn { display: flex; align-items: center; justify-content: center; padding: 9px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; text-align: center; cursor: pointer; border: none; }
   .tb-btn-study { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
   .tb-btn-enroll { background: #22c55e; color: #fff; }
-  .tb-btn-unenroll { background: #7f1d1d; color: #fecaca; border: 1px solid #991b1b; }
+  .tb-btn-unenroll { background: #7f1d1d; color: #fecaca; }
 
   /* Viewer */
   .viewer-box {
     width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px;
     overflow: hidden; border: 1px solid var(--border); margin-bottom: 12px;
   }
-  .viewer-box.pdf-mode { aspect-ratio: 4/5; max-height: 75vh; }
+  .viewer-box.pdf-mode { aspect-ratio: 4/5; max-height: 78vh; }
   .viewer-box iframe, .viewer-box video { width: 100%; height: 100%; border: none; }
   .btn-row { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
   .btn-full {
-    flex: 1; min-width: 140px; padding: 11px; border-radius: 10px; border: none;
+    flex: 1; min-width: 130px; padding: 11px; border-radius: 10px; border: none;
     font-size: 14px; font-weight: 600; color: #fff; cursor: pointer; text-align: center; text-decoration: none;
   }
 
-  /* Admin Only Visibility */
+  /* Admin Only */
   .admin-only { display: none !important; }
   body.is-admin .admin-only { display: inline-flex !important; }
 
   /* Modal */
   .modal-bg {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-    display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+    position: fixed; inset: 0; background: rgba(0,0,0,0.82);
+    display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px;
   }
   .modal-bg.open { display: flex; }
   .modal {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; width: 100%; max-width: 440px; padding: 18px;
+    border-radius: 14px; width: 100%; max-width: 450px; padding: 18px;
     max-height: 90vh; overflow-y: auto;
   }
-  .modal h2 { font-size: 16px; margin-bottom: 12px; }
+  .modal h2 { font-size: 16px; margin-bottom: 12px; color: #38bdf8; }
   .form-group { margin-bottom: 10px; }
   .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
   .form-group input, .form-group select {
     width: 100%; background: var(--bg); border: 1px solid var(--border);
-    color: #fff; padding: 9px 10px; border-radius: 8px; font-size: 14px;
+    color: #fff; padding: 9px 10px; border-radius: 8px; font-size: 13px;
   }
   .empty { text-align: center; color: var(--muted); padding: 40px 10px; font-size: 14px; }
-  .status-bar { text-align: center; font-size: 11px; padding: 6px; background: #1e293b; color: #34d399; display: none; font-weight: 600; }
+  .status-bar { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 70; border-radius: 20px; padding: 7px 16px; background: #1e293b; border: 1px solid var(--accent); color: #34d399; display: none; font-size: 12px; font-weight: 600; box-shadow: 0 4px 15px rgba(0,0,0,0.6); }
 </style>
 </head>
 <body>
@@ -167,44 +217,56 @@
 
 <div class="topbar">
   <div class="brand">
-    <button id="backBtn" class="btn-sm" style="display:none;" onclick="goBack()">←</button>
+    <button id="backBtn" class="btn-sm" style="display:none;" onclick="goBack()">← Back</button>
     <div>
       <h1 id="headerTitle">VIKRANT STUDY</h1>
-      <small id="headerSub">TARGET BOARD • DIRECT DRIVE • BOOKS • VIDEO • PDF</small>
+      <small id="headerSub">CLASS 10 & 12 BIHAR BOARD • TARGET BOARD • LIVE</small>
     </div>
   </div>
   <div class="top-actions">
-    <button class="btn-sm" onclick="cycleTheme()">🎨 Theme</button>
-    <button id="adminAddBtn" class="btn-sm btn-add admin-only" onclick="openAddModal()">+ जोड़ें</button>
+    <button id="layoutBtn" class="btn-sm" onclick="toggleLayout()" title="One Line / Multi-Line View बदलें">☰ 1-Line</button>
+    <button class="btn-sm" onclick="openCustomizeModal()">🎨 Customize</button>
+    <button id="adminAddBtn" class="btn-sm btn-add admin-only" onclick="openAddModal()">+ फोल्डर/लिंक</button>
+    <button id="adminPassBtn" class="btn-sm admin-only" onclick="changeAdminPassword()">🔑 Pass</button>
     <button id="adminBtn" class="btn-sm btn-admin" onclick="toggleAdmin()">🔒 Admin</button>
   </div>
 </div>
 
 <div id="searchWrap" class="search-wrap">
-  <input type="text" id="searchInput" placeholder="बैच, परीक्षा या फाइल खोजें..." oninput="render()">
+  <input type="text" id="searchInput" placeholder="बैच, कक्षा (10th/12th), या फाइल खोजें..." oninput="render()">
 </div>
 
 <div id="app" class="container"></div>
 
-<!-- Add Modal -->
+<!-- Universal Modal -->
 <div id="modalBg" class="modal-bg">
   <div class="modal">
     <h2 id="modalTitle">नया जोड़ें</h2>
     <div id="modalBody"></div>
-    <div class="btn-row">
+    <div class="btn-row" id="modalFooter">
       <button class="btn-full" style="background:#475569;" onclick="closeModal()">रद्द करें</button>
-      <button class="btn-full" style="background:var(--accent);" onclick="saveModal()">सेव करें (Live)</button>
+      <button class="btn-full" style="background:var(--accent);" id="modalSaveBtn" onclick="saveModal()">सेव करें (Live)</button>
     </div>
   </div>
 </div>
 
 <script>
-// आपका Firebase Realtime Database URL
+// Firebase Realtime Database URL
 const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
-const ADMIN_PASS = "1234"; // एडमिन पासवर्ड
+let currentAdminPass = localStorage.getItem('vs_admin_pass') || "1234";
+
+// Class 10th & 12th Bihar Board Special Combined Batches
+const defaultBiharBoard10_12 = [
+  { id: 'bb_1', title: "वरदान बैच - Class 12th Science Bihar Board 2026-27", lang: "Hindi", audience: "Class 12th Science (Bihar Board)", validity: "2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=696f785373cd1e3b3306170c", img: "https://placehold.co/600x340/090d16/38bdf8?text=Class+12th+Science+Vardaan+Batch" },
+  { id: 'bb_2', title: "टॉपर बैच - Class 10th Bihar Board 2027 (All Subject)", lang: "Hindi", audience: "Class 10th Matric (Bihar Board)", validity: "2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=697a0890f708feadceaf8e29", img: "https://placehold.co/600x340/090d16/22c55e?text=Class+10th+Bihar+Board+Topper+Batch" },
+  { id: 'bb_3', title: "वरदान बैच - Class 12th Arts Bihar Board 2026-27", lang: "Hindi", audience: "Class 12th Arts (Bihar Board)", validity: "2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=696f7abc73cd1e3b3306170c", img: "https://placehold.co/600x340/090d16/facc15?text=Class+12th+Arts+Vardaan+Batch" },
+  { id: 'bb_4', title: "CLASS 10TH CRASH COURSE - Bihar Board 2026-27", lang: "Hindi", audience: "Class 10th Board Exam Students", validity: "2026-27", oldPrice: "₹ 1,999", url: "https://gb-study-targetboard.ai.studio/?batch=6ac238e10317e558761302ae", img: "https://placehold.co/600x340/090d16/f43f5e?text=Class+10th+Crash+Course+2026-27" },
+  { id: 'bb_5', title: "12th Science Crash Course - Bihar Board 2026-27", lang: "Hindi", audience: "Class 12th Science Exam Students", validity: "2026-27", oldPrice: "₹ 1,999", url: "https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046", img: "https://placehold.co/600x340/090d16/a855f7?text=Class+12th+Science+Crash+Course" },
+  { id: 'bb_6', title: "12th Arts Crash Course - Bihar Board 2026-27", lang: "Hindi", audience: "Class 12th Arts Exam Students", validity: "2026-27", oldPrice: "₹ 1,999", url: "https://gb-study-targetboard.ai.studio/?batch=6ac23d480317e55876174d5b", img: "https://placehold.co/600x340/090d16/fb923c?text=Class+12th+Arts+Crash+Course" }
+];
 
 // Target Board All Batches (1 to 29)
-const targetBoardBatches = [
+const defaultTargetBoardBatches = [
   { id: 1, title: "वरदान बैच - 12th Science Batch 2026-27", lang: "Hindi", audience: "For Class 12th Board Exam Students", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=696f785373cd1e3b3306170c", img: "https://placehold.co/600x340/0f172a/facc15?text=1.+Vardaan+12th+Science+2026-27", actionType: "enroll" },
   { id: 2, title: "टॉपर बैच - Class 10th Bihar Board 2027", lang: "Hindi", audience: "For Class 10th Board Exam Students", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=697a0890f708feadceaf8e29", img: "https://placehold.co/600x340/0f172a/facc15?text=2.+Topper+Batch+Class+10th+2027", actionType: "enroll" },
   { id: 3, title: "सफलता बैच - 11th Science Batch 2026-27", lang: "Hindi", audience: "For Class 11th Foundation Students", validity: "Session 2026-27", oldPrice: "₹ 4,999", url: "https://gb-study-targetboard.ai.studio/?batch=69d254f9d39eaab65a925dc1", img: "https://placehold.co/600x340/0f172a/facc15?text=3.+Safalta+11th+Science+2026-27", actionType: "enroll" },
@@ -236,6 +298,19 @@ const targetBoardBatches = [
   { id: 29, title: "10th Up Board Crash Course For 2027 Exam", lang: "Hindi", audience: "For UP Board Students (Hindi Medium)", validity: "Session 2026-27", oldPrice: "₹ 1,999", url: "https://gb-study-targetboard.ai.studio/?batch=6addfd3d3dc025a56353527f", img: "https://placehold.co/600x340/0f172a/facc15?text=29.+10th+UP+Board+Crash+Course+2027", actionType: "enroll" }
 ];
 
+const biharBoardCombinedHub = {
+  id: 'h_bb_10_12', short: '10&12', color: '#2563eb',
+  title: 'Bihar Board Class 10th & 12th (All Batches)',
+  desc: 'बिहार बोर्ड मैट्रिक (10th) और इंटर (12th Science & Arts) के सभी लाइव व क्रैश कोर्स बैच लिंक एक ही फोल्डर में',
+  cat: 'Bihar Board Special',
+  driveUrl: 'https://gb-study-targetboard.ai.studio/',
+  booksUrl: 'https://drive.google.com/',
+  img: 'https://placehold.co/600x260/0f172a/38bdf8?text=Bihar+Board+Class+10th+%26+12th+Batches',
+  isBiharBoardCombined: true,
+  batches: defaultBiharBoard10_12,
+  items: []
+};
+
 const targetBoardHub = {
   id: 'h_tb', short: 'TB', color: '#16a34a',
   title: 'Target Board All Batches (1 to 29)',
@@ -243,11 +318,14 @@ const targetBoardHub = {
   cat: 'Board Exams',
   driveUrl: 'https://gb-study-targetboard.ai.studio/',
   booksUrl: 'https://drive.google.com/',
+  img: 'https://placehold.co/600x260/0f172a/22c55e?text=Target+Board+All+29+Batches',
   isTargetBoard: true,
+  batches: defaultTargetBoardBatches,
   items: []
 };
 
 const defaultHubs = [
+  biharBoardCombinedHub,
   targetBoardHub,
   {
     id: 'h1', short: 'UPSC', color: '#475569',
@@ -272,7 +350,36 @@ const defaultHubs = [
 ];
 
 let hubs = [];
-let state = { view: 'hubs', hubId: null, itemId: null, isAdmin: false, themeIdx: 0 };
+let state = {
+  view: 'hubs',
+  hubId: null,
+  itemId: null,
+  isAdmin: false,
+  oneLine: localStorage.getItem('vs_one_line') === 'true',
+  theme: localStorage.getItem('vs_theme') || '',
+  accent: localStorage.getItem('vs_accent') || '#7c5dfa',
+  fontScale: localStorage.getItem('vs_font_scale') || '1',
+  modalMode: null,
+  editTargetId: null
+};
+
+// Apply Saved User Customizations
+function applyUserPrefs() {
+  document.body.className = (state.isAdmin ? 'is-admin ' : '') + state.theme;
+  document.documentElement.style.setProperty('--accent', state.accent);
+  document.documentElement.style.setProperty('--font-scale', state.fontScale);
+  const layoutBtn = document.getElementById('layoutBtn');
+  if (layoutBtn) {
+    layoutBtn.innerText = state.oneLine ? '⊞ Grid View' : '☰ 1-Line View';
+  }
+}
+
+function toggleLayout() {
+  state.oneLine = !state.oneLine;
+  localStorage.setItem('vs_one_line', state.oneLine);
+  applyUserPrefs();
+  render();
+}
 
 function showStatus(msg, isError = false) {
   const bar = document.getElementById('statusBar');
@@ -282,65 +389,97 @@ function showStatus(msg, isError = false) {
   setTimeout(() => { bar.style.display = 'none'; }, 3500);
 }
 
-// Firebase से लाइव डेटा लोड करना और Target Board सुनिश्चित करना
+// NO DATA LOSS: Safe Merge & Load from Firebase
 async function loadFromFirebase() {
-  try {
+  applyUserPrefs();
+  // पहले लोकल कैश से तुरंत दिखाएं ताकि कोई देरी न हो
+  const cached = localStorage.getItem('vs_hubs_backup');
+  if (cached) {
+    try { hubs = JSON.parse(cached); render(); } catch(e) {}
+  } else {
     document.getElementById('app').innerHTML = `<div class="empty">लाइव डेटा लोड हो रहा है...</div>`;
+  }
+
+  try {
+    // Admin Password को भी लाइव सिंक करें
+    const passRes = await fetch(`${FIREBASE_DB_URL}/settings/adminPass.json`);
+    const remotePass = await passRes.json();
+    if (remotePass && typeof remotePass === 'string') {
+      currentAdminPass = remotePass;
+      localStorage.setItem('vs_admin_pass', remotePass);
+    }
+
     const res = await fetch(`${FIREBASE_DB_URL}/hubs.json`);
     const data = await res.json();
-    if (data && Array.isArray(data)) {
-      hubs = data.map(h => ({ ...h, items: h.items || [] }));
-      // यदि Firebase में पहले से Target Board कार्ड नहीं है, तो सबसे ऊपर जोड़ें
-      if (!hubs.some(h => h.id === 'h_tb' || h.isTargetBoard)) {
-        hubs.unshift(targetBoardHub);
-        await saveToFirebase();
+    if (data && Array.isArray(data) && data.length > 0) {
+      // पुराने डेटा को सुरक्षित रखते हुए नए जरूरी फोल्डर्स मर्ज करें
+      let merged = data.map(h => ({ ...h, items: h.items || [] }));
+      let needsSave = false;
+
+      // Target Board हब सुनिश्चित करें
+      const tbIdx = merged.findIndex(h => h.id === 'h_tb' || h.isTargetBoard);
+      if (tbIdx === -1) {
+        merged.unshift(targetBoardHub);
+        needsSave = true;
+      } else if (!merged[tbIdx].batches) {
+        merged[tbIdx].batches = defaultTargetBoardBatches;
+        needsSave = true;
       }
+
+      // Bihar Board Class 10 & 12 Combined फोल्डर सुनिश्चित करें
+      const bbIdx = merged.findIndex(h => h.id === 'h_bb_10_12' || h.isBiharBoardCombined);
+      if (bbIdx === -1) {
+        merged.unshift(biharBoardCombinedHub);
+        needsSave = true;
+      } else if (!merged[bbIdx].batches) {
+        merged[bbIdx].batches = defaultBiharBoard10_12;
+        needsSave = true;
+      }
+
+      hubs = merged;
+      localStorage.setItem('vs_hubs_backup', JSON.stringify(hubs));
+      if (needsSave) await saveToFirebase(true);
     } else {
       hubs = defaultHubs;
-      await saveToFirebase();
+      localStorage.setItem('vs_hubs_backup', JSON.stringify(hubs));
+      await saveToFirebase(true);
     }
     render();
   } catch (err) {
-    hubs = defaultHubs;
+    if (!hubs.length) hubs = defaultHubs;
     render();
-    showStatus("❌ Firebase से कनेक्ट नहीं हो सका। इंटरनेट या Rules चेक करें।", true);
+    showStatus("⚠️ ऑफलाइन मोड: लोकल डेटा दिखाया जा रहा है", true);
   }
 }
 
-// Firebase में लाइव डेटा सेव करना (सभी डिवाइस पर तुरंत अपडेट होगा)
-async function saveToFirebase() {
+async function saveToFirebase(silent = false) {
+  localStorage.setItem('vs_hubs_backup', JSON.stringify(hubs));
   try {
-    showStatus("लाइव सेव हो रहा है...");
+    if (!silent) showStatus("लाइव सेव हो रहा है...");
     const res = await fetch(`${FIREBASE_DB_URL}/hubs.json`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(hubs)
     });
-    if (res.ok) showStatus("✅ सभी डिवाइस पर लाइव अपडेट हो गया!");
-    else showStatus("❌ सेव नहीं हुआ (Firebase Rules में read/write true करें)", true);
+    if (res.ok && !silent) showStatus("✅ सभी डिवाइस पर लाइव अपडेट हो गया!");
+    else if (!res.ok) showStatus("❌ सेव नहीं हुआ (Firebase Rules चेक करें)", true);
   } catch (err) {
-    showStatus("❌ नेटवर्क एरर!", true);
+    showStatus("❌ नेटवर्क एरर! लोकल में सेव है।", true);
   }
-}
-
-const themes = ['', 'theme-dark', 'theme-emerald'];
-function cycleTheme() {
-  state.themeIdx = (state.themeIdx + 1) % themes.length;
-  document.body.className = (state.isAdmin ? 'is-admin ' : '') + themes[state.themeIdx];
 }
 
 function toggleAdmin() {
   if (state.isAdmin) {
     state.isAdmin = false;
-    document.body.classList.remove('is-admin');
+    applyUserPrefs();
     document.getElementById('adminBtn').innerText = '🔒 Admin';
     document.getElementById('adminBtn').classList.remove('active');
     render();
   } else {
-    const pass = prompt('एडमिन पासवर्ड डालें (डिफ़ॉल्ट: 1234):');
-    if (pass === ADMIN_PASS) {
+    const pass = prompt('एडमिन पासवर्ड डालें:');
+    if (pass === currentAdminPass) {
       state.isAdmin = true;
-      document.body.classList.add('is-admin');
+      applyUserPrefs();
       document.getElementById('adminBtn').innerText = '🔓 Admin ON';
       document.getElementById('adminBtn').classList.add('active');
       render();
@@ -348,6 +487,50 @@ function toggleAdmin() {
       alert('गलत पासवर्ड!');
     }
   }
+}
+
+async function changeAdminPassword() {
+  if (!state.isAdmin) return;
+  const oldP = prompt("पुराना एडमिन पासवर्ड डालें:");
+  if (oldP !== currentAdminPass) return alert("पुराना पासवर्ड गलत है!");
+  const newP = prompt("नया एडमिन पासवर्ड डालें (कम से कम 4 अक्षर):");
+  if (!newP || newP.trim().length < 4) return alert("पासवर्ड कम से कम 4 अक्षर का होना चाहिए!");
+  currentAdminPass = newP.trim();
+  localStorage.setItem('vs_admin_pass', currentAdminPass);
+  try {
+    await fetch(`${FIREBASE_DB_URL}/settings/adminPass.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(currentAdminPass)
+    });
+    showStatus("✅ एडमिन पासवर्ड लाइव अपडेट हो गया!");
+  } catch (e) {
+    showStatus("✅ पासवर्ड लोकल में बदल गया!");
+  }
+}
+
+// Direct Image File Reader (Gallery से फोटो चुनकर सीधे सेव करने के लिए)
+function handleImageFile(inputEl, targetUrlInputId) {
+  const file = inputEl.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      const maxW = 640;
+      const scale = Math.min(1, maxW / img.width);
+      canvas.width = img.width * scale;
+      canvas.height = img.height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+      document.getElementById(targetUrlInputId).value = compressedDataUrl;
+      showStatus("📷 फोटो तैयार है! अब 'सेव करें' दबाएं।");
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
 }
 
 function getYouTubeId(url) {
@@ -369,25 +552,33 @@ function render() {
   const searchWrap = document.getElementById('searchWrap');
   const searchInput = document.getElementById('searchInput');
   const q = searchInput.value.toLowerCase();
+  const layoutClass = state.oneLine ? 'one-line' : 'multi-line';
 
-  backBtn.style.display = state.view === 'hubs' ? 'none' : 'inline-block';
+  backBtn.style.display = state.view === 'hubs' ? 'none' : 'inline-flex';
   searchWrap.style.display = state.view === 'viewer' ? 'none' : 'flex';
 
   if (state.view === 'hubs') {
     headerTitle.innerText = 'VIKRANT STUDY';
-    adminAddBtn.innerText = '+ बैच/फोल्डर';
-    searchInput.placeholder = 'बैच, परीक्षा या फाइल खोजें...';
+    adminAddBtn.innerText = '+ नया फोल्डर/लिंक';
+    searchInput.placeholder = 'फोल्डर, कक्षा (10th/12th) या बैच खोजें...';
 
     const list = hubs.filter(h => h.title.toLowerCase().includes(q) || (h.desc || '').toLowerCase().includes(q));
-    if (!list.length) { app.innerHTML = `<div class="empty">कोई बैच नहीं मिला।</div>`; return; }
+    if (!list.length) { app.innerHTML = `<div class="empty">कोई फोल्डर नहीं मिला।</div>`; return; }
 
-    app.innerHTML = `<div class="grid">` + list.map(h => {
+    app.innerHTML = `<div class="grid ${layoutClass}">` + list.map(h => {
       const isTB = h.id === 'h_tb' || h.isTargetBoard;
-      const countText = isTB ? `🎯 29 Batches` : `📁 ${(h.items || []).length} फाइल्स`;
+      const isBB = h.id === 'h_bb_10_12' || h.isBiharBoardCombined;
+      const countText = isTB ? `🎯 ${(h.batches || defaultTargetBoardBatches).length} Batches`
+                      : isBB ? `🎓 ${(h.batches || defaultBiharBoard10_12).length} Batches (10 & 12)`
+                      : `📁 ${(h.items || []).length} फाइल्स`;
+
       return `
       <div class="hub-card">
+        ${(!state.oneLine && h.img) ? `<img src="${h.img}" class="hub-banner-img" onclick="openHub('${h.id}')" alt="${h.title}">` : ''}
         <div class="hub-top" onclick="openHub('${h.id}')">
-          <div class="hub-icon" style="background:${h.color || '#7c5dfa'}">${h.short || 'ST'}</div>
+          <div class="hub-icon" style="background:${h.color || '#7c5dfa'}">
+            ${h.img ? `<img src="${h.img}" alt="">` : (h.short || 'ST')}
+          </div>
           <div class="hub-info">
             <div class="hub-title">${h.title}</div>
             <div class="hub-desc">${h.desc || ''}</div>
@@ -399,10 +590,11 @@ function render() {
           <div class="arrow-btn">›</div>
         </div>
         <div class="hub-footer">
-          <span>${isTB ? '🎓 Class 9th - 12th Free Batches' : '📂 Direct Drive & Books'}</span>
+          <span>${isBB ? '🔥 Class 10th & 12th Combined' : isTB ? '🎯 Target Board Portal' : '📂 Direct Drive & Links'}</span>
           <div class="quick-links">
-            ${h.driveUrl ? `<a class="q-btn" href="${h.driveUrl}" target="_blank">${isTB ? 'Portal ↗' : 'Drive ↗'}</a>` : ''}
+            ${h.driveUrl ? `<a class="q-btn" href="${h.driveUrl}" target="_blank">Link ↗</a>` : ''}
             ${h.booksUrl ? `<a class="q-btn books" href="${h.booksUrl}" target="_blank">Books ↗</a>` : ''}
+            <button class="btn-edit admin-only" onclick="openEditHubModal('${h.id}')">✏️ Edit/📷</button>
             <button class="btn-del admin-only" onclick="deleteHub('${h.id}')">हटाएं</button>
           </div>
         </div>
@@ -411,95 +603,96 @@ function render() {
   }
   else if (state.view === 'items') {
     const hub = hubs.find(h => h.id === state.hubId);
+    if (!hub) { goBack(); return; }
     headerTitle.innerText = hub.title;
 
-    // अगर Target Board हब खोला गया है तो सभी 29 बैच दिखाएं
-    if (hub.id === 'h_tb' || hub.isTargetBoard) {
-      adminAddBtn.style.display = 'none';
-      searchInput.placeholder = 'Target Board बैच खोजें (जैसे: 10th, 12th, Vardaan, Topper, UP Board)...';
+    // 1. Bihar Board Class 10 & 12 Combined या Target Board Batches View
+    if (hub.isBiharBoardCombined || hub.isTargetBoard) {
+      adminAddBtn.innerText = '+ बैच लिंक/फोटो';
+      searchInput.placeholder = 'बैच खोजें (10th, 12th, Science, Arts, Crash Course)...';
 
-      const filteredTB = targetBoardBatches.filter(b =>
+      const batches = hub.batches || (hub.isBiharBoardCombined ? defaultBiharBoard10_12 : defaultTargetBoardBatches);
+      const filtered = batches.filter(b =>
         b.title.toLowerCase().includes(q) ||
-        b.audience.toLowerCase().includes(q) ||
-        b.lang.toLowerCase().includes(q) ||
-        String(b.id) === q.trim()
+        (b.audience || '').toLowerCase().includes(q) ||
+        (b.lang || '').toLowerCase().includes(q)
       );
 
-      if (!filteredTB.length) {
-        app.innerHTML = `<div class="empty">कोई Target Board बैच नहीं मिला।</div>`;
+      if (!filtered.length) {
+        app.innerHTML = `<div class="empty">कोई बैच नहीं मिला।</div>`;
         return;
       }
 
       app.innerHTML = `
         <div class="tb-header">
           <div>
-            <h2>GB STUDY - Target Board Batches</h2>
-            <small style="color:var(--muted);">Showing ${filteredTB.length} of 29 Batches (100% Free For Students)</small>
+            <h2>${hub.title}</h2>
+            <small style="color:var(--muted);">कुल ${filtered.length} बैच उपलब्ध हैं</small>
           </div>
         </div>
-        <div class="tb-grid">
-          ${filteredTB.map(batch => {
-            const rightBtn = batch.actionType === "unenroll"
-              ? `<a href="${batch.url}" target="_blank" class="tb-btn tb-btn-unenroll">✕ Unenroll</a>`
-              : `<a href="${batch.url}" target="_blank" class="tb-btn tb-btn-enroll">Enroll Now 🔖</a>`;
-
-            return `
-              <div class="tb-card">
-                <div>
-                  <div class="tb-card-top">
-                    <h3 class="tb-title">${batch.id}. ${batch.title}</h3>
-                    <span class="tb-badge-new">New</span>
-                  </div>
-                  <div class="tb-banner">
-                    <img src="${batch.img}" alt="${batch.title}" loading="lazy">
-                    <span class="tb-lang">${batch.lang}</span>
-                  </div>
-                  <div class="tb-info">
-                    <div>🎓 ${batch.audience}</div>
-                    <div>📅 Valid till <strong style="color:#e2e8f0;">${batch.validity}</strong></div>
-                  </div>
+        <div class="tb-grid ${layoutClass}">
+          ${filtered.map((batch, idx) => `
+            <div class="tb-card">
+              <div>
+                <div class="tb-card-top">
+                  <h3 class="tb-title">${idx + 1}. ${batch.title}</h3>
+                  <span class="tb-badge-new">Live</span>
                 </div>
-                <div>
-                  <div class="tb-price-row">
-                    <span class="tb-free">₹ FREE</span>
-                    <span class="tb-old">${batch.oldPrice}</span>
-                    <span class="tb-free-tag">100% Free</span>
-                  </div>
-                  <div class="tb-btns">
-                    <a href="${batch.url}" target="_blank" class="tb-btn tb-btn-study">👁️ Study</a>
-                    ${rightBtn}
-                  </div>
+                <div class="tb-banner">
+                  <img src="${batch.img || 'https://placehold.co/600x340/0f172a/38bdf8?text=Batch'}" alt="${batch.title}" loading="lazy">
+                  <span class="tb-lang">${batch.lang || 'Hindi'}</span>
+                </div>
+                <div class="tb-info">
+                  <div>🎓 ${batch.audience || 'Bihar Board Students'}</div>
+                  <div>📅 Valid: <strong style="color:#e2e8f0;">${batch.validity || '2026-27'}</strong></div>
                 </div>
               </div>
-            `;
-          }).join('')}
+              <div>
+                <div class="tb-price-row">
+                  <span class="tb-free">₹ FREE</span>
+                  <span class="tb-old">${batch.oldPrice || '₹ 4,999'}</span>
+                  <span class="tb-free-tag">100% Free</span>
+                </div>
+                <div class="tb-btns">
+                  <a href="${batch.url}" target="_blank" class="tb-btn tb-btn-enroll">👁️ Study / Open ↗</a>
+                  <button class="btn-edit admin-only" style="justify-content:center; padding:8px;" onclick="openEditBatchModal('${batch.id}')">📷 फोटो / Edit</button>
+                  <button class="btn-del admin-only" style="justify-content:center; padding:8px;" onclick="deleteBatch('${batch.id}')">🗑️ हटाएं</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
         </div>
       `;
       return;
     }
 
-    adminAddBtn.style.display = '';
-    adminAddBtn.innerText = '+ वीडियो/Drive/PDF';
-    searchInput.placeholder = 'फाइल या वीडियो खोजें...';
+    // 2. Normal Folder Items View
+    adminAddBtn.innerText = '+ फाइल/लिंक/फोटो';
+    searchInput.placeholder = 'फाइल, वीडियो या लिंक खोजें...';
 
     const list = (hub.items || []).filter(i => i.title.toLowerCase().includes(q));
     if (!list.length) {
-      app.innerHTML = `<div class="empty">इस फोल्डर में अभी कोई फाइल नहीं है।</div>`;
+      app.innerHTML = `<div class="empty">इस फोल्डर में अभी कोई फाइल नहीं है। Admin मोड से '+ फाइल/लिंक/फोटो' जोड़ें।</div>`;
       return;
     }
 
-    app.innerHTML = list.map(i => {
-      const icon = i.type === 'youtube' ? '▶️ YouTube' : i.type === 'drive' ? '📁 Google Drive' : i.type === 'pdf' ? '📄 PDF' : '🎬 वीडियो';
+    app.innerHTML = `<div class="items-wrap ${layoutClass}">` + list.map(i => {
+      const icon = i.type === 'youtube' ? '▶️ YouTube' : i.type === 'drive' ? '📁 Google Drive' : i.type === 'pdf' ? '📄 PDF' : '🔗 Direct Link';
       return `
         <div class="item-card">
+          ${i.img ? `<img src="${i.img}" class="item-thumb" onclick="openViewer('${i.id}')" alt="">` : ''}
           <div class="item-left" onclick="openViewer('${i.id}')">
             <div class="item-title">${i.title}</div>
             <div class="item-meta">${icon} • 📅 ${i.date || 'आज'}</div>
           </div>
-          <button class="btn-del admin-only" onclick="deleteItem('${i.id}')">हटाएं</button>
+          <div class="item-actions">
+            <a class="q-btn" href="${i.url}" target="_blank">Open ↗</a>
+            <button class="btn-edit admin-only" onclick="openEditItemModal('${i.id}')">📷/Edit</button>
+            <button class="btn-del admin-only" onclick="deleteItem('${i.id}')">हटाएं</button>
+          </div>
         </div>
       `;
-    }).join('');
+    }).join('') + `</div>`;
   }
   else if (state.view === 'viewer') {
     const hub = hubs.find(h => h.id === state.hubId);
@@ -513,21 +706,23 @@ function render() {
       const ytId = getYouTubeId(item.url);
       embedHtml = ytId
         ? `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allowfullscreen allow="autoplay; encrypted-media"></iframe>`
-        : `<div class="empty">गलत YouTube लिंक। नीचे दिए गए बटन से सीधे खोलें।</div>`;
+        : `<div class="empty">YouTube लिंक सीधे खोलने के लिए नीचे बटन दबाएं।</div>`;
     } else if (item.type === 'drive') {
       embedHtml = `<iframe src="${getDrivePreview(item.url)}" allowfullscreen></iframe>`;
     } else if (item.type === 'pdf') {
       const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(item.url)}`;
       embedHtml = `<iframe src="${viewerUrl}"></iframe>`;
-    } else {
+    } else if (item.type === 'mp4') {
       embedHtml = `<video controls autoplay src="${item.url}"></video>`;
+    } else {
+      embedHtml = `<iframe src="${item.url}"></iframe>`;
     }
 
     app.innerHTML = `
       <div class="viewer-box ${isPdf ? 'pdf-mode' : ''}">${embedHtml}</div>
       <div style="font-size:16px; font-weight:700; margin-bottom:6px;">${item.title}</div>
       <div class="btn-row">
-        <a class="btn-full" style="background:#ef4444;" href="${item.url}" target="_blank">🔗 बाहर खोलें / डाउनलोड करें</a>
+        <a class="btn-full" style="background:#ef4444;" href="${item.url}" target="_blank">🔗 नए टैब में खोलें / डाउनलोड करें</a>
         <button class="btn-full" style="background:var(--accent);" onclick="render()">🔄 रीलोड करें</button>
       </div>
     `;
@@ -538,18 +733,24 @@ function openHub(id) { state.hubId = id; state.view = 'items'; document.getEleme
 function openViewer(id) { state.itemId = id; state.view = 'viewer'; render(); }
 function goBack() {
   if (state.view === 'viewer') state.view = 'items';
-  else if (state.view === 'items') {
-    state.view = 'hubs';
-    document.getElementById('searchInput').value = '';
-    document.getElementById('adminAddBtn').style.display = '';
-  }
+  else if (state.view === 'items') { state.view = 'hubs'; document.getElementById('searchInput').value = ''; }
   render();
 }
 
+// Delete Functions
 async function deleteHub(id) {
   if (!state.isAdmin) return;
-  if (confirm('क्या आप इस पूरे बैच/फोल्डर को हटाना चाहते हैं?')) {
+  if (confirm('क्या आप इस पूरे फोल्डर को हटाना चाहते हैं?')) {
     hubs = hubs.filter(h => h.id !== id);
+    render();
+    await saveToFirebase();
+  }
+}
+async function deleteBatch(batchId) {
+  if (!state.isAdmin) return;
+  if (confirm('क्या आप इस बैच लिंक को हटाना चाहते हैं?')) {
+    const hub = hubs.find(h => h.id === state.hubId);
+    hub.batches = (hub.batches || []).filter(b => String(b.id) !== String(batchId));
     render();
     await saveToFirebase();
   }
@@ -564,57 +765,240 @@ async function deleteItem(id) {
   }
 }
 
+// User Customization Modal
+function openCustomizeModal() {
+  state.modalMode = 'customize';
+  document.getElementById('modalTitle').innerText = '🎨 ऐप कस्टमाइज़ करें (User Settings)';
+  document.getElementById('modalSaveBtn').innerText = 'लागू करें';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="form-group">
+      <label>मेन थीम (Main Theme)</label>
+      <select id="c_theme">
+        <option value="" ${state.theme === '' ? 'selected' : ''}>🖤 AMOLED Pure Black (Main Theme)</option>
+        <option value="theme-slate" ${state.theme === 'theme-slate' ? 'selected' : ''}>🌌 Deep Slate Blue</option>
+        <option value="theme-emerald" ${state.theme === 'theme-emerald' ? 'selected' : ''}>🌲 Dark Emerald Green</option>
+        <option value="theme-purple" ${state.theme === 'theme-purple' ? 'selected' : ''}>🔮 Royal Dark Purple</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>फाइल व फोल्डर व्यू (Layout Option)</label>
+      <select id="c_layout">
+        <option value="false" ${!state.oneLine ? 'selected' : ''}>⊞ Multi-Line Grid View (बड़े कार्ड और फोटो के साथ)</option>
+        <option value="true" ${state.oneLine ? 'selected' : ''}>☰ One-Line Compact View (एक लाइन में सभी फाइल/फोल्डर)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>बटन और हाइलाइट कलर (Accent Color)</label>
+      <input type="color" id="c_accent" value="${state.accent}" style="height:40px; padding:2px;">
+    </div>
+    <div class="form-group">
+      <label>टेक्स्ट साइज (Font Size)</label>
+      <select id="c_font">
+        <option value="0.9" ${state.fontScale === '0.9' ? 'selected' : ''}>छोटा (Small)</option>
+        <option value="1" ${state.fontScale === '1' ? 'selected' : ''}>सामान्य (Normal)</option>
+        <option value="1.15" ${state.fontScale === '1.15' ? 'selected' : ''}>बड़ा (Large)</option>
+      </select>
+    </div>
+  `;
+  document.getElementById('modalBg').classList.add('open');
+}
+
+// Add / Edit Modals for Admin
 function openAddModal() {
   if (!state.isAdmin) return;
-  const title = document.getElementById('modalTitle');
-  const body = document.getElementById('modalBody');
+  document.getElementById('modalSaveBtn').innerText = 'सेव करें (Live)';
+  const hub = hubs.find(h => h.id === state.hubId);
 
   if (state.view === 'hubs') {
-    title.innerText = 'नया बैच / फोल्डर जोड़ें';
-    body.innerHTML = `
-      <div class="form-group"><label>बैच का नाम</label><input id="f_title" placeholder="जैसे: Target Board / RWA"></div>
-      <div class="form-group"><label>छोटा नाम (Icon पर दिखेगा)</label><input id="f_short" placeholder="जैसे: TB, RWA, UPSC" maxlength="5"></div>
-      <div class="form-group"><label>विवरण (Description)</label><input id="f_desc" placeholder="जैसे: क्लासेस, PYQ और नोट्स"></div>
-      <div class="form-group"><label>कैटेगरी</label><input id="f_cat" value="Government Exams"></div>
-      <div class="form-group"><label>Direct Drive लिंक (वैकल्पिक)</label><input id="f_drive" placeholder="https://drive.google.com/..."></div>
-      <div class="form-group"><label>Books लिंक (वैकल्पिक)</label><input id="f_books" placeholder="https://..."></div>
+    state.modalMode = 'add_hub';
+    document.getElementById('modalTitle').innerText = '➕ नया फोल्डर और डायरेक्ट लिंक जोड़ें';
+    document.getElementById('modalBody').innerHTML = `
+      <div class="form-group"><label>फोल्डर का नाम</label><input id="f_title" placeholder="जैसे: Class 10th & 12th Notes"></div>
+      <div class="form-group"><label>छोटा कोड (Icon Text)</label><input id="f_short" placeholder="जैसे: 10TH, 12TH, TB" maxlength="6"></div>
+      <div class="form-group"><label>विवरण (Description)</label><input id="f_desc" placeholder="बैच और स्टडी मटेरियल की जानकारी"></div>
+      <div class="form-group"><label>कैटेगरी</label><input id="f_cat" value="Bihar Board"></div>
+      <div class="form-group"><label>Direct Drive / Batch लिंक</label><input id="f_drive" placeholder="https://..."></div>
+      <div class="form-group"><label>Books / PDF लिंक (वैकल्पिक)</label><input id="f_books" placeholder="https://..."></div>
+      <div class="form-group">
+        <label>📷 फोल्डर फोटो (URL या गैलरी से चुनें)</label>
+        <input id="f_img" placeholder="Image URL पेस्ट करें...">
+        <input type="file" accept="image/*" style="margin-top:6px;" onchange="handleImageFile(this, 'f_img')">
+      </div>
+    `;
+  } else if (state.view === 'items' && (hub.isBiharBoardCombined || hub.isTargetBoard)) {
+    state.modalMode = 'add_batch';
+    document.getElementById('modalTitle').innerText = '➕ नया बैच लिंक और फोटो जोड़ें';
+    document.getElementById('modalBody').innerHTML = `
+      <div class="form-group"><label>बैच का नाम</label><input id="b_title" placeholder="जैसे: Class 12th Science Topper Batch"></div>
+      <div class="form-group"><label>क्लास / टारगेट (Audience)</label><input id="b_aud" value="Class 10th & 12th Bihar Board"></div>
+      <div class="form-group"><label>माध्यम (Language)</label><input id="b_lang" value="Hindi"></div>
+      <div class="form-group"><label>बैच लिंक (URL)</label><input id="b_url" placeholder="https://..."></div>
+      <div class="form-group">
+        <label>📷 बैच बैनर फोटो (URL या गैलरी से चुनें)</label>
+        <input id="b_img" placeholder="Image URL पेस्ट करें...">
+        <input type="file" accept="image/*" style="margin-top:6px;" onchange="handleImageFile(this, 'b_img')">
+      </div>
     `;
   } else if (state.view === 'items') {
-    title.innerText = 'नई फाइल जोड़ें (YouTube / Drive / PDF)';
-    body.innerHTML = `
-      <div class="form-group"><label>फाइल / वीडियो का नाम</label><input id="f_ititle" placeholder="जैसे: Lecture-01 या भूगोल नोट्स"></div>
-      <div class="form-group"><label>फाइल का प्रकार</label>
+    state.modalMode = 'add_item';
+    document.getElementById('modalTitle').innerText = '➕ नई फाइल / लिंक / फोटो जोड़ें';
+    document.getElementById('modalBody').innerHTML = `
+      <div class="form-group"><label>फाइल / वीडियो का नाम</label><input id="f_ititle" placeholder="जैसे: Physics Chapter 1 Notes"></div>
+      <div class="form-group"><label>प्रकार (Type)</label>
         <select id="f_itype">
-          <option value="youtube">YouTube वीडियो (URL)</option>
-          <option value="drive">Google Drive (वीडियो या PDF लिंक)</option>
+          <option value="link">Direct Web / Batch लिंक</option>
+          <option value="youtube">YouTube वीडियो</option>
+          <option value="drive">Google Drive फाइल/फोल्डर</option>
           <option value="pdf">Direct PDF लिंक</option>
-          <option value="mp4">Direct MP4 वीडियो लिंक</option>
+          <option value="mp4">Direct MP4 वीडियो</option>
         </select>
       </div>
-      <div class="form-group"><label>लिंक (URL) यहाँ पेस्ट करें</label><input id="f_iurl" placeholder="https://..."></div>
+      <div class="form-group"><label>लिंक (URL)</label><input id="f_iurl" placeholder="https://..."></div>
+      <div class="form-group">
+        <label>📷 फाइल थंबनेल फोटो (वैकल्पिक - URL या गैलरी)</label>
+        <input id="f_iimg" placeholder="Image URL पेस्ट करें...">
+        <input type="file" accept="image/*" style="margin-top:6px;" onchange="handleImageFile(this, 'f_iimg')">
+      </div>
     `;
   }
+  document.getElementById('modalBg').classList.add('open');
+}
+
+function openEditHubModal(hubId) {
+  if (!state.isAdmin) return;
+  const h = hubs.find(x => x.id === hubId);
+  state.modalMode = 'edit_hub';
+  state.editTargetId = hubId;
+  document.getElementById('modalTitle').innerText = '✏️ फोल्डर और फोटो एडिट करें';
+  document.getElementById('modalSaveBtn').innerText = 'अपडेट करें';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="form-group"><label>फोल्डर का नाम</label><input id="f_title" value="${h.title}"></div>
+    <div class="form-group"><label>विवरण</label><input id="f_desc" value="${h.desc || ''}"></div>
+    <div class="form-group"><label>Direct Link</label><input id="f_drive" value="${h.driveUrl || ''}"></div>
+    <div class="form-group"><label>Books Link</label><input id="f_books" value="${h.booksUrl || ''}"></div>
+    <div class="form-group">
+      <label>📷 फोल्डर फोटो (URL या गैलरी से नई फोटो चुनें)</label>
+      <input id="f_img" value="${h.img || ''}">
+      <input type="file" accept="image/*" style="margin-top:6px;" onchange="handleImageFile(this, 'f_img')">
+    </div>
+  `;
+  document.getElementById('modalBg').classList.add('open');
+}
+
+function openEditBatchModal(batchId) {
+  if (!state.isAdmin) return;
+  const hub = hubs.find(h => h.id === state.hubId);
+  const b = (hub.batches || []).find(x => String(x.id) === String(batchId));
+  state.modalMode = 'edit_batch';
+  state.editTargetId = batchId;
+  document.getElementById('modalTitle').innerText = '📷 बैच फोटो और लिंक बदलें';
+  document.getElementById('modalSaveBtn').innerText = 'अपडेट करें';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="form-group"><label>बैच का नाम</label><input id="b_title" value="${b.title}"></div>
+    <div class="form-group"><label>बैच लिंक (URL)</label><input id="b_url" value="${b.url}"></div>
+    <div class="form-group">
+      <label>📷 बैच फोटो (URL या गैलरी से सीधे फोटो अपलोड करें)</label>
+      <input id="b_img" value="${b.img || ''}">
+      <input type="file" accept="image/*" style="margin-top:6px;" onchange="handleImageFile(this, 'b_img')">
+    </div>
+  `;
+  document.getElementById('modalBg').classList.add('open');
+}
+
+function openEditItemModal(itemId) {
+  if (!state.isAdmin) return;
+  const hub = hubs.find(h => h.id === state.hubId);
+  const item = (hub.items || []).find(x => x.id === itemId);
+  state.modalMode = 'edit_item';
+  state.editTargetId = itemId;
+  document.getElementById('modalTitle').innerText = '📷 फाइल फोटो और लिंक एडिट करें';
+  document.getElementById('modalSaveBtn').innerText = 'अपडेट करें';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="form-group"><label>फाइल का नाम</label><input id="f_ititle" value="${item.title}"></div>
+    <div class="form-group"><label>लिंक (URL)</label><input id="f_iurl" value="${item.url}"></div>
+    <div class="form-group">
+      <label>📷 फाइल फोटो (URL या गैलरी से चुनें)</label>
+      <input id="f_iimg" value="${item.img || ''}">
+      <input type="file" accept="image/*" style="margin-top:6px;" onchange="handleImageFile(this, 'f_iimg')">
+    </div>
+  `;
   document.getElementById('modalBg').classList.add('open');
 }
 
 function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
 
 async function saveModal() {
-  if (state.view === 'hubs') {
+  if (state.modalMode === 'customize') {
+    state.theme = document.getElementById('c_theme').value;
+    state.oneLine = document.getElementById('c_layout').value === 'true';
+    state.accent = document.getElementById('c_accent').value;
+    state.fontScale = document.getElementById('c_font').value;
+
+    localStorage.setItem('vs_theme', state.theme);
+    localStorage.setItem('vs_one_line', state.oneLine);
+    localStorage.setItem('vs_accent', state.accent);
+    localStorage.setItem('vs_font_scale', state.fontScale);
+
+    applyUserPrefs();
+    closeModal();
+    render();
+    showStatus("🎨 आपकी कस्टम सेटिंग्स लागू हो गईं!");
+    return;
+  }
+
+  if (state.modalMode === 'add_hub') {
     const title = document.getElementById('f_title').value.trim();
-    if (!title) return alert('नाम लिखना ज़रूरी है!');
+    if (!title) return alert('फोल्डर का नाम लिखें!');
     hubs.unshift({
       id: 'h_' + Date.now(),
       title,
       short: document.getElementById('f_short').value.trim() || 'NEW',
-      color: '#7c5dfa',
+      color: state.accent,
       desc: document.getElementById('f_desc').value.trim() || 'स्टडी मटेरियल',
       cat: document.getElementById('f_cat').value.trim() || 'Study',
       driveUrl: document.getElementById('f_drive').value.trim(),
       booksUrl: document.getElementById('f_books').value.trim(),
+      img: document.getElementById('f_img').value.trim(),
       items: []
     });
-  } else if (state.view === 'items') {
+  }
+  else if (state.modalMode === 'edit_hub') {
+    const h = hubs.find(x => x.id === state.editTargetId);
+    if (h) {
+      h.title = document.getElementById('f_title').value.trim() || h.title;
+      h.desc = document.getElementById('f_desc').value.trim();
+      h.driveUrl = document.getElementById('f_drive').value.trim();
+      h.booksUrl = document.getElementById('f_books').value.trim();
+      h.img = document.getElementById('f_img').value.trim();
+    }
+  }
+  else if (state.modalMode === 'add_batch') {
+    const title = document.getElementById('b_title').value.trim();
+    const url = document.getElementById('b_url').value.trim();
+    if (!title || !url) return alert('बैच का नाम और लिंक दोनों भरें!');
+    const hub = hubs.find(h => h.id === state.hubId);
+    if (!hub.batches) hub.batches = [];
+    hub.batches.unshift({
+      id: 'b_' + Date.now(),
+      title,
+      audience: document.getElementById('b_aud').value.trim() || 'Bihar Board',
+      lang: document.getElementById('b_lang').value.trim() || 'Hindi',
+      validity: 'Session 2026-27',
+      oldPrice: '₹ 4,999',
+      url,
+      img: document.getElementById('b_img').value.trim() || 'https://placehold.co/600x340/0f172a/38bdf8?text=New+Batch'
+    });
+  }
+  else if (state.modalMode === 'edit_batch') {
+    const hub = hubs.find(h => h.id === state.hubId);
+    const b = (hub.batches || []).find(x => String(x.id) === String(state.editTargetId));
+    if (b) {
+      b.title = document.getElementById('b_title').value.trim() || b.title;
+      b.url = document.getElementById('b_url').value.trim() || b.url;
+      b.img = document.getElementById('b_img').value.trim();
+    }
+  }
+  else if (state.modalMode === 'add_item') {
     const title = document.getElementById('f_ititle').value.trim();
     const url = document.getElementById('f_iurl').value.trim();
     if (!title || !url) return alert('नाम और लिंक दोनों भरें!');
@@ -625,9 +1009,20 @@ async function saveModal() {
       title,
       type: document.getElementById('f_itype').value,
       url,
+      img: document.getElementById('f_iimg').value.trim(),
       date: new Date().toLocaleDateString('hi-IN')
     });
   }
+  else if (state.modalMode === 'edit_item') {
+    const hub = hubs.find(h => h.id === state.hubId);
+    const item = (hub.items || []).find(x => x.id === state.editTargetId);
+    if (item) {
+      item.title = document.getElementById('f_ititle').value.trim() || item.title;
+      item.url = document.getElementById('f_iurl').value.trim() || item.url;
+      item.img = document.getElementById('f_iimg').value.trim();
+    }
+  }
+
   closeModal();
   render();
   await saveToFirebase();
