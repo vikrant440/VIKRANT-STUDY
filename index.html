@@ -244,9 +244,8 @@ button{touch-action:manipulation}
 .admin{border:1px solid #55d8ff66;background:linear-gradient(135deg,#193352,#2c1e4a);color:#fff;border-radius:12px;width:38px;height:38px;font-size:19px;cursor:pointer}
 
 /* Responsive Container for Phone, Tablet & Desktop Computer */
-main{max-width:1280px;margin:0 auto;padding:20px 16px}
+main{max-width:1120px;margin:0 auto;padding:20px 16px}
 @media(min-width:768px){main{padding:26px 24px}}
-@media(min-width:1100px){main{padding:30px 32px}}
 
 .hero{text-align:center}
 .eyebrow{
@@ -255,13 +254,13 @@ main{max-width:1280px;margin:0 auto;padding:20px 16px}
  background:var(--panel-2);
  border:1px solid var(--line);color:var(--cyan)
 }
-.hero h2{font-size:clamp(24px,4.5vw,38px);margin:0 0 14px}
+.hero h2{font-size:clamp(24px,4.5vw,36px);margin:0 0 14px}
 .hero h2 span{
  background:linear-gradient(90deg,var(--cyan),var(--pink),var(--amber));
  -webkit-background-clip:text;-webkit-text-fill-color:transparent
 }
 .search{
- width:100%;max-width:840px;padding:14px 20px;
+ width:100%;max-width:820px;padding:14px 20px;
  border:1.5px solid var(--line);background:var(--panel);color:var(--text);
  border-radius:30px;font-size:15px;outline:none;
  box-shadow:0 4px 18px rgba(0,0,0,.15)
@@ -291,26 +290,23 @@ main{max-width:1280px;margin:0 auto;padding:20px 16px}
 .chip.free-chip.active{background:linear-gradient(135deg,#059669,#10b981)}
 .chip.fav-chip.active{background:linear-gradient(135deg,#db2777,#f43f5e)}
 
-/* Responsive Grid: 1 Col on Phone, 2 Cols on Tablet, 3 Cols on Computer */
-.cards{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:660px){.cards{grid-template-columns:repeat(2,1fr);gap:16px}}
-@media(min-width:1060px){.cards{grid-template-columns:repeat(3,1fr);gap:18px}}
+/* One Line One App Layout */
+.cards{display:flex;flex-direction:column;gap:12px}
 
 .card{
- height:100%;border-radius:20px;padding:16px;
+ width:100%;border-radius:22px;padding:14px 16px;
  background:var(--panel);
  border:1.5px solid var(--line);
  box-shadow:0 6px 20px rgba(0,0,0,.14);
- display:flex;flex-direction:column;justify-content:space-between;gap:10px;
- transition:transform .18s, border-color .18s
+ display:flex;flex-direction:column;gap:10px;
+ transition:transform .16s, border-color .16s
 }
 .card.is-hidden-folder{opacity:0.68;border-style:dashed;border-color:var(--amber)}
-.card:hover{transform:translateY(-2px);border-color:var(--cyan)}
-.card-top{display:flex;align-items:center;gap:12px}
+.card:hover{transform:translateY(-1px);border-color:var(--cyan)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 
-/* Pic 3 Style App Icon Box */
 .avatar{
- width:60px;height:60px;flex:none;border-radius:16px;
+ width:56px;height:56px;flex:none;border-radius:16px;
  background:#ffffff;
  border:1.5px solid var(--line);
  display:grid;place-items:center;font-size:14px;font-weight:900;color:#0f172a;
@@ -320,9 +316,9 @@ main{max-width:1280px;margin:0 auto;padding:20px 16px}
 .avatar img, .avatar svg{width:100%;height:100%;object-fit:cover;border-radius:13px;display:block}
 
 .details{min-width:0;flex:1}
-.details h4{font-size:15.5px;margin:0 0 4px;color:var(--text);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.details p{margin:0;color:var(--muted);font-size:12px;line-height:1.4}
-.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.details h4{font-size:16px;margin:0 0 3px;color:var(--text);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.details p{margin:0;color:var(--muted);font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .tag{font-size:10px;color:var(--cyan);background:var(--panel-2);border:1px solid var(--line);padding:3px 8px;border-radius:8px;font-weight:700}
 .tag.free{color:#42f59b;border-color:#42f59b66;background:#0c2e20}
 .tag.file{color:var(--amber)}
@@ -330,7 +326,6 @@ main{max-width:1280px;margin:0 auto;padding:20px 16px}
 .tag.tg{color:#7dd3fc;border-color:#24A1DE88;background:#0c2d42}
 .tag.hidden-tag{color:#fbbf24;border-color:#f59e0b;background:#3b2506}
 
-/* Pic 1 Style Resources Bar */
 .card-book-bar{
  display:flex;align-items:center;justify-content:space-between;gap:6px;
  padding:9px 10px;border-radius:14px;
@@ -368,8 +363,7 @@ main{max-width:1280px;margin:0 auto;padding:20px 16px}
  border-radius:9px;padding:6px 9px;font-size:11px;font-weight:800;cursor:pointer;text-decoration:none
 }
 
-.arrow-group{display:flex;flex-direction:column;gap:5px;align-items:center}
-.top-icons-row{display:flex;gap:5px;align-items:center}
+.arrow-group{display:flex;align-items:center;gap:6px;flex:none}
 .fav-btn{
  border:1px solid var(--line);background:var(--panel-2);color:#ff6ec7;
  width:34px;height:34px;border-radius:50%;font-size:15px;cursor:pointer;
@@ -378,16 +372,16 @@ main{max-width:1280px;margin:0 auto;padding:20px 16px}
 .fav-btn.is-fav{background:#47142b;border-color:#ff6ec7}
 .arrow{
  border:1px solid var(--cyan);background:var(--panel-2);
- color:var(--cyan);width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;flex:none;
+ color:var(--cyan);width:38px;height:38px;border-radius:50%;font-size:21px;cursor:pointer;flex:none;
  display:grid;place-items:center;text-decoration:none;font-weight:900
 }
 .edit-mini{
  border:1px solid #f59e0b88;background:#f59e0b22;color:var(--amber);
- border-radius:8px;padding:3px 7px;font-size:10px;font-weight:700;cursor:pointer
+ border-radius:8px;padding:4px 8px;font-size:10.5px;font-weight:700;cursor:pointer
 }
 .hide-mini{
  border:1px solid #38bdf888;background:#38bdf822;color:var(--cyan);
- border-radius:8px;padding:3px 7px;font-size:10px;font-weight:700;cursor:pointer
+ border-radius:8px;padding:4px 8px;font-size:10.5px;font-weight:700;cursor:pointer
 }
 
 .panel-box{
@@ -548,7 +542,7 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11.5px;l
  </div>
 </div>
 
-<!-- Full-Page Screen: App Name in Mid + Welcome (Student Name) at Bottom -->
+<!-- Full-Page Splash: App Name in Mid + Welcome (Student Name) at Bottom -->
 <div class="fullpage-app-splash" id="fullPageAppSplash">
  <div class="splash-inner">
   <div class="splash-top-bar">
@@ -564,7 +558,7 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11.5px;l
     <div class="splash-logo-in" id="splashAppIconPreview"></div>
    </div>
    <div class="splash-app-title">VIKRANT STUDY</div>
-   <p class="splash-sub">सभी बैच, किताबें, <b>Posts</b>, <b>Vikrant Digital Seva Center</b> और <b>README.md</b> — Phone, Tablet और Computer तीनों के लिए तैयार।</p>
+   <p class="splash-sub">सभी बैच, किताबें, <b>Posts</b>, <b>Vikrant Digital Seva Center</b> और <b>README.md</b> — One Line One App लेआउट में तैयार।</p>
    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
     <button type="button" class="primary" style="padding:13px 26px;font-size:15px" onclick="enterMainAppFromSplash()">🚀 VIKRANT STUDY में प्रवेश करें →</button>
    </div>
@@ -589,7 +583,7 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11.5px;l
   </div>
   <div>
    <h1>VIKRANT <span style="color:var(--cyan)">STUDY</span></h1>
-   <small>● FIREBASE LIVE • APP ICON MODE • POSTS &amp; README</small>
+   <small>● FIREBASE LIVE • ONE LINE ONE APP • POSTS &amp; README</small>
   </div>
  </div>
  <div class="top-controls">
@@ -634,7 +628,7 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11.5px;l
  <section id="reportSection" style="display:none"></section>
 </main>
 
-<footer id="mainFooter">VIKRANT STUDY • FIREBASE CLOUD • APP ICON MODE • POSTS &amp; README</footer>
+<footer id="mainFooter">VIKRANT STUDY • FIREBASE CLOUD • ONE LINE ONE APP • POSTS &amp; README</footer>
 
 <nav class="bottom" aria-label="मुख्य नेविगेशन">
  <button class="active" id="navBatches" type="button" onclick="switchSection('batches')"><b>⌂</b>सभी बैच</button>
@@ -866,7 +860,6 @@ const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.firebaseio.c
 const VS_PLAYER_BASE = "https://vikrant440.github.io/VP-Player/";
 const SEVA_CENTER_URL = "https://vikrant440.github.io/Vikrant-Digital-Seva-Center/";
 
-/* Pic 3 Style Clean App Icons */
 function makeOfficialSvg(bg1, bg2, topText, mainText, subText, accent){
  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
@@ -1095,19 +1088,20 @@ const BG_PIC_KEY = "vs_custom_bg_pic_v1";
 const APP_ICON_KEY = "vs_custom_app_icon_v1";
 const ADMIN_HIDDEN_OPTS_KEY = "vs_admin_hidden_pic12_opts_v1";
 
+/* Pic 1 & Pic 2 Options Hidden by Default; Admin Can Toggle Any Option */
 const DEFAULT_HIDDEN_OPTS = {
- resReadme: false,
- resTg: false,
- resYt: false,
- res1dm: false,
- resOpen: false,
- resNotes: false,
- resPosts: false,
- tagFree: false,
- tagTg: false,
- tag1dm: false,
- tagFile: false,
- tagItems: false
+ resReadme: true,
+ resTg: true,
+ resYt: true,
+ res1dm: true,
+ resOpen: true,
+ resNotes: true,
+ resPosts: true,
+ tagFree: true,
+ tagTg: true,
+ tag1dm: true,
+ tagFile: true,
+ tagItems: true
 };
 
 let adminHiddenOpts = { ...DEFAULT_HIDDEN_OPTS };
@@ -1136,7 +1130,6 @@ let activeDirectFileId = null;
 let lastActiveYtUrl = "";
 let lastActiveTgUrl = "";
 
-/* App Icon Renderer Across Gate, Splash & Header */
 function applyAppIcon(){
  const customIcon = safeUrl(localStorage.getItem(APP_ICON_KEY) || "");
  const iconInput = document.getElementById("customAppIconInput");
@@ -1149,7 +1142,6 @@ function applyAppIcon(){
  });
 }
 
-/* Admin-Only Folder Hide / Show Toggle */
 function toggleFolderVisibilityByAdmin(slug){
  if (!isOwner) return alert("फ़ोल्डर Hide/Show करने का अधिकार केवल Admin के पास है।");
  const b = batches.find(x => x.slug === slug);
@@ -1168,7 +1160,6 @@ function setAllFoldersVisibilityByAdmin(hideAll){
  render();
 }
 
-/* Direct Link Quick Add */
 function handleDirectLinkAdd(e){
  e.preventDefault();
  const titleEl = document.getElementById("directLinkTitle");
@@ -1197,7 +1188,6 @@ function handleDirectLinkAdd(e){
  alert(`Direct Link "${finalTitle}" जुड़ गया!`);
 }
 
-/* Front Student Name Entry + Full-Page App Name Mid & Welcome Bottom */
 function checkFrontStudentName(){
  const gate = document.getElementById("studentNameGate");
  if (!studentName) {
@@ -1278,7 +1268,6 @@ function saveStudentNameModal(e){
 }
 function closeAuthModal(){ document.getElementById("authOverlay").style.display = "none"; }
 
-/* Favourite Batches Management */
 function getFavKey(){
  return studentName ? `${FAV_BATCHES_KEY}_${encodeURIComponent(studentName.toLowerCase())}` : FAV_BATCHES_KEY;
 }
@@ -1300,7 +1289,6 @@ function toggleFavourite(slug){
  render();
 }
 
-/* 1DM App Video Download Option (ON) */
 function downloadWith1DM(videoUrl, title){
  const target = safeUrl(videoUrl);
  if (!target) return alert("डाउनलोड करने के लिए कोई वीडियो लिंक उपलब्ध नहीं है।");
@@ -1325,7 +1313,6 @@ function launch1DMFromModal(kind){
  downloadWith1DM(url, kind === "tg" ? "Telegram Video" : "YouTube Video");
 }
 
-/* PDF File Upload Helper */
 function handlePdfFilePick(event, targetInputId){
  const file = event.target.files && event.target.files[0];
  const inp = document.getElementById(targetInputId);
@@ -1343,7 +1330,6 @@ function handlePdfFilePick(event, targetInputId){
  reader.readAsDataURL(file);
 }
 
-/* Photo File Upload Helper */
 function handlePhotoFilePick(event, targetInputId){
  const file = event.target.files && event.target.files[0];
  const inp = document.getElementById(targetInputId);
@@ -1356,7 +1342,6 @@ function handlePhotoFilePick(event, targetInputId){
  reader.readAsDataURL(file);
 }
 
-/* Telegram Bot Video Player */
 function openInAppTelegram(url, title){
  const cleanUrl = safeUrl(url);
  if (!cleanUrl) return alert("सही Telegram Bot Video URL या Stream Link डालें।");
@@ -1394,7 +1379,6 @@ function closeTgPlayer(){
  document.getElementById("tgPlayerOverlay").style.display = "none";
 }
 
-/* YouTube Helper & In-App Player */
 function extractYouTubeId(url){
  const str = String(url || "").trim();
  if (!str) return "";
@@ -1439,7 +1423,6 @@ function buildVsPlayerUrl(videoUrl){
  return `${VS_PLAYER_BASE}?url=${encodeURIComponent(clean)}`;
 }
 
-/* Direct Files / Posts + Photo Add + Direct Edit + README.md */
 function loadDirectFiles(){
  try {
   const saved = JSON.parse(localStorage.getItem(DIRECT_FILES_KEY) || "null");
@@ -1457,7 +1440,7 @@ function loadDirectFiles(){
    telegramUrl: "https://t.me/",
    photoUrl: OFFICIAL_LOGOS["vikrant-digital-seva-center"],
    fileContent: "",
-   readmeContent: "# 📁 Vikrant Digital Seva Center — README.md\n\n- **Official Portal:** https://vikrant440.github.io/Vikrant-Digital-Seva-Center/\n- **Direct Edit:** सक्रिय\n- **Photo Add:** सक्रिय\n- **README.md:** सक्रिय"
+   readmeContent: "# 📁 Vikrant Digital Seva Center — README.md\n\n- **Official Portal:** https://vikrant440.github.io/Vikrant-Digital-Seva-Center/\n- **Features:** Direct Edit, Photo Add, Direct Link Add, Hide/Show & README.md\n- **Status:** Active & Connected with VIKRANT STUDY"
   },
   {
    id: "df_default_1",
@@ -1607,7 +1590,6 @@ function downloadActiveDirectFileReadme(){
  a.click();
 }
 
-/* Direct Batch Remove */
 function removeBatchDirect(slug){
  if (!isOwner) return;
  const b = batches.find(x => x.slug === slug);
@@ -1622,7 +1604,6 @@ function removeBatchDirect(slug){
  render();
 }
 
-/* GitHub README.md Active Viewer, Editor & Downloader */
 let activeReadmeSlug = null;
 function getDefaultReadmeText(b){
  if (b.readmeContent && b.readmeContent.trim()) return b.readmeContent;
@@ -1679,7 +1660,6 @@ function downloadActiveReadme(){
  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/* Batch Notes Modal */
 function openNotesModal(slug){
  const b = batches.find(x => x.slug === slug);
  if (!b) return;
@@ -1691,7 +1671,6 @@ function closeNotesModal(){
  document.getElementById("notesViewOverlay").style.display = "none";
 }
 
-/* Theme, App Icon & Custom BG Management */
 function applySavedTheme(){
  const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
  document.body.setAttribute("data-theme", savedTheme);
@@ -1839,7 +1818,6 @@ function triggerDownload(filename, content){
  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-/* Firebase Realtime Database Sync */
 async function syncFromFirebase(){
  const badge = document.getElementById("fbSyncStatus");
  try {
@@ -1929,8 +1907,8 @@ function updateOwnerUI(){
  btn.classList.toggle("unlocked", isOwner);
  addBtn.style.display = isOwner ? "inline-grid" : "none";
  footer.innerHTML = isOwner
-  ? `VIKRANT STUDY • Admin Mode सक्रिय — <b>Pic 1 व Pic 2 Options Hide/Show, Folder Hide/Show, Direct Link Add &amp; README.md</b> अपडेट करें।`
-  : `VIKRANT STUDY • FIREBASE CLOUD • APP ICON MODE • POSTS & README`;
+  ? `VIKRANT STUDY • Admin Mode सक्रिय — <b>Pic 1 व Pic 2 Options Hide/Show, One Line One App, Folder Hide/Show &amp; README.md</b> अपडेट करें।`
+  : `VIKRANT STUDY • FIREBASE CLOUD • ONE LINE ONE APP • POSTS & README`;
 }
 
 function toggleOwnerMode(){
@@ -2034,7 +2012,7 @@ function switchSection(sec){
  document.getElementById("navReport").classList.toggle("active", sec === "report");
 
  document.getElementById("filters").style.display = sec === "batches" ? "flex" : "none";
- document.getElementById("cards").style.display = sec === "batches" ? "grid" : "none";
+ document.getElementById("cards").style.display = sec === "batches" ? "flex" : "none";
  document.getElementById("booksOnePlaceSection").style.display = sec === "books" ? "block" : "none";
  document.getElementById("directorySection").style.display = sec === "directory" ? "block" : "none";
  document.getElementById("pyqSection").style.display = sec === "pyq" ? "block" : "none";
@@ -2060,10 +2038,10 @@ function renderAdminPic12ControlPanel(){
   ["tagItems", "📦 Items Tag (Pic 2)"]
  ];
  return `
-  <div class="panel-box" style="grid-column:1/-1;border-color:var(--amber)">
+  <div class="panel-box" style="border-color:var(--amber)">
    <div class="panel-inner">
     <h3 style="color:var(--amber)">👑 Admin: Pic 1 व Pic 2 के Options Hide / Show करें</h3>
-    <p style="margin:0 0 8px;font-size:12px;color:var(--muted)">जिस Option के सामने टिक (✓) करेंगे, वह छात्रों से <b>Hide</b> हो जाएगा (Admin को धुंधला दिखेगा):</p>
+    <p style="margin:0 0 8px;font-size:12px;color:var(--muted)">टिक (✓) हटाने पर Option दिखेगा, टिक (✓) लगाने पर Option <b>Hide</b> रहेगा:</p>
     <div class="admin-opt-grid">
      ${opts.map(([key, label]) => `
       <label class="admin-opt-check">
@@ -2094,8 +2072,7 @@ function render(){
   return matchCat && searchPool.toLowerCase().includes(q);
  });
 
- const canShow = (optKey) => isOwner || !adminHiddenOpts[optKey];
- const dimIfHiddenOpt = (optKey) => (isOwner && adminHiddenOpts[optKey]) ? "opacity:0.35;border-style:dashed" : "";
+ const canShow = (optKey) => !adminHiddenOpts[optKey];
 
  const cardsHtml = filtered.length ? filtered.map(b => {
   const itemCount = (b.items || []).length;
@@ -2108,50 +2085,46 @@ function render(){
   const isFav = favSlugs.includes(b.slug);
   const isHidden = Boolean(b.hiddenByAdmin);
 
+  const showAnyTag = (b.isFree && canShow("tagFree")) || (tgLink && canShow("tagTg")) || canShow("tag1dm") || (isOwner && canShow("tagFile")) || canShow("tagItems");
+  const showAnyRes = canShow("resReadme") || (tgLink && canShow("resTg")) || (ytLink && canShow("resYt")) || (firstVideo && canShow("res1dm")) || (driveLink && canShow("resOpen")) || (hasNotes && canShow("resNotes")) || canShow("resPosts");
+
   return `
   <article class="card ${isHidden ? 'is-hidden-folder' : ''}">
-   <div>
-    <div class="card-top">
-     <div class="avatar">${renderBatchAvatar(b)}</div>
-     <div class="details">
-      <h4>${esc(b.name)}</h4>
-      <p>${esc(b.desc)}</p>
-      <div class="meta">
-       ${isHidden && isOwner ? `<span class="tag hidden-tag">🙈 HIDDEN</span>` : ""}
-       ${(b.isFree && canShow("tagFree")) ? `<span class="tag free" style="${dimIfHiddenOpt("tagFree")}">🆓 FREE</span>` : `<span class="tag">${esc(b.category)}</span>`}
-       ${(tgLink && canShow("tagTg")) ? `<span class="tag tg" style="${dimIfHiddenOpt("tagTg")}">✈️ TG Bot</span>` : ""}
-       ${canShow("tag1dm") ? `<span class="tag" style="color:#fdba74;border-color:#f9731688;${dimIfHiddenOpt("tag1dm")}">📥 1DM ON</span>` : ""}
-       ${(isOwner && canShow("tagFile")) ? `<span class="tag file" style="${dimIfHiddenOpt("tagFile")}">📄 ${esc(htmlPath)}</span>` : ""}
-       ${canShow("tagItems") ? `<span class="tag book" style="${dimIfHiddenOpt("tagItems")}">📦 ${itemCount} Items</span>` : ""}
-      </div>
-     </div>
-     <div class="arrow-group">
-      <div class="top-icons-row">
-       <button class="fav-btn ${isFav ? 'is-fav' : ''}" type="button" title="Favourite Batch" onclick="toggleFavourite('${esc(b.slug)}')">${isFav ? "❤️" : "🤍"}</button>
-       <a class="arrow" title="बैच पेज खोलें" href="${esc(htmlPath)}">›</a>
-      </div>
-      ${isOwner ? `<div style="display:flex;gap:4px">
-       <button class="hide-mini" type="button" onclick="toggleFolderVisibilityByAdmin('${esc(b.slug)}')">${isHidden ? "👁️ Show" : "🙈 Hide"}</button>
-       <button class="edit-mini" type="button" onclick="openBatch('${esc(b.slug)}')">✏️ Edit</button>
-      </div>` : ""}
-     </div>
+   <div class="card-top">
+    <div class="avatar">${renderBatchAvatar(b)}</div>
+    <div class="details">
+     <h4>${esc(b.name)} ${isHidden && isOwner ? `<span class="tag hidden-tag">🙈 HIDDEN</span>` : ""}</h4>
+     <p>${esc(b.desc)}</p>
+     ${showAnyTag ? `<div class="meta">
+      ${(b.isFree && canShow("tagFree")) ? `<span class="tag free">🆓 FREE</span>` : ""}
+      ${(tgLink && canShow("tagTg")) ? `<span class="tag tg">✈️ TG Bot</span>` : ""}
+      ${canShow("tag1dm") ? `<span class="tag" style="color:#fdba74;border-color:#f9731688">📥 1DM ON</span>` : ""}
+      ${(isOwner && canShow("tagFile")) ? `<span class="tag file">📄 ${esc(htmlPath)}</span>` : ""}
+      ${canShow("tagItems") ? `<span class="tag book">📦 ${itemCount} Items</span>` : ""}
+     </div>` : ""}
+    </div>
+    <div class="arrow-group">
+     <button class="fav-btn ${isFav ? 'is-fav' : ''}" type="button" title="Favourite Batch" onclick="toggleFavourite('${esc(b.slug)}')">${isFav ? "❤️" : "🤍"}</button>
+     ${isOwner ? `<button class="hide-mini" type="button" onclick="toggleFolderVisibilityByAdmin('${esc(b.slug)}')">${isHidden ? "👁️ Show" : "🙈 Hide"}</button>` : ""}
+     ${isOwner ? `<button class="edit-mini" type="button" onclick="openBatch('${esc(b.slug)}')">✏️ Edit</button>` : ""}
+     <a class="arrow" title="बैच पेज खोलें" href="${esc(htmlPath)}">›</a>
     </div>
    </div>
 
-   <div class="card-book-bar">
+   ${showAnyRes ? `<div class="card-book-bar">
     <span>📂 Resources</span>
     <div class="bar-btns">
-     ${canShow("resReadme") ? `<button type="button" class="mini-readme" style="${dimIfHiddenOpt("resReadme")}" onclick="openReadmeModal('${esc(b.slug)}')">📘 README.md</button>` : ""}
-     ${(tgLink && canShow("resTg")) ? `<button type="button" class="mini-tg" style="${dimIfHiddenOpt("resTg")}" onclick="openInAppTelegram('${esc(tgLink)}','${esc(b.name)}')">✈️ TG Video</button>` : ""}
-     ${(ytLink && canShow("resYt")) ? `<button type="button" class="mini-yt" style="${dimIfHiddenOpt("resYt")}" onclick="openInAppYouTube('${esc(ytLink)}','${esc(b.name)}')">▶ YouTube</button>` : ""}
-     ${(firstVideo && canShow("res1dm")) ? `<button type="button" class="mini-1dm" style="${dimIfHiddenOpt("res1dm")}" onclick="downloadWith1DM('${esc(firstVideo)}','${esc(b.name)}')">📥 1DM</button>` : ""}
-     ${(driveLink && canShow("resOpen")) ? `<a class="mini-drive" style="${dimIfHiddenOpt("resOpen")}" href="${esc(driveLink)}" target="_blank" rel="noopener">📂 Open ↗</a>` : ""}
-     ${(hasNotes && canShow("resNotes")) ? `<button type="button" class="mini-notes" style="${dimIfHiddenOpt("resNotes")}" onclick="openNotesModal('${esc(b.slug)}')">📝 Notes</button>` : ""}
-     ${canShow("resPosts") ? `<button type="button" class="mini-action" style="${dimIfHiddenOpt("resPosts")}" onclick="switchSection('directory')">📌 Posts ↗</button>` : ""}
+     ${canShow("resReadme") ? `<button type="button" class="mini-readme" onclick="openReadmeModal('${esc(b.slug)}')">📘 README.md</button>` : ""}
+     ${(tgLink && canShow("resTg")) ? `<button type="button" class="mini-tg" onclick="openInAppTelegram('${esc(tgLink)}','${esc(b.name)}')">✈️ TG Video</button>` : ""}
+     ${(ytLink && canShow("resYt")) ? `<button type="button" class="mini-yt" onclick="openInAppYouTube('${esc(ytLink)}','${esc(b.name)}')">▶ YouTube</button>` : ""}
+     ${(firstVideo && canShow("res1dm")) ? `<button type="button" class="mini-1dm" onclick="downloadWith1DM('${esc(firstVideo)}','${esc(b.name)}')">📥 1DM</button>` : ""}
+     ${(driveLink && canShow("resOpen")) ? `<a class="mini-drive" href="${esc(driveLink)}" target="_blank" rel="noopener">📂 Open ↗</a>` : ""}
+     ${(hasNotes && canShow("resNotes")) ? `<button type="button" class="mini-notes" onclick="openNotesModal('${esc(b.slug)}')">📝 Notes</button>` : ""}
+     ${canShow("resPosts") ? `<button type="button" class="mini-action" onclick="switchSection('directory')">📌 Posts ↗</button>` : ""}
     </div>
-   </div>
+   </div>` : ""}
   </article>`;
- }).join("") : `<div class="panel-box" style="grid-column:1/-1"><div class="panel-inner" style="text-align:center;color:var(--muted)">इस फ़िल्टर में अभी कोई बैच नहीं मिला। ❤️ बटन दबाकर अपने पसंदीदा बैच Favourite में जोड़ें!</div></div>`;
+ }).join("") : `<div class="panel-box"><div class="panel-inner" style="text-align:center;color:var(--muted)">इस फ़िल्टर में अभी कोई बैच नहीं मिला। ❤️ बटन दबाकर अपने पसंदीदा बैच Favourite में जोड़ें!</div></div>`;
 
  document.getElementById("cards").innerHTML = renderAdminPic12ControlPanel() + cardsHtml;
 }
@@ -2265,7 +2238,6 @@ function renderDirectory(q){
   <div class="panel-box"><div class="panel-inner">
    <h3>📌 Posts — Direct Link Add, Direct Edit, Photo Add &amp; README.md</h3>
 
-   <!-- Direct Link Add Box -->
    <div class="quick-add-box" style="margin-top:8px;margin-bottom:14px;border-color:var(--emerald)">
     <b style="color:var(--cyan);font-size:13px">🔗 Direct Link Add करें (कोई भी लिंक तुरंत जोड़ें):</b>
     <form onsubmit="handleDirectLinkAdd(event)" style="margin-top:8px">
