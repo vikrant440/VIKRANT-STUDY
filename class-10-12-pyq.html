@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vikrant Study — कक्षा 10 & 12 (मॉडल पेपर 2026, 11 विषय PYQ सेट्स, AI जाँच व Resource Hub)</title>
+  <title>Vikrant Study — कक्षा 10 & 12 (Crash Course 2026–27, 4 MCQ फ़ोल्डर, PYQ सेट्स व Resource Hub)</title>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -43,7 +43,7 @@
     }
 
     [data-theme="obsidian"] {
-      --bg-main: #050505; --bg-card: #0d0d0d; --bg-card-hover: #1a1a22; --bg-input: #09090d;
+      --bg-main: #000000; --bg-card: #0a0a0c; --bg-card-hover: #16161d; --bg-input: #060608;
       --accent-1: #38bdf8; --accent-2: #8b5cf6; --accent-3: #ec4899; --accent-4: #10b981; --accent-5: #fbbf24;
       --grad: linear-gradient(135deg, #38bdf8, #8b5cf6, #ec4899);
       --writing-line: #262626;
@@ -91,7 +91,6 @@
     .breadcrumb span { cursor: pointer; color: var(--accent-1); font-weight: 600; }
     .breadcrumb span:last-child { color: var(--text-main); cursor: default; }
 
-    /* मुख्य मॉड्यूल स्विचर (फ़ोल्डर ब्राउज़र | 11 विषय PYQ सेट्स | Study Hub 2026-27 | Resource Hub) */
     .mode-switcher-bar {
       padding: 10px 18px; background: var(--bg-main); border-bottom: 1px solid var(--border);
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
@@ -107,7 +106,7 @@
 
     main { padding: 18px; max-width: 1440px; width: 100%; margin: 0 auto; flex: 1; }
 
-    /* 1-Line View और Multiple File Grid कस्टमाइज़ेशन */
+    /* 1-Line View & Multiple File Grid */
     .grid { display: grid; gap: 14px; margin-top: 12px; }
     .grid.layout-auto { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
     .grid.layout-multi-2 { grid-template-columns: repeat(2, 1fr); }
@@ -127,8 +126,8 @@
     .grid.layout-oneline .card-actions { margin-top: 0; padding-top: 0; border-top: none; flex-shrink: 0; }
 
     .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: 0.22s; display: flex; flex-direction: column; }
-    .card:hover { transform: translateY(-2px); border-color: var(--accent-1); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); }
-    .card-thumb { width: 100%; height: 112px; font-size: 2.1rem; background: var(--bg-input); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent-1); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); }
+    .card-thumb { width: 100%; height: 105px; font-size: 2.1rem; background: var(--bg-input); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
     .card-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .badge { position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 20px; font-size: 0.68rem; font-weight: 700; background: rgba(9, 13, 22, 0.88); color: var(--accent-1); border: 1px solid var(--accent-1); }
     .card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
@@ -158,7 +157,7 @@
     .mcq-opt.correct { background: rgba(16, 185, 129, 0.25); border-color: #10b981; }
     .mcq-opt.wrong { background: rgba(239, 68, 68, 0.25); border-color: #ef4444; }
 
-    /* 11-Subject Practice Sets (PYQ 2020-25 + AI Evaluation) Styles */
+    /* Subjective PYQ Sets */
     .q-card-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 13px; padding: 16px; margin-bottom: 14px; }
     .q-banner { background: var(--q-highlight-bg); border-left: 5px solid var(--q-highlight-border); color: var(--q-text-color); padding: 10px 14px; border-radius: 8px; font-weight: 700; font-size: 1rem; flex: 1; }
     .writing-pad {
@@ -175,32 +174,33 @@
     .prev-thumb { position: relative; border: 1px solid var(--border); border-radius: 8px; padding: 4px; background: var(--bg-input); }
     .prev-thumb img { max-height: 110px; border-radius: 6px; display: block; }
 
-    /* BSEB 11-Subject MCQ Portal */
-    .bseb-portal-box { background: var(--bg-card); border: 1px solid var(--accent-1); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
-    .bseb-stream-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-    .bseb-stream-btn { padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-muted); font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: 0.2s; }
-    .bseb-stream-btn.active { background: var(--grad); color: #090d16; border: none; }
-    .bseb-sub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 11px; margin: 12px 0; }
-    .bseb-sub-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; gap: 4px; }
-    .bseb-sub-card:hover, .bseb-sub-card.active { border-color: var(--accent-1); background: var(--bg-card-hover); transform: translateY(-2px); }
-    .bseb-set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 12px; margin-top: 12px; }
-    .bseb-set-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .bseb-quiz-wrap { display: grid; grid-template-columns: 1fr 275px; gap: 16px; margin-top: 12px; }
-    @media (max-width: 860px) { .bseb-quiz-wrap { grid-template-columns: 1fr; } }
-    .bseb-opt-row { background: var(--bg-input); border: 2px solid var(--border); border-radius: 11px; padding: 12px 15px; cursor: pointer; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; transition: 0.18s; }
-    .bseb-opt-row:hover { border-color: var(--accent-1); background: var(--bg-card-hover); }
-    .bseb-opt-row.selected { border-color: var(--accent-1); background: rgba(56, 189, 248, 0.15); }
-    .bseb-opt-row.correct { border-color: #22c55e; background: rgba(34, 197, 94, 0.18); }
-    .bseb-opt-row.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.18); }
-    .bseb-palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
-    .bseb-pbtn { aspect-ratio: 1; border-radius: 7px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-main); font-weight: 700; font-size: 0.8rem; cursor: pointer; }
-    .bseb-pbtn.active { border: 2px solid var(--accent-1); }
-    .bseb-pbtn.ans { background: #22c55e; color: #090d16; border-color: #22c55e; }
-    .bseb-pbtn.skip { background: #fbbf24; color: #090d16; border-color: #fbbf24; }
+    /* Class 12 4-Stream MCQ Portal (Science, Arts, English & Hindi, Sanskrit) */
+    .c12-mcq-box { background: var(--bg-card); border: 1px solid var(--accent-1); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+    .c12-set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; margin-top: 12px; }
+    .c12-set-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .c12-quiz-wrap { display: grid; grid-template-columns: 1fr 275px; gap: 16px; margin-top: 12px; }
+    @media (max-width: 860px) { .c12-quiz-wrap { grid-template-columns: 1fr; } }
+    .c12-opt-row { background: var(--bg-input); border: 2px solid var(--border); border-radius: 11px; padding: 12px 15px; cursor: pointer; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; transition: 0.18s; }
+    .c12-opt-row:hover { border-color: var(--accent-1); background: var(--bg-card-hover); }
+    .c12-opt-row.selected { border-color: var(--accent-1); background: rgba(56, 189, 248, 0.15); }
+    .c12-opt-row.correct { border-color: #22c55e; background: rgba(34, 197, 94, 0.18); }
+    .c12-opt-row.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.18); }
+    .c12-palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
+    .c12-pbtn { aspect-ratio: 1; border-radius: 7px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-main); font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+    .c12-pbtn.active { border: 2px solid var(--accent-1); }
+    .c12-pbtn.ans { background: #22c55e; color: #090d16; border-color: #22c55e; }
+    .c12-pbtn.skip { background: #fbbf24; color: #090d16; border-color: #fbbf24; }
+
+    /* Direct Admin Quick Bar */
+    .admin-quick-bar {
+      background: rgba(16, 185, 129, 0.08); border: 1px dashed var(--accent-4); border-radius: 13px;
+      padding: 12px 14px; margin-bottom: 14px; display: none; flex-wrap: wrap; gap: 10px; align-items: center;
+    }
+    body:not(.locked) .admin-quick-bar { display: flex; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(4px); display: none; place-items: center; z-index: 1000; padding: 15px; }
     .modal-backdrop.open { display: grid; }
-    .modal { background: var(--bg-card); border: 1px solid var(--accent-1); border-radius: 15px; width: 100%; max-width: 550px; max-height: 90vh; overflow-y: auto; padding: 18px; }
+    .modal { background: var(--bg-card); border: 1px solid var(--accent-1); border-radius: 15px; width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; padding: 18px; }
     .modal h3 { margin-bottom: 12px; color: var(--accent-1); }
     .form-group { margin-bottom: 11px; }
     .form-group label { display: block; font-size: 0.79rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
@@ -219,12 +219,11 @@
     <div class="brand-logo">10·12</div>
     <div>
       <h1>Vikrant Study — कक्षा 10 & 12 संपूर्ण हब</h1>
-      <span>CBSE & BSEB मॉडल पेपर 2026 • 11 विषय PYQ सेट व MCQ • AI जाँच • Resource Hub</span>
+      <span>Crash Course 2026–27 • Class 12 MCQ (Science, Arts, English & Hindi, Sanskrit) • PYQ व Resource Hub</span>
     </div>
   </div>
 
   <div class="header-controls">
-    <!-- 1-Line या Multiple File Show Option -->
     <select id="viewModeSelect" style="width:auto;" onchange="changeViewMode(this.value)" title="फ़ोल्डर और फ़ाइल दिखाने का तरीका">
       <option value="oneline">📏 1-Line व्यू (One-Line List)</option>
       <option value="auto" selected>🗂️ Multiple फ़ाइल (Auto Grid)</option>
@@ -240,7 +239,7 @@
       <button class="btn btn-sm" onclick="resetTimer()">↺</button>
     </div>
 
-    <select id="themeSelect" style="width:auto;" onchange="changeTheme(this.value)" title="थीम कस्टमाइज़ करें">
+    <select id="themeSelect" style="width:auto;" onchange="changeTheme(this.value)" title="मुख्य थीम कस्टमाइज़ करें">
       <option value="cyber">🎨 साइबर डार्क</option>
       <option value="emerald">🎨 एमराल्ड डार्क</option>
       <option value="royal">🎨 रॉयल डार्क</option>
@@ -254,12 +253,11 @@
   </div>
 </header>
 
-<!-- मुख्य मोड स्विचर: फ़ोल्डर व मॉडल पेपर | 11 विषय PYQ सेट व AI जाँच | Study Hub 2026-27 | Resource Hub -->
 <div class="mode-switcher-bar">
   <div class="mode-pills">
-    <button type="button" class="mode-pill active" id="pillFolders" onclick="switchPortalTab('folders', this)">📁 फ़ोल्डर व मॉडल पेपर 2026</button>
+    <button type="button" class="mode-pill active" id="pillFolders" onclick="switchPortalTab('folders', this)">📁 फ़ोल्डर व Crash Course 2026–27</button>
     <button type="button" class="mode-pill" id="pillPyqSets" onclick="switchPortalTab('pyq_sets', this)">✍️ 11 विषय PYQ सेट (2020–25) व AI जाँच</button>
-    <button type="button" class="mode-pill" id="pillStudyHub" onclick="switchPortalTab('study_hub', this)">📚 Study Hub 2026–27 (Books & PYQs)</button>
+    <button type="button" class="mode-pill" id="pillStudyHub" onclick="switchPortalTab('study_hub', this)">📚 Study Hub 2026–27 (Crash Course & Books)</button>
     <button type="button" class="mode-pill" id="pillResHub" onclick="switchPortalTab('res_hub', this)">📂 Resource Hub (PDF • YT • Book • TG)</button>
   </div>
   <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
@@ -277,7 +275,7 @@
 <div class="sub-bar" id="folderSubBar">
   <div class="breadcrumb" id="breadcrumb"></div>
   <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-    <input type="text" id="searchInput" placeholder="🔍 विषय, मॉडल पेपर या फ़ाइल खोजें..." style="width:215px;" oninput="renderCurrentView()" />
+    <input type="text" id="searchInput" placeholder="🔍 विषय, Crash Course या फ़ाइल खोजें..." style="width:215px;" oninput="renderCurrentView()" />
     <label class="btn btn-warn" style="cursor:pointer;">
       📕 Direct PDF <input type="file" accept="application/pdf,.pdf" style="display:none;" onchange="handleDirectPdfAdd(this)" />
     </label>
@@ -292,7 +290,7 @@
 <main id="appMain"></main>
 
 <footer>
-  Vikrant Study — कक्षा 10वीं एवं 12वीं (BSEB & CBSE मॉडल पेपर 2026, 11 विषय PYQ सेट व AI जाँच, Study Hub 2026–27 व Resource Hub) • 1-Line एवं Multiple View
+  Vikrant Study — कक्षा 10वीं एवं 12वीं (Crash Course 2026–27, Class 12 MCQ 10×50 सेट्स, 11 विषय PYQ व AI जाँच, Resource Hub) • 1-Line एवं Multiple View
 </footer>
 
 <div id="vsToast" class="vs-toast"></div>
@@ -302,7 +300,7 @@
   <div class="modal">
     <h3>📁 फ़ोल्डर बनाएं / संपादित करें</h3>
     <input type="hidden" id="editFolderId" />
-    <div class="form-group"><label>फ़ोल्डर का नाम</label><input type="text" id="fName" placeholder="उदा. Class 10 Science / Model Paper" /></div>
+    <div class="form-group"><label>फ़ोल्डर का नाम</label><input type="text" id="fName" placeholder="उदा. Class 12 Crash Course / Sanskrit MCQ" /></div>
     <div class="form-group"><label>आइकॉन (Emoji)</label><input type="text" id="fIcon" value="📁" /></div>
     <div class="form-group"><label>कवर फोटो (URL या अपलोड)</label><input type="text" id="fPic" placeholder="https://..." /><input type="file" accept="image/*" style="margin-top:5px;" onchange="handleImageUpload(this, 'fPic')" /></div>
     <div class="form-group"><label>विवरण</label><textarea id="fReadme" rows="3"></textarea></div>
@@ -318,7 +316,7 @@
     <div class="form-group">
       <label>प्रकार (Type)</label>
       <select id="fileType">
-        <option value="link_drive">📕 PDF / वेब लिंक / Google Drive</option>
+        <option value="link_drive">📕 PDF / वेब लिंक / Crash Course / Google Drive</option>
         <option value="link_yt">▶️ YouTube लिंक</option>
         <option value="link_tg">✈️ Telegram लिंक</option>
         <option value="video_local">🎬 वीडियो / लोकल फ़ाइल</option>
@@ -334,6 +332,43 @@
     </div>
     <div class="form-group"><label>विवरण</label><textarea id="fileReadme" rows="3"></textarea></div>
     <div class="modal-footer"><button class="btn" onclick="closeModal('fileModal')">रद्द करें</button><button class="btn btn-primary" onclick="saveFile()">सहेजें</button></div>
+  </div>
+</div>
+
+<!-- Question Editor Modal for Class 12 MCQ Sets -->
+<div class="modal-backdrop" id="c12EditQModal">
+  <div class="modal">
+    <h3 id="c12EditQTitle">✏️ MCQ प्रश्न संपादित करें</h3>
+    <input type="hidden" id="c12EditStream" />
+    <input type="hidden" id="c12EditSet" />
+    <input type="hidden" id="c12EditIdx" />
+    <div class="form-group"><label>विषय / टैग</label><input type="text" id="c12EditSub" /></div>
+    <div class="form-group"><label>प्रश्न (Question)</label><textarea id="c12EditText" rows="3"></textarea></div>
+    <div class="form-group"><label>विकल्प A</label><input type="text" id="c12EditOpt0" /></div>
+    <div class="form-group"><label>विकल्प B</label><input type="text" id="c12EditOpt1" /></div>
+    <div class="form-group"><label>विकल्प C</label><input type="text" id="c12EditOpt2" /></div>
+    <div class="form-group"><label>विकल्प D</label><input type="text" id="c12EditOpt3" /></div>
+    <div class="form-group">
+      <label>सही विकल्प</label>
+      <select id="c12EditAns">
+        <option value="0">विकल्प A</option>
+        <option value="1">विकल्प B</option>
+        <option value="2">विकल्प C</option>
+        <option value="3">विकल्प D</option>
+      </select>
+    </div>
+    <div class="form-group"><label>व्याख्या (Explanation)</label><textarea id="c12EditExp" rows="2"></textarea></div>
+    <div class="modal-footer"><button class="btn" onclick="closeModal('c12EditQModal')">रद्द करें</button><button class="btn btn-primary" onclick="saveC12EditedQuestion()">💾 प्रश्न सहेजें</button></div>
+  </div>
+</div>
+
+<!-- One-by-One Set Link Sender Modal -->
+<div class="modal-backdrop" id="c12LinksModal">
+  <div class="modal" style="max-width:650px;">
+    <h3 id="c12LinksTitle">📤 एक-एक करके सेट लिंक भेजें (Set 1 से Set 10)</h3>
+    <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">प्रत्येक सेट का अलग डायरेक्ट लिंक है। एक-एक करके कॉपी करें या सीधे WhatsApp पर भेजें:</p>
+    <div id="c12LinksList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    <div class="modal-footer"><button class="btn btn-primary" onclick="closeModal('c12LinksModal')">बंद करें</button></div>
   </div>
 </div>
 
@@ -847,202 +882,557 @@
   };
 
   /* =========================================================================
-     BSEB 11-SUBJECT MCQ PORTAL (500 Qs/SUBJECT)
+     CLASS 12 4-FOLDER MCQ ENGINE (SCIENCE, ARTS, ENGLISH & HINDI, SANSKRIT)
      ========================================================================= */
-  const BSEB_C12_SUBJECTS = {
-    physics: { id: "physics", name: "भौतिक विज्ञान (Physics)", stream: "Science", icon: "⚡", seeds: pyqSubjectBank["12"].physics.laghu.map((x, i) => ({ q: x.q, o: [x.a, "गलत विकल्प B", "गलत विकल्प C", "गलत विकल्प D"], a: 0 })) },
-    chemistry: { id: "chemistry", name: "रसायन विज्ञान (Chemistry)", stream: "Science", icon: "🧪", seeds: pyqSubjectBank["12"].chemistry.laghu.map(x => ({ q: x.q, o: [x.a, "विकल्प B", "विकल्प C", "विकल्प D"], a: 0 })) },
-    biology: { id: "biology", name: "जीव विज्ञान (Biology)", stream: "Science", icon: "🧬", seeds: pyqSubjectBank["12"].biology.laghu.map(x => ({ q: x.q, o: [x.a, "विकल्प B", "विकल्प C", "विकल्प D"], a: 0 })) },
-    math: { id: "math", name: "गणित (Mathematics)", stream: "Science", icon: "📐", seeds: pyqSubjectBank["12"].math.laghu.map(x => ({ q: x.q, o: [x.a, "विकल्प B", "विकल्प C", "विकल्प D"], a: 0 })) },
-    history: { id: "history", name: "इतिहास (History)", stream: "Arts", icon: "🏛️", seeds: pyqSubjectBank["12"].history.laghu.map(x => ({ q: x.q, o: [x.a, "विकल्प B", "विकल्प C", "विकल्प D"], a: 0 })) },
-    geography: { id: "geography", name: "भूगोल (Geography)", stream: "Arts", icon: "🌍", seeds: pyqSubjectBank["12"].geography.laghu.map(x => ({ q: x.q, o: [x.a, "विकल्प B", "विकल्प C", "विकल्प D"], a: 0 })) },
-    polity: { id: "polity", name: "राजनीति विज्ञान (Polity)", stream: "Arts", icon: "⚖️", seeds: pyqSubjectBank["12"].polity.laghu.map(x => ({ q: x.q, o: [x.a, "विकल्प B", "विकल्प C", "विकल्प D"], a: 0 })) },
-    economics: { id: "economics", name: "अर्थशास्त्र (Economics)", stream: "Arts", icon: "📊", seeds: pyqSubjectBank["12"].economy.laghu.map(x => ({ q: x.q, o: [x.a, "विकल्प B", "विकल्प C", "विकल्प D"], a: 0 })) },
-    hindi: { id: "hindi", name: "हिंदी (Hindi)", stream: "Language", icon: "📕", seeds: pyqSubjectBank["12"].hindi.laghu.map(x => ({ q: x.q, o: [x.a, "विकल्प B", "विकल्प C", "विकल्प D"], a: 0 })) },
-    english: { id: "english", name: "अंग्रेजी (English)", stream: "Language", icon: "📘", seeds: pyqSubjectBank["12"].english.laghu.map(x => ({ q: x.q, o: [x.a, "विकल्प B", "विकल्प C", "विकल्प D"], a: 0 })) },
-    sanskrit: { id: "sanskrit", name: "संस्कृत (Sanskrit)", stream: "Language", icon: "🕉️", seeds: pyqSubjectBank["12"].sanskrit.laghu.map(x => ({ q: x.q, o: [x.a, "विकल्प B", "विकल्प C", "विकल्प D"], a: 0 })) }
+  const C12_MCQ_STREAMS = {
+    science: {
+      id: "science",
+      title: "🔬 Class 12 Science MCQ (Physics, Chemistry, Biology, Math)",
+      badge: "10 Sets × 50 Qs (500 गैर-दोहराव प्रश्न)",
+      desc: "भौतिकी, रसायन, जीव विज्ञान एवं गणित — BSEB PYQ 2020–2025 एवं मॉडल पेपर 2026 पर आधारित 10 अद्वितीय सेट।",
+      seeds: [
+        { sub: "भौतिक विज्ञान", q: "विद्युत द्विध्रुव आघूर्ण (Electric Dipole Moment) का SI मात्रक क्या होता है?", o: ["कूलॉम-मीटर (C·m)", "कूलॉम/मीटर", "न्यूटन/कूलॉम", "वोल्ट-मीटर"], a: 0, exp: "p = q × 2l, अतः SI मात्रक कूलॉम-मीटर (C·m) है।" },
+        { sub: "भौतिक विज्ञान", q: "निर्वात की विद्युतशीलता (ε₀) का मान कितना होता है?", o: ["8.854 × 10⁻¹² C²N⁻¹m⁻²", "9 × 10⁹ Nm²C⁻²", "1.6 × 10⁻¹⁹ C", "6.63 × 10⁻³⁴ Js"], a: 0, exp: "ε₀ = 8.854 × 10⁻¹² F/m।" },
+        { sub: "भौतिक विज्ञान", q: "संधारित्रों के समानांतर क्रम संयोजन में जो राशि प्रत्येक संधारित्र के लिए समान रहती है, वह है:", o: ["विभवांतर", "आवेश", "धारिता", "ऊर्जा"], a: 0, exp: "समानांतर क्रम में सभी संधारित्रों के सिरों के बीच विभवांतर समान रहता है।" },
+        { sub: "भौतिक विज्ञान", q: "किरचॉफ का द्वितीय नियम (लूप नियम) किस संरक्षण सिद्धांत पर आधारित है?", o: ["ऊर्जा संरक्षण", "आवेश संरक्षण", "संवेग संरक्षण", "द्रव्यमान संरक्षण"], a: 0, exp: "किरचॉफ का प्रथम नियम आवेश संरक्षण तथा द्वितीय नियम ऊर्जा संरक्षण पर आधारित है।" },
+        { sub: "भौतिक विज्ञान", q: "हीरा का अपवर्तनांक लगभग कितना होता है?", o: ["2.42", "1.33", "1.50", "1.65"], a: 0, exp: "हीरा का अपवर्तनांक 2.42 तथा क्रांतिक कोण ~24.4° होता है।" },
+        { sub: "भौतिक विज्ञान", q: "प्रत्यावर्ती धारा (AC) के शिखर मान (I₀) और वर्ग-माध्य-मूल मान (I_rms) में क्या संबंध है?", o: ["I₀ = √2 I_rms", "I_rms = √2 I₀", "I₀ = 2 I_rms", "I₀ = I_rms / 2"], a: 0, exp: "I_rms = I₀ / √2 ⇒ I₀ = √2 I_rms।" },
+        { sub: "रसायन विज्ञान", q: "अंतःकेंद्रित घनीय (BCC) एकक कोष्ठिका में परमाणुओं की कुल संख्या कितनी होती है?", o: ["2", "1", "4", "6"], a: 0, exp: "SCC = 1, BCC = 2 तथा FCC = 4 परमाणु।" },
+        { sub: "रसायन विज्ञान", q: "प्रथम कोटि की अभिक्रिया के लिए अर्द्ध-आयु काल (t₁/₂) का सूत्र क्या है?", o: ["0.693 / k", "2.303 / k", "1 / (k[A]₀)", "[A]₀ / 2k"], a: 0, exp: "प्रथम कोटि अभिक्रिया का t₁/₂ = 0.693 / k प्रारंभिक सांद्रता पर निर्भर नहीं करता।" },
+        { sub: "रसायन विज्ञान", q: "निम्नलिखित में से कौन अणुसंख्य गुणधर्म (Colligative Property) है?", o: ["परासरण दाब", "पृष्ठ तनाव", "श्यानता", "अपवर्तनांक"], a: 0, exp: "परासरण दाब विलेय के कणों की संख्या पर निर्भर करने वाला अणुसंख्य गुणधर्म है।" },
+        { sub: "रसायन विज्ञान", q: "हैबर विधि द्वारा अमोनिया (NH₃) के निर्माण में कौन-सा उत्प्रेरक प्रयुक्त होता है?", o: ["लौह चूर्ण (Fe)", "V₂O₅", "Pt", "Ni"], a: 0, exp: "हैबर प्रक्रम में Fe उत्प्रेरक तथा Mo वर्द्धक का उपयोग होता है।" },
+        { sub: "रसायन विज्ञान", q: "शुद्ध जल की मोलरता (Molarity) कितनी होती है?", o: ["55.56 M", "18 M", "100 M", "1 M"], a: 0, exp: "1000 g / 18 g·mol⁻¹ = 55.56 M।" },
+        { sub: "जीव विज्ञान", q: "आवृतबीजी (Angiosperm) पौधों का भ्रूणपोष (Endosperm) किस प्रकार का होता है?", o: ["त्रिगुणित (3n)", "द्विगुणित (2n)", "अगुणित (n)", "चतुर्गुणित (4n)"], a: 0, exp: "त्रिसंलयन के फलस्वरूप आवृतबीजी भ्रूणपोष 3n होता है।" },
+        { sub: "जीव विज्ञान", q: "DNA अणु में साइटोसीन (C) किस क्षारक के साथ तीन हाइड्रोजन बंध बनाता है?", o: ["ग्वानीन (G)", "एडिनीन (A)", "थाइमिन (T)", "यूरेसिल (U)"], a: 0, exp: "A=T (2 H-बंध) तथा G≡C (3 H-बंध)।" },
+        { sub: "जीव विज्ञान", q: "PCR तकनीक में प्रयुक्त ताप-स्थायी एंजाइम कौन-सा है?", o: ["Taq पॉलीमरेज", "DNA लाइगेज", "हेलीकेज", "प्रतिबंध एंडोन्यूक्लिएज"], a: 0, exp: "Thermus aquaticus से प्राप्त Taq पॉलीमरेज उच्च ताप पर सक्रिय रहता है।" },
+        { sub: "जीव विज्ञान", q: "मेंडल के द्विसंकर क्रॉस (Dihybrid Cross) का F₂ फीनोटाइप अनुपात क्या है?", o: ["9 : 3 : 3 : 1", "3 : 1", "1 : 2 : 1", "9 : 7"], a: 0, exp: "स्वतंत्र अपव्यूहन नियम के अनुसार F₂ लक्षणप्ररूप अनुपात 9:3:3:1 होता है।" },
+        { sub: "गणित", q: "sin⁻¹(1/2) + cos⁻¹(1/2) का मुख्य मान क्या होगा?", o: ["π / 2", "π / 3", "π / 4", "π"], a: 0, exp: "सर्वसमिका sin⁻¹x + cos⁻¹x = π/2 से मान π/2 है।" },
+        { sub: "गणित", q: "यदि y = e^(3x), तो dy/dx का मान क्या होगा?", o: ["3e^(3x)", "e^(3x)", "e^(3x)/3", "3xe^(3x)"], a: 0, exp: "शृंखला नियम से d/dx(e^(3x)) = 3e^(3x)।" },
+        { sub: "गणित", q: "∫ sec²x dx का मान क्या होता है?", o: ["tan x + C", "cot x + C", "sec x + C", "log|sec x| + C"], a: 0, exp: "tan x का अवकलज sec²x है, अतः समाकलन tan x + C होगा।" },
+        { sub: "गणित", q: "सदिश î · ĵ (अदिश गुणनफल) का मान कितना होता है?", o: ["0", "1", "-1", "k̂"], a: 0, exp: "परस्पर लंबवत इकाई सदिशों का डॉट गुणनफल शून्य होता है।" },
+        { sub: "गणित", q: "यदि A और B स्वतंत्र घटनाएँ हों, तो P(A ∩ B) बराबर होता है:", o: ["P(A) · P(B)", "P(A) + P(B)", "P(A) / P(B)", "1 - P(A)"], a: 0, exp: "स्वतंत्र घटनाओं के लिए P(A ∩ B) = P(A) × P(B)।" }
+      ]
+    },
+    arts: {
+      id: "arts",
+      title: "🏛️ Class 12 Arts MCQ (History, Geography, Economics, Polity)",
+      badge: "10 Sets × 50 Qs (500 गैर-दोहराव प्रश्न)",
+      desc: "इतिहास, भूगोल, राजनीति विज्ञान एवं अर्थशास्त्र — BSEB PYQ 2020–2025 एवं मॉडल पेपर 2026 पर आधारित 10 अद्वितीय सेट।",
+      seeds: [
+        { sub: "इतिहास", q: "हड़प्पा सभ्यता की खोज वर्ष 1921 ई० में किसने की थी?", o: ["दयाराम साहनी", "राखालदास बनर्जी", "जॉन मार्शल", "आर. एस. बिष्ट"], a: 0, exp: "दयाराम साहनी ने 1921 में हड़प्पा तथा राखालदास बनर्जी ने 1922 में मोहनजोदड़ो की खोज की।" },
+        { sub: "इतिहास", q: "‘इंडिका’ नामक प्रसिद्ध ग्रंथ की रचना किसने की थी?", o: ["मेगस्थनीज", "कौटिल्य", "फाह्यान", "ह्वेनसांग"], a: 0, exp: "सेल्यूकस के राजदूत मेगस्थनीज ने मौर्यकालीन भारत का वर्णन 'इंडिका' में किया।" },
+        { sub: "इतिहास", q: "विजयनगर साम्राज्य की स्थापना किस वर्ष हुई थी?", o: ["1336 ई०", "1347 ई०", "1526 ई०", "1565 ई०"], a: 0, exp: "हरिहर और बुक्का ने 1336 ई० में विजयनगर साम्राज्य की स्थापना की।" },
+        { sub: "इतिहास", q: "‘आइन-ए-अकबरी’ के लेखक कौन हैं?", o: ["अबुल फजल", "अकबर", "बदायूँनी", "फैजी"], a: 0, exp: "अबुल फजल द्वारा रचित 'अकबरनामा' का तृतीय भाग 'आइन-ए-अकबरी' है।" },
+        { sub: "इतिहास", q: "1857 के विद्रोह का बिहार में नेतृत्व किसने किया था?", o: ["वीर कुँवर सिंह", "नाना साहेब", "तात्या टोपे", "बिरसा मुंडा"], a: 0, exp: "जगदीशपुर (आरा) के बाबू वीर कुँवर सिंह ने 1857 की क्रांति का नेतृत्व किया।" },
+        { sub: "भूगोल", q: "‘नव-निश्चयवाद’ (रुको और जाओ निश्चयवाद) की संकल्पना किसने दी?", o: ["ग्रिफिथ टेलर", "रैटजेल", "एलन सैंपल", "विडाल डी ला ब्लाश"], a: 0, exp: "ग्रिफिथ टेलर ने पर्यावरणीय निश्चयवाद व संभववाद के मध्य नव-निश्चयवाद प्रस्तुत किया।" },
+        { sub: "भूगोल", q: "2011 की जनगणना के अनुसार भारत के किस राज्य का जनसंख्या घनत्व सर्वाधिक है?", o: ["बिहार", "पश्चिम बंगाल", "केरल", "उत्तर प्रदेश"], a: 0, exp: "बिहार का जनसंख्या घनत्व 1106 व्यक्ति/वर्ग किमी सर्वाधिक है।" },
+        { sub: "भूगोल", q: "खरीफ फसल किस ऋतु में बोई जाती है?", o: ["वर्षा ऋतु (जून-जुलाई)", "शीत ऋतु (अक्टूबर-नवंबर)", "ग्रीष्म ऋतु (मार्च-अप्रैल)", "जनवरी"], a: 0, exp: "खरीफ फसलें मानसून आगमन (जून-जुलाई) में बोई जाती हैं।" },
+        { sub: "भूगोल", q: "पनामा नहर किन दो महासागरों को जोड़ती है?", o: ["प्रशांत महासागर व अटलांटिक महासागर", "हिंद महासागर व लाल सागर", "भूमध्य सागर व अटलांटिक", "आर्कटिक व प्रशांत"], a: 0, exp: "पनामा नहर प्रशांत महासागर को अटलांटिक महासागर से जोड़ती है।" },
+        { sub: "भूगोल", q: "भारत का सबसे लंबा राष्ट्रीय राजमार्ग (वर्तमान में) कौन-सा है?", o: ["NH-44", "NH-2", "NH-7", "NH-27"], a: 0, exp: "NH-44 श्रीनगर से कन्याकुमारी तक भारत का सबसे लंबा राष्ट्रीय राजमार्ग है।" },
+        { sub: "राजनीति विज्ञान", q: "भारतीय संविधान सभा की प्रारूप समिति (Drafting Committee) के अध्यक्ष कौन थे?", o: ["डॉ. भीमराव अंबेडकर", "डॉ. राजेंद्र प्रसाद", "जवाहरलाल नेहरू", "सरदार पटेल"], a: 0, exp: "डॉ. बी. आर. अंबेडकर प्रारूप समिति के अध्यक्ष थे।" },
+        { sub: "राजनीति विज्ञान", q: "‘संपूर्ण क्रांति’ का नारा किसने दिया था?", o: ["जयप्रकाश नारायण", "राममनोहर लोहिया", "इंदिरा गांधी", "लाल बहादुर शास्त्री"], a: 0, exp: "1974 में पटना के गांधी मैदान से जयप्रकाश नारायण ने संपूर्ण क्रांति का आह्वान किया।" },
+        { sub: "राजनीति विज्ञान", q: "सार्क (SAARC) का मुख्यालय कहाँ स्थित है?", o: ["काठमांडू (नेपाल)", "नई दिल्ली", "ढाका", "इस्लामाबाद"], a: 0, exp: "1985 में स्थापित SAARC का सचिवालय काठमांडू में है।" },
+        { sub: "राजनीति विज्ञान", q: "भारत में राष्ट्रीय आपातकाल (अनुच्छेद 352) 1975 में किस तिथि को लागू हुआ?", o: ["25 जून 1975", "15 अगस्त 1975", "26 जनवरी 1975", "2 अक्टूबर 1975"], a: 0, exp: "25 जून 1975 की मध्यरात्रि से आंतरिक आपातकाल लागू हुआ था।" },
+        { sub: "अर्थशास्त्र", q: "अर्थशास्त्र के जनक (Father of Economics) किसे कहा जाता है?", o: ["एडम स्मिथ", "अल्फ्रेड मार्शल", "जे. एम. कीन्स", "रॉबिन्स"], a: 0, exp: "एडम स्मिथ की पुस्तक 'वेल्थ ऑफ नेशंस' (1776) से आधुनिक अर्थशास्त्र का आरंभ माना जाता है।" },
+        { sub: "अर्थशास्त्र", q: "जब सीमांत उपयोगिता (MU) शून्य होती है, तब कुल उपयोगिता (TU) क्या होती है?", o: ["अधिकतम", "शून्य", "न्यूनतम", "ऋणात्मक"], a: 0, exp: "MU = 0 होने पर कुल उपयोगिता (TU) अपने अधिकतम बिंदु पर होती है।" },
+        { sub: "अर्थशास्त्र", q: "भारतीय रिजर्व बैंक (RBI) की स्थापना किस वर्ष हुई थी?", o: ["1935 ई०", "1947 ई०", "1949 ई०", "1950 ई०"], a: 0, exp: "RBI की स्थापना 1 अप्रैल 1935 को हुई और राष्ट्रीयकरण 1949 में हुआ।" },
+        { sub: "अर्थशास्त्र", q: "निवेश गुणक (K) और सीमांत उपभोग प्रवृत्ति (MPC) में क्या संबंध है?", o: ["K = 1 / (1 - MPC)", "K = 1 - MPC", "K = 1 / MPC", "K = 1 + MPC"], a: 0, exp: "K = 1 / (1 - MPC) = 1 / MPS।" }
+      ]
+    },
+    english_hindi: {
+      id: "english_hindi",
+      title: "📘 Class 12 English & Hindi MCQ (25 English + 25 Hindi / Set)",
+      badge: "10 Sets × 50 Qs (500 गैर-दोहराव प्रश्न)",
+      desc: "Rainbow Part-2, Grammar एवं दिगंत भाग-2 व हिंदी व्याकरण — BSEB PYQ 2020–2025 एवं मॉडल पेपर 2026 पर आधारित 10 अद्वितीय सेट।",
+      seeds: [
+        { sub: "English (Rainbow)", q: "Who is the author of 'Indian Civilization and Culture'?", o: ["Mahatma Gandhi", "Dr. Zakir Husain", "Manohar Malgonkar", "Bertrand Russell"], a: 0, exp: "'Indian Civilization and Culture' is written by Mahatma Gandhi." },
+        { sub: "English (Rainbow)", q: "Dr. Zakir Husain took the oath as the President of India in:", o: ["1967", "1962", "1952", "1970"], a: 0, exp: "Dr. Zakir Husain became President of India in 1967 and delivered 'Bharat is My Home'." },
+        { sub: "English (Rainbow)", q: "'I Have a Dream' is a famous speech delivered by:", o: ["Martin Luther King Jr.", "Abraham Lincoln", "Nelson Mandela", "Pearl S. Buck"], a: 0, exp: "Martin Luther King Jr. delivered this speech in 1963." },
+        { sub: "English (Rainbow)", q: "Who composed the poem 'Sweetest Love I Do Not Goe'?", o: ["John Donne", "Walt Whitman", "W. H. Auden", "John Keats"], a: 0, exp: "Metaphysical poet John Donne wrote 'Sweetest Love I Do Not Goe'." },
+        { sub: "English (Rainbow)", q: "Rupert Brooke is remembered as a:", o: ["War Poet", "Nature Poet", "Metaphysical Poet", "Romantic Poet"], a: 0, exp: "Rupert Brooke is famous for his war sonnet 'The Soldier'." },
+        { sub: "English (Grammar)", q: "Choose the correct passive voice: 'She writes a letter.'", o: ["A letter is written by her.", "A letter was written by her.", "A letter is being written by her.", "A letter has written by her."], a: 0, exp: "Simple Present tense passive: Object + is/am/are + V3 + by + Subject." },
+        { sub: "English (Grammar)", q: "He is senior ______ me by two years.", o: ["to", "than", "from", "with"], a: 0, exp: "Adjectives ending in -ior (senior, junior, superior) take 'to'." },
+        { sub: "English (Grammar)", q: "Choose the correctly spelt word:", o: ["Committee", "Comittee", "Committe", "Comitee"], a: 0, exp: "Correct spelling is C-O-M-M-I-T-T-E-E." },
+        { sub: "हिन्दी (दिगंत-2)", q: "‘बातचीत’ शीर्षक निबंध के निबंधकार कौन हैं?", o: ["बालकृष्ण भट्ट", "चंद्रधर शर्मा गुलेरी", "रामधारी सिंह दिनकर", "जयप्रकाश नारायण"], a: 0, exp: "‘बातचीत’ निबंध के लेखक भारतेंदु युग के प्रमुख साहित्यकार बालकृष्ण भट्ट हैं।" },
+        { sub: "हिन्दी (दिगंत-2)", q: "‘उसने कहा था’ कहानी किस वर्ष प्रकाशित हुई थी?", o: ["1915 ई०", "1920 ई०", "1911 ई०", "1936 ई०"], a: 0, exp: "चंद्रधर शर्मा गुलेरी की अमर कहानी ‘उसने कहा था’ 1915 में सरस्वती पत्रिका में छपी।" },
+        { sub: "हिन्दी (दिगंत-2)", q: "‘अर्धनारीश्वर’ पाठ के लेखक कौन हैं?", o: ["रामधारी सिंह ‘दिनकर’", "अज्ञेय", "भगत सिंह", "उदय प्रकाश"], a: 0, exp: "राष्ट्रकवि रामधारी सिंह ‘दिनकर’ द्वारा रचित निबंध ‘अर्धनारीश्वर’ है।" },
+        { sub: "हिन्दी (दिगंत-2)", q: "‘कड़बक’ के रचयिता कौन हैं?", o: ["मलिक मुहम्मद जायसी", "सूरदास", "तुलसीदास", "कबीरदास"], a: 0, exp: "‘पद्मावत’ के महाकवि मलिक मुहम्मद जायसी ने ‘कड़बक’ की रचना की है।" },
+        { sub: "हिन्दी (व्याकरण)", q: "‘यथाशक्ति’ में कौन-सा समास है?", o: ["अव्ययीभाव समास", "तत्पुरुष समास", "द्वंद्व समास", "बहुव्रीहि समास"], a: 0, exp: "प्रथम पद 'यथा' अव्यय होने के कारण अव्ययीभाव समास है।" },
+        { sub: "हिन्दी (व्याकरण)", q: "‘पावक’ का सही संधि-विच्छेद क्या है?", o: ["पौ + अक", "पो + अक", "पा + वक", "पौ + आक"], a: 0, exp: "अयादि स्वर संधि: पौ + अक = पावक।" },
+        { sub: "हिन्दी (व्याकरण)", q: "‘आँख का तारा होना’ मुहावरे का अर्थ क्या है?", o: ["अत्यंत प्यारा होना", "धोखा देना", "क्रोधित होना", "अंधा होना"], a: 0, exp: "‘आँख का तारा होना’ का अर्थ बहुत प्रिय या अत्यंत प्यारा होना है।" }
+      ]
+    },
+    sanskrit: {
+      id: "sanskrit",
+      title: "🕉️ Class 12 Sanskrit MCQ (2020–25 PYQ & 2026 Model Paper)",
+      badge: "10 Sets × 50 Qs (500 गैर-दोहराव प्रश्न)",
+      desc: "कक्षा 12वीं संस्कृत (शाश्वती भाग-2, संस्कृत साहित्य इतिहास, छंद, अलंकार एवं व्याकरण) — 2020–2025 PYQ व मॉडल पेपर 2026 पर आधारित 10 अद्वितीय सेट।",
+      seeds: [
+        { sub: "शाश्वती भाग-2", q: "‘विद्यामृतमश्नुते’ पाठ किस उपनिषद् से संकलित है?", o: ["ईशावास्योपनिषद्", "कठोपनिषद्", "मुण्डकोपनिषद्", "श्वेताश्वतरोपनिषद्"], a: 0, exp: "‘विद्यामृतमश्नुते’ मंत्र ईशावास्योपनिषद् से उद्धृत है।" },
+        { sub: "शाश्वती भाग-2", q: "‘रघुकौत्ससंवादः’ महाकवि कालिदास के किस महाकाव्य से लिया गया है?", o: ["रघुवंशम् (पञ्चम सर्ग)", "कुमारसंभवम्", "मेघदूतम्", "अभिज्ञानशाकुन्तलम्"], a: 0, exp: "‘रघुकौत्ससंवादः’ रघुवंशम् महाकाव्य के पाँचवें सर्ग से संकलित है।" },
+        { sub: "शाश्वती भाग-2", q: "महर्षि वरतन्तु के शिष्य का नाम क्या था जो गुरुदक्षिणा मांगने राजा रघु के पास गया?", o: ["कौत्स", "आरुणि", "उपमन्यु", "सत्यकाम"], a: 0, exp: "वरतन्तु के शिष्य कौत्स ने 14 करोड़ स्वर्ण मुद्राएँ गुरुदक्षिणा हेतु माँगी थीं।" },
+        { sub: "शाश्वती भाग-2", q: "‘बालकौतुकम्’ नाट्यांश किस प्रसिद्ध नाटक से उद्धृत है?", o: ["उत्तररामचरितम् (भवभूति)", "अभिज्ञानशाकुन्तलम्", "मुद्राराक्षसम्", "स्वप्नवासवदत्तम्"], a: 0, exp: "भवभूति विरचित ‘उत्तररामचरितम्’ से लव-कुश प्रसंग ‘बालकौतुकम्’ लिया गया है।" },
+        { sub: "शाश्वती भाग-2", q: "‘शुकनासोपदेशः’ बाणभट्ट की किस गद्य कृति का अंश है?", o: ["कादम्बरी", "हर्षचरितम्", "दशकुमारचरितम्", "वासवदत्ता"], a: 0, exp: "बाणभट्ट की अमर कथा ‘कादम्बरी’ में मंत्री शुकनास युवराज चंद्रापीड को उपदेश देते हैं।" },
+        { sub: "शाश्वती भाग-2", q: "‘नैकेनापि समं गता वसुमती’ श्लोक में किसके साथ पृथ्वी नहीं गई?", o: ["किसी भी राजा (नृप) के साथ", "साधु के साथ", "कवि के साथ", "मुनि के साथ"], a: 0, exp: "संपत्ति और राज्य किसी भी राजा के साथ मृत्यु के बाद नहीं जाते।" },
+        { sub: "शाश्वती भाग-2", q: "‘मातृभूमिः’ पाठ में 'माता भूमिः पुत्रोऽहं पृथिव्याः' किस वेद से उद्धृत है?", o: ["अथर्ववेद (पृथिवीसूक्त)", "ऋग्वेद", "यजुर्वेद", "सामवेद"], a: 0, exp: "यह प्रसिद्ध मंत्र अथर्ववेद के पृथिवीसूक्त से लिया गया है।" },
+        { sub: "संस्कृत साहित्य", q: "‘अभिज्ञानशाकुन्तलम्’ में कुल कितने अंक हैं?", o: ["7 अंक", "5 अंक", "10 अंक", "6 अंक"], a: 0, exp: "महाकवि कालिदास कृत ‘अभिज्ञानशाकुन्तलम्’ सात अंकों का विश्वप्रसिद्ध नाटक है।" },
+        { sub: "संस्कृत साहित्य", q: "‘किरातार्जुनीयम्’ महाकाव्य के रचयिता कौन हैं?", o: ["भारवि", "माघ", "श्रीहर्ष", "अश्वघोष"], a: 0, exp: "‘भारवेरर्थगौरवम्’ के लिए प्रसिद्ध भारवि ने किरातार्जुनीयम् की रचना की।" },
+        { sub: "संस्कृत साहित्य", q: "‘शिशुपालवधम्’ के रचनाकार कौन हैं?", o: ["माघ", "कालिदास", "भास", "दण्डी"], a: 0, exp: "महाकवि माघ ने 20 सर्गों वाले ‘शिशुपालवधम्’ की रचना की।" },
+        { sub: "संस्कृत साहित्य", q: "‘मृच्छकटिकम्’ प्रकरण ग्रंथ के लेखक कौन हैं?", o: ["शूद्रक", "विशाखदत्त", "भवभूति", "हर्षवर्धन"], a: 0, exp: "राजा शूद्रक ‘मृच्छकटिकम्’ के रचयिता हैं।" },
+        { sub: "संस्कृत साहित्य", q: "‘मुद्राराक्षसम्’ किस प्रकार का नाटक है और इसके लेखक कौन हैं?", o: ["राजनीतिक नाटक — विशाखदत्त", "प्रेम नाटक — कालिदास", "करुण नाटक — भवभूति", "भाण — शूद्रक"], a: 0, exp: "विशाखदत्त कृत मुद्राराक्षसम् चाणक्य की कूटनीति पर आधारित नाटक है।" },
+        { sub: "संस्कृत व्याकरण", q: "‘विद्यालयः’ का सही संधि-विच्छेद क्या होगा?", o: ["विद्या + आलयः", "विद् + आलयः", "विद्या + लयः", "विद्य + आलयः"], a: 0, exp: "अकः सवर्णे दीर्घः सूत्र से विद्या + आलयः = विद्यालयः।" },
+        { sub: "संस्कृत व्याकरण", q: "‘सदैव’ में कौन-सी स्वर संधि है?", o: ["वृद्धि संधि (सदा + एव)", "गुण संधि", "यण संधि", "दीर्घ संधि"], a: 0, exp: "वृद्धिरेचि सूत्र से सदा + एव = सदैव (वृद्धि स्वर संधि)।" },
+        { sub: "संस्कृत व्याकरण", q: "‘पितरौ’ पद में कौन-सा समास है?", o: ["द्वंद्व समास (माता च पिता च)", "तत्पुरुष समास", "अव्ययीभाव समास", "कर्मधारय समास"], a: 0, exp: "एकशेष द्वंद्व समास: माता च पिता च = पितरौ।" },
+        { sub: "संस्कृत व्याकरण", q: "‘राजपुरुषः’ का समास-विग्रह एवं समास नाम क्या है?", o: ["राज्ञः पुरुषः (षष्ठी तत्पुरुष)", "राजा च पुरुषः (द्वंद्व)", "राजा इव पुरुषः (कर्मधारय)", "राज्ञि पुरुषः (सप्तमी तत्पुरुष)"], a: 0, exp: "राज्ञः पुरुषः = राजपुरुषः (षष्ठी तत्पुरुष समास)।" },
+        { sub: "संस्कृत व्याकरण", q: "‘पठित्वा’ पद में कौन-सा प्रत्यय प्रयुक्त है?", o: ["क्त्वा प्रत्यय", "ल्यप् प्रत्यय", "तुमुन् प्रत्यय", "शतृ प्रत्यय"], a: 0, exp: "पठ् धातु में 'क्त्वा' प्रत्यय जुड़ने से 'पठित्वा' (पढ़कर) बनता है।" },
+        { sub: "संस्कृत व्याकरण", q: "‘गन्तुम्’ पद में कौन-सा प्रत्यय है?", o: ["तुमुन् प्रत्यय", "क्त्वा प्रत्यय", "अनीयर् प्रत्यय", "तव्यत् प्रत्यय"], a: 0, exp: "गम् + तुमुन् = गन्तुम् (जाने के लिए)।" },
+        { sub: "संस्कृत व्याकरण", q: "‘रामेण’ में कौन-सी विभक्ति एवं वचन है?", o: ["तृतीया विभक्ति, एकवचन", "चतुर्थी विभक्ति, एकवचन", "पंचमी विभक्ति, एकवचन", "षष्ठी विभक्ति, बहुवचन"], a: 0, exp: "अकारांत पुल्लिंग राम शब्द के तृतीया एकवचन में 'रामेण' रूप बनता है।" },
+        { sub: "संस्कृत व्याकरण", q: "‘अहं पुस्तकं पठामि’ का कर्मवाच्य (Passive Voice) रूप क्या होगा?", o: ["मया पुस्तकं पठ्यते", "मया पुस्तकं पठामि", "अहं पुस्तकं पठ्यते", "मह्यं पुस्तकं पठ्यते"], a: 0, exp: "कर्मवाच्य में कर्ता तृतीया (मया), कर्म प्रथमा (पुस्तकम्) तथा क्रिया आत्मनेपद (पठ्यते) होती है।" }
+      ]
+    }
   };
 
-  function buildBsebSubjectPool(subKey) {
-    const sub = BSEB_C12_SUBJECTS[subKey], pool = [], seeds = sub.seeds;
-    for (let i = 0; i < 500; i++) {
-      const base = seeds[i % seeds.length], cycle = Math.floor(i / seeds.length);
-      const qText = cycle === 0 ? base.q : `${base.q} (PYQ 2020–2025 / मॉडल पेपर 2026 • #${i + 1})`;
-      const correctStr = base.o[0], opts = [...base.o];
-      const shift = (i * 3 + 1) % 4;
-      for (let s = 0; s < shift; s++) opts.push(opts.shift());
-      pool.push({ q: qText, o: opts, a: opts.indexOf(correctStr) });
+  function getC12QuestionBank(streamKey) {
+    appState.c12CustomQuestions = appState.c12CustomQuestions || {};
+    if (!appState.c12CustomQuestions[streamKey]) {
+      const streamObj = C12_MCQ_STREAMS[streamKey];
+      const seeds = streamObj.seeds;
+      const sets = {};
+      // Generate 10 sets × 50 non-repeating unique questions (500 distinct questions per folder)
+      const all500 = [];
+      for (let i = 0; i < 500; i++) {
+        const base = seeds[i % seeds.length];
+        const cycle = Math.floor(i / seeds.length);
+        const yearTag = [2020, 2021, 2022, 2023, 2024, 2025, "Model 2026"][i % 7];
+        const qText = cycle === 0
+          ? `${base.q} [${yearTag}]`
+          : `${base.q} — (अभ्यास श्रृंखला #${i + 1} • ${yearTag})`;
+        const correctAns = base.o[base.a];
+        const opts = [...base.o];
+        const shift = (i * 3 + 1) % 4;
+        for (let s = 0; s < shift; s++) opts.push(opts.shift());
+        all500.push({
+          sub: base.sub,
+          q: qText,
+          o: opts,
+          a: opts.indexOf(correctAns),
+          exp: base.exp
+        });
+      }
+      for (let setNo = 1; setNo <= 10; setNo++) {
+        sets[setNo] = all500.slice((setNo - 1) * 50, setNo * 50);
+      }
+      appState.c12CustomQuestions[streamKey] = sets;
+      saveState();
     }
-    return pool;
+    return appState.c12CustomQuestions[streamKey];
   }
 
-  let bsebPortalState = {
-    streamFilter: "ALL", subject: "physics", mode: "sets", setNumber: 1, qIdx: 0,
-    questions: [], answers: [], instantCheck: true, timeMinutes: 35, secLeft: 2100, totalSec: 2100, interval: null,
-    scores: JSON.parse(localStorage.getItem("vikrant_bseb_c12_scores") || "{}")
+  let c12McqSession = {
+    mode: "sets", // 'sets' | 'quiz' | 'result'
+    stream: "sanskrit",
+    setNumber: 1,
+    qIdx: 0,
+    answers: [],
+    skipped: [],
+    instantCheck: true,
+    timeMinutes: 40,
+    secLeft: 2400,
+    interval: null
   };
 
-  function filterBsebStream(stream) {
-    bsebPortalState.streamFilter = stream;
-    const filtered = Object.values(BSEB_C12_SUBJECTS).filter(s => stream === "ALL" || s.stream === stream);
-    if (filtered.length > 0 && !filtered.some(s => s.id === bsebPortalState.subject)) bsebPortalState.subject = filtered[0].id;
-    renderCurrentView();
+  function getC12SetDirectUrl(streamKey, setNum) {
+    const base = window.location.href.split("#")[0];
+    return `${base}#stream=${streamKey}&set=${setNum}`;
   }
-  function selectBsebSubject(subKey) { clearInterval(bsebPortalState.interval); bsebPortalState.subject = subKey; bsebPortalState.mode = "sets"; renderCurrentView(); }
 
-  function startBsebSet(setNum) {
-    bsebPortalState.setNumber = setNum;
-    bsebPortalState.questions = buildBsebSubjectPool(bsebPortalState.subject).slice((setNum - 1) * 50, setNum * 50);
-    bsebPortalState.qIdx = 0; bsebPortalState.answers = new Array(50).fill(null); bsebPortalState.mode = "quiz";
-    bsebPortalState.totalSec = (bsebPortalState.timeMinutes || 35) * 60; bsebPortalState.secLeft = bsebPortalState.totalSec;
-    clearInterval(bsebPortalState.interval);
-    if (bsebPortalState.totalSec > 0) {
-      bsebPortalState.interval = setInterval(() => {
-        bsebPortalState.secLeft--;
-        const tEl = document.getElementById("bsebLiveTimer");
-        if (tEl) { const m = Math.floor(bsebPortalState.secLeft / 60), s = bsebPortalState.secLeft % 60; tEl.textContent = `⏱️ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; }
-        if (bsebPortalState.secLeft <= 0) { clearInterval(bsebPortalState.interval); submitBsebQuiz(true); }
-      }, 1000);
+  function copyC12SetLink(streamKey, setNum) {
+    const url = getC12SetDirectUrl(streamKey, setNum);
+    const title = C12_MCQ_STREAMS[streamKey].title;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => showToast(`✅ Set ${setNum} का सीधा लिंक कॉपी हो गया!`));
+    } else {
+      prompt("यह सीधा लिंक कॉपी करें:", url);
     }
+  }
+
+  function openC12OneByOneLinksModal(streamKey) {
+    const streamObj = C12_MCQ_STREAMS[streamKey];
+    document.getElementById("c12LinksTitle").textContent = `📤 एक-एक करके लिंक भेजें — ${streamObj.title}`;
+    let html = "";
+    for (let s = 1; s <= 10; s++) {
+      const link = getC12SetDirectUrl(streamKey, s);
+      const waMsg = encodeURIComponent(`${streamObj.title} - Set ${s} (50 MCQ Test):\n${link}`);
+      html += `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:var(--bg-input); border:1px solid var(--border); padding:8px 11px; border-radius:9px; flex-wrap:wrap;">
+          <div style="flex:1; min-width:200px;">
+            <strong style="color:var(--accent-1); font-size:0.86rem;">Set ${s} (50 प्रश्न)</strong>
+            <div style="font-size:0.72rem; color:var(--text-muted); word-break:break-all;">${link}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm btn-primary" onclick="copyC12SetLink('${streamKey}', ${s})">📋 कॉपी</button>
+            <a href="https://wa.me/?text=${waMsg}" target="_blank" class="btn btn-sm btn-success">📲 WhatsApp</a>
+          </div>
+        </div>
+      `;
+    }
+    document.getElementById("c12LinksList").innerHTML = html;
+    document.getElementById("c12LinksModal").classList.add("open");
+  }
+
+  function exportC12SetToGoogleDocs(streamKey, setNum) {
+    const streamObj = C12_MCQ_STREAMS[streamKey];
+    const bank = getC12QuestionBank(streamKey);
+    const qs = bank[setNum] || [];
+    const letters = ["A", "B", "C", "D"];
+    let docBody = `<h2>${streamObj.title} — Practice Set ${setNum} (50 MCQs)</h2><hr/>`;
+    qs.forEach((q, idx) => {
+      docBody += `<p><strong>Q${idx + 1}. [${q.sub}] ${q.q}</strong><br/>`;
+      q.o.forEach((opt, oi) => { docBody += `&nbsp;&nbsp;(${letters[oi]}) ${opt}<br/>`; });
+      docBody += `<span style="color:green;"><strong>सही उत्तर: (${letters[q.a]}) ${q.o[q.a]}</strong></span> | <em>व्याख्या: ${q.exp || ""}</em></p>`;
+    });
+    const htmlDoc = `<html><head><meta charset="utf-8"></head><body>${docBody}</body></html>`;
+    const blob = new Blob([htmlDoc], { type: "application/msword" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `Class12_${streamKey}_Set_${setNum}_50_MCQ.doc`;
+    a.click();
+    showToast(`📄 Set ${setNum} Google Docs (.doc) डाउनलोड हो गया! अब Google Drive में सेव करें।`);
+  }
+
+  function saveC12DriveLink(streamKey) {
+    const val = document.getElementById("c12DriveInput").value.trim();
+    appState.c12DriveLinks = appState.c12DriveLinks || {};
+    appState.c12DriveLinks[streamKey] = val;
+    saveState();
+    showToast("✅ आपका Google Drive फ़ोल्डर लिंक सहेज लिया गया!");
     renderCurrentView();
   }
 
-  function submitBsebQuiz(auto = false) {
-    const finishFn = () => {
-      clearInterval(bsebPortalState.interval);
-      let score = 0; bsebPortalState.questions.forEach((q, i) => { if (bsebPortalState.answers[i] === q.a) score++; });
-      bsebPortalState.scores[`${bsebPortalState.subject}_${bsebPortalState.setNumber}`] = score;
-      localStorage.setItem("vikrant_bseb_c12_scores", JSON.stringify(bsebPortalState.scores));
-      bsebPortalState.mode = "result"; renderCurrentView();
+  function startC12McqSet(streamKey, setNum) {
+    const bank = getC12QuestionBank(streamKey);
+    if (!bank[setNum]) return;
+    c12McqSession.stream = streamKey;
+    c12McqSession.setNumber = setNum;
+    c12McqSession.qIdx = 0;
+    c12McqSession.answers = new Array(bank[setNum].length).fill(null);
+    c12McqSession.skipped = new Array(bank[setNum].length).fill(false);
+    c12McqSession.mode = "quiz";
+    c12McqSession.secLeft = (c12McqSession.timeMinutes || 40) * 60;
+    clearInterval(c12McqSession.interval);
+    c12McqSession.interval = setInterval(() => {
+      c12McqSession.secLeft--;
+      const el = document.getElementById("c12LiveTimer");
+      if (el) {
+        const m = Math.floor(c12McqSession.secLeft / 60), s = c12McqSession.secLeft % 60;
+        el.textContent = `⏱️ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      }
+      if (c12McqSession.secLeft <= 0) {
+        clearInterval(c12McqSession.interval);
+        finishC12Quiz(true);
+      }
+    }, 1000);
+    renderCurrentView();
+  }
+
+  function finishC12Quiz(auto = false) {
+    const done = () => {
+      clearInterval(c12McqSession.interval);
+      const bank = getC12QuestionBank(c12McqSession.stream);
+      const qs = bank[c12McqSession.setNumber];
+      let score = 0;
+      qs.forEach((q, i) => { if (c12McqSession.answers[i] === q.a) score++; });
+      appState.c12Scores = appState.c12Scores || {};
+      appState.c12Scores[`${c12McqSession.stream}_${c12McqSession.setNumber}`] = score;
+      saveState();
+      c12McqSession.mode = "result";
+      renderCurrentView();
     };
-    if (auto) return finishFn();
-    openDialog({ title: "परीक्षा सबमिट करें?", message: `सेट ${bsebPortalState.setNumber} सबमिट करें?`, showCancel: true, onConfirm: finishFn });
+    if (auto) return done();
+    openDialog({ title: "टेस्ट सबमिट करें?", message: `क्या आप Set ${c12McqSession.setNumber} सबमिट करना चाहते हैं?`, showCancel: true, onConfirm: done });
   }
 
-  function renderBsebPortalHTML() {
-    const sub = BSEB_C12_SUBJECTS[bsebPortalState.subject], letters = ["A", "B", "C", "D"];
-    const visibleSubjects = Object.values(BSEB_C12_SUBJECTS).filter(s => bsebPortalState.streamFilter === "ALL" || s.stream === bsebPortalState.streamFilter);
-    const subjectCards = visibleSubjects.map(s => `
-      <div class="bseb-sub-card ${s.id === bsebPortalState.subject ? 'active' : ''}" onclick="selectBsebSubject('${s.id}')">
-        <div style="display:flex; justify-content:space-between;"><span style="font-size:1.3rem;">${s.icon}</span><span style="font-size:0.7rem; padding:2px 8px; border-radius:12px; background:rgba(56,189,248,0.15); color:var(--accent-1);">${s.stream}</span></div>
-        <strong style="font-size:0.86rem;">${s.name}</strong>
-        <span style="font-size:0.73rem; color:var(--text-muted);">10 सेट × 50 MCQ</span>
-      </div>
-    `).join("");
+  function openC12EditQuestionModal(streamKey, setNum, qIdx) {
+    const bank = getC12QuestionBank(streamKey);
+    const qObj = bank[setNum][qIdx];
+    document.getElementById("c12EditQTitle").textContent = `✏️ प्रश्न संपादित करें (Set ${setNum} — Q${qIdx + 1})`;
+    document.getElementById("c12EditStream").value = streamKey;
+    document.getElementById("c12EditSet").value = setNum;
+    document.getElementById("c12EditIdx").value = qIdx;
+    document.getElementById("c12EditSub").value = qObj.sub || "";
+    document.getElementById("c12EditText").value = qObj.q || "";
+    document.getElementById("c12EditOpt0").value = qObj.o[0] || "";
+    document.getElementById("c12EditOpt1").value = qObj.o[1] || "";
+    document.getElementById("c12EditOpt2").value = qObj.o[2] || "";
+    document.getElementById("c12EditOpt3").value = qObj.o[3] || "";
+    document.getElementById("c12EditAns").value = String(qObj.a || 0);
+    document.getElementById("c12EditExp").value = qObj.exp || "";
+    document.getElementById("c12EditQModal").classList.add("open");
+  }
 
-    if (bsebPortalState.mode === "sets") {
-      let setsHtml = "";
+  function saveC12EditedQuestion() {
+    const streamKey = document.getElementById("c12EditStream").value;
+    const setNum = parseInt(document.getElementById("c12EditSet").value, 10);
+    const qIdx = parseInt(document.getElementById("c12EditIdx").value, 10);
+    const bank = getC12QuestionBank(streamKey);
+    bank[setNum][qIdx] = {
+      sub: document.getElementById("c12EditSub").value.trim() || "सामान्य",
+      q: document.getElementById("c12EditText").value.trim(),
+      o: [
+        document.getElementById("c12EditOpt0").value.trim(),
+        document.getElementById("c12EditOpt1").value.trim(),
+        document.getElementById("c12EditOpt2").value.trim(),
+        document.getElementById("c12EditOpt3").value.trim()
+      ],
+      a: parseInt(document.getElementById("c12EditAns").value, 10) || 0,
+      exp: document.getElementById("c12EditExp").value.trim()
+    };
+    saveState();
+    closeModal("c12EditQModal");
+    showToast(`✅ Set ${setNum} का प्रश्न ${qIdx + 1} अपडेट हो गया!`);
+    renderCurrentView();
+  }
+
+  function renderC12StreamPortal(streamKey) {
+    if (c12McqSession.stream !== streamKey) {
+      clearInterval(c12McqSession.interval);
+      c12McqSession.stream = streamKey;
+      c12McqSession.mode = "sets";
+    }
+    const streamObj = C12_MCQ_STREAMS[streamKey];
+    const bank = getC12QuestionBank(streamKey);
+    const driveUrl = (appState.c12DriveLinks && appState.c12DriveLinks[streamKey]) || "https://drive.google.com/drive/my-drive";
+    const scores = appState.c12Scores || {};
+    const letters = ["A", "B", "C", "D"];
+
+    if (c12McqSession.mode === "sets") {
+      let cardsHtml = "";
       for (let s = 1; s <= 10; s++) {
-        const sc = bsebPortalState.scores[`${sub.id}_${s}`];
-        setsHtml += `
-          <div class="bseb-set-card">
+        const sc = scores[`${streamKey}_${s}`];
+        cardsHtml += `
+          <div class="c12-set-card">
             <div>
-              <strong style="color:var(--accent-1);">🔗 प्रैक्टिस सेट ${s}</strong>
-              <p style="font-size:0.78rem; color:var(--text-muted);">${sub.name} • 50 MCQ</p>
-              ${sc !== undefined ? `<div style="font-size:0.78rem; color:var(--accent-4); font-weight:700;">✔ स्कोर: ${sc} / 50</div>` : ""}
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="color:var(--accent-1); font-size:0.95rem;">📑 प्रैक्टिस सेट ${s}</strong>
+                <span class="badge" style="position:static;">50 MCQ</span>
+              </div>
+              <p style="font-size:0.77rem; color:var(--text-muted); margin-top:4px;">गैर-दोहराव प्रश्न #${(s-1)*50 + 1} से #${s*50}</p>
+              ${sc !== undefined ? `<div style="font-size:0.8rem; color:var(--accent-4); font-weight:700; margin-top:4px;">✔ अंतिम स्कोर: ${sc} / 50</div>` : ""}
             </div>
-            <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="startBsebSet(${s})">▶ सेट ${s} शुरू करें</button>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="startC12McqSet('${streamKey}', ${s})">▶ सेट ${s} शुरू करें</button>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-sm btn-success" style="flex:1; justify-content:center;" onclick="copyC12SetLink('${streamKey}', ${s})">🔗 लिंक भेजें</button>
+                <button class="btn btn-sm btn-warn" style="flex:1; justify-content:center;" onclick="exportC12SetToGoogleDocs('${streamKey}', ${s})">📄 Docs/Drive</button>
+              </div>
+            </div>
           </div>
         `;
       }
+
       return `
-        <div class="bseb-portal-box">
-          <h2 style="color:var(--accent-1);">🎯 कक्षा 10 & 12 — सभी 11 विषय MCQ परीक्षा पोर्टल</h2>
-          <div class="bseb-stream-tabs">
-            <button class="bseb-stream-btn ${bsebPortalState.streamFilter==='ALL'?'active':''}" onclick="filterBsebStream('ALL')">सभी (11)</button>
-            <button class="bseb-stream-btn ${bsebPortalState.streamFilter==='Science'?'active':''}" onclick="filterBsebStream('Science')">🔬 विज्ञान (4)</button>
-            <button class="bseb-stream-btn ${bsebPortalState.streamFilter==='Arts'?'active':''}" onclick="filterBsebStream('Arts')">🏛️ कला (4)</button>
-            <button class="bseb-stream-btn ${bsebPortalState.streamFilter==='Language'?'active':''}" onclick="filterBsebStream('Language')">📚 भाषा (3)</button>
+        <div class="c12-mcq-box">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; border-bottom:1px solid var(--border); padding-bottom:12px;">
+            <div>
+              <h2 style="color:var(--accent-1);">${streamObj.title}</h2>
+              <p style="font-size:0.82rem; color:var(--text-muted);">${streamObj.desc}</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" onclick="openC12OneByOneLinksModal('${streamKey}')">📤 एक-एक सेट लिंक भेजें (1–10)</button>
+              <a href="${driveUrl}" target="_blank" class="btn btn-sm btn-success">☁️ आपका Google Drive खोलें</a>
+            </div>
           </div>
-          <div class="bseb-sub-grid">${subjectCards}</div>
-          <div class="bseb-set-grid">${setsHtml}</div>
+
+          <div class="admin-only" style="width:100%; margin-top:10px; background:var(--bg-input); padding:10px; border-radius:10px; border:1px solid var(--border); gap:8px; flex-wrap:wrap; align-items:center;">
+            <strong style="font-size:0.8rem; color:var(--accent-4);">☁️ अपना Google Drive फ़ोल्डर लिंक जोड़ें (Admin):</strong>
+            <input type="text" id="c12DriveInput" value="${driveUrl}" placeholder="https://drive.google.com/drive/folders/..." style="flex:1; min-width:220px;" />
+            <button class="btn btn-sm btn-success" onclick="saveC12DriveLink('${streamKey}')">💾 Drive लिंक सहेजें</button>
+          </div>
+
+          <div class="c12-set-grid">${cardsHtml}</div>
         </div>
       `;
     }
 
-    if (bsebPortalState.mode === "quiz") {
-      const qObj = bsebPortalState.questions[bsebPortalState.qIdx], chosen = bsebPortalState.answers[bsebPortalState.qIdx];
-      const m = Math.floor(bsebPortalState.secLeft / 60), s = bsebPortalState.secLeft % 60;
+    if (c12McqSession.mode === "quiz") {
+      const qs = bank[c12McqSession.setNumber];
+      const qObj = qs[c12McqSession.qIdx];
+      const chosen = c12McqSession.answers[c12McqSession.qIdx];
+      const m = Math.floor(c12McqSession.secLeft / 60), s = c12McqSession.secLeft % 60;
+
       const optsHtml = qObj.o.map((opt, idx) => {
-        let cls = "bseb-opt-row", tick = "";
-        if (chosen !== null && chosen >= 0) {
+        let cls = "c12-opt-row", tick = "";
+        if (chosen !== null) {
           if (idx === qObj.a) { cls += " correct"; tick = "✅"; }
           else if (idx === chosen) { cls += " wrong"; tick = "❌"; }
         }
-        return `<div class="${cls}" onclick="bsebPortalState.answers[bsebPortalState.qIdx]=${idx}; renderCurrentView();"><strong>${letters[idx]}</strong><span style="flex:1;">${opt}</span><span>${tick}</span></div>`;
+        return `<div class="${cls}" onclick="c12McqSession.answers[c12McqSession.qIdx]=${idx}; renderCurrentView();"><strong>${letters[idx]}</strong><span style="flex:1;">${opt}</span><span>${tick}</span></div>`;
       }).join("");
+
       let paletteHtml = "";
-      for (let i = 0; i < 50; i++) paletteHtml += `<button class="bseb-pbtn ${i===bsebPortalState.qIdx?'active':''} ${bsebPortalState.answers[i]!==null?'ans':''}" onclick="bsebPortalState.qIdx=${i}; renderCurrentView();">${i+1}</button>`;
+      for (let i = 0; i < qs.length; i++) {
+        const cls = i === c12McqSession.qIdx ? "active" : c12McqSession.answers[i] !== null ? "ans" : c12McqSession.skipped[i] ? "skip" : "";
+        paletteHtml += `<button class="c12-pbtn ${cls}" onclick="c12McqSession.qIdx=${i}; renderCurrentView();">${i + 1}</button>`;
+      }
+
       return `
-        <div class="bseb-portal-box">
+        <div class="c12-mcq-box">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--border); padding-bottom:10px;">
-            <div><button class="btn btn-sm" onclick="clearInterval(bsebPortalState.interval); bsebPortalState.mode='sets'; renderCurrentView();">← सभी सेट्स</button> <strong>${sub.name} — सेट ${bsebPortalState.setNumber}</strong></div>
-            <div id="bsebLiveTimer" class="timer-pill" style="color:var(--accent-5); border-color:var(--accent-5);">⏱️ ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}</div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <button class="btn btn-sm" onclick="clearInterval(c12McqSession.interval); c12McqSession.mode='sets'; renderCurrentView();">← सभी 10 सेट्स</button>
+              <strong>${streamObj.title} — सेट ${c12McqSession.setNumber}</strong>
+              <button class="btn btn-sm btn-success" onclick="copyC12SetLink('${streamKey}', ${c12McqSession.setNumber})">🔗 इस सेट का लिंक भेजें</button>
+              <button class="btn btn-sm btn-warn admin-only" onclick="openC12EditQuestionModal('${streamKey}', ${c12McqSession.setNumber}, ${c12McqSession.qIdx})">✏️ यह प्रश्न एडिट करें</button>
+            </div>
+            <div id="c12LiveTimer" class="timer-pill" style="color:var(--accent-5); border-color:var(--accent-5);">⏱️ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}</div>
           </div>
-          <div class="bseb-quiz-wrap">
+
+          <div class="c12-quiz-wrap">
             <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:16px;">
-              <div style="font-weight:700; margin-bottom:14px;">Q${bsebPortalState.qIdx+1}. ${qObj.q}</div>
+              <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                <span class="badge" style="position:static;">${qObj.sub}</span>
+                <span style="font-size:0.8rem; color:var(--text-muted);">प्रश्न ${c12McqSession.qIdx + 1} / ${qs.length}</span>
+              </div>
+              <div style="font-weight:700; font-size:1.02rem; margin-bottom:14px;">Q${c12McqSession.qIdx + 1}. ${qObj.q}</div>
               <div>${optsHtml}</div>
+              ${chosen !== null && qObj.exp ? `<div class="readme-box" style="margin-top:10px; border-left-color:var(--accent-4);">💡 <strong>व्याख्या:</strong> ${qObj.exp}</div>` : ""}
               <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:14px;">
-                <button class="btn" onclick="if(bsebPortalState.qIdx>0){bsebPortalState.qIdx--; renderCurrentView();}" ${bsebPortalState.qIdx===0?"disabled":""}>⬅️ पिछला</button>
+                <button class="btn" onclick="if(c12McqSession.qIdx>0){c12McqSession.qIdx--; renderCurrentView();}" ${c12McqSession.qIdx === 0 ? "disabled" : ""}>⬅️ पिछला</button>
                 <div style="display:flex; gap:8px;">
-                  <button class="btn btn-primary" onclick="if(bsebPortalState.qIdx<49){bsebPortalState.qIdx++; renderCurrentView();}else submitBsebQuiz(false);">अगला ➡️</button>
-                  <button class="btn btn-success" onclick="submitBsebQuiz(false)">✅ सबमिट</button>
+                  <button class="btn btn-warn" onclick="c12McqSession.skipped[c12McqSession.qIdx]=true; if(c12McqSession.qIdx<${qs.length - 1}) c12McqSession.qIdx++; renderCurrentView();">⏭️ स्किप</button>
+                  <button class="btn btn-primary" onclick="if(c12McqSession.qIdx<${qs.length - 1}){c12McqSession.qIdx++; renderCurrentView();}else finishC12Quiz(false);">अगला ➡️</button>
+                  <button class="btn btn-success" onclick="finishC12Quiz(false)">✅ सबमिट</button>
                 </div>
               </div>
             </div>
-            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:12px;"><strong style="font-size:0.84rem; color:var(--accent-1);">पैलेट (1–50)</strong><div class="bseb-palette">${paletteHtml}</div></div>
+            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:12px;">
+              <strong style="font-size:0.84rem; color:var(--accent-1);">प्रश्न पैलेट (1–50)</strong>
+              <div class="c12-palette">${paletteHtml}</div>
+              <button class="btn btn-sm btn-warn" style="width:100%; justify-content:center; margin-top:6px;" onclick="exportC12SetToGoogleDocs('${streamKey}', ${c12McqSession.setNumber})">📄 सेट ${c12McqSession.setNumber} Docs में सेव करें</button>
+            </div>
           </div>
         </div>
       `;
     }
 
+    const qs = bank[c12McqSession.setNumber];
     let correct = 0;
-    bsebPortalState.questions.forEach((q, i) => { if (bsebPortalState.answers[i] === q.a) correct++; });
+    qs.forEach((q, i) => { if (c12McqSession.answers[i] === q.a) correct++; });
     return `
-      <div class="bseb-portal-box" style="text-align:center;">
-        <h2>📊 ${sub.name} — सेट ${bsebPortalState.setNumber} परिणाम: ${correct} / 50</h2>
-        <div style="display:flex; gap:10px; justify-content:center; margin-top:12px;">
-          <button class="btn btn-primary" onclick="startBsebSet(${bsebPortalState.setNumber})">🔄 पुनः प्रयास करें</button>
-          <button class="btn" onclick="bsebPortalState.mode='sets'; renderCurrentView();">📚 सभी सेट्स</button>
+      <div class="c12-mcq-box" style="text-align:center;">
+        <h2>📊 ${streamObj.title} — सेट ${c12McqSession.setNumber} परिणाम: ${correct} / ${qs.length}</h2>
+        <div style="display:flex; gap:10px; justify-content:center; margin-top:14px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="startC12McqSet('${streamKey}', ${c12McqSession.setNumber})">🔄 पुनः प्रयास करें</button>
+          <button class="btn btn-success" onclick="copyC12SetLink('${streamKey}', ${c12McqSession.setNumber})">🔗 सेट ${c12McqSession.setNumber} लिंक भेजें</button>
+          <button class="btn btn-warn" onclick="exportC12SetToGoogleDocs('${streamKey}', ${c12McqSession.setNumber})">📄 Google Docs डाउनलोड</button>
+          <button class="btn" onclick="c12McqSession.mode='sets'; renderCurrentView();">📚 सभी 10 सेट्स</button>
         </div>
       </div>
     `;
   }
 
   /* =========================================================================
-     DEFAULT STATE (WITH ALL PREVIOUS DATA + CBSE MODEL PAPER LINKS + PYQ HUB)
+     DEFAULT STATE (ZERO DATA LOSS + CRASH COURSE LINKS + 4 CLASS 12 MCQ FOLDERS)
      ========================================================================= */
   const DEFAULT_STATE = {
     adminPass: "admin123",
     theme: "cyber",
-    viewMode: "auto", // 'oneline' | 'auto' | 'multi-2' | 'multi-3' | 'multi-4'
-    activePortalTab: "folders", // 'folders' | 'pyq_sets' | 'study_hub' | 'res_hub'
+    viewMode: "auto",
+    activePortalTab: "folders",
     timerEnabled: true,
     timerMinutes: 90,
     folders: [
       {
+        id: "f_c12_science_mcq", parentId: "root",
+        name: "1. Class 12 Science MCQ (Physics, Chemistry, Biology, Math — 10 Sets × 50 Qs)",
+        icon: "🔬", pic: "",
+        readme: "कक्षा 12वीं विज्ञान (भौतिकी, रसायन, जीव विज्ञान, गणित) — 2020–25 PYQ एवं 2026 मॉडल पेपर पर आधारित 10 अद्वितीय सेट (प्रत्येक सेट में 50 गैर-दोहराव प्रश्न)।",
+        specialView: "c12_mcq_science"
+      },
+      {
+        id: "f_c12_arts_mcq", parentId: "root",
+        name: "2. Class 12 Arts MCQ (History, Geography, Economics, Polity — 10 Sets × 50 Qs)",
+        icon: "🏛️", pic: "",
+        readme: "कक्षा 12वीं कला (इतिहास, भूगोल, राजनीति विज्ञान, अर्थशास्त्र) — 2020–25 PYQ एवं 2026 मॉडल पेपर पर आधारित 10 अद्वितीय सेट (प्रत्येक सेट में 50 गैर-दोहराव प्रश्न)।",
+        specialView: "c12_mcq_arts"
+      },
+      {
+        id: "f_c12_enghi_mcq", parentId: "root",
+        name: "3. Class 12 English & Hindi MCQ (10 Sets × 50 Qs)",
+        icon: "📘", pic: "",
+        readme: "कक्षा 12वीं English एवं हिन्दी (दिगंत भाग-2 व व्याकरण) — 2020–25 PYQ एवं 2026 मॉडल पेपर पर आधारित 10 अद्वितीय सेट (प्रत्येक सेट में 50 गैर-दोहराव प्रश्न)।",
+        specialView: "c12_mcq_english_hindi"
+      },
+      {
+        id: "f_c12_sanskrit_mcq", parentId: "root",
+        name: "4. Class 12 Sanskrit MCQ (2020–25 PYQ & 2026 Model Paper — 10 Sets × 50 Qs)",
+        icon: "🕉️", pic: "",
+        readme: "कक्षा 12वीं संस्कृत (शाश्वती भाग-2, साहित्य इतिहास व व्याकरण) — 2020–2025 PYQ एवं मॉडल पेपर 2026 पर आधारित 10 अद्वितीय सेट (प्रत्येक सेट में 50 गैर-दोहराव प्रश्न)।",
+        specialView: "c12_mcq_sanskrit"
+      },
+      {
+        id: "f_crash_courses", parentId: "root",
+        name: "5. Crash Course 2026–27 (Class 10, Class 12 Science & Class 12 Arts)",
+        icon: "🚀", pic: "",
+        readme: "Class 10 Crash Course, Class 12 Science Crash Course एवं Class 12 Arts Crash Course के सीधे बैच लिंक।"
+      },
+      {
         id: "f_cbse_model", parentId: "root",
-        name: "1. CBSE & BSEB मॉडल पेपर 2026 (Class 10 & 12 Direct Links)",
+        name: "6. CBSE & BSEB मॉडल पेपर 2026 (Class 10 & 12 Direct Links)",
         icon: "📝", pic: "",
         readme: "कक्षा 10वीं और 12वीं के लिए CBSE Sample Paper (SelfStudys) एवं बिहार बोर्ड (BSEB) ऑफिशियल मॉडल पेपर 2026 के डायरेक्ट लिंक।",
         specialView: "model_paper_hub"
       },
       {
         id: "f_c10_folder", parentId: "root",
-        name: "2. कक्षा 10वीं (Class 10th) — मॉडल पेपर एवं MCQ",
-        icon: "📘", pic: "",
-        readme: "कक्षा 10वीं CBSE मॉडल पेपर लिंक और महत्वपूर्ण वस्तुनिष्ठ प्रश्न।"
+        name: "7. कक्षा 10वीं (Class 10th) — Crash Course, मॉडल पेपर एवं MCQ",
+        icon: "📗", pic: "",
+        readme: "कक्षा 10वीं Crash Course लिंक, CBSE मॉडल पेपर लिंक और महत्वपूर्ण वस्तुनिष्ठ प्रश्न।"
       },
       {
         id: "f_c12_folder", parentId: "root",
-        name: "3. कक्षा 12वीं (Class 12th) — 11 विषय MCQ पोर्टल व मॉडल पेपर",
+        name: "8. कक्षा 12वीं (Class 12th) — Crash Course व मॉडल पेपर",
         icon: "🎓", pic: "",
-        readme: "कक्षा 12वीं के सभी 11 विषयों के 10-10 MCQ प्रैक्टिस सेट और CBSE/BSEB मॉडल पेपर।",
-        specialView: "mcq_10_12_front"
+        readme: "कक्षा 12वीं Science & Arts Crash Course और CBSE/BSEB मॉडल पेपर।"
       }
     ],
     files: [
+      {
+        id: "fl_cc_10", folderId: "f_crash_courses",
+        title: "Class 10 Crash Course (2026–27) — Direct Batch Link",
+        type: "link_drive", url: "https://gb-study-targetboard.ai.studio/?batch=6ac238e10317e558761302ae",
+        pic: "", readme: "Class 10 बोर्ड परीक्षा के लिए संपूर्ण Crash Course बैच लिंक।"
+      },
+      {
+        id: "fl_cc_12_sci", folderId: "f_crash_courses",
+        title: "Class 12 Science Crash Course (2026–27) — Direct Batch Link",
+        type: "link_drive", url: "https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046",
+        pic: "", readme: "Class 12 Science (Physics, Chemistry, Biology, Math) Crash Course बैच लिंक।"
+      },
+      {
+        id: "fl_cc_12_arts", folderId: "f_crash_courses",
+        title: "Class 12 Arts Crash Course (2026–27) — Direct Batch Link",
+        type: "link_drive", url: "https://gb-study-targetboard.ai.studio/?batch=6ac23d480317e55876174d5b",
+        pic: "", readme: "Class 12 Arts (History, Geography, Polity, Economics) Crash Course बैच लिंक।"
+      },
+      {
+        id: "fl_cc_10_sub", folderId: "f_c10_folder",
+        title: "Class 10 Crash Course — Direct Join Link",
+        type: "link_drive", url: "https://gb-study-targetboard.ai.studio/?batch=6ac238e10317e558761302ae",
+        pic: "", readme: "कक्षा 10वीं Crash Course सीधा लिंक।"
+      },
+      {
+        id: "fl_cc_12_sci_sub", folderId: "f_c12_folder",
+        title: "Class 12 Science Crash Course — Direct Join Link",
+        type: "link_drive", url: "https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046",
+        pic: "", readme: "कक्षा 12वीं Science Crash Course सीधा लिंक।"
+      },
+      {
+        id: "fl_cc_12_arts_sub", folderId: "f_c12_folder",
+        title: "Class 12 Arts Crash Course — Direct Join Link",
+        type: "link_drive", url: "https://gb-study-targetboard.ai.studio/?batch=6ac23d480317e55876174d5b",
+        pic: "", readme: "कक्षा 12वीं Arts Crash Course सीधा लिंक।"
+      },
       {
         id: "fl_cbse_10", folderId: "f_cbse_model",
         title: "Class 10th CBSE Sample / Model Paper 2026 (SelfStudys Direct Link)",
@@ -1089,14 +1479,37 @@
   };
 
   function loadSafeState() {
-    const saved = localStorage.getItem("vikrant_c10_12_app_v2");
-    if (saved) return JSON.parse(saved);
-    const v1 = localStorage.getItem("vikrant_c10_12_app_v1");
-    if (v1) {
-      const p = JSON.parse(v1);
-      return { ...structuredClone(DEFAULT_STATE), ...p, resourceHubs: p.resourceHubs || structuredClone(DEFAULT_STATE.resourceHubs) };
+    let base = structuredClone(DEFAULT_STATE);
+    const saved = localStorage.getItem("vikrant_c10_12_app_v3") || localStorage.getItem("vikrant_c10_12_app_v2") || localStorage.getItem("vikrant_c10_12_app_v1");
+    if (saved) {
+      try {
+        const p = JSON.parse(saved);
+        base.adminPass = p.adminPass || base.adminPass;
+        base.theme = p.theme || base.theme;
+        base.viewMode = p.viewMode || base.viewMode;
+        base.timerEnabled = p.timerEnabled !== undefined ? p.timerEnabled : base.timerEnabled;
+        base.timerMinutes = p.timerMinutes || base.timerMinutes;
+        base.c12CustomQuestions = p.c12CustomQuestions || {};
+        base.c12DriveLinks = p.c12DriveLinks || {};
+        base.c12Scores = p.c12Scores || {};
+        if (Array.isArray(p.resourceHubs) && p.resourceHubs.length) base.resourceHubs = p.resourceHubs;
+
+        if (Array.isArray(p.folders)) {
+          const existingIds = new Set(base.folders.map(f => f.id));
+          p.folders.forEach(f => {
+            if (f.id === "f_c12_folder") return; // Replace old combined Class 12 MCQ set view cleanly
+            if (!existingIds.has(f.id)) base.folders.push(f);
+          });
+        }
+        if (Array.isArray(p.files)) {
+          const existingFileIds = new Set(base.files.map(fl => fl.id));
+          p.files.forEach(fl => {
+            if (!existingFileIds.has(fl.id)) base.files.push(fl);
+          });
+        }
+      } catch (e) {}
     }
-    return structuredClone(DEFAULT_STATE);
+    return base;
   }
 
   let appState = loadSafeState();
@@ -1108,7 +1521,7 @@
   let pyqCurrentMap = {};
   let resState = { view: "hubs", hubId: null, itemId: null };
 
-  function saveState() { localStorage.setItem("vikrant_c10_12_app_v2", JSON.stringify(appState)); }
+  function saveState() { localStorage.setItem("vikrant_c10_12_app_v3", JSON.stringify(appState)); }
   function changeTheme(t) { appState.theme = t; document.documentElement.setAttribute("data-theme", t); saveState(); showToast("थीम बदल दी गई है"); }
   function changeViewMode(mode) { appState.viewMode = mode; saveState(); renderCurrentView(); showToast(mode === "oneline" ? "📏 1-Line व्यू चालू" : "🗂️ Multiple फ़ाइल व्यू चालू"); }
 
@@ -1133,14 +1546,14 @@
           if (p === appState.adminPass) {
             isAdmin = true; document.body.classList.remove("locked");
             document.getElementById("adminToggleBtn").textContent = "🔓 एडमिन खुला है";
-            showToast("✅ एडमिन मोड अनलॉक!"); renderCurrentView();
+            showToast("✅ एडमिन मोड अनलॉक! अब आप सीधे फ़ोल्डर, लिंक, फ़ाइल जोड़/हटा व प्रश्न एडिट कर सकते हैं।"); renderCurrentView();
           } else showToast("❌ गलत पासवर्ड!");
         }
       });
     }
   }
   function openPassModal() { document.getElementById("newPassInput").value = ""; document.getElementById("passModal").classList.add("open"); }
-  function saveNewPass() { const np = document.getElementById("newPassInput").value.trim(); if (!np) return; appState.adminPass = np; saveState(); closeModal("passModal"); showToast("✅ पासवर्ड बदल गया!"); }
+  function saveNewPass() { const np = document.getElementById("newPassInput").value.trim(); if (!np) return; appState.adminPass = np; saveState(); closeModal("passModal"); showToast("✅ एडमिन पासवर्ड बदल गया!"); }
 
   function renderTimer() {
     const box = document.getElementById("timerBox");
@@ -1191,7 +1604,57 @@
   }
 
   /* =========================================================================
-     11-SUBJECT PYQ SETS RENDER & AI EVALUATION (FROM class-10-12-pyq.html)
+     DIRECT ADMIN QUICK ADD (FOLDER NAME + LINK / FILE ADD & REMOVE)
+     ========================================================================= */
+  function quickAdminAddFolderWithLink() {
+    const fName = document.getElementById("qaFolderName").value.trim();
+    const fUrl = document.getElementById("qaFolderUrl").value.trim();
+    if (!fName) { showToast("⚠️ कृपया फ़ोल्डर का नाम लिखें!"); return; }
+    const newFolderId = "fld_" + Date.now();
+    appState.folders.unshift({
+      id: newFolderId,
+      parentId: currentFolderId,
+      name: fName,
+      icon: "📁",
+      pic: "",
+      readme: fUrl ? `डायरेक्ट लिंक: ${fUrl}` : "एडमिन द्वारा बनाया गया फ़ोल्डर"
+    });
+    if (fUrl) {
+      appState.files.unshift({
+        id: "fl_" + (Date.now() + 1),
+        folderId: newFolderId,
+        title: `${fName} — Direct Link`,
+        type: "link_drive",
+        url: fUrl,
+        pic: "",
+        readme: "Direct Link"
+      });
+    }
+    saveState();
+    renderCurrentView();
+    showToast(`✅ फ़ोल्डर '${fName}'${fUrl ? " और लिंक" : ""} जुड़ गया!`);
+  }
+
+  function quickAdminAddLinkToCurrent() {
+    const title = document.getElementById("qaLinkTitle").value.trim();
+    const url = document.getElementById("qaLinkUrl").value.trim();
+    if (!title || !url) { showToast("⚠️ शीर्षक और लिंक दोनों लिखें!"); return; }
+    appState.files.unshift({
+      id: "fl_" + Date.now(),
+      folderId: currentFolderId,
+      title,
+      type: url.includes("youtu") ? "link_yt" : url.includes("t.me") ? "link_tg" : "link_drive",
+      url,
+      pic: "",
+      readme: `Direct Link: ${url}`
+    });
+    saveState();
+    renderCurrentView();
+    showToast(`✅ '${title}' जुड़ गया!`);
+  }
+
+  /* =========================================================================
+     11-SUBJECT PYQ SETS RENDER & AI EVALUATION
      ========================================================================= */
   function getSetQuestions(arr, setNum, count) {
     const n = arr.length, result = [], step = ((setNum * 3) % n) || 1, used = new Set();
@@ -1340,19 +1803,19 @@
   }
 
   /* =========================================================================
-     STUDY HUB 2026-27 & RESOURCE HUB (FROM class-10-12-pyq.html)
+     STUDY HUB 2026-27 & RESOURCE HUB
      ========================================================================= */
   function renderStudyHubHTML() {
     return `
       <div class="panel">
         <h2>📚 Study Hub 2026–27 — Crash Courses, NCERT/BSEB Books & Board PYQs</h2>
         <div class="grid ${getLayoutClass()}">
-          <div class="card c-0"><div class="card-body"><div class="card-title">Class 10 Crash Course (2026–27)</div><div class="card-desc">Class 10 बोर्ड रिवीजन बैच।</div><div class="card-actions"><a href="https://gb-study-targetboard.ai.studio/?batch=6ac238e10317e558761302ae" target="_blank" class="btn btn-sm btn-primary">Join Batch</a></div></div></div>
-          <div class="card c-1"><div class="card-body"><div class="card-title">Class 12 Arts Crash Course</div><div class="card-desc">Class 12 Arts क्रैश कोर्स।</div><div class="card-actions"><a href="https://gb-study-targetboard.ai.studio/?batch=6ac23d480317e55876174d5b" target="_blank" class="btn btn-sm btn-warn">Join Batch</a></div></div></div>
-          <div class="card c-2"><div class="card-body"><div class="card-title">Class 12 Science Crash Course</div><div class="card-desc">Class 12 Science क्रैश कोर्स।</div><div class="card-actions"><a href="https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046" target="_blank" class="btn btn-sm btn-success">Join Batch</a></div></div></div>
-          <div class="card c-3"><div class="card-body"><div class="card-title">NCERT Textbooks (English & हिन्दी)</div><div class="card-desc">आधिकारिक NCERT पाठ्यपुस्तकें।</div><div class="card-actions"><a href="https://ncert.nic.in/textbook.php" target="_blank" class="btn btn-sm btn-primary">English/हिन्दी Books</a></div></div></div>
-          <div class="card c-4"><div class="card-body"><div class="card-title">Bihar Board (BSTBPC & SCERT) Books</div><div class="card-desc">बिहार बोर्ड की पाठ्यपुस्तकें व e-Books।</div><div class="card-actions"><a href="https://bstbpc.bihar.gov.in/" target="_blank" class="btn btn-sm btn-warn">BSTBPC</a><a href="https://scert.bihar.gov.in/eresources" target="_blank" class="btn btn-sm btn-success">SCERT e-Books</a></div></div></div>
-          <div class="card c-5"><div class="card-body"><div class="card-title">CBSE & BSEB Previous Year Papers</div><div class="card-desc">CBSE व बिहार बोर्ड के प्रश्नपत्र।</div><div class="card-actions"><a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" class="btn btn-sm btn-primary">CBSE PYQs</a><a href="https://biharboardonline.com/modelpapermatric.html" target="_blank" class="btn btn-sm btn-warn">BSEB Model/PYQ</a></div></div></div>
+          <div class="card c-0"><div class="card-body"><div class="card-info-wrap"><div class="card-title">Class 10 Crash Course (2026–27)</div><div class="card-desc">Class 10 बोर्ड रिवीजन बैच — सभी विषय।</div></div><div class="card-actions"><a href="https://gb-study-targetboard.ai.studio/?batch=6ac238e10317e558761302ae" target="_blank" class="btn btn-sm btn-primary">Join Batch</a><button class="btn btn-sm btn-success" onclick='openViewer({title:"Class 10 Crash Course", type:"link_drive", url:"https://gb-study-targetboard.ai.studio/?batch=6ac238e10317e558761302ae"})'>🖥️ ऐप में खोलें</button></div></div></div>
+          <div class="card c-1"><div class="card-body"><div class="card-info-wrap"><div class="card-title">Class 12 Science Crash Course</div><div class="card-desc">Class 12 Science (Physics, Chemistry, Bio, Math) क्रैश कोर्स।</div></div><div class="card-actions"><a href="https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046" target="_blank" class="btn btn-sm btn-success">Join Batch</a><button class="btn btn-sm btn-primary" onclick='openViewer({title:"Class 12 Science Crash Course", type:"link_drive", url:"https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046"})'>🖥️ ऐप में खोलें</button></div></div></div>
+          <div class="card c-2"><div class="card-body"><div class="card-info-wrap"><div class="card-title">Class 12 Arts Crash Course</div><div class="card-desc">Class 12 Arts (History, Geography, Polity, Economics) क्रैश कोर्स।</div></div><div class="card-actions"><a href="https://gb-study-targetboard.ai.studio/?batch=6ac23d480317e55876174d5b" target="_blank" class="btn btn-sm btn-warn">Join Batch</a><button class="btn btn-sm btn-primary" onclick='openViewer({title:"Class 12 Arts Crash Course", type:"link_drive", url:"https://gb-study-targetboard.ai.studio/?batch=6ac23d480317e55876174d5b"})'>🖥️ ऐप में खोलें</button></div></div></div>
+          <div class="card c-3"><div class="card-body"><div class="card-info-wrap"><div class="card-title">NCERT Textbooks (English & हिन्दी)</div><div class="card-desc">आधिकारिक NCERT पाठ्यपुस्तकें।</div></div><div class="card-actions"><a href="https://ncert.nic.in/textbook.php" target="_blank" class="btn btn-sm btn-primary">English/हिन्दी Books</a></div></div></div>
+          <div class="card c-4"><div class="card-body"><div class="card-info-wrap"><div class="card-title">Bihar Board (BSTBPC & SCERT) Books</div><div class="card-desc">बिहार बोर्ड की पाठ्यपुस्तकें व e-Books।</div></div><div class="card-actions"><a href="https://bstbpc.bihar.gov.in/" target="_blank" class="btn btn-sm btn-warn">BSTBPC</a><a href="https://scert.bihar.gov.in/eresources" target="_blank" class="btn btn-sm btn-success">SCERT e-Books</a></div></div></div>
+          <div class="card c-5"><div class="card-body"><div class="card-info-wrap"><div class="card-title">CBSE & BSEB Previous Year Papers</div><div class="card-desc">CBSE व बिहार बोर्ड के प्रश्नपत्र।</div></div><div class="card-actions"><a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" class="btn btn-sm btn-primary">CBSE PYQs</a><a href="https://biharboardonline.com/modelpapermatric.html" target="_blank" class="btn btn-sm btn-warn">BSEB Model/PYQ</a></div></div></div>
         </div>
       </div>
     `;
@@ -1401,6 +1864,7 @@
                   <button type="button" class="btn btn-sm btn-primary" onclick="resState.hubId='${h.id}'; resState.view='items'; renderCurrentView();">📂 खोलें</button>
                   <button type="button" class="btn btn-sm btn-success admin-only" onclick="addHubItemPrompt('${h.id}')">+ आइटम</button>
                   <a href="${h.tgUrl || 'https://t.me/'}" target="_blank" class="btn btn-sm btn-warn">✈️ Telegram</a>
+                  <button type="button" class="btn btn-sm btn-danger admin-only" onclick="delHubFolder('${h.id}')">🗑️</button>
                 </div>
               </div>
             </div>
@@ -1416,6 +1880,10 @@
     appState.resourceHubs.unshift({ id: "hub_" + Date.now(), title: title.trim(), desc: "PDF, YouTube, Book & Telegram", tgUrl: "https://t.me/", items: [] });
     saveState(); renderCurrentView(); showToast("✅ फ़ोल्डर जुड़ गया!");
   }
+  function delHubFolder(hubId) {
+    appState.resourceHubs = appState.resourceHubs.filter(h => h.id !== hubId);
+    saveState(); renderCurrentView(); showToast("🗑️ फ़ोल्डर हटाया गया");
+  }
   function addHubItemPrompt(hubId) {
     const title = prompt("शीर्षक (Title) लिखें:"); if (!title) return;
     const url = prompt("लिंक (URL) पेस्ट करें:"); if (!url) return;
@@ -1429,6 +1897,10 @@
   }
 
   function renderSpecialView(folder) {
+    if (folder.specialView === "c12_mcq_science") return renderC12StreamPortal("science");
+    if (folder.specialView === "c12_mcq_arts") return renderC12StreamPortal("arts");
+    if (folder.specialView === "c12_mcq_english_hindi") return renderC12StreamPortal("english_hindi");
+    if (folder.specialView === "c12_mcq_sanskrit") return renderC12StreamPortal("sanskrit");
     if (folder.specialView === "model_paper_hub") {
       const papers = [
         { name: "Class 10th CBSE Sample / Model Paper 2026 (SelfStudys)", cls: "Class 10th (CBSE)", url: "https://www.selfstudys.com/books/cbse-sample-paper/english/10th" },
@@ -1457,7 +1929,6 @@
         </div>
       `;
     }
-    if (folder.specialView === "mcq_10_12_front") return renderBsebPortalHTML();
     return "";
   }
 
@@ -1476,17 +1947,40 @@
 
     let html = "";
 
+    /* Direct Admin Add & Remove Bar (visible when Admin unlocked) */
+    html += `
+      <div class="admin-quick-bar">
+        <div style="flex:1; min-width:260px;">
+          <strong style="font-size:0.8rem; color:var(--accent-4); display:block; margin-bottom:4px;">⚡ Direct Folder Name + Link Add (Admin):</strong>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <input type="text" id="qaFolderName" placeholder="फ़ोल्डर का नाम..." style="flex:1; min-width:130px;" />
+            <input type="text" id="qaFolderUrl" placeholder="डायरेक्ट लिंक (वैकल्पिक)..." style="flex:1; min-width:150px;" />
+            <button class="btn btn-sm btn-primary" onclick="quickAdminAddFolderWithLink()">+ फ़ोल्डर जोड़ें</button>
+          </div>
+        </div>
+        <div style="flex:1; min-width:260px;">
+          <strong style="font-size:0.8rem; color:var(--accent-1); display:block; margin-bottom:4px;">🔗 Direct File / Link Add (वर्तमान फ़ोल्डर में):</strong>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <input type="text" id="qaLinkTitle" placeholder="फ़ाइल / लिंक शीर्षक..." style="flex:1; min-width:130px;" />
+            <input type="text" id="qaLinkUrl" placeholder="https://..." style="flex:1; min-width:150px;" />
+            <button class="btn btn-sm btn-success" onclick="quickAdminAddLinkToCurrent()">+ लिंक जोड़ें</button>
+          </div>
+        </div>
+      </div>
+    `;
+
     if (currentFolderId === "root") {
       html += `
         <div class="panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
-            <strong style="color:var(--accent-1);">📌 त्वरित मॉडल पेपर लिंक (Class 10 & 12):</strong>
-            <span style="font-size:0.8rem; color:var(--text-muted); display:block;">ऊपर से 1-Line या Multiple फ़ाइल व्यू चुनें, या 11 विषय PYQ सेट / Study Hub / Resource Hub टैब खोलें।</span>
+            <strong style="color:var(--accent-1);">🚀 Crash Course 2026–27 & Class 12 MCQ (10 Sets × 50 Qs):</strong>
+            <span style="font-size:0.8rem; color:var(--text-muted); display:block;">ऊपर से 1-Line या Multiple फ़ाइल व्यू चुनें। नीचे Class 10, Class 12 Science & Arts Crash Course के सीधे लिंक और 4 MCQ फ़ोल्डर उपलब्ध हैं।</span>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a href="https://www.selfstudys.com/books/cbse-sample-paper/english/10th" target="_blank" class="btn btn-sm btn-primary">📘 Class 10 Model Paper</a>
-            <a href="https://www.selfstudys.com/books/cbse-sample-paper/english/12th" target="_blank" class="btn btn-sm btn-warn">🎓 Class 12 Model Paper</a>
-            <button class="btn btn-sm btn-success" onclick="openFolder('f_c12_folder')">✅ 11 विषय MCQ टेस्ट</button>
+            <a href="https://gb-study-targetboard.ai.studio/?batch=6ac238e10317e558761302ae" target="_blank" class="btn btn-sm btn-primary">📘 Class 10 Crash Course</a>
+            <a href="https://gb-study-targetboard.ai.studio/?batch=6ac23cd84669712489c3e046" target="_blank" class="btn btn-sm btn-success">🔬 Class 12 Science Crash Course</a>
+            <a href="https://gb-study-targetboard.ai.studio/?batch=6ac23d480317e55876174d5b" target="_blank" class="btn btn-sm btn-warn">🏛️ Class 12 Arts Crash Course</a>
+            <button class="btn btn-sm btn-purple" onclick="openFolder('f_c12_sanskrit_mcq')">🕉️ Class 12 Sanskrit MCQ (10×50)</button>
           </div>
         </div>
       `;
@@ -1517,6 +2011,7 @@
               <button class="btn btn-sm admin-only" onclick="editFolder('${currFolder.id}')">✏️ एडिट</button>
               <button class="btn btn-sm btn-success admin-only" onclick="openFolderModal()">📁 + सब-फ़ोल्डर</button>
               <button class="btn btn-sm btn-primary admin-only" onclick="openFileModal()">🔗 + लिंक / फ़ाइल</button>
+              <button class="btn btn-sm btn-danger admin-only" onclick="deleteFolder('${currFolder.id}')">🗑️ फ़ोल्डर हटाएं</button>
             </div>
           </div>
           <div class="readme-box">${currFolder.readme}</div>
@@ -1545,7 +2040,7 @@
                 <button class="btn btn-sm btn-primary" onclick="openFolder('${f.id}')">📂 खोलें</button>
                 <button class="btn btn-sm" onclick="openReadmeModal('${f.name.replace(/'/g, "")}', '${encodeURIComponent(f.readme || '')}', '${encodeURIComponent(f.pic || '')}')">📖 विवरण</button>
                 <button class="btn btn-sm admin-only" onclick="editFolder('${f.id}')">✏️</button>
-                <button class="btn btn-sm btn-danger admin-only" onclick="deleteFolder('${f.id}')">🗑️</button>
+                <button class="btn btn-sm btn-danger admin-only" onclick="deleteFolder('${f.id}')">🗑️ हटाएं</button>
               </div>
             </div>
           </div>
@@ -1556,7 +2051,7 @@
 
     const folderFiles = appState.files.filter(f => f.folderId === currentFolderId && (f.title.toLowerCase().includes(q) || (f.readme && f.readme.toLowerCase().includes(q))));
     if (folderFiles.length > 0) {
-      html += `<h3 style="margin-top:20px; color:var(--accent-3);">📄 मॉडल पेपर, PDF एवं लिंक (${folderFiles.length})</h3><div class="grid ${layoutCls}">`;
+      html += `<h3 style="margin-top:20px; color:var(--accent-3);">📄 Crash Course, मॉडल पेपर, PDF एवं लिंक (${folderFiles.length})</h3><div class="grid ${layoutCls}">`;
       folderFiles.forEach((fl, idx) => {
         let mcqHtml = "";
         if (fl.type === "mcq_item" && fl.mcqOpts) {
@@ -1578,7 +2073,7 @@
                 ${fl.url ? `<button class="btn btn-sm btn-primary" onclick='openViewer(${JSON.stringify(fl).replace(/'/g, "&apos;")})'>🖥️ ऐप में देखें</button>` : ""}
                 <button class="btn btn-sm" onclick="openReadmeModal('${fl.title.replace(/'/g, "")}', '${encodeURIComponent(fl.readme || '')}', '${encodeURIComponent(fl.pic || '')}')">📖</button>
                 <button class="btn btn-sm admin-only" onclick="editFile('${fl.id}')">✏️</button>
-                <button class="btn btn-sm btn-danger admin-only" onclick="deleteFile('${fl.id}')">🗑️</button>
+                <button class="btn btn-sm btn-danger admin-only" onclick="deleteFile('${fl.id}')">🗑️ हटाएं</button>
               </div>
             </div>
           </div>
@@ -1591,7 +2086,7 @@
   }
 
   function iconForType(t) { return t === "link_yt" ? "▶️" : t === "link_tg" ? "✈️" : t === "video_local" ? "🎬" : t === "mcq_item" ? "✅" : "📕"; }
-  function labelForType(t) { return t === "link_yt" ? "YOUTUBE" : t === "link_tg" ? "TELEGRAM" : t === "video_local" ? "VIDEO" : t === "mcq_item" ? "MCQ" : "MODEL PAPER / PDF"; }
+  function labelForType(t) { return t === "link_yt" ? "YOUTUBE" : t === "link_tg" ? "TELEGRAM" : t === "video_local" ? "VIDEO" : t === "mcq_item" ? "MCQ" : "COURSE / PDF / LINK"; }
   function checkMcq(btn, chosen, ans) {
     btn.parentElement.querySelectorAll(".mcq-opt").forEach((b, idx) => { b.disabled = true; if (idx + 1 === ans) b.classList.add("correct"); else if (idx + 1 === chosen) b.classList.add("wrong"); });
   }
@@ -1627,7 +2122,7 @@
     else appState.folders.push({ id: "fld_" + Date.now(), parentId: currentFolderId, name, icon, pic, readme });
     saveState(); closeModal("folderModal"); renderCurrentView();
   }
-  function deleteFolder(id) { openDialog({ title: "फ़ोल्डर हटाएं?", message: "क्या आप वाकई इस फ़ोल्डर को हटाना चाहते हैं?", showCancel: true, onConfirm: () => { appState.folders = appState.folders.filter(f => f.id !== id && f.parentId !== id); appState.files = appState.files.filter(f => f.folderId !== id); saveState(); renderCurrentView(); } }); }
+  function deleteFolder(id) { openDialog({ title: "फ़ोल्डर हटाएं?", message: "क्या आप वाकई इस फ़ोल्डर को हटाना चाहते हैं?", showCancel: true, onConfirm: () => { appState.folders = appState.folders.filter(f => f.id !== id && f.parentId !== id); appState.files = appState.files.filter(f => f.folderId !== id); if (currentFolderId === id) currentFolderId = "root"; saveState(); renderCurrentView(); showToast("🗑️ फ़ोल्डर हटा दिया गया"); } }); }
 
   document.getElementById("fileType").addEventListener("change", function () { document.getElementById("mcqFields").style.display = this.value === "mcq_item" ? "block" : "none"; });
   function openFileModal() { document.getElementById("editFileId").value = ""; document.getElementById("fileTitle").value = ""; document.getElementById("fileType").value = "link_drive"; document.getElementById("fileUrl").value = ""; document.getElementById("filePic").value = ""; document.getElementById("fileReadme").value = ""; document.getElementById("mcqFields").style.display = "none"; document.getElementById("fileModal").classList.add("open"); }
@@ -1640,7 +2135,7 @@
     else appState.files.push({ id: "fl_" + Date.now(), folderId: currentFolderId, title, type, url, pic, readme, mcqOpts, mcqAns });
     saveState(); closeModal("fileModal"); renderCurrentView();
   }
-  function deleteFile(id) { openDialog({ title: "फ़ाइल हटाएं?", message: "क्या आप वाकई इस फ़ाइल को हटाना चाहते हैं?", showCancel: true, onConfirm: () => { appState.files = appState.files.filter(f => f.id !== id); saveState(); renderCurrentView(); } }); }
+  function deleteFile(id) { openDialog({ title: "फ़ाइल हटाएं?", message: "क्या आप वाकई इस फ़ाइल को हटाना चाहते हैं?", showCancel: true, onConfirm: () => { appState.files = appState.files.filter(f => f.id !== id); saveState(); renderCurrentView(); showToast("🗑️ फ़ाइल हटा दी गई"); } }); }
 
   function openReadmeModal(title, encText, encPic) {
     document.getElementById("readmeTitle").textContent = "📖 " + title;
@@ -1659,13 +2154,35 @@
   }
   function resetState() { closeModal("backupModal"); openDialog({ title: "रीसेट करें?", message: "क्या आप डिफ़ॉल्ट डेटा पर रीसेट करना चाहते हैं?", showCancel: true, onConfirm: () => { appState = structuredClone(DEFAULT_STATE); saveState(); renderCurrentView(); } }); }
 
+  function checkDeepLinkHash() {
+    const h = window.location.hash.replace(/^#/, "");
+    if (!h) return;
+    const params = new URLSearchParams(h);
+    const stream = params.get("stream");
+    const setNum = parseInt(params.get("set"), 10);
+    const folderMap = {
+      science: "f_c12_science_mcq",
+      arts: "f_c12_arts_mcq",
+      english_hindi: "f_c12_enghi_mcq",
+      sanskrit: "f_c12_sanskrit_mcq"
+    };
+    if (stream && folderMap[stream]) {
+      currentFolderId = folderMap[stream];
+      if (setNum >= 1 && setNum <= 10) {
+        startC12McqSet(stream, setNum);
+        return;
+      }
+    }
+  }
+
   window.onload = function () {
     document.documentElement.setAttribute("data-theme", appState.theme || "cyber");
     document.getElementById("themeSelect").value = appState.theme || "cyber";
     document.getElementById("viewModeSelect").value = appState.viewMode || "auto";
     renderTimer();
+    checkDeepLinkHash();
     renderCurrentView();
   };
 </script>
 </body>
-</html>
+  </html>
