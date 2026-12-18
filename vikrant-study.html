@@ -3,1244 +3,1086 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<title>VIKRANT STUDY | All-in-One Learning Hub</title>
+<meta name="theme-color" content="#5b3df5">
+<title>VIKRANT STUDY | S1 & Category-Wise Learning Hub</title>
 <style>
 :root{
- --bg:#050810;
- --bg-grad:
-  radial-gradient(circle at 12% 8%, #ff6ec726 0%, transparent 34%),
-  radial-gradient(circle at 88% 12%, #55d8ff2b 0%, transparent 36%),
-  radial-gradient(circle at 50% 100%, #9b6bff24 0%, transparent 45%),
-  linear-gradient(180deg, #0b1526 0%, #070c17 65%);
- --panel:#0f192b;
- --panel-2:#122036;
- --line:#273b54;
- --cyan:#55d8ff;
- --pink:#ff6ec7;
- --purple:#9b6bff;
- --amber:#ffbe42;
- --emerald:#42f59b;
- --tg:#24A1DE;
- --text:#f5f9ff;
- --muted:#a4b5cc;
- --header-bg:#091120e8;
- --custom-bg-img:none;
+  --bg:#f4f6fc;
+  --surface:#ffffff;
+  --surface-2:#f8f9fe;
+  --text:#12182b;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --primary:#5b3df5;
+  --primary-2:#7c3aed;
+  --blue:#2563eb;
+  --green:#10b981;
+  --green-soft:#ecfdf5;
+  --pink:#f43f5e;
+  --amber:#f59e0b;
+  --cyan:#0ea5e9;
+  --shadow:0 6px 20px rgba(18,24,43,0.06);
+  --shadow-lg:0 16px 40px rgba(18,24,43,0.14);
 }
-
-body[data-theme="royal"]{
- --bg:#12091c;
- --bg-grad:
-  radial-gradient(circle at 15% 10%, #ffbe4230 0%, transparent 38%),
-  radial-gradient(circle at 85% 15%, #ff5e7e28 0%, transparent 40%),
-  linear-gradient(180deg, #1d0f2e 0%, #0d0614 75%);
- --panel:#1a0f29;
- --panel-2:#241538;
- --line:#4a2d6e;
- --cyan:#ffd166;
- --pink:#ff6b6b;
- --amber:#ffbe42;
- --header-bg:#140a21eb;
-}
-body[data-theme="emerald"]{
- --bg:#051410;
- --bg-grad:
-  radial-gradient(circle at 12% 10%, #42f59b28 0%, transparent 38%),
-  radial-gradient(circle at 88% 12%, #00d2ff24 0%, transparent 40%),
-  linear-gradient(180deg, #09221b 0%, #04100d 75%);
- --panel:#0b241d;
- --panel-2:#103228;
- --line:#1f5747;
- --cyan:#42f59b;
- --pink:#38ef7d;
- --amber:#ffd166;
- --header-bg:#071a15eb;
-}
-body[data-theme="light"]{
- --bg:#eef4fb;
- --bg-grad:
-  radial-gradient(circle at 10% 10%, #55d8ff33 0%, transparent 40%),
-  radial-gradient(circle at 90% 10%, #9b6bff26 0%, transparent 40%),
-  linear-gradient(180deg, #f8fbff 0%, #e6eef8 100%);
- --panel:#ffffff;
- --panel-2:#f1f6fc;
- --line:#cbd8e8;
- --cyan:#0284c7;
- --pink:#db2777;
- --purple:#7c3aed;
- --amber:#d97706;
- --emerald:#059669;
- --text:#0f172a;
- --muted:#475569;
- --header-bg:#ffffffeb;
-}
-
 *{box-sizing:border-box}
 body{
- margin:0;
- padding-bottom:96px;
- background-color:var(--bg);
- background-image:var(--custom-bg-img), var(--bg-grad);
- background-size:cover, auto;
- background-position:center, center;
- background-attachment:fixed, fixed;
- color:var(--text);
- font-family:Inter,system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif;
- min-height:100vh;
- transition:background .3s ease, color .25s ease;
+  margin:0;
+  padding-bottom:92px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,system-ui,-apple-system,"Noto Sans Devanagari",Segoe UI,Roboto,Arial,sans-serif;
+  min-height:100vh;
 }
-body.has-bg-pic::before{
- content:"";position:fixed;inset:0;
- background:rgba(6, 11, 22, 0.72);backdrop-filter:blur(3px);
- z-index:-1;pointer-events:none;
-}
-body[data-theme="light"].has-bg-pic::before{background:rgba(244, 248, 255, 0.78);}
-
 button,input,select,textarea{font:inherit}
-button{touch-action:manipulation}
+a{color:inherit;text-decoration:none}
 
-/* One-Time Name + Phone + OTP Gate */
-.name-gate{
- position:fixed;inset:0;z-index:45;
- background-color:var(--bg);
- background-image:var(--custom-bg-img), var(--bg-grad);
- background-size:cover, auto;background-position:center, center;
- display:flex;align-items:center;justify-content:center;
- padding:18px;overflow:auto;
+/* Hero Banner (Pic 1 Style) */
+.hero-wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding:14px 14px 0;
 }
-.name-gate-card{
- width:100%;max-width:480px;
- background:var(--panel);border:1.5px solid var(--cyan);
- border-radius:26px;padding:24px 20px;
- box-shadow:0 22px 60px rgba(0,0,0,.6);text-align:center;
+.hero{
+  background:linear-gradient(135deg,#4f46e5 0%,#6d28d9 52%,#7e22ce 100%);
+  border-radius:24px;
+  padding:22px 20px 20px;
+  color:#ffffff;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 14px 36px rgba(79,70,229,0.28);
 }
-.gate-app-icon-box{
- width:84px;height:84px;margin:0 auto 10px;border-radius:22px;
- background:linear-gradient(135deg,#55d8ff,#9b6bff,#ffbe42);
- padding:3px;box-shadow:0 8px 24px #55d8ff44;overflow:hidden
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size:28px 28px;
+  pointer-events:none;
 }
-.gate-app-icon-in{width:100%;height:100%;border-radius:19px;background:#091322;display:grid;place-items:center;overflow:hidden}
-.gate-app-icon-in img{width:100%;height:100%;object-fit:cover;display:block}
-.gate-app-badge-title{font-size:20px;font-weight:900;color:var(--cyan);letter-spacing:.6px;margin-bottom:4px}
-.name-gate-card h2{margin:6px 0 6px;font-size:clamp(19px,4vw,24px)}
-.name-gate-card p{margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.45}
-.name-gate-input{
- width:100%;padding:12px 14px;border-radius:13px;
- border:1.5px solid var(--line);background:var(--panel-2);
- color:var(--text);font-size:15px;outline:none;margin-bottom:10px
+.hero-top{
+  position:relative;z-index:1;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
-.name-gate-input:focus{border-color:var(--cyan)}
-.otp-row{display:flex;gap:8px;margin-bottom:10px}
-.otp-row input{margin-bottom:0;flex:1}
-.otp-demo-box{
- display:none;background:#0c2e20;border:1px solid #42f59b88;color:#8cffc4;
- padding:8px 12px;border-radius:10px;font-size:12.5px;margin-bottom:10px;font-weight:700
+.hero-title{
+  margin:0;
+  font-size:clamp(26px,5.2vw,38px);
+  font-weight:900;
+  letter-spacing:0.4px;
+  line-height:1.1;
+  color:#fde047;
 }
-.gate-theme-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0 4px}
-@media(min-width:500px){.gate-theme-row{grid-template-columns:repeat(4,1fr)}}
-.gate-tbtn{
- border:1.5px solid var(--line);background:var(--panel-2);color:var(--text);
- border-radius:11px;padding:8px 6px;font-size:11px;font-weight:800;cursor:pointer
+.hero-sub{
+  margin:4px 0 0;
+  font-size:clamp(14px,2.8vw,17px);
+  font-weight:600;
+  color:#eef2ff;
 }
-.gate-tbtn.active{border-color:var(--cyan);box-shadow:0 0 0 2px #55d8ff33;color:var(--cyan)}
+.hero-controls{
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+}
+.hbtn{
+  border:1px solid rgba(255,255,255,0.28);
+  background:rgba(255,255,255,0.16);
+  color:#fff;
+  border-radius:12px;
+  padding:7px 12px;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+  backdrop-filter:blur(8px);
+  display:inline-flex;align-items:center;gap:5px;
+}
+.hbtn:hover{background:rgba(255,255,255,0.25)}
+.hbtn.unlocked{
+  background:#10b981;border-color:#6ee7b7;color:#052e16;
+}
+.hero-stats{
+  position:relative;z-index:1;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:16px 0 14px;
+}
+.hstat{
+  background:rgba(255,255,255,0.13);
+  border:1px solid rgba(255,255,255,0.22);
+  border-radius:14px;
+  padding:10px 12px;
+  backdrop-filter:blur(6px);
+}
+.hstat small{
+  display:block;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:0.5px;
+  color:#fde68a;
+  text-transform:uppercase;
+}
+.hstat b{
+  display:block;
+  font-size:clamp(13px,2.5vw,16px);
+  margin-top:3px;
+  color:#fff;
+}
+.hero-actions{
+  position:relative;z-index:1;
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+}
+.hero-pill-btn{
+  border:0;
+  border-radius:14px;
+  padding:10px 16px;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.hero-pill-btn.solid{background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.3)}
+.hero-pill-btn.ghost{background:transparent;color:#fff}
 
-/* Top Bar */
-.top{
- position:sticky;top:0;z-index:12;
- padding:10px 16px;background:var(--header-bg);
- backdrop-filter:blur(16px);border-bottom:1.5px solid var(--line);
- display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap
-}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{
- width:46px;height:46px;border-radius:13px;
- background:linear-gradient(135deg,#55d8ff,#9b6bff,#ffbe42);
- padding:2px;display:grid;place-items:center;overflow:hidden;flex:none
-}
-.logo-inner{width:100%;height:100%;border-radius:11px;background:#091322;overflow:hidden}
-.logo-inner img{width:100%;height:100%;object-fit:cover;display:block}
-.brand h1{font-size:18px;margin:0;letter-spacing:.3px}
-.brand small{color:var(--emerald);font-weight:800;font-size:9.5px;display:block}
-
-.top-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.theme-pill,.user-pill,.owner-pill{
- border:1px solid var(--line);background:var(--panel-2);color:var(--text);
- border-radius:11px;padding:7px 10px;font-size:11.5px;font-weight:800;cursor:pointer
-}
-.user-pill{border-color:#42f59b66;color:#8cffc4}
-.owner-pill{border-color:#357696;color:#7be3ff}
-.owner-pill.unlocked{border-color:#34a86e;background:#113c28;color:#7dffb3}
-.admin-plus{border:1px solid #55d8ff66;background:linear-gradient(135deg,#193352,#2c1e4a);color:#fff;border-radius:11px;width:36px;height:36px;font-size:18px;cursor:pointer}
-
-main{max-width:1160px;margin:0 auto;padding:16px 14px}
-.search-row{
- display:flex;gap:8px;align-items:center;flex-wrap:wrap;
- max-width:920px;margin:0 auto 12px;
-}
-.search{
- flex:1;min-width:210px;padding:12px 18px;
- border:1.5px solid var(--line);background:var(--panel);color:var(--text);
- border-radius:26px;font-size:14px;outline:none
-}
-.search:focus{border-color:var(--cyan)}
-.layout-toggle{
- display:flex;background:var(--panel);border:1.5px solid var(--line);
- border-radius:24px;padding:3px;gap:3px
-}
-.layout-toggle button{
- border:0;background:transparent;color:var(--muted);
- padding:7px 12px;border-radius:20px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap
-}
-.layout-toggle button.active{background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff}
-
-/* Quick Admin Direct Folder + Link Bar */
-.admin-quick-bar{
- display:none;background:var(--panel);border:1.5px dashed var(--amber);
- border-radius:16px;padding:12px;margin-bottom:14px
-}
-.admin-quick-grid{display:grid;grid-template-columns:1fr;gap:8px}
-@media(min-width:680px){.admin-quick-grid{grid-template-columns:1.2fr 1.6fr auto}}
-.admin-quick-bar input{
- width:100%;padding:9px 12px;border-radius:10px;
- border:1px solid var(--line);background:var(--panel-2);color:var(--text);font-size:13px
+/* Main Container */
+main{
+  max-width:1180px;
+  margin:0 auto;
+  padding:14px;
 }
 
-.tabs{display:flex;gap:7px;overflow:auto;margin:10px 0 14px;padding-bottom:4px}
-@media(min-width:900px){.tabs{flex-wrap:wrap;justify-content:center;overflow:visible}}
+/* 3 Quick Stat Cards */
+.quick-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-bottom:14px;
+}
+.qcard{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px 10px;
+  text-align:center;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  transition:transform .15s, border-color .15s;
+}
+.qcard:hover{transform:translateY(-2px);border-color:var(--primary)}
+.qcard.active{border:2px solid var(--primary)}
+.qicon{
+  width:46px;height:46px;
+  border-radius:14px;
+  margin:0 auto 8px;
+  display:grid;place-items:center;
+  color:#fff;
+  font-size:20px;
+  font-weight:900;
+}
+.qicon.all{background:linear-gradient(135deg,#4f46e5,#6366f1)}
+.qicon.live{background:linear-gradient(135deg,#059669,#10b981)}
+.qicon.saved{background:linear-gradient(135deg,#f97316,#ef4444)}
+.qcard b{font-size:13.5px;color:var(--text)}
+
+/* Community Banner */
+.community-bar{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:12px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  box-shadow:var(--shadow);
+  margin-bottom:16px;
+}
+.comm-left{display:flex;align-items:center;gap:12px;min-width:0}
+.comm-icon{
+  width:42px;height:42px;border-radius:12px;flex:none;
+  background:linear-gradient(135deg,#0ea5e9,#2563eb);
+  color:#fff;display:grid;place-items:center;font-size:19px;
+}
+.comm-left b{display:block;font-size:14.5px;color:var(--text)}
+.comm-left small{display:block;font-size:12px;color:var(--muted)}
+.join-btn{
+  background:#2563eb;color:#fff;border:0;border-radius:12px;
+  padding:9px 18px;font-weight:800;font-size:13px;cursor:pointer;flex:none;
+}
+
+/* Section Heading + Search + Chips */
+.sec-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 10px;
+}
+.sec-head h2{
+  margin:0;font-size:17px;font-weight:900;color:var(--text);
+  display:flex;align-items:center;gap:6px;
+}
+.sec-count{
+  font-size:12px;font-weight:900;color:var(--primary);letter-spacing:0.4px;
+}
+.search-box{
+  position:relative;margin-bottom:12px;
+}
+.search-box input{
+  width:100%;
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  border-radius:16px;
+  padding:13px 16px 13px 42px;
+  font-size:14.5px;
+  color:var(--text);
+  outline:none;
+  box-shadow:var(--shadow);
+}
+.search-box input:focus{border-color:var(--primary)}
+.search-box .s-ico{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:16px;pointer-events:none;
+}
+.chips{
+  display:flex;gap:8px;overflow:auto;padding-bottom:6px;margin-bottom:14px;
+}
 .chip{
- white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);
- border-radius:22px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer
+  white-space:nowrap;
+  background:var(--surface);
+  border:1px solid var(--line);
+  color:#334155;
+  border-radius:12px;
+  padding:8px 14px;
+  font-size:12.5px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 2px 8px rgba(18,24,43,0.03);
 }
-.chip.active{background:linear-gradient(135deg,#0ea5e9,#6366f1);border-color:transparent;color:#fff}
-.chip.free-chip.active{background:linear-gradient(135deg,#059669,#10b981)}
-.chip.fav-chip.active{background:linear-gradient(135deg,#db2777,#f43f5e)}
-
-/* Cards Container — One Line OR Multi Grid */
-.cards{display:flex;flex-direction:column;gap:10px}
-.cards.grid-mode{
- display:grid;
- grid-template-columns:repeat(2, minmax(0, 1fr));
- gap:10px;
-}
-@media(min-width:720px){.cards.grid-mode{grid-template-columns:repeat(3, minmax(0, 1fr));}}
-@media(min-width:1024px){.cards.grid-mode{grid-template-columns:repeat(4, minmax(0, 1fr));}}
-
-.card{
- width:100%;border-radius:18px;padding:11px 14px;
- background:var(--panel);border:1.5px solid var(--line);
- box-shadow:0 5px 16px rgba(0,0,0,.14);
- display:flex;flex-direction:column;gap:8px;
- transition:transform .15s, border-color .15s
-}
-.card:hover{transform:translateY(-1px);border-color:var(--cyan)}
-.card.is-hidden-folder{opacity:0.65;border-style:dashed;border-color:var(--amber)}
-
-.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.cards.grid-mode .card-top{flex-direction:column;text-align:center;gap:8px}
-
-.avatar{
- width:50px;height:50px;flex:none;border-radius:14px;
- background:#091322;border:1.5px solid var(--line);
- overflow:hidden;padding:2px;display:grid;place-items:center
-}
-.cards.grid-mode .avatar{width:64px;height:64px}
-.avatar img{width:100%;height:100%;object-fit:cover;border-radius:11px;display:block}
-
-.details{min-width:0;flex:1}
-.details h4{
- font-size:15px;margin:0;color:var(--text);
- display:flex;align-items:center;gap:6px;flex-wrap:wrap;
- word-break:break-word
-}
-.cards.grid-mode .details h4{justify-content:center;font-size:13.5px}
-
-.quick-links-row{
- display:flex;gap:6px;flex-wrap:wrap;margin-top:6px
-}
-.cards.grid-mode .quick-links-row{justify-content:center}
-.qlink{
- font-size:11px;font-weight:700;padding:4px 9px;border-radius:8px;
- background:var(--panel-2);border:1px solid var(--line);
- color:var(--cyan);text-decoration:none
-}
-.qlink:hover{border-color:var(--cyan)}
-
-.arrow-group{display:flex;align-items:center;gap:5px;flex:none;flex-wrap:wrap;justify-content:center}
-.fav-btn{
- border:1px solid var(--line);background:var(--panel-2);color:#ff6ec7;
- width:32px;height:32px;border-radius:50%;font-size:14px;cursor:pointer;display:grid;place-items:center
-}
-.fav-btn.is-fav{background:#47142b;border-color:#ff6ec7}
-.arrow{
- border:1px solid var(--cyan);background:var(--panel-2);color:var(--cyan);
- width:34px;height:34px;border-radius:50%;font-size:19px;cursor:pointer;
- display:grid;place-items:center;text-decoration:none;font-weight:900
-}
-.mini-ctrl{
- border:1px solid #f59e0b88;background:#f59e0b22;color:var(--amber);
- border-radius:8px;padding:4px 7px;font-size:10.5px;font-weight:700;cursor:pointer
-}
-.mini-del{
- border:1px solid #75273d;background:#3d1522;color:#ff9eb5;
- border-radius:8px;padding:4px 7px;font-size:10.5px;font-weight:700;cursor:pointer
+.chip.active{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#fff;
 }
 
-/* Panels & Modals */
-.panel-box{
- border-radius:18px;border:1.5px solid var(--line);
- background:var(--panel);margin-bottom:14px;overflow-x:auto
+/* 3-Column Responsive Grid (Pic 1 Exact Style) */
+.grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
 }
-.panel-inner{padding:16px}
-.panel-inner h3{margin:0 0 10px;color:var(--cyan);font-size:16px}
-.dir-table{width:100%;border-collapse:collapse;font-size:12.5px}
-.dir-table th,.dir-table td{border:1px solid var(--line);padding:8px;text-align:left}
-.dir-table th{background:var(--panel-2);color:var(--cyan)}
+@media(min-width:600px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:920px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+}
 
-.overlay{display:none;position:fixed;inset:0;z-index:30;background:rgba(2,6,13,.85);backdrop-filter:blur(7px);padding:16px;overflow:auto}
-.modal{max-width:680px;margin:3vh auto;border-radius:20px;border:1.5px solid var(--cyan);background:var(--panel);box-shadow:0 18px 48px rgba(0,0,0,.55)}
+.app-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:14px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+  transition:transform .16s ease, box-shadow .16s ease;
+}
+.app-card::before{
+  content:"";
+  position:absolute;
+  top:0;left:0;right:0;height:4px;
+  background:var(--accent, var(--primary));
+}
+.app-card:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-lg);
+}
+.card-top{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+}
+.app-logo{
+  width:52px;height:52px;border-radius:14px;overflow:hidden;flex:none;
+  border:1px solid var(--line);background:#0f172a;display:grid;place-items:center;
+}
+.app-logo img{width:100%;height:100%;object-fit:cover;display:block}
+.top-badges{display:flex;align-items:center;gap:6px}
+.s1-pill{
+  font-size:10.5px;font-weight:800;
+  color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;
+  border-radius:999px;padding:3px 8px;display:inline-flex;align-items:center;gap:3px;
+}
+.heart-btn{
+  border:0;background:transparent;font-size:18px;cursor:pointer;padding:2px 4px;line-height:1;
+}
+.card-mid h3{
+  margin:0 0 3px;font-size:16px;font-weight:900;color:var(--text);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.card-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.card-cat{
+  font-size:12px;color:var(--muted);font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.range-pill{
+  font-size:10.5px;font-weight:800;
+  padding:2px 7px;border-radius:7px;flex:none;
+  background:var(--pill-bg,#eef2ff);color:var(--pill-fg,#4f46e5);
+}
+.card-desc{
+  margin:4px 0 0;font-size:11.5px;color:#475569;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.card-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:8px;
+  align-items:center;
+  margin-top:auto;
+}
+.btn-s1{
+  background:var(--primary);color:#fff;border:0;border-radius:10px;
+  padding:8px 10px;font-size:12.5px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+}
+.btn-s2{
+  background:#f8fafc;color:#1e293b;border:1px solid var(--line);border-radius:10px;
+  padding:8px 10px;font-size:12.5px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+}
+.btn-more{
+  background:#f8fafc;color:#334155;border:1px solid var(--line);border-radius:10px;
+  padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;
+  white-space:nowrap;
+}
+.btn-s1:hover{background:#4338ca}
+.btn-s2:hover,.btn-more:hover{background:#eef2ff;border-color:#c7d2fe}
+
+/* Floating Bottom Navigation (Pic 1 Style) */
+.bottom-nav{
+  position:fixed;
+  bottom:12px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:20;
+  width:min(540px, calc(100% - 24px));
+  background:rgba(255,255,255,0.95);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:6px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:4px;
+  box-shadow:0 12px 34px rgba(18,24,43,0.16);
+  backdrop-filter:blur(12px);
+}
+.bnav-btn{
+  border:0;background:transparent;color:var(--muted);
+  border-radius:16px;padding:7px 4px;font-size:11px;font-weight:800;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.bnav-btn span{font-size:17px;line-height:1}
+.bnav-btn.active{background:#eef2ff;color:var(--primary)}
+
+/* Modals */
+.overlay{
+  display:none;position:fixed;inset:0;z-index:50;
+  background:rgba(15,23,42,0.62);backdrop-filter:blur(6px);
+  padding:16px;overflow:auto;
+}
+.modal{
+  max-width:620px;margin:4vh auto;background:var(--surface);
+  border-radius:22px;border:1px solid var(--line);
+  box-shadow:var(--shadow-lg);overflow:hidden;
+}
+.modal-head{
+  padding:16px 18px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.modal-head h3{margin:0;font-size:17px;font-weight:900}
+.close-btn{
+  border:1px solid var(--line);background:#f8fafc;color:#334155;
+  border-radius:10px;width:34px;height:34px;font-weight:900;cursor:pointer;
+}
 .modal-body{padding:18px}
-.modalhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.modal h3{margin:0;font-size:17px}
-.close{border:1px solid var(--line);background:var(--panel-2);color:var(--text);border-radius:10px;padding:5px 10px;cursor:pointer}
-
-.field{display:grid;gap:4px;margin:9px 0}
-.field label{font-size:12px;color:var(--muted);font-weight:600}
-.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--panel-2);color:var(--text)}
-
-.primary,.secondary,.emerald-btn,.danger-btn{
- border:0;border-radius:11px;padding:9px 13px;font-weight:800;cursor:pointer;font-size:12.5px;text-decoration:none;display:inline-flex;align-items:center;gap:5px
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:800;color:#334155;margin-bottom:5px}
+.field input,.field select,.field textarea{
+  width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);
+  background:#f8fafc;color:var(--text);font-size:14px;outline:none;
 }
-.primary{background:linear-gradient(90deg,#38bdf8,#818cf8);color:#06131e}
-.emerald-btn{background:linear-gradient(90deg,#34d399,#6ee7b7);color:#051f12}
-.secondary{background:var(--panel-2);color:var(--text);border:1px solid var(--line)}
-.danger-btn{background:#3d1522;color:#ff9eb5;border:1px solid #75273d}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-
-.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
-.theme-card{padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--text);cursor:pointer;font-weight:700;font-size:12.5px}
-.theme-card.active{border-color:var(--cyan);box-shadow:0 0 0 2px #55d8ff33}
-
-.folder-list{display:grid;gap:9px;margin-top:12px}
-.folder-item{
- display:flex;align-items:center;justify-content:space-between;gap:10px;
- padding:11px 12px;border-radius:13px;background:var(--panel-2);border:1px solid var(--line);flex-wrap:wrap
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);background:#fff}
+.grid-2{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:500px){.grid-2{grid-template-columns:1fr 1fr}}
+.primary-btn{
+  background:var(--primary);color:#fff;border:0;border-radius:12px;
+  padding:10px 16px;font-weight:800;font-size:13.5px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
 }
-.folder-text b{display:block;font-size:13.5px}
-.folder-text small{font-size:11px;color:var(--muted)}
-.badge-btn{font-size:11px;padding:5px 9px;border-radius:8px;text-decoration:none;border:1px solid #357696;background:#12334a;color:#7be3ff;cursor:pointer;font-weight:700}
-.badge-del{border-color:#75273d;background:#38121c;color:#ff9eb5}
-.badge-book{border-color:#267a52;background:#103825;color:#82ffc2}
-
-.readme-box{
- background:var(--panel-2);border:1.5px solid #a855f766;border-radius:12px;padding:13px;
- font-size:13px;line-height:1.6;color:var(--text);white-space:pre-wrap;max-height:52vh;overflow:auto
+.secondary-btn{
+  background:#f1f5f9;color:#1e293b;border:1px solid var(--line);border-radius:12px;
+  padding:10px 16px;font-weight:800;font-size:13.5px;cursor:pointer;
 }
-.contact-card{
- background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px;
- display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap
+.danger-btn{
+  background:#fef2f2;color:#dc2626;border:1px solid #fecaca;border-radius:12px;
+  padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer;
 }
-
-/* Bottom Navigation with Contact Icon as Last Item */
-.bottom{
- position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:10;
- width:min(700px,calc(100% - 16px));display:flex;gap:3px;padding:5px;
- background:var(--header-bg);border:1.5px solid var(--line);border-radius:26px;
- box-shadow:0 10px 30px rgba(0,0,0,.35);backdrop-filter:blur(16px)
+.readme-pre{
+  background:#f8fafc;border:1px solid var(--line);border-radius:12px;
+  padding:12px;white-space:pre-wrap;font-size:13px;line-height:1.6;color:#1e293b;
+  max-height:240px;overflow:auto;
 }
-.bottom button{flex:1;border:0;background:transparent;color:var(--muted);border-radius:20px;padding:7px 2px;font-size:10px;font-weight:700;cursor:pointer}
-@media(min-width:680px){.bottom button{font-size:11.5px;padding:8px 6px}}
-.bottom button.active{background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff}
-.bottom b{display:block;font-size:15px;margin-bottom:1px}
-
-footer{text-align:center;padding:18px;color:var(--muted);font-size:11.5px}
+.detail-links{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.empty{
+  grid-column:1/-1;background:var(--surface);border:1px dashed var(--line);
+  border-radius:18px;padding:34px 16px;text-align:center;color:var(--muted);font-weight:700;
+}
 </style>
 </head>
 <body>
 
-<!-- One-Time Student Name + Phone Number + OTP Verification Gate -->
-<div class="name-gate" id="studentNameGate" style="display:none">
- <div class="name-gate-card">
-  <div class="gate-app-icon-box">
-   <div class="gate-app-icon-in" id="gateAppIconPreview"></div>
-  </div>
-  <div class="gate-app-badge-title">VIKRANT STUDY</div>
-  <h2>One-Time Verification</h2>
-  <p>एक बार अपना <b>नाम</b>, <b>फ़ोन नंबर</b> और <b>OTP</b> सत्यापित करें। यह केवल एक बार पूछा जाएगा।</p>
-  <form onsubmit="submitOtpVerification(event)">
-   <input id="gateNameInput" class="name-gate-input" type="text" required placeholder="पूरा नाम (जैसे: Vikrant Kumar)">
-   <div class="otp-row">
-    <input id="gatePhoneInput" class="name-gate-input" type="tel" pattern="[0-9]{10}" maxlength="10" required placeholder="10 अंकों का फ़ोन नंबर">
-    <button type="button" class="emerald-btn" onclick="sendDemoOtp()" style="white-space:nowrap">Send OTP</button>
-   </div>
-   <div class="otp-demo-box" id="otpDemoBox"></div>
-   <input id="gateOtpInput" class="name-gate-input" type="text" inputmode="numeric" maxlength="6" required placeholder="6 अंकों का OTP दर्ज करें">
-   <button type="submit" class="primary" style="width:100%;justify-content:center;padding:12px;font-size:14.5px">Verify &amp; Enter →</button>
-  </form>
-  <div style="margin-top:12px;font-size:11px;color:var(--muted);font-weight:700">🎨 Theme चुनें:</div>
-  <div class="gate-theme-row" id="gateThemeChoices">
-   <button type="button" class="gate-tbtn" data-t="dark" onclick="setAppTheme('dark')">🌌 Dark</button>
-   <button type="button" class="gate-tbtn" data-t="royal" onclick="setAppTheme('royal')">👑 Royal</button>
-   <button type="button" class="gate-tbtn" data-t="emerald" onclick="setAppTheme('emerald')">🌿 Emerald</button>
-   <button type="button" class="gate-tbtn" data-t="light" onclick="setAppTheme('light')">☀️ Light</button>
-  </div>
- </div>
-</div>
+<!-- Hero Banner (Pic 1 Style) -->
+<div class="hero-wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <div>
+        <h1 class="hero-title">VIKRANT STUDY</h1>
+        <p class="hero-sub">S1 &amp; Category Wise. All Apps, Books &amp; Direct Links</p>
+      </div>
+      <div class="hero-controls">
+        <button class="hbtn" type="button" onclick="openAddAppModal()">＋ Add Link / App</button>
+        <button class="hbtn" type="button" onclick="downloadReadme()">📘 README.md</button>
+        <button class="hbtn" id="adminBtn" type="button" onclick="toggleAdminLock()">🔒 Admin</button>
+      </div>
+    </div>
 
-<header class="top">
- <div class="brand">
-  <div class="logo"><div class="logo-inner" id="mainBrandLogo"></div></div>
-  <div>
-   <h1>VIKRANT <span style="color:var(--cyan)">STUDY</span></h1>
-   <small>● NO DATA LOSS • FIREBASE READY</small>
-  </div>
- </div>
- <div class="top-controls">
-  <button class="theme-pill" type="button" onclick="openReadmeModal()">📘 README</button>
-  <button class="theme-pill" type="button" onclick="openThemeModal()">🎨 Customize</button>
-  <button class="user-pill" id="userAuthBtn" type="button" onclick="openStudentProfileModal()">👤 User</button>
-  <button class="owner-pill" id="ownerBtn" type="button" onclick="toggleOwnerMode()">🔒 Admin</button>
-  <button class="admin-plus" id="topAddBtn" type="button" style="display:none" title="नया फ़ोल्डर बनाएँ" onclick="openNewBatchModal()">＋</button>
- </div>
-</header>
+    <div class="hero-stats">
+      <div class="hstat">
+        <small>S1 &amp; S2 LIVE</small>
+        <b id="statLive">0 Live Apps</b>
+      </div>
+      <div class="hstat">
+        <small>CATEGORIES</small>
+        <b id="statCats">0 Categories</b>
+      </div>
+      <div class="hstat">
+        <small>NO KEY</small>
+        <b>1-Tap Direct Open</b>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <button class="hero-pill-btn solid" type="button" onclick="setCategory('all')">🧭 Browse All Categories</button>
+      <button class="hero-pill-btn ghost" type="button" onclick="setViewMode('live')">📡 Live S1 Servers (<span id="liveBtnCount">0</span>)</button>
+    </div>
+  </section>
+</div>
 
 <main>
- <div class="search-row">
-  <input id="search" class="search" type="search" placeholder="ऐप या फ़ोल्डर का नाम खोजें..." oninput="render()">
-  <div class="layout-toggle" title="View Layout">
-   <button type="button" id="btnViewOne" class="active" onclick="setLayoutMode('list')">☰ One Line</button>
-   <button type="button" id="btnViewGrid" onclick="setLayoutMode('grid')">⊞ Multi Line</button>
+  <!-- 3 Quick Cards -->
+  <div class="quick-cards">
+    <div class="qcard active" id="qcAll" onclick="setViewMode('all')">
+      <div class="qicon all">📚</div>
+      <b>All (<span id="qcAllCount">0</span>)</b>
+    </div>
+    <div class="qcard" id="qcLive" onclick="setViewMode('live')">
+      <div class="qicon live">📡</div>
+      <b>Live S1 (<span id="qcLiveCount">0</span>)</b>
+    </div>
+    <div class="qcard" id="qcSaved" onclick="setViewMode('saved')">
+      <div class="qicon saved">♡</div>
+      <b>Saved (<span id="qcSavedCount">0</span>)</b>
+    </div>
   </div>
- </div>
 
- <!-- Admin Direct Folder Name & Link Add Bar -->
- <div class="admin-quick-bar" id="adminQuickBar">
-  <form class="admin-quick-grid" onsubmit="adminQuickAddFolder(event)">
-   <input id="aqName" required placeholder="नया Folder Name (जैसे: Train Radar)">
-   <input id="aqLink" type="url" required placeholder="Direct Link (https://...)">
-   <button type="submit" class="emerald-btn">+ Direct Add</button>
-  </form>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-   <button type="button" class="mini-ctrl" onclick="setAllAppsLock(true)">🔒 Lock All Apps</button>
-   <button type="button" class="mini-ctrl" style="border-color:#42f59b88;background:#0c2e20;color:#8cffc4" onclick="setAllAppsLock(false)">🔓 Unlock All Apps</button>
+  <!-- Community Banner -->
+  <div class="community-bar">
+    <div class="comm-left">
+      <div class="comm-icon">✈️</div>
+      <div>
+        <b>Official Vikrant Study Community</b>
+        <small>Live portal updates, PDFs &amp; support</small>
+      </div>
+    </div>
+    <a class="join-btn" href="https://t.me/" target="_blank" rel="noopener">JOIN</a>
   </div>
- </div>
 
- <div class="tabs" id="filters">
-  <button class="chip active" type="button" data-filter="all">🌟 All</button>
-  <button class="chip free-chip" type="button" data-filter="FREE_BATCHES">🆓 Free</button>
-  <button class="chip fav-chip" type="button" data-filter="FAV_BATCHES">❤️ Saved</button>
-  <button class="chip" type="button" data-filter="Government Exams">UPSC / BPSC / RLY</button>
-  <button class="chip" type="button" data-filter="School">Class 10 &amp; 12</button>
-  <button class="chip" type="button" data-filter="Lucent Books">Lucent</button>
-  <button class="chip" type="button" data-filter="Other">Other</button>
- </div>
+  <!-- Category Header & Search -->
+  <div class="sec-head">
+    <h2>✨ Category-Wise Platforms</h2>
+    <span class="sec-count"><span id="visibleCount">0</span> APPS</span>
+  </div>
 
- <section class="cards" id="cards"></section>
- <section id="booksSection" style="display:none"></section>
- <section id="postsSection" style="display:none"></section>
- <section id="contactSection" style="display:none"></section>
+  <div class="search-box">
+    <span class="s-ico">🔍</span>
+    <input id="searchInput" type="search" placeholder="Search Vikrant Study, Seva Center, TrainRadar, UPSC, BPSC, Lucent, PW..." oninput="render()">
+  </div>
+
+  <!-- Category Filter Chips -->
+  <div class="chips" id="catChips"></div>
+
+  <!-- 3-Column App Cards Grid -->
+  <section class="grid" id="appGrid"></section>
 </main>
 
-<footer id="mainFooter">VIKRANT STUDY • All-in-One Learning Hub</footer>
-
-<!-- Bottom Navigation (Last Icon = My Contact Details & README) -->
-<nav class="bottom" aria-label="मुख्य नेविगेशन">
- <button class="active" id="navBatches" type="button" onclick="switchSection('batches')"><b>⌂</b>Apps</button>
- <button id="navBooks" type="button" onclick="switchSection('books')"><b>📚</b>Books</button>
- <button id="navPosts" type="button" onclick="switchSection('posts')"><b>🔗</b>Links</button>
- <button id="navContact" type="button" onclick="switchSection('contact')"><b>☎️</b>Contact</button>
+<!-- Floating Bottom Navigation -->
+<nav class="bottom-nav" aria-label="Bottom Navigation">
+  <button class="bnav-btn active" id="bnHome" type="button" onclick="setViewMode('all')"><span>⌂</span>HOME</button>
+  <button class="bnav-btn" id="bnSaved" type="button" onclick="setViewMode('saved')"><span>♡</span>SAVED (<span id="bnSavedCount">0</span>)</button>
+  <button class="bnav-btn" id="bnLinks" type="button" onclick="openAddAppModal()"><span>＋</span>ADD LINK</button>
+  <button class="bnav-btn" id="bnTg" type="button" onclick="window.open('https://t.me/','_blank')"><span>✈️</span>TELEGRAM</button>
 </nav>
 
-<!-- Customize / Theme / Icon / BG Modal -->
-<div class="overlay" id="themeOverlay">
- <div class="modal" style="max-width:480px">
-  <div class="modal-body">
-   <div class="modalhead"><h3>🎨 App Customize &amp; Theme</h3><button class="close" onclick="closeThemeModal()">✕</button></div>
-   <div class="theme-grid">
-    <button type="button" class="theme-card" data-t="dark" onclick="setAppTheme('dark')">🌌 Cosmic Dark</button>
-    <button type="button" class="theme-card" data-t="royal" onclick="setAppTheme('royal')">👑 Royal Gold</button>
-    <button type="button" class="theme-card" data-t="emerald" onclick="setAppTheme('emerald')">🌿 Emerald</button>
-    <button type="button" class="theme-card" data-t="light" onclick="setAppTheme('light')">☀️ Clean Light</button>
-   </div>
-   <div class="field">
-    <label>📱 Layout Style (One Line / Multi Line)</label>
-    <select id="themeLayoutSelect" onchange="setLayoutMode(this.value)">
-     <option value="list">☰ One Line (1 App per row)</option>
-     <option value="grid">⊞ Multi Line (Grid view)</option>
-    </select>
-   </div>
-   <div class="field">
-    <label>🖼️ Custom App Icon URL</label>
-    <input id="customAppIconInput" placeholder="https://... (खाली = Default Icon)">
-   </div>
-   <div class="field">
-    <label>🌄 Custom Background Image URL</label>
-    <input id="customBgInput" placeholder="https://...">
-   </div>
-   <div class="actions">
-    <button type="button" class="primary" onclick="saveCustomBg()">✓ Save</button>
-    <button type="button" class="secondary" onclick="clearCustomBg()">🔄 Reset</button>
-   </div>
-  </div>
- </div>
-</div>
-
-<!-- Student Profile Modal -->
-<div class="overlay" id="profileOverlay">
- <div class="modal" style="max-width:440px">
-  <div class="modal-body">
-   <div class="modalhead"><h3>👤 Verified Profile</h3><button class="close" onclick="closeProfileModal()">✕</button></div>
-   <form onsubmit="saveProfileEdit(event)">
-    <div class="field"><label>Name</label><input id="profNameInp" required></div>
-    <div class="field"><label>Phone Number (Verified)</label><input id="profPhoneInp" readonly style="opacity:.75"></div>
-    <div class="actions">
-     <button type="submit" class="primary">✓ Update Name</button>
-     <button type="button" class="danger-btn" onclick="resetOtpVerification()">Re-verify Phone</button>
-    </div>
-   </form>
-  </div>
- </div>
-</div>
-
-<!-- Admin Add New Batch / Folder Modal -->
-<div class="overlay" id="newBatchOverlay">
- <div class="modal">
-  <div class="modal-body">
-   <div class="modalhead"><h3>👑 नया फ़ोल्डर जोड़ें (Admin)</h3><button class="close" onclick="closeNewBatchModal()">✕</button></div>
-   <form onsubmit="createNewBatch(event)">
-    <div class="field"><label>Folder / App Name *</label><input id="nbName" required placeholder="जैसे: My Study Folder"></div>
-    <div class="field"><label>Direct Link (https://...)</label><input id="nbDriveUrl" type="url" placeholder="https://..."></div>
-    <div class="field"><label>Extra Link (Optional)</label><input id="nbExtraUrl" type="url" placeholder="https://..."></div>
-    <div class="field"><label>Category</label>
-     <select id="nbCat">
-      <option>Other</option>
-      <option>Government Exams</option>
-      <option>School</option>
-      <option>Lucent Books</option>
-      <option>JEE / NEET</option>
-     </select>
-    </div>
-    <div class="field"><label>Free / Regular</label>
-     <select id="nbIsFree">
-      <option value="true">🆓 Free</option>
-      <option value="false">📘 Regular</option>
-     </select>
-    </div>
-    <div class="actions"><button class="primary" type="submit">Save Folder</button></div>
-   </form>
-  </div>
- </div>
-</div>
-
-<!-- Admin Edit Folder Modal -->
+<!-- App Detail + README + Admin Edit Modal -->
 <div class="overlay" id="detailOverlay">
- <div class="modal" id="detailModal"></div>
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="dtTitle">App Details</h3>
+      <button class="close-btn" type="button" onclick="closeModal('detailOverlay')">✕</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+  </div>
 </div>
 
-<!-- README Modal -->
-<div class="overlay" id="readmeOverlay">
- <div class="modal" style="max-width:640px">
-  <div class="modal-body">
-   <div class="modalhead"><h3>📘 README.md</h3><button class="close" onclick="closeReadmeModal()">✕</button></div>
-   <div class="readme-box" id="readmeBox"></div>
-   <div class="actions">
-    <button type="button" class="emerald-btn" onclick="downloadReadmeMd()">📥 Download README.md</button>
-   </div>
+<!-- Add New App / Direct Link Modal -->
+<div class="overlay" id="addOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>＋ नया App / Direct Link जोड़ें</h3>
+      <button class="close-btn" type="button" onclick="closeModal('addOverlay')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form onsubmit="saveNewApp(event)">
+        <div class="grid-2">
+          <div class="field">
+            <label>App / Portal का नाम *</label>
+            <input id="newTitle" required placeholder="जैसे: SSC Notes Portal">
+          </div>
+          <div class="field">
+            <label>श्रेणी (Category) *</label>
+            <select id="newCat">
+              <option>Portals &amp; Seva</option>
+              <option>UPSC / BPSC</option>
+              <option>SSC / Govt / Railway</option>
+              <option>Boards &amp; School</option>
+              <option>Lucent Books</option>
+              <option>JEE / NEET &amp; Defence</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>S1 Link (Primary URL / HTML File) *</label>
+            <input id="newS1" required placeholder="https://... या file.html">
+          </div>
+          <div class="field">
+            <label>S2 Link (Backup / Drive URL)</label>
+            <input id="newS2" placeholder="https://drive.google.com/...">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Badge Label (जैसे: S1-S10)</label>
+            <input id="newRange" placeholder="S1-S5" value="S1-S2">
+          </div>
+          <div class="field">
+            <label>Short Extra Count (जैसे: +5)</label>
+            <input id="newExtra" placeholder="+3" value="+2">
+          </div>
+        </div>
+        <div class="field">
+          <label>Short Description *</label>
+          <input id="newDesc" required placeholder="नोट्स, क्लासेस, PYQ और डायरेक्ट लिंक">
+        </div>
+        <div class="field">
+          <label>📘 README.md Notes</label>
+          <textarea id="newReadme" rows="3" placeholder="# Portal Name&#10;यहाँ README विवरण लिखें..."></textarea>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+          <button class="secondary-btn" type="button" onclick="closeModal('addOverlay')">बंद करें</button>
+          <button class="primary-btn" type="submit">✓ Save &amp; Add App</button>
+        </div>
+      </form>
+    </div>
   </div>
- </div>
 </div>
 
 <script>
 "use strict";
 
-/* Preserved Existing Storage Keys — ZERO DATA LOSS */
-const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.firebaseio.com";
-const OWNER_PIN_KEY = "vs_owner_pin_secure_v1";
-const OWNER_STATE_KEY = "vs_is_owner_secure_v1";
-const LOCAL_BATCHES_KEY = "vs_local_batches_html_v7";
-const LOCAL_BOOKS_KEY = "vs_local_books_merged_v4";
-const DIRECT_FILES_KEY = "vs_direct_files_readme_v1";
-const FAV_BATCHES_KEY = "vs_favourite_batches_v1";
-const STUDENT_NAME_KEY = "vs_front_student_name_v1";
-const STUDENT_PHONE_KEY = "vs_verified_phone_v1";
-const STUDENT_OTP_OK_KEY = "vs_otp_verified_v1";
-const THEME_KEY = "vs_app_theme_v1";
-const LAYOUT_KEY = "vs_layout_mode_v1";
-const BG_PIC_KEY = "vs_custom_bg_pic_v1";
-const APP_ICON_KEY = "vs_custom_app_icon_v1";
-const CONTACT_KEY = "vs_my_contact_details_v1";
-
-const SEVA_CENTER_URL = "https://vikrant440.github.io/Vikrant-Digital-Seva-Center/";
-const TRAIN_RADAR_URL = "https://trainradar.co.in/";
-
-function makeIconSvg(name, bg1, bg2, accent){
- const clean = String(name || "VS").replace(/[<>&"]/g, "");
- const words = clean.split(/\s+/).filter(Boolean);
- let l1 = clean, l2 = "";
- if (clean.length > 9 && words.length >= 2) { l1 = words[0]; l2 = words.slice(1).join(" ").slice(0,10); }
- else if (clean.length > 10) { l1 = clean.slice(0,8); l2 = clean.slice(8,16); }
- const f1 = l1.length > 8 ? 11 : (l1.length > 6 ? 13 : 16);
- const f2 = l2.length > 8 ? 10 : 12;
- const txt = l2
-  ? `<text x="50" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${f1}" fill="#fff">${l1}</text>
-     <text x="50" y="65" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${f2}" fill="${accent}">${l2}</text>`
-  : `<text x="50" y="56" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${f1}" fill="#fff">${l1}</text>`;
- const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
-  <rect width="100" height="100" rx="20" fill="url(#g)"/>
-  <rect x="6" y="6" width="88" height="88" rx="16" fill="none" stroke="${accent}" stroke-width="2.5" stroke-opacity="0.65"/>
-  ${txt}</svg>`;
- return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
-}
-
-const DEFAULT_VS_ICON = makeIconSvg("VIKRANT STUDY", "#1e1b4b", "#0f766e", "#38bdf8");
-
-const APP_COLORS = {
- "vikrant-study": ["#1e1b4b", "#312e81", "#38bdf8"],
- "vikrant-digital-seva-center": ["#064e3b", "#0f766e", "#42f59b"],
- "upsc-study": ["#1e3a8a", "#312e81", "#60a5fa"],
- "bpsc-study": ["#7c2d12", "#b45309", "#fde047"],
- "lucent-gk": ["#7f1d1d", "#dc2626", "#fbbf24"],
- "lucent-science": ["#065f46", "#059669", "#6ee7b7"],
- "lucent-vastunisth": ["#4c1d95", "#7c3aed", "#c4b5fd"],
- "upsc-new-papers": ["#0f172a", "#334155", "#38bdf8"],
- "bpsc-exam": ["#14532d", "#15803d", "#fde047"],
- "railway-all-exams": ["#1d4ed8", "#0369a1", "#7dd3fc"],
- "class-10-12-pyq": ["#581c87", "#9333ea", "#f472b6"],
- "target-board": ["#9d174d", "#db2777", "#fde047"],
- "career-will": ["#0c4a6e", "#0284c7", "#7dd3fc"],
- "physics-wallah": ["#18181b", "#4c1d95", "#38bdf8"],
- "utkarsh-class": ["#9a3412", "#ea580c", "#fed7aa"],
- "mission-jeet": ["#065f46", "#10b981", "#a7f3d0"],
- "rwa": ["#92400e", "#d97706", "#fef08a"],
- "vidykul": ["#1e40af", "#2563eb", "#93c5fd"],
- "pw-books": ["#3f3f46", "#18181b", "#fbbf24"],
- "khan-global": ["#115e59", "#0d9488", "#5eead4"],
- "gyan-bindu": ["#581c87", "#7e22ce", "#e9d5ff"],
- "study-iq": ["#1e3a8a", "#1d4ed8", "#93c5fd"],
- "unacademy": ["#064e3b", "#059669", "#34d399"]
-};
-
-function getAppIconSrc(b){
- const custom = safeUrl(b.logoUrl || "");
- if (custom) return custom;
- const c = APP_COLORS[b.slug] || ["#1e1b4b", "#0f172a", "#55d8ff"];
- return makeIconSvg(b.name, c[0], c[1], c[2]);
-}
-
-/* 1st: VIKRANT STUDY, 2nd: Vikrant Digital Seva Center (with both links) */
-const defaultBatches = [
- { slug: "vikrant-study", htmlFile: "vikrant-study.html", isFree: true, name: "VIKRANT STUDY", category: "Other", driveUrl: "https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS", extraLinks: [], items: [] },
- { slug: "vikrant-digital-seva-center", htmlFile: "vikrant-digital-seva-center.html", isFree: true, name: "Vikrant Digital Seva Center", category: "Other", driveUrl: SEVA_CENTER_URL, extraLinks: [{ label: "Train Radar", url: TRAIN_RADAR_URL }], items: [] },
- { slug: "upsc-study", htmlFile: "upsc-study.html", isFree: true, name: "UPSC STUDY", category: "Government Exams", driveUrl: "https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS", items: [] },
- { slug: "bpsc-study", htmlFile: "bpsc-study.html", isFree: true, name: "BPSC STUDY", category: "Government Exams", driveUrl: "https://drive.google.com/drive/", items: [] },
- { slug: "lucent-gk", htmlFile: "lucent-gk.html", isFree: true, name: "Lucent GK", category: "Lucent Books", driveUrl: "https://drive.google.com/drive/", items: [] },
- { slug: "lucent-science", htmlFile: "lucent-science.html", isFree: true, name: "Lucent General Science", category: "Lucent Books", driveUrl: "https://drive.google.com/drive/", items: [] },
- { slug: "lucent-vastunisth", htmlFile: "lucent-vastunisth.html", isFree: true, name: "Lucent Vastunisth", category: "Lucent Books", driveUrl: "https://drive.google.com/drive/", items: [] },
- { slug: "upsc-new-papers", htmlFile: "upsc-new-papers.html", isFree: true, name: "UPSC New Papers", category: "Government Exams", driveUrl: "https://www.upsc.gov.in/examinations/previous-question-papers", items: [] },
- { slug: "bpsc-exam", htmlFile: "bpsc-exam.html", isFree: true, name: "BPSC Exam & PYQ", category: "Government Exams", driveUrl: "https://bpsc.bihar.gov.in/hi/question-booklets-2/", items: [] },
- { slug: "railway-all-exams", htmlFile: "railway-all-exams.html", isFree: true, name: "Railway All Exams", category: "Government Exams", driveUrl: "https://drive.google.com/drive/", items: [] },
- { slug: "class-10-12-pyq", htmlFile: "class-10-12-pyq.html", isFree: true, name: "Class 10 & 12 PYQ", category: "School", driveUrl: "https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1", items: [] },
- { slug: "target-board", htmlFile: "target-board.html", isFree: false, name: "TARGET BOARD", category: "School", driveUrl: "", items: [] },
- { slug: "career-will", htmlFile: "career-will.html", isFree: false, name: "Career Will", category: "Government Exams", driveUrl: "", items: [] },
- { slug: "physics-wallah", htmlFile: "physics-wallah.html", isFree: false, name: "Physics Wallah", category: "School", driveUrl: "", items: [] },
- { slug: "utkarsh-class", htmlFile: "utkarsh-class.html", isFree: false, name: "UTKARSH CLASS", category: "School", driveUrl: "", items: [] },
- { slug: "mission-jeet", htmlFile: "mission-jeet.html", isFree: true, name: "Mission Jeet", category: "Government Exams", driveUrl: "", items: [] },
- { slug: "rwa", htmlFile: "rwa.html", isFree: false, name: "RWA", category: "School", driveUrl: "", items: [] },
- { slug: "vidykul", htmlFile: "vidykul.html", isFree: false, name: "VIDYKUL", category: "School", driveUrl: "", items: [] },
- { slug: "pw-books", htmlFile: "pw-books.html", isFree: true, name: "PW Books", category: "School", driveUrl: "", items: [] },
- { slug: "khan-global", htmlFile: "khan-global.html", isFree: false, name: "Khan Global", category: "Government Exams", driveUrl: "", items: [] },
- { slug: "gyan-bindu", htmlFile: "gyan-bindu.html", isFree: false, name: "GYAN BINDU", category: "Government Exams", driveUrl: "", items: [] },
- { slug: "study-iq", htmlFile: "study-iq.html", isFree: false, name: "Study IQ", category: "Government Exams", driveUrl: "", items: [] },
- { slug: "unacademy", htmlFile: "unacademy.html", isFree: false, name: "Unacademy", category: "JEE / NEET", driveUrl: "", items: [] }
-];
-
-const defaultBooks = [
- { id:"bk_lu_gk", board:"Lucent", title:"Lucent GK", pdfUrl:"lucent-gk.html", driveUrl:"https://drive.google.com/drive/" },
- { id:"bk_cb_10", board:"CBSE", title:"CBSE Class 10 NCERT", pdfUrl:"https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1", driveUrl:"https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1" },
- { id:"bk_bh_10", board:"Bihar Board", title:"Bihar Board Class 10", pdfUrl:"https://biharboardonline.com/modelpapermatric.html", driveUrl:"" },
- { id:"bk_bh_12", board:"Bihar Board", title:"Bihar Board Class 12", pdfUrl:"https://biharboardonline.com/modelpaperinter.html", driveUrl:"" }
-];
-
-const defaultContact = {
- name: "Vikrant Kumar",
- phone: "+91-XXXXXXXXXX",
- email: "vikrant@example.com",
- telegram: "https://t.me/",
- portal: SEVA_CENTER_URL,
- address: "Amarpura, Paliganj, Patna, Bihar"
-};
-
-let isOwner = localStorage.getItem(OWNER_STATE_KEY) === "true";
-let studentName = (localStorage.getItem(STUDENT_NAME_KEY) || "").trim();
-let studentPhone = (localStorage.getItem(STUDENT_PHONE_KEY) || "").trim();
-let isOtpVerified = localStorage.getItem(STUDENT_OTP_OK_KEY) === "true";
-let generatedOtp = "";
-let layoutMode = localStorage.getItem(LAYOUT_KEY) || "list";
-let filter = "all";
-let currentSection = "batches";
-let batches = [];
-let allBooks = [];
-let directFiles = [];
-let favSlugs = [];
-let myContact = { ...defaultContact };
-
-function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function safeUrl(u){
- const val = String(u || "").trim();
- if (!val) return "";
- if (/^[a-zA-Z0-9_\-./]+\.(html?|pdf|png|jpe?g|webp|gif|svg)(#.*)?$/i.test(val)) return val;
- try { const x = new URL(val); return (x.protocol==="http:"||x.protocol==="https:") ? x.href : ""; } catch { return ""; }
-}
-function toSlug(s){ return String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || ("folder-" + Date.now()); }
-
-/* One-Time Phone + OTP + Name Verification */
-function checkVerificationGate(){
- const gate = document.getElementById("studentNameGate");
- if (!isOtpVerified || !studentName) {
-  gate.style.display = "flex";
-  if (studentName) document.getElementById("gateNameInput").value = studentName;
-  if (studentPhone) document.getElementById("gatePhoneInput").value = studentPhone;
- } else {
-  gate.style.display = "none";
- }
- updateProfileBtn();
-}
-function sendDemoOtp(){
- const ph = (document.getElementById("gatePhoneInput").value || "").trim();
- if (!/^[0-9]{10}$/.test(ph)) return alert("कृपया 10 अंकों का सही फ़ोन नंबर लिखें।");
- generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
- const box = document.getElementById("otpDemoBox");
- box.style.display = "block";
- box.textContent = `Demo OTP: ${generatedOtp} (इसे नीचे दर्ज करें)`;
-}
-function submitOtpVerification(e){
- e.preventDefault();
- const name = (document.getElementById("gateNameInput").value || "").trim();
- const phone = (document.getElementById("gatePhoneInput").value || "").trim();
- const otp = (document.getElementById("gateOtpInput").value || "").trim();
- if (!name) return alert("नाम लिखें।");
- if (!/^[0-9]{10}$/.test(phone)) return alert("10 अंकों का फ़ोन नंबर लिखें।");
- if (!generatedOtp) return alert("पहले 'Send OTP' बटन दबाएँ।");
- if (otp !== generatedOtp) return alert("गलत OTP! कृपया सही OTP दर्ज करें।");
- studentName = name;
- studentPhone = phone;
- isOtpVerified = true;
- localStorage.setItem(STUDENT_NAME_KEY, studentName);
- localStorage.setItem(STUDENT_PHONE_KEY, studentPhone);
- localStorage.setItem(STUDENT_OTP_OK_KEY, "true");
- document.getElementById("studentNameGate").style.display = "none";
- updateProfileBtn();
- render();
-}
-function updateProfileBtn(){
- document.getElementById("userAuthBtn").textContent = studentName ? `👤 ${studentName}` : "👤 User";
-}
-function openStudentProfileModal(){
- document.getElementById("profNameInp").value = studentName;
- document.getElementById("profPhoneInp").value = studentPhone || "Not verified";
- document.getElementById("profileOverlay").style.display = "block";
-}
-function closeProfileModal(){ document.getElementById("profileOverlay").style.display = "none"; }
-function saveProfileEdit(e){
- e.preventDefault();
- const n = (document.getElementById("profNameInp").value || "").trim();
- if (!n) return;
- studentName = n;
- localStorage.setItem(STUDENT_NAME_KEY, studentName);
- updateProfileBtn();
- closeProfileModal();
-}
-function resetOtpVerification(){
- if (!confirm("क्या आप फ़ोन नंबर दोबारा वेरीफ़ाई करना चाहते हैं?")) return;
- localStorage.setItem(STUDENT_OTP_OK_KEY, "false");
- isOtpVerified = false;
- generatedOtp = "";
- closeProfileModal();
- checkVerificationGate();
-}
-
-/* Theme & Layout Customization */
-function applySavedTheme(){
- const t = localStorage.getItem(THEME_KEY) || "dark";
- document.body.setAttribute("data-theme", t);
- document.querySelectorAll(".theme-card, .gate-tbtn").forEach(b => b.classList.toggle("active", b.dataset.t === t));
- const icon = safeUrl(localStorage.getItem(APP_ICON_KEY) || "") || DEFAULT_VS_ICON;
- const imgHtml = `<img src="${esc(icon)}" alt="VIKRANT STUDY" onerror="this.onerror=null;this.src='${esc(DEFAULT_VS_ICON)}'">`;
- ["mainBrandLogo","gateAppIconPreview"].forEach(id => { const el = document.getElementById(id); if(el) el.innerHTML = imgHtml; });
- const bg = localStorage.getItem(BG_PIC_KEY) || "";
- if (bg) {
-  document.documentElement.style.setProperty("--custom-bg-img", `url("${bg.replace(/"/g,'\\"')}")`);
-  document.body.classList.add("has-bg-pic");
- } else {
-  document.documentElement.style.setProperty("--custom-bg-img", "none");
-  document.body.classList.remove("has-bg-pic");
- }
- const sel = document.getElementById("themeLayoutSelect");
- if (sel) sel.value = layoutMode;
- document.getElementById("btnViewOne").classList.toggle("active", layoutMode === "list");
- document.getElementById("btnViewGrid").classList.toggle("active", layoutMode === "grid");
-}
-function setAppTheme(t){ localStorage.setItem(THEME_KEY, t); applySavedTheme(); }
-function setLayoutMode(mode){
- layoutMode = mode === "grid" ? "grid" : "list";
- localStorage.setItem(LAYOUT_KEY, layoutMode);
- applySavedTheme();
- render();
-}
-function openThemeModal(){
- document.getElementById("customAppIconInput").value = localStorage.getItem(APP_ICON_KEY) || "";
- document.getElementById("customBgInput").value = localStorage.getItem(BG_PIC_KEY) || "";
- applySavedTheme();
- document.getElementById("themeOverlay").style.display = "block";
-}
-function closeThemeModal(){ document.getElementById("themeOverlay").style.display = "none"; }
-function saveCustomBg(){
- const ic = document.getElementById("customAppIconInput").value.trim();
- const bg = document.getElementById("customBgInput").value.trim();
- if (ic) localStorage.setItem(APP_ICON_KEY, ic); else localStorage.removeItem(APP_ICON_KEY);
- if (bg) localStorage.setItem(BG_PIC_KEY, bg); else localStorage.removeItem(BG_PIC_KEY);
- applySavedTheme(); closeThemeModal();
-}
-function clearCustomBg(){
- localStorage.removeItem(APP_ICON_KEY); localStorage.removeItem(BG_PIC_KEY);
- applySavedTheme();
-}
-
-/* Admin Auth */
-function updateOwnerUI(){
- const btn = document.getElementById("ownerBtn");
- btn.textContent = isOwner ? "👑 Admin" : "🔒 Admin";
- btn.classList.toggle("unlocked", isOwner);
- document.getElementById("topAddBtn").style.display = isOwner ? "inline-grid" : "none";
- document.getElementById("adminQuickBar").style.display = (isOwner && currentSection === "batches") ? "block" : "none";
-}
-function toggleAppLock(slug){
- if (!isOwner) return alert("मुख्य Admin Lock खोलें तभी किसी ऐप का लॉक बदला जा सकता है।");
- const b = batches.find(x => x.slug === slug);
- if (!b) return;
- b.isLocked = !Boolean(b.isLocked);
- saveBatchesToLocal();
- pushBatchFirebase(b);
- render();
-}
-function setAllAppsLock(lockState){
- if (!isOwner) return alert("मुख्य Admin Lock खोलें।");
- batches.forEach(b => {
-  b.isLocked = Boolean(lockState);
-  saveBatchesToLocal();
-  pushBatchFirebase(b);
- });
- render();
-}
-function toggleOwnerMode(){
- if (isOwner) {
-  if (confirm("Admin मोड लॉक करें?")) {
-   isOwner = false; localStorage.setItem(OWNER_STATE_KEY, "false");
-   updateOwnerUI(); render();
+/* SVG App Icon Generator */
+function makeIcon(label, bg1, bg2, accent){
+  const clean = String(label || "VS").replace(/[<>&"]/g,"");
+  const words = clean.split(/\s+/).filter(Boolean);
+  let l1 = clean, l2 = "";
+  if (clean.length > 8 && words.length >= 2) {
+    l1 = words[0].slice(0,8);
+    l2 = words.slice(1).join(" ").slice(0,8);
+  } else {
+    l1 = clean.slice(0,8);
   }
-  return;
- }
- const savedPin = localStorage.getItem(OWNER_PIN_KEY);
- if (!savedPin) {
-  const pin = prompt("नया Admin PIN सेट करें (कम से कम 4 अंक):");
-  if (!pin || pin.trim().length < 4) return alert("कम से कम 4 अंकों का PIN डालें।");
-  localStorage.setItem(OWNER_PIN_KEY, pin.trim());
-  localStorage.setItem(OWNER_STATE_KEY, "true");
-  isOwner = true; updateOwnerUI(); render(); return;
- }
- const entered = prompt("Admin PIN डालें:");
- if (entered === savedPin) { isOwner = true; localStorage.setItem(OWNER_STATE_KEY, "true"); updateOwnerUI(); render(); }
- else if (entered !== null) alert("गलत PIN!");
+  const f1 = l1.length > 6 ? 13 : 16;
+  const f2 = l2.length > 6 ? 12 : 14;
+  const txt = l2
+    ? `<text x="50" y="45" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${f1}" fill="#fff">${l1}</text>
+       <text x="50" y="66" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${f2}" fill="${accent}">${l2}</text>`
+    : `<text x="50" y="56" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="${f1}" fill="#fff">${l1}</text>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+    <rect width="100" height="100" rx="22" fill="url(#g)"/>
+    <rect x="6" y="6" width="88" height="88" rx="16" fill="none" stroke="${accent}" stroke-width="3" stroke-opacity="0.7"/>
+    ${txt}
+  </svg>`;
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
 
-/* Data Load & Save (No Data Loss) */
-function saveBatchesToLocal(){
- const obj = {};
- batches.forEach(b => { obj[b.slug] = b; });
- localStorage.setItem(LOCAL_BATCHES_KEY, JSON.stringify(obj));
+/* All Apps from Pic 2, 3, 4 + TrainRadar */
+const DEFAULT_APPS = [
+  {
+    id:"vikrant-study", name:"VIKRANT STUDY", category:"Portals & Seva", range:"S1-S12", extra:"+10",
+    s1:"vikrant-study.html", s2:"https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS",
+    desc:"KGS PDF, Telegram Bot Classes, 1DM Download ON, PW Mind Map और Direct Google Drive",
+    accent:"#5b3df5", pillBg:"#eef2ff", pillFg:"#4f46e5", c1:"#0b192c", c2:"#1e1136", ca:"#55d8ff", live:true,
+    readme:"# 1. VIKRANT STUDY\n- All-in-One Learning Hub\n- KGS PDF, Gyan Bindu, PW Mind Map & NCERT Direct Drive"
+  },
+  {
+    id:"vikrant-digital-seva-center", name:"Vikrant Digital Seva Center", category:"Portals & Seva", range:"S1-S6", extra:"+4",
+    s1:"https://vikrant440.github.io/Vikrant-Digital-Seva-Center/", s2:"vikrant-digital-seva-center.html",
+    desc:"नया फ़ाइल फ़ोल्डर • Official Digital Seva Center Portal",
+    accent:"#10b981", pillBg:"#ecfdf5", pillFg:"#047857", c1:"#0b2942", c2:"#134e4a", ca:"#42f59b", live:true,
+    readme:"# 2. Vikrant Digital Seva Center\n- Official URL: https://vikrant440.github.io/Vikrant-Digital-Seva-Center/\n- Online Services & Digital Portal"
+  },
+  {
+    id:"train-radar", name:"TrainRadar", category:"Portals & Seva", range:"S1-S4", extra:"+2",
+    s1:"https://trainradar.co.in/", s2:"train-radar.html",
+    desc:"Live Train Status, PNR & Station Updates",
+    accent:"#f59e0b", pillBg:"#fffbeb", pillFg:"#b45309", c1:"#3b2106", c2:"#78350f", ca:"#fbbf24", live:true,
+    readme:"# TrainRadar Live\n- Official URL: https://trainradar.co.in/\n- Check live train running status."
+  },
+  {
+    id:"upsc-study", name:"UPSC STUDY", category:"UPSC / BPSC", range:"S1-S24", extra:"+22",
+    s1:"upsc-study.html", s2:"https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS",
+    desc:"UPSC CSE — GS Mind Maps, History & Geography Optional, Prelims & Mains PYQ",
+    accent:"#0ea5e9", pillBg:"#e0f2fe", pillFg:"#0369a1", c1:"#0c2442", c2:"#1e1b4b", ca:"#38bdf8", live:true,
+    readme:"# UPSC STUDY\n- GS Prelims & Mains\n- History & Geography Optional Mind Maps\n- PYQ Archive (2013–2026)"
+  },
+  {
+    id:"bpsc-study", name:"BPSC STUDY", category:"UPSC / BPSC", range:"S1-S18", extra:"+16",
+    s1:"bpsc-study.html", s2:"https://bpsc.bihar.gov.in/",
+    desc:"70th / 71st BPSC — बिहार विशेष (Bihar GK), Prelims, Mains व PYQ फ़ोल्डर",
+    accent:"#f97316", pillBg:"#fff7ed", pillFg:"#c2410c", c1:"#3b1708", c2:"#7c2d12", ca:"#fbbf24", live:true,
+    readme:"# BPSC STUDY\n- 70th / 71st BPSC CCE\n- Bihar Special GK, Budget & Economic Survey"
+  },
+  {
+    id:"lucent-gk", name:"Lucent GK (लुसेंट सामान्य ज्ञान)", category:"Lucent Books", range:"S1-S15", extra:"+13",
+    s1:"lucent-gk.html", s2:"https://drive.google.com/drive/",
+    desc:"इतिहास, भूगोल, संविधान, अर्थव्यवस्था, विविध व कंप्यूटर",
+    accent:"#ef4444", pillBg:"#fef2f2", pillFg:"#b91c1c", c1:"#7f1d1d", c2:"#b91c1c", ca:"#fde047", live:true,
+    readme:"# Lucent GK\n- सामान्य ज्ञान के सभी अध्यायों के नोट्स और क्लासेस।"
+  },
+  {
+    id:"lucent-science", name:"Lucent General Science", category:"Lucent Books", range:"S1-S12", extra:"+10",
+    s1:"lucent-science.html", s2:"https://drive.google.com/drive/",
+    desc:"भौतिक विज्ञान, रसायन विज्ञान व जीव विज्ञान",
+    accent:"#10b981", pillBg:"#ecfdf5", pillFg:"#047857", c1:"#064e3b", c2:"#047857", ca:"#6ee7b7", live:true,
+    readme:"# Lucent General Science\n- Physics, Chemistry & Biology Notes."
+  },
+  {
+    id:"lucent-vastunisth", name:"Lucent Vastunisth (MCQ)", category:"Lucent Books", range:"S1-S14", extra:"+12",
+    s1:"lucent-vastunisth.html", s2:"https://drive.google.com/drive/",
+    desc:"अध्यायवार वस्तुनिष्ठ प्रश्न (Objective MCQ) और प्रैक्टिस सेट",
+    accent:"#6366f1", pillBg:"#eef2ff", pillFg:"#4338ca", c1:"#312e81", c2:"#4338ca", ca:"#93c5fd", live:true,
+    readme:"# Lucent Vastunisth\n- Chapter-wise Objective MCQ Practice Sets."
+  },
+  {
+    id:"upsc-new-papers", name:"UPSC New Papers (Hi/En)", category:"UPSC / BPSC", range:"S1-S10", extra:"+8",
+    s1:"upsc-new-papers.html", s2:"https://www.upsc.gov.in/examinations/previous-question-papers",
+    desc:"UPSC नए प्रश्न पत्र — हिंदी और अंग्रेजी माध्यम",
+    accent:"#334155", pillBg:"#f1f5f9", pillFg:"#334155", c1:"#1e293b", c2:"#0f172a", ca:"#fbbf24", live:true,
+    readme:"# UPSC New Papers\n- Official Hindi & English Medium Question Papers."
+  },
+  {
+    id:"bpsc-exam", name:"BPSC Exam & PYQ", category:"UPSC / BPSC", range:"S1-S12", extra:"+10",
+    s1:"bpsc-exam.html", s2:"https://bpsc.bihar.gov.in/hi/question-booklets-2/",
+    desc:"BPSC Prelims, Mains, Previous Year Questions व नोट्स",
+    accent:"#16a34a", pillBg:"#f0fdf4", pillFg:"#15803d", c1:"#14532d", c2:"#166534", ca:"#fde047", live:true,
+    readme:"# BPSC Exam & PYQ\n- Official BPSC Question Booklets & Archive."
+  },
+  {
+    id:"railway-all-exams", name:"Railway All Exams", category:"SSC / Govt / Railway", range:"S1-S16", extra:"+14",
+    s1:"railway-all-exams.html", s2:"https://drive.google.com/drive/",
+    desc:"NTPC, Group D, ALP, JE — Previous Year Questions व क्लासेस",
+    accent:"#2563eb", pillBg:"#eff6ff", pillFg:"#1d4ed8", c1:"#1e3a8a", c2:"#1d4ed8", ca:"#38bdf8", live:true,
+    readme:"# Railway All Exams\n- RRB NTPC, Group D, ALP, JE complete preparation."
+  },
+  {
+    id:"class-10-12-pyq", name:"Class 10 & 12 PYQ", category:"Boards & School", range:"S1-S20", extra:"+18",
+    s1:"class-10-12-pyq.html", s2:"https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1",
+    desc:"कक्षा 10 और 12 (CBSE व Bihar Board) Previous Year Questions",
+    accent:"#9333ea", pillBg:"#faf5ff", pillFg:"#7e22ce", c1:"#4c1d95", c2:"#6d28d9", ca:"#f472b6", live:true,
+    readme:"# Class 10 & 12 PYQ\n- CBSE & Bihar Board (BSEB) Model & Previous Year Papers."
+  },
+  {
+    id:"target-board", name:"TARGET BOARD", category:"Boards & School", range:"S1-S14", extra:"+12",
+    s1:"target-board.html", s2:"https://drive.google.com/drive/",
+    desc:"Target Board क्लासेस और नोट्स",
+    accent:"#dc2626", pillBg:"#fef2f2", pillFg:"#b91c1c", c1:"#991b1b", c2:"#dc2626", ca:"#fde047", live:true,
+    readme:"# TARGET BOARD\n- Bihar Board Matric & Inter classes and notes."
+  },
+  {
+    id:"career-will", name:"Career Will", category:"SSC / Govt / Railway", range:"S1-S19", extra:"+17",
+    s1:"career-will.html", s2:"https://drive.google.com/drive/",
+    desc:"करियर विल बैच और PYQ",
+    accent:"#0284c7", pillBg:"#e0f2fe", pillFg:"#0369a1", c1:"#0369a1", c2:"#0284c7", ca:"#7dd3fc", live:true,
+    readme:"# Career Will\n- SSC, Banking, Railway & Govt Exam batches."
+  },
+  {
+    id:"physics-wallah", name:"Physics Wallah", category:"JEE / NEET & Defence", range:"S1-S39", extra:"+37",
+    s1:"physics-wallah.html", s2:"https://drive.google.com/drive/",
+    desc:"PW स्कूल व प्रतियोगी बैच",
+    accent:"#4f46e5", pillBg:"#eef2ff", pillFg:"#4338ca", c1:"#111827", c2:"#1f2937", ca:"#38bdf8", live:true,
+    readme:"# Physics Wallah (PW)\n- School, Board, JEE & NEET batches."
+  },
+  {
+    id:"utkarsh-class", name:"UTKARSH CLASS", category:"SSC / Govt / Railway", range:"S1-S18", extra:"+16",
+    s1:"utkarsh-class.html", s2:"https://drive.google.com/drive/",
+    desc:"उत्कर्ष क्लासेस बैच",
+    accent:"#ea580c", pillBg:"#fff7ed", pillFg:"#c2410c", c1:"#9a3412", c2:"#c2410c", ca:"#fed7aa", live:true,
+    readme:"# Utkarsh Classes\n- Competitive & School exam preparation batches."
+  },
+  {
+    id:"mission-jeet", name:"Mission Jeet", category:"JEE / NEET & Defence", range:"S1-S21", extra:"+19",
+    s1:"mission-jeet.html", s2:"https://drive.google.com/drive/",
+    desc:"मिशन जीत कोर्सेज",
+    accent:"#059669", pillBg:"#ecfdf5", pillFg:"#047857", c1:"#065f46", c2:"#059669", ca:"#a7f3d0", live:true,
+    readme:"# Mission Jeet\n- Targeted courses & practice sets."
+  },
+  {
+    id:"rwa", name:"RWA", category:"SSC / Govt / Railway", range:"S1-S22", extra:"+20",
+    s1:"rwa.html", s2:"https://drive.google.com/drive/",
+    desc:"रोजगार विद अंकित बैच",
+    accent:"#d97706", pillBg:"#fffbeb", pillFg:"#b45309", c1:"#b45309", c2:"#d97706", ca:"#fef08a", live:true,
+    readme:"# RWA (Rojgar With Ankit)\n- Police, SSC, Teaching & Defence batches."
+  },
+  {
+    id:"vidykul", name:"VIDYKUL", category:"Boards & School", range:"S1-S12", extra:"+10",
+    s1:"vidykul.html", s2:"https://drive.google.com/drive/",
+    desc:"विद्याकुल स्कूल बैच",
+    accent:"#2563eb", pillBg:"#eff6ff", pillFg:"#1d4ed8", c1:"#1e40af", c2:"#2563eb", ca:"#93c5fd", live:true,
+    readme:"# Vidykul\n- State Board & School live classes."
+  },
+  {
+    id:"pw-books", name:"PW Books", category:"Lucent Books", range:"S1-S10", extra:"+8",
+    s1:"pw-books.html", s2:"https://drive.google.com/drive/",
+    desc:"PW किताबें व नोट्स",
+    accent:"#eab308", pillBg:"#fefce8", pillFg:"#a16207", c1:"#18181b", c2:"#27272a", ca:"#fbbf24", live:true,
+    readme:"# PW Books\n- Reference books, modules & mind maps."
+  },
+  {
+    id:"khan-global", name:"Khan Global", category:"UPSC / BPSC", range:"S1-S28", extra:"+26",
+    s1:"khan-global.html", s2:"https://drive.google.com/drive/",
+    desc:"खान ग्लोबल स्टडीज",
+    accent:"#0d9488", pillBg:"#f0fdfa", pillFg:"#0f766e", c1:"#0f766e", c2:"#0d9488", ca:"#5eead4", live:true,
+    readme:"# Khan Global Studies (KGS)\n- UPSC, BPSC, SSC & Foundation batches."
+  },
+  {
+    id:"gyan-bindu", name:"GYAN BINDU", category:"UPSC / BPSC", range:"S1-S16", extra:"+14",
+    s1:"gyan-bindu.html", s2:"https://drive.google.com/drive/",
+    desc:"ज्ञान बिंदु GS अकादमी",
+    accent:"#7e22ce", pillBg:"#faf5ff", pillFg:"#6b21a8", c1:"#581c87", c2:"#7e22ce", ca:"#e9d5ff", live:true,
+    readme:"# Gyan Bindu GS Academy\n- Bihar Daroga, BPSC & GS Foundation."
+  },
+  {
+    id:"study-iq", name:"Study IQ", category:"UPSC / BPSC", range:"S1-S14", extra:"+12",
+    s1:"study-iq.html", s2:"https://drive.google.com/drive/",
+    desc:"स्टडी IQ तैयारी",
+    accent:"#1d4ed8", pillBg:"#eff6ff", pillFg:"#1e40af", c1:"#1d4ed8", c2:"#1e3a8a", ca:"#93c5fd", live:true,
+    readme:"# Study IQ\n- Current Affairs, UPSC & State PCS courses."
+  },
+  {
+    id:"unacademy", name:"Unacademy", category:"JEE / NEET & Defence", range:"S1-S12", extra:"+10",
+    s1:"unacademy.html", s2:"https://drive.google.com/drive/",
+    desc:"अनएकेडमी बैच",
+    accent:"#059669", pillBg:"#ecfdf5", pillFg:"#047857", c1:"#064e3b", c2:"#059669", ca:"#34d399", live:true,
+    readme:"# Unacademy\n- JEE, NEET, UPSC & Govt Exam batches."
+  }
+];
+
+/* Storage Keys */
+const APPS_KEY = "vs_pic1_grid_apps_v1";
+const SAVED_KEY = "vs_favourite_batches_v1";
+const PIN_KEY = "vs_owner_pin_secure_v1";
+const ADMIN_STATE_KEY = "vs_is_owner_secure_v1";
+
+let apps = [];
+let savedIds = [];
+let activeCategory = "all";
+let viewMode = "all"; // all | live | saved
+let isAdmin = localStorage.getItem(ADMIN_STATE_KEY) === "true";
+
+function esc(s){
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-function pushBatchFirebase(b){
- if (!isOwner) return;
- fetch(`${FIREBASE_DB_URL}/vikrant_portal/batches/${encodeURIComponent(b.slug)}.json`, {
-  method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(b)
- }).catch(()=>{});
+
+function loadState(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(APPS_KEY) || "null");
+    if (Array.isArray(raw) && raw.length) {
+      apps = raw;
+    } else {
+      apps = DEFAULT_APPS.map(a => ({...a}));
+    }
+  } catch(e){
+    apps = DEFAULT_APPS.map(a => ({...a}));
+  }
+  try {
+    const fav = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+    savedIds = Array.isArray(fav) ? fav : [];
+  } catch(e){
+    savedIds = [];
+  }
+  updateAdminUI();
+  render();
 }
-function loadData(){
- const map = new Map();
- defaultBatches.forEach(b => map.set(b.slug, { ...b, extraLinks: Array.isArray(b.extraLinks) ? b.extraLinks : [] }));
- try {
-  const saved = JSON.parse(localStorage.getItem(LOCAL_BATCHES_KEY) || "{}");
-  Object.keys(saved).forEach(slug => {
-   const old = map.get(slug) || {};
-   map.set(slug, { ...old, ...saved[slug], slug, extraLinks: Array.isArray(saved[slug].extraLinks) ? saved[slug].extraLinks : (old.extraLinks || []) });
+
+function persistApps(){
+  localStorage.setItem(APPS_KEY, JSON.stringify(apps));
+}
+
+function toggleSave(id){
+  if (savedIds.includes(id)) {
+    savedIds = savedIds.filter(x => x !== id);
+  } else {
+    savedIds.push(id);
+  }
+  localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds));
+  render();
+}
+
+function setViewMode(mode){
+  viewMode = mode;
+  document.getElementById("qcAll").classList.toggle("active", mode === "all");
+  document.getElementById("qcLive").classList.toggle("active", mode === "live");
+  document.getElementById("qcSaved").classList.toggle("active", mode === "saved");
+  document.getElementById("bnHome").classList.toggle("active", mode === "all" || mode === "live");
+  document.getElementById("bnSaved").classList.toggle("active", mode === "saved");
+  render();
+}
+
+function setCategory(cat){
+  activeCategory = cat;
+  render();
+}
+
+function getCategories(){
+  const map = new Map();
+  apps.forEach(a => {
+    map.set(a.category, (map.get(a.category) || 0) + 1);
   });
- } catch(e){}
-
- /* Ensure VIKRANT STUDY is 1st & Vikrant Digital Seva Center is 2nd with both links */
- const arr = Array.from(map.values());
- const vs = arr.find(x => x.slug === "vikrant-study");
- const vdsc = arr.find(x => x.slug === "vikrant-digital-seva-center");
- if (vdsc) {
-  vdsc.driveUrl = vdsc.driveUrl || SEVA_CENTER_URL;
-  vdsc.extraLinks = Array.isArray(vdsc.extraLinks) ? vdsc.extraLinks : [];
-  if (!vdsc.extraLinks.some(l => l.url === TRAIN_RADAR_URL)) {
-   vdsc.extraLinks.push({ label: "Train Radar", url: TRAIN_RADAR_URL });
-  }
- }
- const rest = arr.filter(x => x.slug !== "vikrant-study" && x.slug !== "vikrant-digital-seva-center");
- batches = [...(vs ? [vs] : []), ...(vdsc ? [vdsc] : []), ...rest];
-
- try {
-  const sb = JSON.parse(localStorage.getItem(LOCAL_BOOKS_KEY) || "null");
-  allBooks = Array.isArray(sb) && sb.length ? sb : defaultBooks;
- } catch(e){ allBooks = defaultBooks; }
-
- try {
-  const df = JSON.parse(localStorage.getItem(DIRECT_FILES_KEY) || "[]");
-  directFiles = Array.isArray(df) ? df : [];
- } catch(e){ directFiles = []; }
-
- try {
-  const fav = JSON.parse(localStorage.getItem(FAV_BATCHES_KEY) || "[]");
-  favSlugs = Array.isArray(fav) ? fav : [];
- } catch(e){ favSlugs = []; }
-
- try {
-  const ct = JSON.parse(localStorage.getItem(CONTACT_KEY) || "null");
-  if (ct && typeof ct === "object") myContact = { ...defaultContact, ...ct };
- } catch(e){}
+  return Array.from(map.entries());
 }
 
-/* Admin Direct Add / Edit / Remove */
-function adminQuickAddFolder(e){
- e.preventDefault();
- if (!isOwner) return;
- const name = document.getElementById("aqName").value.trim();
- const link = safeUrl(document.getElementById("aqLink").value.trim());
- if (!name || !link) return alert("सही नाम और लिंक डालें।");
- const slug = toSlug(name);
- if (batches.some(b => b.slug === slug)) return alert("यह नाम पहले से मौजूद है!");
- const nb = { slug, htmlFile: slug + ".html", isFree: true, name, category: "Other", driveUrl: link, extraLinks: [], items: [] };
- batches.push(nb);
- saveBatchesToLocal(); pushBatchFirebase(nb);
- e.target.reset();
- render();
-}
-function openNewBatchModal(){ if(isOwner) document.getElementById("newBatchOverlay").style.display = "block"; }
-function closeNewBatchModal(){ document.getElementById("newBatchOverlay").style.display = "none"; }
-function createNewBatch(e){
- e.preventDefault();
- if (!isOwner) return;
- const name = document.getElementById("nbName").value.trim();
- const driveUrl = safeUrl(document.getElementById("nbDriveUrl").value.trim());
- const extraUrl = safeUrl(document.getElementById("nbExtraUrl").value.trim());
- const category = document.getElementById("nbCat").value;
- const isFree = document.getElementById("nbIsFree").value === "true";
- const slug = toSlug(name);
- if (batches.some(b => b.slug === slug)) return alert("यह नाम पहले से मौजूद है!");
- const nb = {
-  slug, htmlFile: slug + ".html", isFree, name, category, driveUrl,
-  extraLinks: extraUrl ? [{ label: "Link 2", url: extraUrl }] : [], items: []
- };
- batches.push(nb);
- saveBatchesToLocal(); pushBatchFirebase(nb);
- e.target.reset(); closeNewBatchModal(); render();
-}
-function removeBatchDirect(slug){
- if (!isOwner) return;
- const b = batches.find(x => x.slug === slug);
- if (!b || !confirm(`"${b.name}" को हटाएँ?`)) return;
- batches = batches.filter(x => x.slug !== slug);
- saveBatchesToLocal();
- fetch(`${FIREBASE_DB_URL}/vikrant_portal/batches/${encodeURIComponent(slug)}.json`, { method:"DELETE" }).catch(()=>{});
- render();
-}
-function openBatchEdit(slug){
- if (!isOwner) return;
- const b = batches.find(x => x.slug === slug);
- if (!b) return;
- const links = Array.isArray(b.extraLinks) ? b.extraLinks : [];
- document.getElementById("detailModal").innerHTML = `
-  <div class="modal-body">
-   <div class="modalhead"><h3>✏️ Edit: ${esc(b.name)}</h3><button class="close" onclick="closeDetailModal()">✕</button></div>
-   <form onsubmit="saveBatchEdit(event,'${esc(b.slug)}')">
-    <div class="field"><label>App / Folder Name</label><input id="edName" required value="${esc(b.name)}"></div>
-    <div class="field"><label>Custom App Icon URL (Optional)</label><input id="edLogoUrl" type="url" value="${esc(b.logoUrl || "")}" placeholder="https://... (खाली = Colorful Default Icon)"></div>
-    <div class="field"><label>Primary Link (https://...)</label><input id="edLink" type="url" value="${esc(b.driveUrl || "")}"></div>
-    <div class="field"><label>Category</label>
-     <select id="edCat">
-      ${["Other","Government Exams","School","Lucent Books","JEE / NEET"].map(c => `<option ${b.category===c?"selected":""}>${c}</option>`).join("")}
-     </select>
-    </div>
-    <div class="field"><label>Add Extra Link Label (Optional)</label><input id="edExLabel" placeholder="जैसे: Train Radar"></div>
-    <div class="field"><label>Add Extra Link URL (Optional)</label><input id="edExUrl" type="url" placeholder="https://..."></div>
-    ${links.length ? `<div style="margin:8px 0;font-size:12px;color:var(--muted)">मौजूदा Extra Links: ${links.map((l,i)=>`<span class="qlink">${esc(l.label)} <b style="cursor:pointer;color:#ff9eb5" onclick="removeExtraLink('${esc(b.slug)}',${i})">✕</b></span>`).join(" ")}</div>` : ""}
-    <div class="actions">
-     <button type="submit" class="primary">✓ Save Changes</button>
-     <button type="button" class="danger-btn" onclick="removeBatchDirect('${esc(b.slug)}');closeDetailModal()">✕ Delete</button>
-    </div>
-   </form>
-  </div>`;
- document.getElementById("detailOverlay").style.display = "block";
-}
-function closeDetailModal(){ document.getElementById("detailOverlay").style.display = "none"; }
-function saveBatchEdit(e, slug){
- e.preventDefault();
- const b = batches.find(x => x.slug === slug);
- if (!b) return;
- b.name = document.getElementById("edName").value.trim() || b.name;
- b.logoUrl = safeUrl((document.getElementById("edLogoUrl").value || "").trim());
- b.driveUrl = safeUrl(document.getElementById("edLink").value.trim());
- b.category = document.getElementById("edCat").value;
- const el = document.getElementById("edExLabel").value.trim();
- const eu = safeUrl(document.getElementById("edExUrl").value.trim());
- if (eu) {
-  b.extraLinks = Array.isArray(b.extraLinks) ? b.extraLinks : [];
-  b.extraLinks.push({ label: el || "Open Link", url: eu });
- }
- saveBatchesToLocal(); pushBatchFirebase(b);
- closeDetailModal(); render();
-}
-function removeExtraLink(slug, idx){
- const b = batches.find(x => x.slug === slug);
- if (!b || !Array.isArray(b.extraLinks)) return;
- b.extraLinks.splice(idx, 1);
- saveBatchesToLocal(); pushBatchFirebase(b);
- openBatchEdit(slug); render();
-}
-
-function toggleFav(slug){
- if (favSlugs.includes(slug)) favSlugs = favSlugs.filter(x => x !== slug);
- else favSlugs.push(slug);
- localStorage.setItem(FAV_BATCHES_KEY, JSON.stringify(favSlugs));
- render();
-}
-
-/* Sections */
-function switchSection(sec){
- currentSection = sec;
- ["batches","books","posts","contact"].forEach(s => {
-  const id = "nav" + s.charAt(0).toUpperCase() + s.slice(1);
-  document.getElementById(id).classList.toggle("active", sec === s);
- });
- document.getElementById("filters").style.display = sec === "batches" ? "flex" : "none";
- document.getElementById("cards").style.display = sec === "batches" ? (layoutMode === "grid" ? "grid" : "flex") : "none";
- document.getElementById("booksSection").style.display = sec === "books" ? "block" : "none";
- document.getElementById("postsSection").style.display = sec === "posts" ? "block" : "none";
- document.getElementById("contactSection").style.display = sec === "contact" ? "block" : "none";
- updateOwnerUI();
- render();
-}
-
-/* Main Render — Clean: Only App Name & Icon (other text removed) */
 function render(){
- const q = (document.getElementById("search").value || "").toLowerCase().trim();
- if (currentSection === "books") return renderBooks(q);
- if (currentSection === "posts") return renderPosts(q);
- if (currentSection === "contact") return renderContact();
+  const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+  const cats = getCategories();
+  const liveCount = apps.filter(a => a.live !== false).length;
 
- const box = document.getElementById("cards");
- box.classList.toggle("grid-mode", layoutMode === "grid");
+  document.getElementById("statLive").textContent = `${liveCount} Live Apps`;
+  document.getElementById("statCats").textContent = `${cats.length} Categories`;
+  document.getElementById("liveBtnCount").textContent = String(liveCount);
+  document.getElementById("qcAllCount").textContent = String(apps.length);
+  document.getElementById("qcLiveCount").textContent = String(liveCount);
+  document.getElementById("qcSavedCount").textContent = String(savedIds.length);
+  document.getElementById("bnSavedCount").textContent = String(savedIds.length);
 
- const filtered = batches.filter(b => {
-  let ok = true;
-  if (filter === "FREE_BATCHES") ok = Boolean(b.isFree);
-  else if (filter === "FAV_BATCHES") ok = favSlugs.includes(b.slug);
-  else if (filter !== "all") ok = b.category === filter;
-  return ok && b.name.toLowerCase().includes(q);
- });
+  // Chips
+  const chipHtml = [
+    `<button class="chip ${activeCategory==='all'?'active':''}" type="button" onclick="setCategory('all')">All (${apps.length})</button>`,
+    ...cats.map(([c, n]) =>
+      `<button class="chip ${activeCategory===c?'active':''}" type="button" onclick="setCategory('${esc(c)}')">${esc(c)} (${n})</button>`
+    )
+  ].join("");
+  document.getElementById("catChips").innerHTML = chipHtml;
 
- box.innerHTML = filtered.length ? filtered.map(b => {
-  const isFav = favSlugs.includes(b.slug);
-  const icon = getAppIconSrc(b);
-  const openHref = safeUrl(b.driveUrl) || b.htmlFile || "#";
-  const isExt = openHref.startsWith("http");
-  const extra = Array.isArray(b.extraLinks) ? b.extraLinks : [];
+  // Filter
+  const filtered = apps.filter(a => {
+    if (viewMode === "live" && a.live === false) return false;
+    if (viewMode === "saved" && !savedIds.includes(a.id)) return false;
+    if (activeCategory !== "all" && a.category !== activeCategory) return false;
+    if (q) {
+      const pool = `${a.name} ${a.category} ${a.desc} ${a.s1} ${a.s2 || ""}`.toLowerCase();
+      if (!pool.includes(q)) return false;
+    }
+    return true;
+  });
 
-  return `
-   <article class="card">
-    <div class="card-top">
-     <div class="avatar"><img src="${esc(icon)}" alt="${esc(b.name)}"></div>
-     <div class="details">
-      <h4>${esc(b.name)} ${b.isLocked ? '<span style="font-size:11px;color:var(--amber)">🔒</span>' : ''}</h4>
-      ${(isExt && extra.length) || extra.length ? `
-       <div class="quick-links-row">
-        ${b.driveUrl ? `<a class="qlink" href="${esc(b.driveUrl)}" target="_blank" rel="noopener">Open Portal ↗</a>` : ""}
-        ${extra.map(l => `<a class="qlink" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("")}
-       </div>` : ""}
-     </div>
-     <div class="arrow-group">
-      <button class="fav-btn ${isFav ? 'is-fav' : ''}" type="button" onclick="toggleFav('${esc(b.slug)}')">${isFav ? "❤️" : "🤍"}</button>
-      ${isOwner ? `<button class="mini-ctrl" type="button" title="${b.isLocked ? 'Unlock App' : 'Lock App'}" onclick="toggleAppLock('${esc(b.slug)}')">${b.isLocked ? "🔒" : "🔓"}</button>` : ""}
-      ${isOwner ? `<button class="mini-ctrl" type="button" onclick="openBatchEdit('${esc(b.slug)}')">✏️</button>` : ""}
-      ${isOwner ? `<button class="mini-del" type="button" onclick="removeBatchDirect('${esc(b.slug)}')">✕</button>` : ""}
-      ${(!isOwner && b.isLocked)
-        ? `<button class="arrow" type="button" title="Admin Locked" onclick="alert('यह ऐप Admin द्वारा लॉक है। खोलने के लिए मुख्य 🔒 Admin Lock खोलें।')">🔒</button>`
-        : `<a class="arrow" href="${esc(openHref)}" ${isExt ? 'target="_blank" rel="noopener"' : ""}>›</a>`}
-     </div>
+  document.getElementById("visibleCount").textContent = String(filtered.length);
+
+  if (!filtered.length) {
+    document.getElementById("appGrid").innerHTML = `<div class="empty">कोई ऐप नहीं मिला। दूसरा फ़िल्टर या सर्च चुनें।</div>`;
+    return;
+  }
+
+  document.getElementById("appGrid").innerHTML = filtered.map(a => {
+    const iconSrc = makeIcon(a.name, a.c1 || "#0b192c", a.c2 || "#1e1136", a.ca || "#55d8ff");
+    const isFav = savedIds.includes(a.id);
+    const s1Href = esc(a.s1 || "#");
+    const s2Href = esc(a.s2 || a.s1 || "#");
+    return `
+      <article class="app-card" style="--accent:${esc(a.accent || '#5b3df5')};--pill-bg:${esc(a.pillBg || '#eef2ff')};--pill-fg:${esc(a.pillFg || '#4f46e5')}">
+        <div class="card-top">
+          <div class="app-logo"><img src="${iconSrc}" alt="${esc(a.name)}"></div>
+          <div class="top-badges">
+            <span class="s1-pill">📡 S1</span>
+            <button class="heart-btn" type="button" title="Save" onclick="toggleSave('${esc(a.id)}')">${isFav ? "❤️" : "🤍"}</button>
+          </div>
+        </div>
+        <div class="card-mid">
+          <h3>${esc(a.name)}</h3>
+          <div class="card-meta">
+            <span class="card-cat">${esc(a.category)}</span>
+            <span class="range-pill">${esc(a.range || "S1-S2")}</span>
+          </div>
+          <p class="card-desc">${esc(a.desc || "")}</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn-s1" href="${s1Href}" target="${String(a.s1||'').startsWith('http')?'_blank':'_self'}" rel="noopener">S1 ↗</a>
+          <a class="btn-s2" href="${s2Href}" target="${String(a.s2||a.s1||'').startsWith('http')?'_blank':'_self'}" rel="noopener">S2 ↗</a>
+          <button class="btn-more" type="button" onclick="openDetail('${esc(a.id)}')">⊞ ${esc(a.extra || "+More")}</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function openDetail(id){
+  const a = apps.find(x => x.id === id);
+  if (!a) return;
+  document.getElementById("dtTitle").textContent = a.name;
+  const s1Target = String(a.s1 || "").startsWith("http") ? "_blank" : "_self";
+  const s2Target = String(a.s2 || "").startsWith("http") ? "_blank" : "_self";
+  document.getElementById("detailBody").innerHTML = `
+    <p style="margin:0 0 8px;color:var(--muted);font-size:13px"><b>Category:</b> ${esc(a.category)} • <b>Servers:</b> ${esc(a.range || "S1-S2")}</p>
+    <p style="margin:0 0 12px;font-size:14px">${esc(a.desc || "")}</p>
+    <div class="detail-links">
+      <a class="primary-btn" href="${esc(a.s1 || '#')}" target="${s1Target}" rel="noopener">🚀 Open S1 ↗</a>
+      ${a.s2 ? `<a class="secondary-btn" href="${esc(a.s2)}" target="${s2Target}" rel="noopener">🔗 Open S2 / Drive ↗</a>` : ""}
+      <button class="secondary-btn" type="button" onclick="toggleSave('${esc(a.id)}');openDetail('${esc(a.id)}')">${savedIds.includes(a.id) ? "❤️ Saved" : "🤍 Save App"}</button>
+      ${isAdmin ? `<button class="danger-btn" type="button" onclick="deleteApp('${esc(a.id)}')">🗑 Delete</button>` : ""}
     </div>
-   </article>`;
- }).join("") : `<div class="panel-box"><div class="panel-inner" style="text-align:center;color:var(--muted)">कोई ऐप नहीं मिला।</div></div>`;
+    <h4 style="margin:12px 0 6px;font-size:13px;color:var(--primary)">📘 README.md</h4>
+    <div class="readme-pre">${esc(a.readme || ("# " + a.name + "\n" + (a.desc || "")))}</div>
+    ${isAdmin ? `
+      <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+      <form onsubmit="updateApp(event,'${esc(a.id)}')">
+        <div class="field"><label>S1 Link Edit</label><input id="edS1" value="${esc(a.s1 || '')}"></div>
+        <div class="field"><label>S2 Link Edit</label><input id="edS2" value="${esc(a.s2 || '')}"></div>
+        <div class="field"><label>README.md Edit</label><textarea id="edReadme" rows="3">${esc(a.readme || '')}</textarea></div>
+        <button class="primary-btn" type="submit">✓ Update Save करें</button>
+      </form>
+    ` : `<p style="margin:12px 0 0;font-size:12px;color:var(--muted)">🔒 Edit / Delete करने के लिए ऊपर से Admin Lock अनलॉक करें।</p>`}
+  `;
+  document.getElementById("detailOverlay").style.display = "block";
 }
 
-function renderBooks(q){
- const list = allBooks.filter(b => b.title.toLowerCase().includes(q));
- document.getElementById("booksSection").innerHTML = `
-  <div class="panel-box"><div class="panel-inner">
-   <h3>📚 Books</h3>
-   <div class="folder-list">
-    ${list.map(bk => `
-     <div class="folder-item">
-      <div class="folder-text"><b>${esc(bk.title)}</b><small>${esc(bk.board)}</small></div>
-      <div style="display:flex;gap:6px">
-       ${bk.driveUrl ? `<a class="badge-btn" href="${esc(bk.driveUrl)}" target="_blank">Drive ↗</a>` : ""}
-       ${bk.pdfUrl ? `<a class="badge-btn badge-book" href="${esc(bk.pdfUrl)}" target="_blank">Open ↗</a>` : ""}
-      </div>
-     </div>`).join("")}
-   </div>
-  </div></div>`;
+function updateApp(e, id){
+  e.preventDefault();
+  if (!isAdmin) return;
+  const a = apps.find(x => x.id === id);
+  if (!a) return;
+  a.s1 = document.getElementById("edS1").value.trim();
+  a.s2 = document.getElementById("edS2").value.trim();
+  a.readme = document.getElementById("edReadme").value.trim();
+  persistApps();
+  render();
+  openDetail(id);
 }
 
-function addDirectLinkPost(e){
- e.preventDefault();
- if (!isOwner) return alert("नया डायरेक्ट लिंक जोड़ने के लिए पहले ऊपर से मुख्य 🔒 Admin Lock खोलें।");
- const title = document.getElementById("dlTitle").value.trim();
- const url = safeUrl(document.getElementById("dlUrl").value.trim());
- if (!url) return alert("सही लिंक डालें।");
- directFiles.unshift({ id: "df_" + Date.now(), title: title || url, fileUrl: url });
- localStorage.setItem(DIRECT_FILES_KEY, JSON.stringify(directFiles));
- e.target.reset();
- renderPosts("");
-}
-function removeDirectLinkPost(id){
- if (!isOwner) return alert("लिंक हटाने के लिए पहले मुख्य 🔒 Admin Lock खोलें।");
- if (!confirm("इस लिंक को हटाएँ?")) return;
- directFiles = directFiles.filter(x => x.id !== id);
- localStorage.setItem(DIRECT_FILES_KEY, JSON.stringify(directFiles));
- renderPosts("");
-}
-function renderPosts(q){
- const list = directFiles.filter(f => (f.title + " " + (f.fileUrl || "")).toLowerCase().includes(q));
- document.getElementById("postsSection").innerHTML = `
-  <div class="panel-box"><div class="panel-inner">
-   <h3>🔗 Direct Links</h3>
-   <form onsubmit="addDirectLinkPost(event)" style="display:grid;gap:8px;margin-bottom:14px">
-    <input id="dlTitle" class="name-gate-input" style="margin:0" placeholder="Link Name (जैसे: Train Radar)">
-    <input id="dlUrl" class="name-gate-input" style="margin:0" type="url" required placeholder="https://trainradar.co.in/">
-    <button type="submit" class="primary" style="justify-content:center">+ Add Direct Link</button>
-   </form>
-   <div class="folder-list">
-    <div class="folder-item">
-     <div class="folder-text"><b>Vikrant Digital Seva Center</b><small>${esc(SEVA_CENTER_URL)}</small></div>
-     <a class="badge-btn badge-book" href="${esc(SEVA_CENTER_URL)}" target="_blank">Open ↗</a>
-    </div>
-    <div class="folder-item">
-     <div class="folder-text"><b>Train Radar</b><small>${esc(TRAIN_RADAR_URL)}</small></div>
-     <a class="badge-btn badge-book" href="${esc(TRAIN_RADAR_URL)}" target="_blank">Open ↗</a>
-    </div>
-    ${list.map(f => `
-     <div class="folder-item">
-      <div class="folder-text"><b>${esc(f.title)}</b><small>${esc(f.fileUrl || "")}</small></div>
-      <div style="display:flex;gap:6px">
-       ${f.fileUrl ? `<a class="badge-btn badge-book" href="${esc(f.fileUrl)}" target="_blank">Open ↗</a>` : ""}
-       ${isOwner ? `<button class="badge-btn badge-del" onclick="removeDirectLinkPost('${esc(f.id)}')">✕</button>` : ""}
-      </div>
-     </div>`).join("")}
-   </div>
-  </div></div>`;
+function deleteApp(id){
+  if (!isAdmin || !confirm("इस App को हटाना चाहते हैं?")) return;
+  apps = apps.filter(x => x.id !== id);
+  persistApps();
+  closeModal("detailOverlay");
+  render();
 }
 
-/* Contact Details + README */
-function getReadmeText(){
- return `# VIKRANT STUDY — All-in-One Learning Hub
-
-## Features
-- **No Data Loss:** Uses existing localStorage keys and Firebase RTDB endpoint.
-- **One Line / Multi Line Toggle:** Switch between single-row list and responsive multi-column grid.
-- **Theme & Customization:** Cosmic Dark, Royal Gold, Emerald, Clean Light, custom app icon & background.
-- **Admin Controls:** Direct add/edit/remove folders, direct folder name & link bar.
-- **Top Apps:**
-  1. VIKRANT STUDY
-  2. Vikrant Digital Seva Center (${SEVA_CENTER_URL} & ${TRAIN_RADAR_URL})
-- **One-Time Verification:** Name + 10-digit phone number + demo OTP verification saved locally.
-- **Contact & README:** Accessible from the last bottom navigation icon.
-
-## Contact
-- Name: ${myContact.name}
-- Phone: ${myContact.phone}
-- Email: ${myContact.email}
-- Address: ${myContact.address}`;
-}
-function openReadmeModal(){
- document.getElementById("readmeBox").textContent = getReadmeText();
- document.getElementById("readmeOverlay").style.display = "block";
-}
-function closeReadmeModal(){ document.getElementById("readmeOverlay").style.display = "none"; }
-function downloadReadmeMd(){
- const blob = new Blob([getReadmeText()], { type:"text/markdown;charset=utf-8" });
- const a = document.createElement("a");
- a.href = URL.createObjectURL(blob);
- a.download = "README.md";
- a.click();
-}
-function saveMyContact(e){
- e.preventDefault();
- myContact = {
-  name: document.getElementById("ctName").value.trim(),
-  phone: document.getElementById("ctPhone").value.trim(),
-  email: document.getElementById("ctEmail").value.trim(),
-  telegram: document.getElementById("ctTg").value.trim(),
-  portal: document.getElementById("ctPortal").value.trim(),
-  address: document.getElementById("ctAddr").value.trim()
- };
- localStorage.setItem(CONTACT_KEY, JSON.stringify(myContact));
- renderContact();
- alert("Contact Details सेव हो गए!");
-}
-function renderContact(){
- document.getElementById("contactSection").innerHTML = `
-  <div class="panel-box"><div class="panel-inner">
-   <h3>☎️ My Contact Details</h3>
-   <div class="contact-card">
-    <div>
-     <b style="font-size:15px">${esc(myContact.name)}</b><br>
-     <small style="color:var(--muted)">📞 ${esc(myContact.phone)} • ✉️ ${esc(myContact.email)}</small><br>
-     <small style="color:var(--muted)">📍 ${esc(myContact.address)}</small>
-    </div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap">
-     ${myContact.portal ? `<a class="primary" href="${esc(myContact.portal)}" target="_blank">Portal ↗</a>` : ""}
-     ${myContact.telegram ? `<a class="emerald-btn" href="${esc(myContact.telegram)}" target="_blank">Telegram ↗</a>` : ""}
-     <button type="button" class="secondary" onclick="openReadmeModal()">📘 README.md</button>
-    </div>
-   </div>
-
-   ${isOwner ? `
-   <form onsubmit="saveMyContact(event)" style="margin-top:12px">
-    <div class="field"><label>Name</label><input id="ctName" value="${esc(myContact.name)}"></div>
-    <div class="field"><label>Phone</label><input id="ctPhone" value="${esc(myContact.phone)}"></div>
-    <div class="field"><label>Email</label><input id="ctEmail" value="${esc(myContact.email)}"></div>
-    <div class="field"><label>Telegram URL</label><input id="ctTg" value="${esc(myContact.telegram)}"></div>
-    <div class="field"><label>Portal URL</label><input id="ctPortal" value="${esc(myContact.portal)}"></div>
-    <div class="field"><label>Address</label><input id="ctAddr" value="${esc(myContact.address)}"></div>
-    <button type="submit" class="primary">✓ Save Contact Details</button>
-   </form>` : `<p style="font-size:12px;color:var(--muted);margin:8px 0 0">Admin मोड से Contact Details एडिट की जा सकती हैं।</p>`}
-  </div></div>`;
+function openAddAppModal(){
+  if (!isAdmin) {
+    alert("नया App / Direct Link जोड़ने के लिए पहले ऊपर से 🔒 Admin अनलॉक करें।");
+    return;
+  }
+  document.getElementById("addOverlay").style.display = "block";
 }
 
-document.getElementById("filters").addEventListener("click", e => {
- const btn = e.target.closest("button[data-filter]");
- if (!btn) return;
- filter = btn.dataset.filter;
- document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === btn));
- render();
-});
+function saveNewApp(e){
+  e.preventDefault();
+  if (!isAdmin) return;
+  const name = document.getElementById("newTitle").value.trim();
+  const category = document.getElementById("newCat").value;
+  const s1 = document.getElementById("newS1").value.trim();
+  const s2 = document.getElementById("newS2").value.trim();
+  const range = document.getElementById("newRange").value.trim() || "S1-S2";
+  const extra = document.getElementById("newExtra").value.trim() || "+2";
+  const desc = document.getElementById("newDesc").value.trim();
+  const readme = document.getElementById("newReadme").value.trim();
+  const id = name.toLowerCase().replace(/[^a-z0-9]+/g,"-") + "-" + Date.now();
+  apps.unshift({
+    id, name, category, s1, s2, range, extra, desc, readme,
+    accent:"#5b3df5", pillBg:"#eef2ff", pillFg:"#4f46e5",
+    c1:"#0f172a", c2:"#312e81", ca:"#55d8ff", live:true
+  });
+  persistApps();
+  e.target.reset();
+  closeModal("addOverlay");
+  render();
+}
 
-applySavedTheme();
-checkVerificationGate();
-loadData();
-updateOwnerUI();
-render();
+function closeModal(id){
+  document.getElementById(id).style.display = "none";
+}
+
+function updateAdminUI(){
+  const btn = document.getElementById("adminBtn");
+  btn.textContent = isAdmin ? "👑 Admin (Lock)" : "🔒 Admin";
+  btn.classList.toggle("unlocked", isAdmin);
+}
+
+function toggleAdminLock(){
+  if (isAdmin) {
+    if (confirm("Admin मोड लॉक करना चाहते हैं?")) {
+      isAdmin = false;
+      localStorage.setItem(ADMIN_STATE_KEY, "false");
+      updateAdminUI();
+    }
+    return;
+  }
+  const savedPin = localStorage.getItem(PIN_KEY);
+  if (!savedPin) {
+    const pin = prompt("नया Admin PIN सेट करें (कम से कम 4 अंक):");
+    if (!pin || pin.trim().length < 4) return alert("कम से कम 4 अंकों का PIN डालें।");
+    localStorage.setItem(PIN_KEY, pin.trim());
+    localStorage.setItem(ADMIN_STATE_KEY, "true");
+    isAdmin = true;
+    updateAdminUI();
+    return;
+  }
+  const entered = prompt("अपना Admin PIN डालें:");
+  if (entered === savedPin) {
+    isAdmin = true;
+    localStorage.setItem(ADMIN_STATE_KEY, "true");
+    updateAdminUI();
+  } else if (entered !== null) {
+    alert("गलत PIN!");
+  }
+}
+
+function downloadReadme(){
+  const txt = `# VIKRANT STUDY — S1 & Category-Wise Learning Hub\n\nTotal Apps: ${apps.length}\n\n` +
+    apps.map((a,i) => `${i+1}. **${a.name}** (${a.category})\n   - S1: ${a.s1}\n   - S2: ${a.s2 || "-"}\n   - ${a.desc}`).join("\n\n");
+  const blob = new Blob([txt], {type:"text/markdown;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "README.md";
+  a.click();
+}
+
+loadState();
 </script>
 </body>
 </html>
