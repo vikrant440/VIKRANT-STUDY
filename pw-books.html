@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en" data-theme="amoled-colorful">
 <head>
@@ -177,7 +176,7 @@
                 </div>
             </div>
 
-            <!-- Right: Navigation Pills (Streak, Dashboard, Review, Mistakes, Saved, Theme, Admin) -->
+            <!-- Right: Navigation Pills -->
             <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
                 <!-- Streak / Total Pill -->
                 <div class="surface-2 px-2.5 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 shrink-0 text-amber-400" title="Total Library Items">
@@ -227,18 +226,18 @@
     <!-- ==================== MAIN CONTENT (VIKRANT LIBRARY) ==================== -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-5">
 
-        <!-- Hero Section: Vikrant Library Writing -->
+        <!-- Hero Section: Vikrant Library -->
         <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
                 <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-400 border border-cyan-500/25 mb-1.5">
                     <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
-                    <span>Digital Study Hub</span>
+                    <span>Digital Study Hub • No Data Loss</span>
                 </div>
                 <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight gradient-text">
                     Vikrant Library
                 </h1>
                 <p class="text-xs sm:text-sm text-muted mt-0.5">
-                    Browse study modules, open Telegram &amp; Google Drive links, or read offline book packages
+                    Browse study modules, UPSC &amp; Book Stores, Telegram &amp; Drive links, or read offline book packages
                 </p>
             </div>
 
@@ -255,15 +254,15 @@
                     </button>
                 </div>
 
-                <!-- Quick Admin Add Button (Visible when Admin is unlocked) -->
-                <button onclick="openModal('adminPanelModal')" id="quickAdminAddBtn" class="hidden btn-vibrant px-4 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-purple-500/20 transition">
+                <!-- Quick Admin Add Button -->
+                <button onclick="openAddBookModal()" id="quickAdminAddBtn" class="hidden btn-vibrant px-4 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-purple-500/20 transition">
                     <i data-lucide="plus-circle" class="w-4 h-4"></i>
                     <span>Add Book / Folder</span>
                 </button>
             </div>
         </section>
 
-        <!-- Primary Action Pills (Import Package, All Books, My Shelf, Offline) -->
+        <!-- Primary Action Pills -->
         <section class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
             <button onclick="document.getElementById('quickJsonImport').click()" class="px-4 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 shrink-0 bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/20 hover:brightness-110 transition">
                 <i data-lucide="upload-cloud" class="w-4 h-4"></i>
@@ -307,7 +306,7 @@
         <section class="grid grid-cols-1 md:grid-cols-12 gap-3">
             <div class="md:col-span-7 relative">
                 <i data-lucide="search" class="w-4 h-4 text-cyan-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                <input type="text" id="searchInput" oninput="renderBooks()" placeholder="Search books, notes, authors, or file formats..." class="w-full surface-card pl-10 pr-4 py-2.5 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                <input type="text" id="searchInput" oninput="renderBooks()" placeholder="Search books, notes, stores, authors, or file formats..." class="w-full surface-card pl-10 pr-4 py-2.5 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500">
             </div>
             <div class="md:col-span-3">
                 <select id="sourceFilter" onchange="renderBooks()" class="w-full surface-card px-3.5 py-2.5 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
@@ -315,7 +314,7 @@
                     <option value="telegram">📱 Telegram Book Link</option>
                     <option value="drive">📁 Google Drive Link</option>
                     <option value="file">📄 Uploaded Book File (PDF/EPUB/DOC)</option>
-                    <option value="link">🔗 Direct Web Link</option>
+                    <option value="link">🔗 Direct Web / Store Link</option>
                 </select>
             </div>
             <div class="md:col-span-2">
@@ -323,13 +322,15 @@
                     <option value="all">All Classes</option>
                     <option value="Class XI">Class XI</option>
                     <option value="Class XII">Class XII</option>
+                    <option value="UPSC">UPSC</option>
+                    <option value="Book Store">Book Store</option>
                     <option value="Competitive">Competitive</option>
                     <option value="Notes">Handwritten Notes</option>
                 </select>
             </div>
         </section>
 
-        <!-- Admin Quick Action Bar (Active when logged in) -->
+        <!-- Admin Quick Action Bar (Active ONLY when logged in) -->
         <section id="adminQuickBar" class="hidden surface-card border-rose-500/40 bg-gradient-to-r from-rose-500/10 via-purple-500/10 to-cyan-500/10 p-3.5 rounded-2xl flex flex-wrap items-center justify-between gap-3 animate-fade">
             <div class="flex items-center gap-2.5">
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-500 to-amber-500 text-white flex items-center justify-center shrink-0 shadow">
@@ -337,17 +338,17 @@
                 </div>
                 <div>
                     <p class="text-sm font-bold text-rose-400">Admin Control Mode Active</p>
-                    <p class="text-xs text-muted">Direct add/remove files, upload book formats &amp; cover pics, manage folders, or change password.</p>
+                    <p class="text-xs text-muted">Use ↑ / ↓ arrows to reorder, Edit to modify any book/file or folder, or add/delete items. Changes auto-save with zero data loss.</p>
                 </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-                <button onclick="openModal('adminPanelModal')" class="btn-vibrant px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                <button onclick="openAddBookModal()" class="btn-vibrant px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
                     <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                     <span>Add Book / Folder</span>
                 </button>
                 <button onclick="openAdminPasswordTab()" class="surface-2 px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 hover:border-amber-400">
                     <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-400"></i>
-                    <span>Change Password</span>
+                    <span>Password &amp; Backup</span>
                 </button>
                 <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-400 hover:bg-rose-500/30">
                     Logout
@@ -455,7 +456,7 @@
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-            <p class="text-xs text-muted">Enter your admin password to add/delete books, upload direct files &amp; covers, or manage folders.</p>
+            <p class="text-xs text-muted">Enter your admin password to add, edit, reorder (↑/↓), or delete books, direct files, covers, and folders.</p>
             <div>
                 <input type="password" id="adminPasswordInput" onkeydown="if(event.key==='Enter') verifyAdminLogin()" placeholder="Enter admin password..." class="w-full surface-2 px-4 py-3 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400">
                 <p class="text-[11px] text-muted mt-1.5">Default Password: <code class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 font-mono">admin123</code> (changeable inside)</p>
@@ -482,7 +483,7 @@
             <!-- Admin Sub-Tabs -->
             <div class="flex gap-1.5 overflow-x-auto no-scrollbar surface-2 p-1 rounded-2xl">
                 <button onclick="switchAdminTab('addBook')" id="admTabAddBook" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition">
-                    📚 Add Book / File
+                    📚 Add / Edit Book
                 </button>
                 <button onclick="switchAdminTab('folders')" id="admTabFolders" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold transition">
                     📁 Folders &amp; Links
@@ -492,12 +493,21 @@
                 </button>
             </div>
 
-            <!-- Tab 1: Add Book / Direct File / Cover Pic / Telegram / Drive -->
+            <!-- Tab 1: Add / Edit Book / Direct File -->
             <div id="admSectionAddBook" class="space-y-4">
+                <!-- Edit mode banner -->
+                <div id="editingBookBanner" class="hidden flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-xs">
+                    <span class="font-bold text-amber-300 flex items-center gap-1.5">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        <span>Editing existing item — changes apply safely without losing other data</span>
+                    </span>
+                    <button type="button" onclick="cancelEditBook()" class="text-[11px] font-bold text-rose-400 hover:underline shrink-0">Cancel Edit</button>
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold mb-1">Book / File Title *</label>
-                        <input type="text" id="bookTitleInput" placeholder="e.g. Physics Part I (Class XI)" class="w-full surface-2 px-3.5 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                        <input type="text" id="bookTitleInput" placeholder="e.g. PWX Books" class="w-full surface-2 px-3.5 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400">
                     </div>
                     <div>
                         <label class="block text-xs font-bold mb-1">Author / Publisher *</label>
@@ -514,7 +524,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold mb-1">Class / Badge Tag</label>
-                        <input type="text" id="bookClassInput" value="Class XII" placeholder="e.g. Class XI, Class XII, Competitive" class="w-full surface-2 px-3.5 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                        <input type="text" id="bookClassInput" value="UPSC" placeholder="e.g. Class XI, Class XII, UPSC, Book Store" class="w-full surface-2 px-3.5 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400">
                     </div>
                 </div>
 
@@ -549,13 +559,13 @@
 
                 <!-- Direct Book File Format Upload -->
                 <div id="fileUploadWrapper" class="hidden space-y-2">
-                    <label class="block text-xs font-bold mb-1">Upload Book File (PDF, EPUB, TXT, HTML, DOC/DOCX, PPT/PPTX, ZIP/CBZ) *</label>
+                    <label class="block text-xs font-bold mb-1">Upload Book File (PDF, EPUB, TXT, HTML, DOC/DOCX, PPT/PPTX, ZIP/CBZ)</label>
                     <input type="file" id="bookFileInput" accept=".pdf,.epub,.txt,.html,.htm,.doc,.docx,.ppt,.pptx,.zip,.cbz,application/pdf,text/plain,text/html" onchange="handleDirectBookFileSelect(event)" class="w-full surface-2 px-3.5 py-2 rounded-xl text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-cyan-500 file:text-black">
                     <div id="selectedFileFormatBadge" class="hidden text-[11px] font-bold text-emerald-400 flex items-center gap-1.5">
                         <i data-lucide="file-check" class="w-3.5 h-3.5"></i>
                         <span id="selectedFileFormatText">File selected</span>
                     </div>
-                    <p class="text-[11px] text-muted">Stored persistently offline in your browser's IndexedDB database for instant access.</p>
+                    <p class="text-[11px] text-muted">Stored persistently offline in IndexedDB. When editing an existing file, leave blank to keep the current offline file.</p>
                 </div>
 
                 <!-- Direct Cover Pic Upload + URL + Colorful Card Gradient -->
@@ -578,27 +588,31 @@
                         <select id="bookColorThemeInput" onchange="updateCoverPreviewGradient()" class="w-full surface-card px-3 py-2 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-cyan-400">
                             <option value="from-cyan-600 via-blue-700 to-indigo-950">Electric Cyan &amp; Deep Blue (Physics XI)</option>
                             <option value="from-amber-500 via-orange-600 to-rose-800">Vibrant Amber &amp; Sunset (Physics XII)</option>
-                            <option value="from-fuchsia-600 via-purple-700 to-indigo-950">Neon Magenta &amp; Violet (Lakshya JEE)</option>
-                            <option value="from-emerald-500 via-teal-700 to-cyan-950">Emerald &amp; Teal Glow (Biology / Hacks)</option>
-                            <option value="from-rose-600 via-pink-700 to-purple-950">Crimson Rose &amp; Berry (Med Easy 2.0)</option>
+                            <option value="from-fuchsia-600 via-purple-700 to-indigo-950">Neon Magenta &amp; Violet (Lakshya JEE / PW Store)</option>
+                            <option value="from-emerald-500 via-teal-700 to-cyan-950">Emerald &amp; Teal Glow (Biology / DIKSHA)</option>
+                            <option value="from-rose-600 via-pink-700 to-purple-950">Crimson Rose &amp; Berry (Med Easy / Drishti)</option>
+                            <option value="from-indigo-600 via-sky-700 to-cyan-950">Royal Indigo &amp; Sky (B3 / Prep Books)</option>
                         </select>
                     </div>
                 </div>
 
-                <button onclick="addNewBook()" class="w-full btn-vibrant py-3 rounded-2xl text-sm font-extrabold shadow-lg flex items-center justify-center gap-2">
+                <button onclick="saveBookFromForm()" id="saveBookSubmitBtn" class="w-full btn-vibrant py-3 rounded-2xl text-sm font-extrabold shadow-lg flex items-center justify-center gap-2">
                     <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                    <span>Publish to Vikrant Library</span>
+                    <span id="saveBookSubmitText">Publish to Vikrant Library</span>
                 </button>
             </div>
 
             <!-- Tab 2: Folders & Direct Folder Links -->
             <div id="admSectionFolders" class="hidden space-y-4">
                 <div class="surface-2 p-4 rounded-2xl space-y-3">
-                    <h4 class="text-sm font-bold text-cyan-400">Create New Folder / Direct Link</h4>
+                    <div class="flex items-center justify-between">
+                        <h4 id="folderFormHeading" class="text-sm font-bold text-cyan-400">Create New Folder / Direct Link</h4>
+                        <button type="button" id="cancelFolderEditBtn" onclick="cancelEditFolder()" class="hidden text-[11px] font-bold text-rose-400 hover:underline">Cancel Edit</button>
+                    </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-bold mb-1">Folder Name *</label>
-                            <input type="text" id="newFolderName" placeholder="e.g. Class XII Notes or Telegram Channel" class="w-full surface-card px-3.5 py-2 rounded-xl text-sm">
+                            <input type="text" id="newFolderName" placeholder="e.g. UPSC & Book Stores" class="w-full surface-card px-3.5 py-2 rounded-xl text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-bold mb-1">Folder Icon (Emoji)</label>
@@ -606,18 +620,18 @@
                         </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold mb-1">Direct External Folder Link (Optional — Drive / Telegram URL)</label>
+                        <label class="block text-xs font-bold mb-1">Direct External Folder Link (Optional — Drive / Telegram / Web URL)</label>
                         <input type="url" id="newFolderLink" placeholder="https://drive.google.com/... or https://t.me/..." class="w-full surface-card px-3.5 py-2 rounded-xl text-sm">
                     </div>
-                    <button onclick="addNewFolder()" class="btn-vibrant px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+                    <button onclick="saveFolderFromForm()" class="btn-vibrant px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
                         <i data-lucide="folder-plus" class="w-4 h-4"></i>
-                        <span>Add Folder</span>
+                        <span id="folderFormBtnText">Add Folder</span>
                     </button>
                 </div>
 
                 <div class="space-y-2">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-muted">Active Folders</h4>
-                    <div id="adminFolderList" class="space-y-2 max-h-56 overflow-y-auto">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-muted">Active Folders (↑ / ↓ to reorder)</h4>
+                    <div id="adminFolderList" class="space-y-2 max-h-60 overflow-y-auto">
                         <!-- Rendered dynamically -->
                     </div>
                 </div>
@@ -646,15 +660,18 @@
                 </div>
 
                 <div class="surface-2 p-4 rounded-2xl space-y-3">
-                    <h4 class="text-sm font-bold text-emerald-400">Library Backup &amp; Reset</h4>
-                    <p class="text-xs text-muted">Download your entire Vikrant Library catalog as a <code class="font-mono text-cyan-400">.vikrant</code> file or restore default sample books.</p>
+                    <h4 class="text-sm font-bold text-emerald-400">Library Backup, Safe Merge &amp; Restore</h4>
+                    <p class="text-xs text-muted">Export your entire Vikrant Library catalog as a <code class="font-mono text-cyan-400">.vikrant</code> file, or safely restore any missing default books without deleting your custom items.</p>
                     <div class="flex flex-wrap gap-2">
                         <button onclick="exportLibraryBackup()" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-blue-600 text-white flex items-center gap-1.5">
                             <i data-lucide="download" class="w-4 h-4"></i>
                             <span>Export .vikrant Package</span>
                         </button>
+                        <button onclick="mergeDefaultLibrary()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30">
+                            Restore Missing Defaults
+                        </button>
                         <button onclick="resetToDefaultLibrary()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-400 hover:bg-rose-500/30">
-                            Reset Sample Books
+                            Full Reset Sample Books
                         </button>
                     </div>
                 </div>
@@ -704,6 +721,7 @@
 
         const DEFAULT_FOLDERS = [
             { id: 'all', name: 'All Books', icon: '📚', link: '', color: 'from-cyan-500 to-blue-600' },
+            { id: 'upsc-stores', name: 'UPSC & Book Stores', icon: '🏛️', link: '', color: 'from-rose-500 to-purple-600' },
             { id: 'physics', name: 'Physics', icon: '⚛️', link: '', color: 'from-blue-500 to-indigo-600' },
             { id: 'chemistry', name: 'Chemistry', icon: '🧪', link: '', color: 'from-purple-500 to-pink-600' },
             { id: 'biology', name: 'Biology', icon: '🧬', link: '', color: 'from-emerald-500 to-teal-600' },
@@ -713,6 +731,78 @@
         ];
 
         const DEFAULT_BOOKS = [
+            {
+                id: 'bk-pwx-books',
+                title: 'PWX Books',
+                author: 'PWX Books • Online Digital Book Portal',
+                folderId: 'upsc-stores',
+                classTag: 'Book Store',
+                sourceType: 'link',
+                url: 'https://pwxbooks.pages.dev/',
+                coverUrl: '',
+                gradient: 'from-cyan-600 via-blue-700 to-indigo-950',
+                badgeText: 'PWX BOOKS'
+            },
+            {
+                id: 'bk-prep-books',
+                title: 'Prep Books',
+                author: 'Prep Books • Study & Exam Collection',
+                folderId: 'upsc-stores',
+                classTag: 'Book Store',
+                sourceType: 'link',
+                url: 'https://prepbooks.lovable.app/',
+                coverUrl: '',
+                gradient: 'from-indigo-600 via-sky-700 to-cyan-950',
+                badgeText: 'PREP BOOKS'
+            },
+            {
+                id: 'bk-drishti-upsc',
+                title: 'Drishti Publications Books',
+                author: 'Drishti IAS • UPSC Books Collection',
+                folderId: 'upsc-stores',
+                classTag: 'UPSC',
+                sourceType: 'link',
+                url: 'https://drishtipublications.com/collections/upsc?utm_source=chatgpt.com',
+                coverUrl: '',
+                gradient: 'from-rose-600 via-pink-700 to-purple-950',
+                badgeText: 'DRISHTI UPSC'
+            },
+            {
+                id: 'bk-pw-store-upsc',
+                title: 'PW Store Books (UPSC Hindi)',
+                author: 'Physics Wallah Store • UPSC CSE Books',
+                folderId: 'upsc-stores',
+                classTag: 'UPSC',
+                sourceType: 'link',
+                url: 'https://store.pw.live/collections/upsc-cse-books?language=hindi&utm_source=chatgpt.com',
+                coverUrl: '',
+                gradient: 'from-fuchsia-600 via-purple-700 to-indigo-950',
+                badgeText: 'PW STORE BOOKS'
+            },
+            {
+                id: 'bk-diksha',
+                title: 'DIKSHA Books',
+                author: 'Govt. of India • DIKSHA Digital Textbooks',
+                folderId: 'upsc-stores',
+                classTag: 'Book Store',
+                sourceType: 'link',
+                url: 'https://diksha.gov.in/?utm_source=chatgpt.com',
+                coverUrl: '',
+                gradient: 'from-emerald-500 via-teal-700 to-cyan-950',
+                badgeText: 'DIKSHA BOOKS'
+            },
+            {
+                id: 'bk-b3-books',
+                title: 'B3 Books',
+                author: 'B3 Books • UPSC Collection',
+                folderId: 'upsc-stores',
+                classTag: 'UPSC',
+                sourceType: 'link',
+                url: 'https://b3books.in/collections/upsc?utm_source=chatgpt.com',
+                coverUrl: '',
+                gradient: 'from-amber-500 via-orange-600 to-rose-800',
+                badgeText: 'B3 BOOKS'
+            },
             {
                 id: 'bk-1',
                 title: 'Physics Part I (Class XI)',
@@ -857,18 +947,68 @@
             } catch (e) {}
         }
 
-        /* ==================== APP STATE ==================== */
-        let books = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKS)) || DEFAULT_BOOKS;
-        let folders = JSON.parse(localStorage.getItem(STORAGE_KEYS.FOLDERS)) || DEFAULT_FOLDERS;
-        let savedIds = JSON.parse(localStorage.getItem(STORAGE_KEYS.SAVED)) || ['bk-1', 'bk-5'];
+        /* ==================== SAFE LOAD & NON-DESTRUCTIVE MIGRATION ==================== */
+        function loadJsonSafe(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                return parsed ?? fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        let books = loadJsonSafe(STORAGE_KEYS.BOOKS, [...DEFAULT_BOOKS]);
+        let folders = loadJsonSafe(STORAGE_KEYS.FOLDERS, [...DEFAULT_FOLDERS]);
+        let savedIds = loadJsonSafe(STORAGE_KEYS.SAVED, ['bk-1', 'bk-5']);
         let isAdmin = sessionStorage.getItem(STORAGE_KEYS.ADMIN_SESSION) === 'true';
 
-        let prefs = JSON.parse(localStorage.getItem(STORAGE_KEYS.PREFS)) || {
+        let prefs = loadJsonSafe(STORAGE_KEYS.PREFS, {
             theme: 'amoled-colorful',
             viewMode: 'grid',
             gridCols: 4,
             fontScale: 'normal'
-        };
+        });
+
+        /* Merge missing default folders & new book store links WITHOUT deleting existing user data */
+        function ensureNewDefaultsMerged(notify = false) {
+            let addedFolders = 0;
+            let addedBooks = 0;
+
+            DEFAULT_FOLDERS.forEach(defFolder => {
+                const exists = folders.some(f => f.id === defFolder.id);
+                if (!exists) {
+                    if (defFolder.id === 'all') {
+                        folders.unshift({ ...defFolder });
+                    } else {
+                        const allIdx = folders.findIndex(f => f.id === 'all');
+                        folders.splice(allIdx >= 0 ? allIdx + 1 : 0, 0, { ...defFolder });
+                    }
+                    addedFolders++;
+                }
+            });
+
+            DEFAULT_BOOKS.forEach(defBook => {
+                const exists = books.some(b =>
+                    b.id === defBook.id ||
+                    (defBook.url && b.url && b.url.trim().toLowerCase() === defBook.url.trim().toLowerCase())
+                );
+                if (!exists) {
+                    books.push({ ...defBook });
+                    addedBooks++;
+                }
+            });
+
+            if (addedFolders > 0 || addedBooks > 0) {
+                saveState();
+                if (notify) {
+                    showToast(`✅ Safely added ${addedBooks} new book(s) & ${addedFolders} folder(s)`);
+                }
+            } else if (notify) {
+                showToast('All default books & folders are already present');
+            }
+        }
 
         let activeMainTab = 'all';
         let activeFolderId = 'all';
@@ -876,12 +1016,15 @@
         let currentBlobUrl = null;
         let uploadedCoverDataUrl = '';
         let detectedBookFileMeta = { ext: 'PDF', mime: 'application/pdf', name: '' };
+        let editingBookId = null;
+        let editingFolderId = null;
 
         /* ==================== INITIALIZATION ==================== */
         function initApp() {
             if (!localStorage.getItem(STORAGE_KEYS.ADMIN_PASS)) {
                 localStorage.setItem(STORAGE_KEYS.ADMIN_PASS, 'admin123');
             }
+            ensureNewDefaultsMerged(false);
             applyTheme(prefs.theme, false);
             setFontScale(prefs.fontScale, false);
             setGridCols(prefs.gridCols, false);
@@ -1059,13 +1202,24 @@
                     const row = document.createElement('div');
                     row.className = 'surface-card p-2.5 rounded-xl flex items-center justify-between gap-2 text-xs';
                     row.innerHTML = `
-                        <div class="min-w-0">
+                        <div class="min-w-0 flex-1">
                             <p class="font-bold truncate">${folder.icon} ${folder.name}</p>
                             ${folder.link ? `<a href="${folder.link}" target="_blank" class="text-[11px] text-cyan-400 truncate block">${folder.link}</a>` : `<span class="text-[11px] text-muted">Internal library folder</span>`}
                         </div>
-                        <button onclick="deleteFolder('${folder.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white font-bold shrink-0 transition">
-                            Delete
-                        </button>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="moveFolder('${folder.id}', -1)" title="Move Up" class="p-1.5 rounded-lg surface-2 hover:border-cyan-400 text-cyan-300">
+                                <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button onclick="moveFolder('${folder.id}', 1)" title="Move Down" class="p-1.5 rounded-lg surface-2 hover:border-cyan-400 text-cyan-300">
+                                <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button onclick="startEditFolder('${folder.id}')" title="Edit Folder" class="px-2 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500 hover:text-black font-bold transition">
+                                Edit
+                            </button>
+                            <button onclick="deleteFolder('${folder.id}')" class="px-2 py-1.5 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white font-bold transition">
+                                Delete
+                            </button>
+                        </div>
                     `;
                     adminList.appendChild(row);
                 }
@@ -1122,7 +1276,7 @@
                 }
                 if (clsFilter !== 'all' && book.classTag !== clsFilter) return false;
                 if (query) {
-                    const hay = `${book.title} ${book.author} ${book.classTag} ${book.fileExt || ''}`.toLowerCase();
+                    const hay = `${book.title} ${book.author} ${book.classTag} ${book.fileExt || ''} ${book.url || ''}`.toLowerCase();
                     if (!hay.includes(query)) return false;
                 }
                 return true;
@@ -1133,7 +1287,7 @@
                     <div class="surface-card rounded-3xl p-10 text-center space-y-3">
                         <div class="w-14 h-14 rounded-2xl surface-2 mx-auto flex items-center justify-center text-2xl">📭</div>
                         <h3 class="text-lg font-extrabold">No Books Found</h3>
-                        <p class="text-xs sm:text-sm text-muted max-w-md mx-auto">Try clearing your search filters or open Admin Mode to upload books, PDFs, or Telegram links.</p>
+                        <p class="text-xs sm:text-sm text-muted max-w-md mx-auto">Try clearing your search filters or open Admin Mode to upload books, PDFs, or links.</p>
                         <button onclick="resetFilters()" class="btn-vibrant px-4 py-2 rounded-xl text-xs font-bold">Show All Books</button>
                     </div>
                 `;
@@ -1150,7 +1304,7 @@
 
         function renderOneLineList(container, list) {
             container.className = 'space-y-2.5';
-            container.innerHTML = list.map(book => {
+            container.innerHTML = list.map((book, idx) => {
                 const isSaved = savedIds.includes(book.id);
                 const src = getSourceBadge(book);
                 const folderObj = folders.find(f => f.id === book.folderId);
@@ -1175,16 +1329,25 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center gap-1.5 shrink-0">
+                    <div class="flex items-center gap-1 sm:gap-1.5 shrink-0 flex-wrap justify-end">
                         <button onclick="openBookItem('${book.id}')" class="btn-vibrant px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1 shadow">
                             <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
-                            <span class="hidden sm:inline">Read</span>
+                            <span class="hidden sm:inline">Open</span>
                         </button>
                         <button onclick="toggleSaveBook('${book.id}')" class="p-2 rounded-xl surface-2 hover:border-pink-400 transition" title="Save to My Shelf">
                             <i data-lucide="heart" class="w-4 h-4 ${isSaved ? 'fill-pink-500 text-pink-500' : ''}"></i>
                         </button>
                         ${isAdmin ? `
-                        <button onclick="removeBook('${book.id}')" class="p-2 rounded-xl bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white transition" title="Delete Book">
+                        <button onclick="moveBook('${book.id}', -1)" ${idx === 0 ? 'disabled' : ''} class="p-2 rounded-xl surface-2 text-cyan-300 hover:border-cyan-400 disabled:opacity-35 transition" title="Move Up (Admin)">
+                            <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="moveBook('${book.id}', 1)" ${idx === list.length - 1 ? 'disabled' : ''} class="p-2 rounded-xl surface-2 text-cyan-300 hover:border-cyan-400 disabled:opacity-35 transition" title="Move Down (Admin)">
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="startEditBook('${book.id}')" class="p-2 rounded-xl bg-amber-500/20 text-amber-300 hover:bg-amber-500 hover:text-black transition" title="Edit Book (Admin)">
+                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="removeBook('${book.id}')" class="p-2 rounded-xl bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white transition" title="Delete Book (Admin)">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>` : ''}
                     </div>
@@ -1201,7 +1364,7 @@
                 : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4';
 
             container.className = `grid ${colClass} gap-3 sm:gap-4`;
-            container.innerHTML = list.map(book => {
+            container.innerHTML = list.map((book, idx) => {
                 const isSaved = savedIds.includes(book.id);
                 const src = getSourceBadge(book);
 
@@ -1233,7 +1396,7 @@
                             <!-- Top-Right Action Buttons -->
                             <div class="absolute top-2 right-2 flex items-center gap-1.5" onclick="event.stopPropagation()">
                                 <button onclick="openBookItem('${book.id}')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/75 text-cyan-300 border border-white/20 backdrop-blur-md shadow-md flex items-center justify-center hover:scale-110 transition" title="Open / Download">
-                                    <i data-lucide="${book.sourceType === 'telegram' ? 'send' : 'download'}" class="w-3.5 h-3.5"></i>
+                                    <i data-lucide="${book.sourceType === 'telegram' ? 'send' : 'external-link'}" class="w-3.5 h-3.5"></i>
                                 </button>
                                 <button onclick="toggleSaveBook('${book.id}')" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-black/75 text-white border border-white/20 backdrop-blur-md shadow-md flex items-center justify-center hover:scale-110 transition" title="Save to Shelf">
                                     <i data-lucide="heart" class="w-3.5 h-3.5 ${isSaved ? 'fill-pink-500 text-pink-500' : ''}"></i>
@@ -1249,14 +1412,9 @@
                         <!-- Book Metadata -->
                         <div class="mt-2.5 space-y-1">
                             <div class="flex items-center justify-between gap-1">
-                                <span class="inline-block text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-lg surface-2 text-cyan-400">
+                                <span class="inline-block text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-lg surface-2 text-cyan-400 truncate">
                                     ${book.classTag || 'Class XII'}
                                 </span>
-                                ${isAdmin ? `
-                                <button onclick="removeBook('${book.id}')" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white transition flex items-center gap-1" title="Delete Book">
-                                    <i data-lucide="trash-2" class="w-3 h-3"></i>
-                                    <span>Delete</span>
-                                </button>` : ''}
                             </div>
                             <h3 onclick="openBookItem('${book.id}')" class="text-xs sm:text-sm font-bold leading-snug line-clamp-2 cursor-pointer hover:text-cyan-400 transition">
                                 ${book.title}
@@ -1264,9 +1422,61 @@
                             <p class="text-[11px] text-muted truncate">${book.author}</p>
                         </div>
                     </div>
+
+                    ${isAdmin ? `
+                    <!-- Admin-Only Controls: Move Up, Move Down, Edit, Delete -->
+                    <div class="mt-2.5 pt-2 border-t border-slate-700/40 flex items-center justify-between gap-1">
+                        <div class="flex items-center gap-1">
+                            <button onclick="moveBook('${book.id}', -1)" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg surface-2 text-cyan-300 hover:border-cyan-400 disabled:opacity-30 transition" title="Move Up">
+                                <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button onclick="moveBook('${book.id}', 1)" ${idx === list.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-lg surface-2 text-cyan-300 hover:border-cyan-400 disabled:opacity-30 transition" title="Move Down">
+                                <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button onclick="startEditBook('${book.id}')" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500 hover:text-black text-[10px] font-bold flex items-center gap-1 transition" title="Edit Book">
+                                <i data-lucide="pencil" class="w-3 h-3"></i>
+                                <span>Edit</span>
+                            </button>
+                            <button onclick="removeBook('${book.id}')" class="p-1.5 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white transition" title="Delete Book">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>` : ''}
                 </div>
                 `;
             }).join('');
+        }
+
+        /* ==================== ADMIN-ONLY REORDER (UP / DOWN) ==================== */
+        function moveBook(id, direction) {
+            if (!isAdmin) return showToast('🔒 Admin only action');
+            const idx = books.findIndex(b => b.id === id);
+            if (idx === -1) return;
+            const targetIdx = idx + direction;
+            if (targetIdx < 0 || targetIdx >= books.length) return;
+            const temp = books[idx];
+            books[idx] = books[targetIdx];
+            books[targetIdx] = temp;
+            saveState();
+            renderBooks();
+            showToast(direction < 0 ? '⬆️ Moved up' : '⬇️ Moved down');
+        }
+
+        function moveFolder(id, direction) {
+            if (!isAdmin) return showToast('🔒 Admin only action');
+            if (id === 'all') return;
+            const idx = folders.findIndex(f => f.id === id);
+            if (idx === -1) return;
+            const targetIdx = idx + direction;
+            if (targetIdx < 1 || targetIdx >= folders.length) return; // Keep 'All Books' pinned at index 0
+            const temp = folders[idx];
+            folders[idx] = folders[targetIdx];
+            folders[targetIdx] = temp;
+            saveState();
+            renderFolders();
+            showToast(direction < 0 ? '⬆️ Folder moved up' : '⬇️ Folder moved down');
         }
 
         /* ==================== BOOK READER & SAVE ACTIONS ==================== */
@@ -1356,7 +1566,7 @@
         /* ==================== ADMIN AUTH & MANAGEMENT ==================== */
         function handleAdminButtonClick() {
             if (isAdmin) {
-                openModal('adminPanelModal');
+                openAddBookModal();
             } else {
                 document.getElementById('adminPasswordInput').value = '';
                 openModal('adminLoginModal');
@@ -1381,6 +1591,8 @@
         function logoutAdmin() {
             isAdmin = false;
             sessionStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+            cancelEditBook();
+            cancelEditFolder();
             updateAdminUI();
             renderBooks();
             showToast('Admin Mode Locked');
@@ -1411,7 +1623,14 @@
             });
         }
 
+        function openAddBookModal() {
+            cancelEditBook();
+            openModal('adminPanelModal');
+            switchAdminTab('addBook');
+        }
+
         function openAdminFolderDirect() {
+            cancelEditFolder();
             openModal('adminPanelModal');
             switchAdminTab('folders');
         }
@@ -1430,7 +1649,7 @@
                 telegram: { btn: 'srcBtnTelegram', label: 'Telegram Book / Channel Link *', ph: 'https://t.me/channelname/123' },
                 drive: { btn: 'srcBtnDrive', label: 'Google Drive File Link *', ph: 'https://drive.google.com/file/d/.../view' },
                 file: { btn: 'srcBtnFile', label: '', ph: '' },
-                link: { btn: 'srcBtnLink', label: 'Direct Web / PDF URL *', ph: 'https://example.com/book.pdf' }
+                link: { btn: 'srcBtnLink', label: 'Direct Web / Book Store URL *', ph: 'https://example.com/book.pdf' }
             };
             document.getElementById(map[type].btn).classList.add('border-cyan-400', 'bg-cyan-500/15');
 
@@ -1527,10 +1746,74 @@
             updateCoverPreviewGradient();
         }
 
-        async function addNewBook() {
+        /* ==================== START / CANCEL EDIT BOOK (ADMIN ONLY) ==================== */
+        function startEditBook(id) {
+            if (!isAdmin) return showToast('🔒 Admin only action');
+            const book = books.find(b => b.id === id);
+            if (!book) return;
+
+            editingBookId = book.id;
+            document.getElementById('editingBookBanner').classList.remove('hidden');
+            document.getElementById('saveBookSubmitText').textContent = 'Save Changes';
+
+            document.getElementById('bookTitleInput').value = book.title || '';
+            document.getElementById('bookAuthorInput').value = book.author || '';
+            document.getElementById('bookFolderSelect').value = book.folderId || 'upsc-stores';
+            document.getElementById('bookClassInput').value = book.classTag || '';
+
+            const srcType = book.sourceType === 'pdf' ? 'file' : (book.sourceType || 'link');
+            selectSourceType(srcType);
+
+            if (srcType === 'file') {
+                document.getElementById('bookUrlInput').value = '';
+                document.getElementById('selectedFileFormatBadge').classList.remove('hidden');
+                document.getElementById('selectedFileFormatText').textContent = `Current file: ${book.fileName || book.title} (${book.fileExt || 'PDF'})`;
+            } else {
+                document.getElementById('bookUrlInput').value = book.url || '';
+                document.getElementById('selectedFileFormatBadge').classList.add('hidden');
+            }
+
+            if (book.gradient) {
+                document.getElementById('bookColorThemeInput').value = book.gradient;
+            }
+
+            if (book.coverUrl) {
+                if (book.coverUrl.startsWith('data:image')) {
+                    uploadedCoverDataUrl = book.coverUrl;
+                    document.getElementById('bookCoverUrlInput').value = '';
+                    renderCoverPreviewThumb(uploadedCoverDataUrl);
+                } else {
+                    uploadedCoverDataUrl = '';
+                    document.getElementById('bookCoverUrlInput').value = book.coverUrl;
+                    renderCoverPreviewThumb(book.coverUrl);
+                }
+                document.getElementById('clearCoverPicBtn').classList.remove('hidden');
+            } else {
+                clearUploadedCoverPic();
+            }
+
+            openModal('adminPanelModal');
+            switchAdminTab('addBook');
+        }
+
+        function cancelEditBook() {
+            editingBookId = null;
+            document.getElementById('editingBookBanner').classList.add('hidden');
+            document.getElementById('saveBookSubmitText').textContent = 'Publish to Vikrant Library';
+            document.getElementById('bookTitleInput').value = '';
+            document.getElementById('bookAuthorInput').value = '';
+            document.getElementById('bookUrlInput').value = '';
+            document.getElementById('bookFileInput').value = '';
+            document.getElementById('selectedFileFormatBadge').classList.add('hidden');
+            clearUploadedCoverPic();
+        }
+
+        async function saveBookFromForm() {
+            if (!isAdmin) return showToast('🔒 Admin only action');
+
             const title = document.getElementById('bookTitleInput').value.trim();
             const author = document.getElementById('bookAuthorInput').value.trim() || 'PW Books • Vikrant Library';
-            const folderId = document.getElementById('bookFolderSelect').value || 'physics';
+            const folderId = document.getElementById('bookFolderSelect').value || 'upsc-stores';
             const classTag = document.getElementById('bookClassInput').value.trim() || 'Class XII';
             const coverUrlInput = document.getElementById('bookCoverUrlInput').value.trim();
             const finalCover = uploadedCoverDataUrl || coverUrlInput;
@@ -1541,6 +1824,60 @@
                 return;
             }
 
+            // Updating an existing book safely
+            if (editingBookId) {
+                const idx = books.findIndex(b => b.id === editingBookId);
+                if (idx === -1) return;
+                const existing = books[idx];
+
+                let finalUrl = existing.url;
+                let fileExt = existing.fileExt || '';
+                let fileName = existing.fileName || '';
+
+                if (selectedSourceType === 'file') {
+                    const file = document.getElementById('bookFileInput').files[0];
+                    if (file) {
+                        await saveFileBlob(existing.id, file);
+                        finalUrl = 'indexeddb://' + existing.id;
+                        fileExt = detectedBookFileMeta.ext || 'FILE';
+                        fileName = file.name;
+                    }
+                } else {
+                    const typedUrl = document.getElementById('bookUrlInput').value.trim();
+                    if (!typedUrl) {
+                        showToast('Please enter a valid URL');
+                        return;
+                    }
+                    finalUrl = typedUrl;
+                    fileExt = '';
+                    fileName = '';
+                }
+
+                books[idx] = {
+                    ...existing,
+                    title,
+                    author,
+                    folderId,
+                    classTag,
+                    sourceType: selectedSourceType,
+                    fileExt,
+                    fileName,
+                    url: finalUrl,
+                    coverUrl: finalCover,
+                    gradient,
+                    badgeText: title.slice(0, 22).toUpperCase()
+                };
+
+                saveState();
+                renderFolders();
+                renderBooks();
+                cancelEditBook();
+                closeModal('adminPanelModal');
+                showToast('✅ Book updated safely!');
+                return;
+            }
+
+            // Adding a brand new book
             const newId = 'bk-' + Date.now();
             let finalUrl = '';
             let fileExt = '';
@@ -1588,20 +1925,17 @@
             saveState();
             renderFolders();
             renderBooks();
-
-            document.getElementById('bookTitleInput').value = '';
-            document.getElementById('bookUrlInput').value = '';
-            document.getElementById('bookFileInput').value = '';
-            document.getElementById('selectedFileFormatBadge').classList.add('hidden');
-            clearUploadedCoverPic();
-
+            cancelEditBook();
             closeModal('adminPanelModal');
             showToast('✅ Added to Vikrant Library!');
         }
 
         async function removeBook(id) {
+            if (!isAdmin) return showToast('🔒 Admin only action');
             const target = books.find(b => b.id === id);
             if (!target) return;
+            if (!confirm(`Delete "${target.title}" from Vikrant Library?`)) return;
+
             if (target.sourceType === 'file' || target.sourceType === 'pdf') {
                 await deleteFileBlob(id);
             }
@@ -1613,13 +1947,51 @@
             showToast('🗑️ Book removed');
         }
 
-        function addNewFolder() {
+        /* ==================== FOLDER CRUD (ADMIN ONLY) ==================== */
+        function startEditFolder(id) {
+            if (!isAdmin) return showToast('🔒 Admin only action');
+            const f = folders.find(item => item.id === id);
+            if (!f || f.id === 'all') return;
+            editingFolderId = f.id;
+            document.getElementById('folderFormHeading').textContent = `Edit Folder: ${f.name}`;
+            document.getElementById('folderFormBtnText').textContent = 'Save Folder Changes';
+            document.getElementById('cancelFolderEditBtn').classList.remove('hidden');
+            document.getElementById('newFolderName').value = f.name || '';
+            document.getElementById('newFolderIcon').value = f.icon || '📂';
+            document.getElementById('newFolderLink').value = f.link || '';
+        }
+
+        function cancelEditFolder() {
+            editingFolderId = null;
+            document.getElementById('folderFormHeading').textContent = 'Create New Folder / Direct Link';
+            document.getElementById('folderFormBtnText').textContent = 'Add Folder';
+            document.getElementById('cancelFolderEditBtn').classList.add('hidden');
+            document.getElementById('newFolderName').value = '';
+            document.getElementById('newFolderIcon').value = '📂';
+            document.getElementById('newFolderLink').value = '';
+        }
+
+        function saveFolderFromForm() {
+            if (!isAdmin) return showToast('🔒 Admin only action');
             const name = document.getElementById('newFolderName').value.trim();
             const icon = document.getElementById('newFolderIcon').value.trim() || '📂';
             const link = document.getElementById('newFolderLink').value.trim();
 
             if (!name) {
                 showToast('Please enter a folder name');
+                return;
+            }
+
+            if (editingFolderId) {
+                const idx = folders.findIndex(f => f.id === editingFolderId);
+                if (idx !== -1) {
+                    folders[idx] = { ...folders[idx], name, icon, link };
+                    saveState();
+                    renderFolders();
+                    renderBooks();
+                    cancelEditFolder();
+                    showToast('✅ Folder updated!');
+                }
                 return;
             }
 
@@ -1639,20 +2011,23 @@
             });
             saveState();
             renderFolders();
-
-            document.getElementById('newFolderName').value = '';
-            document.getElementById('newFolderLink').value = '';
+            cancelEditFolder();
             showToast('📁 Folder added!');
         }
 
         function deleteFolder(folderId) {
+            if (!isAdmin) return showToast('🔒 Admin only action');
             if (folderId === 'all') return;
+            const target = folders.find(f => f.id === folderId);
+            if (!target) return;
+            if (!confirm(`Remove folder "${target.name}"? (Books inside are kept safely!)`)) return;
+
             folders = folders.filter(f => f.id !== folderId);
             if (activeFolderId === folderId) activeFolderId = 'all';
             saveState();
             renderFolders();
             renderBooks();
-            showToast('Folder removed');
+            showToast('Folder removed (books kept safely)');
         }
 
         function changeAdminPassword() {
@@ -1672,13 +2047,14 @@
             showToast('🔐 Admin password updated!');
         }
 
-        /* ==================== BACKUP EXPORT / IMPORT ==================== */
+        /* ==================== BACKUP EXPORT / SAFE MERGE IMPORT ==================== */
         function exportLibraryBackup() {
             const payload = {
                 exportedAt: new Date().toISOString(),
                 brand: 'PW Books - Vikrant Library',
                 folders,
-                books: books.filter(b => b.sourceType !== 'file' && b.sourceType !== 'pdf')
+                books: books.filter(b => b.sourceType !== 'file' && b.sourceType !== 'pdf'),
+                savedIds
             };
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
@@ -1697,12 +2073,29 @@
             reader.onload = (e) => {
                 try {
                     const data = JSON.parse(e.target.result);
-                    if (Array.isArray(data.folders)) folders = data.folders;
-                    if (Array.isArray(data.books)) books = data.books;
+                    let addedF = 0;
+                    let addedB = 0;
+
+                    if (Array.isArray(data.folders)) {
+                        data.folders.forEach(f => {
+                            if (!folders.some(existing => existing.id === f.id)) {
+                                folders.push(f);
+                                addedF++;
+                            }
+                        });
+                    }
+                    if (Array.isArray(data.books)) {
+                        data.books.forEach(b => {
+                            if (!books.some(existing => existing.id === b.id)) {
+                                books.push(b);
+                                addedB++;
+                            }
+                        });
+                    }
                     saveState();
                     renderFolders();
                     renderBooks();
-                    showToast('✅ Library package imported!');
+                    showToast(`✅ Merged safely (+${addedB} books, +${addedF} folders)`);
                 } catch (err) {
                     showToast('❌ Invalid package file');
                 }
@@ -1711,7 +2104,14 @@
             event.target.value = '';
         }
 
+        function mergeDefaultLibrary() {
+            ensureNewDefaultsMerged(true);
+            renderFolders();
+            renderBooks();
+        }
+
         function resetToDefaultLibrary() {
+            if (!confirm('Reset ALL books and folders back to defaults?')) return;
             books = [...DEFAULT_BOOKS];
             folders = [...DEFAULT_FOLDERS];
             saveState();
@@ -1723,7 +2123,6 @@
         /* ==================== MODAL HELPERS ==================== */
         function openModal(id) {
             document.getElementById(id).classList.remove('hidden');
-            if (id === 'adminPanelModal') switchAdminTab('addBook');
             lucide.createIcons();
         }
 
@@ -1735,4 +2134,3 @@
     </script>
 </body>
 </html>
-```
