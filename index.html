@@ -985,12 +985,24 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
   <h2 id="heroAppHeading">VIKRANT <span>STUDY</span> — अपना बैच चुनें</h2>
   <input id="search" class="search" type="search" placeholder="बैच, Posts, Direct Link, Vikrant Digital Seva Center, TrainRadar, README खोजें..." oninput="render()">
 
-  <!-- Quick Direct Links Bar -->
+  <!-- Quick Direct Links Bar (Multicolor Cursor Icons) -->
   <div class="quick-links-strip">
-   <a class="qlink-btn seva" href="https://vikrant440.github.io/Vikrant-Digital-Seva-Center/" target="_blank" rel="noopener">🏢 Vikrant Digital Seva Center ↗</a>
-   <a class="qlink-btn train" href="https://trainradar.co.in/" target="_blank" rel="noopener">🚆 TrainRadar Live ↗</a>
-   <button class="qlink-btn add" type="button" onclick="openQuickDirectLinkModal()">🔗 + डायरेक्ट लिंक जोड़ें</button>
-   <button class="qlink-btn" type="button" onclick="downloadFullAppReadme()">📘 App README.md</button>
+   <a class="qlink-btn seva" href="https://vikrant440.github.io/Vikrant-Digital-Seva-Center/" target="_blank" rel="noopener"><span class="multicolor-mouse-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
+  <circle cx="10" cy="10" r="8" stroke="#ffe600" stroke-width="2.2" fill="rgba(85,216,255,0.18)"/>
+  <path d="M8.5 6.5L18.5 13.5L13.5 15L15.5 20.5L13 21.5L11 16L7.5 18.5L8.5 6.5Z" fill="#ffffff" stroke="#0b1322" stroke-width="1.6" stroke-linejoin="round"/>
+</svg></span> Vikrant Digital Seva Center ↗</a>
+   <a class="qlink-btn train" href="https://trainradar.co.in/" target="_blank" rel="noopener"><span class="multicolor-mouse-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
+  <circle cx="10" cy="10" r="8" stroke="#ffe600" stroke-width="2.2" fill="rgba(85,216,255,0.18)"/>
+  <path d="M8.5 6.5L18.5 13.5L13.5 15L15.5 20.5L13 21.5L11 16L7.5 18.5L8.5 6.5Z" fill="#ffffff" stroke="#0b1322" stroke-width="1.6" stroke-linejoin="round"/>
+</svg></span> TrainRadar Live ↗</a>
+   <button class="qlink-btn add" type="button" onclick="openQuickDirectLinkModal()"><span class="multicolor-mouse-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
+  <circle cx="10" cy="10" r="8" stroke="#ffe600" stroke-width="2.2" fill="rgba(85,216,255,0.18)"/>
+  <path d="M8.5 6.5L18.5 13.5L13.5 15L15.5 20.5L13 21.5L11 16L7.5 18.5L8.5 6.5Z" fill="#ffffff" stroke="#0b1322" stroke-width="1.6" stroke-linejoin="round"/>
+</svg></span> + डायरेक्ट लिंक जोड़ें</button>
+   <button class="qlink-btn" type="button" onclick="downloadFullAppReadme()"><span class="multicolor-mouse-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
+  <circle cx="10" cy="10" r="8" stroke="#ffe600" stroke-width="2.2" fill="rgba(85,216,255,0.18)"/>
+  <path d="M8.5 6.5L18.5 13.5L13.5 15L15.5 20.5L13 21.5L11 16L7.5 18.5L8.5 6.5Z" fill="#ffffff" stroke="#0b1322" stroke-width="1.6" stroke-linejoin="round"/>
+</svg></span> App README.md</button>
   </div>
  </section>
 
@@ -1024,11 +1036,14 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
    <button type="button" class="ct-btn" data-cols="5" onclick="setCardsPerLine(5)">5</button>
   </div>
   <div class="ct-group">
-   <span class="ct-label">🖱️:</span>
-   <button type="button" class="ct-btn multicolor-mouse-icon" id="mouseGlowToggleBtn" title="मल्टीकलर माउस ग्लो" onclick="toggleMouseGlow()">🖱️</button>
-   <button type="button" class="saved-badge-pill" type="button" onclick="filter='FAV_BATCHES';switchSection('batches')" title="Saved Batches">
+   <button type="button" class="ct-btn multicolor-mouse-icon" id="mouseGlowToggleBtn" title="मल्टीकलर कर्सर ग्लो" onclick="toggleMouseGlow()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
+  <circle cx="10" cy="10" r="8" stroke="#ffe600" stroke-width="2.2" fill="rgba(85,216,255,0.18)"/>
+  <path d="M8.5 6.5L18.5 13.5L13.5 15L15.5 20.5L13 21.5L11 16L7.5 18.5L8.5 6.5Z" fill="#ffffff" stroke="#0b1322" stroke-width="1.6" stroke-linejoin="round"/>
+</svg></button>
+   <button type="button" class="saved-badge-pill" onclick="filter='FAV_BATCHES';switchSection('batches')" title="Saved Batches">
     <span class="multicolor-heart">❤️</span> <b id="frontSavedBatchCount">0</b>
    </button>
+   <button type="button" class="ct-btn" id="adminHideToolbarBtn" style="display:none" onclick="toggleToolbarVisibilityByAdmin()">🙈 टूलबार छिपाएँ</button>
   </div>
   <div class="ct-group">
    <span class="ct-label">🎨 कलर थीम:</span>
@@ -1071,7 +1086,7 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
 
 <nav class="bottom" aria-label="मुख्य नेविगेशन">
  <button class="active" id="navBatches" type="button" onclick="filter='all';switchSection('batches')"><b>⌂</b>सभी बैच</button>
- <button id="navSaved" type="button" onclick="filter='FAV_BATCHES';switchSection('batches')"><b class="multicolor-heart">❤️</b><span id="navSavedCount">0</span></button>
+ <button id="navSaved" type="button" onclick="filter='FAV_BATCHES';switchSection('batches')"><span class="saved-badge-pill" style="padding:3px 9px;gap:4px"><span class="multicolor-heart" style="font-size:15px">❤️</span><b id="navSavedCount">0</b></span></button>
  <button id="navBooks" type="button" onclick="switchSection('books')"><b>📚</b>किताबें</button>
  <button id="navDirectory" type="button" onclick="switchSection('directory')"><b>📌</b>Posts</button>
  <button id="navReport" type="button" onclick="switchSection('report')"><b>📊</b>रिपोर्ट</button>
@@ -2573,6 +2588,7 @@ function updateOwnerUI(){
  addBtn.style.display = isOwner ? "inline-grid" : "none";
  const aqBar = document.getElementById("adminQuickDirectBar");
  if (aqBar) aqBar.style.display = isOwner ? "block" : "none";
+ applyToolbarVisibility();
  footer.innerHTML = isOwner
   ? `VIKRANT STUDY • <b>One Admin Lock अनलॉक है</b> — सभी बैच, डायरेक्ट लिंक, Posts, फ़ोल्डर Hide/Show और README.md एडिट करें।`
   : `VIKRANT STUDY • Vikrant Digital Seva Center • TrainRadar • ALL APP ONE ADMIN LOCK`;
@@ -2680,7 +2696,7 @@ function switchSection(sec){
  document.getElementById("navReport").classList.toggle("active", sec === "report");
 
  document.getElementById("filters").style.display = sec === "batches" ? "flex" : "none";
- const clb = document.getElementById("customLayoutBar"); if (clb) clb.style.display = sec === "batches" ? "flex" : "none";
+ applyToolbarVisibility();
  const aqb = document.getElementById("adminQuickDirectBar"); if (aqb) aqb.style.display = (sec === "batches" && isOwner) ? "block" : "none";
  document.getElementById("cards").style.display = sec === "batches" ? "grid" : "none";
  document.getElementById("booksOnePlaceSection").style.display = sec === "books" ? "block" : "none";
@@ -3578,8 +3594,37 @@ function adminQuickAddFolderLink(e){
  alert(`"${name}" सीधे जुड़ गया!`);
 }
 
+
+const TOOLBAR_HIDDEN_KEY = "vs_toolbar_hidden_by_admin_v1";
+let toolbarHiddenByAdmin = localStorage.getItem(TOOLBAR_HIDDEN_KEY) === "true";
+
+function applyToolbarVisibility(){
+ const clb = document.getElementById("customLayoutBar");
+ const btn = document.getElementById("adminHideToolbarBtn");
+ if (btn) {
+  btn.style.display = isOwner ? "inline-flex" : "none";
+  btn.textContent = toolbarHiddenByAdmin ? "👁️ टूलबार दिखाएँ" : "🙈 टूलबार छिपाएँ";
+ }
+ if (!clb || currentSection !== "batches") return;
+ if (isOwner) {
+  clb.style.display = "flex";
+  clb.style.opacity = toolbarHiddenByAdmin ? "0.55" : "1";
+ } else {
+  clb.style.display = toolbarHiddenByAdmin ? "none" : "flex";
+  clb.style.opacity = "1";
+ }
+}
+
+function toggleToolbarVisibilityByAdmin(){
+ if (!isOwner) return alert("यह विकल्प केवल Admin के लिए है।");
+ toolbarHiddenByAdmin = !toolbarHiddenByAdmin;
+ localStorage.setItem(TOOLBAR_HIDDEN_KEY, toolbarHiddenByAdmin ? "true" : "false");
+ applyToolbarVisibility();
+}
+
 applySavedTheme();
 applyLayoutPrefs();
+applyToolbarVisibility();
 checkFrontStudentName();
 updateOwnerUI();
 loadData();
