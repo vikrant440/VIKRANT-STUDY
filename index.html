@@ -554,9 +554,246 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11.5px;l
  border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:11.5px;cursor:pointer
 }
 .admin-opt-check input{width:auto;margin:0}
+
+/* Additional Multi-Theme Presets */
+body[data-theme="ocean"]{
+ --bg:#04111d;
+ --bg-grad:
+  radial-gradient(circle at 12% 10%, #00e5ff28 0%, transparent 38%),
+  radial-gradient(circle at 88% 12%, #0077ff26 0%, transparent 40%),
+  linear-gradient(180deg, #072036 0%, #030c14 75%);
+ --panel:#092136;
+ --panel-2:#0d2e4a;
+ --line:#1b4d78;
+ --cyan:#38bdf8;
+ --pink:#00e5ff;
+ --amber:#7dd3fc;
+ --header-bg:#051726eb;
+}
+body[data-theme="sunset"]{
+ --bg:#1a0a0f;
+ --bg-grad:
+  radial-gradient(circle at 15% 10%, #ff512f2e 0%, transparent 38%),
+  radial-gradient(circle at 85% 15%, #f0981928 0%, transparent 40%),
+  linear-gradient(180deg, #2b111a 0%, #12060a 75%);
+ --panel:#261018;
+ --panel-2:#331520;
+ --line:#692c3e;
+ --cyan:#ff9e44;
+ --pink:#ff512f;
+ --amber:#ffd166;
+ --header-bg:#1c0b11eb;
+}
+body[data-theme="neon"]{
+ --bg:#05050a;
+ --bg-grad:
+  radial-gradient(circle at 12% 8%, #ff00cc26 0%, transparent 36%),
+  radial-gradient(circle at 88% 12%, #00ffcc24 0%, transparent 36%),
+  radial-gradient(circle at 50% 95%, #7700ff24 0%, transparent 45%),
+  linear-gradient(180deg, #0a0a14 0%, #030306 75%);
+ --panel:#0e0e1c;
+ --panel-2:#15152b;
+ --line:#2e2e5c;
+ --cyan:#00ffcc;
+ --pink:#ff00cc;
+ --amber:#ffe600;
+ --header-bg:#070712eb;
+}
+body[data-theme="rose"]{
+ --bg:#170a12;
+ --bg-grad:
+  radial-gradient(circle at 15% 10%, #ff758c2b 0%, transparent 38%),
+  radial-gradient(circle at 85% 15%, #ff7eb326 0%, transparent 40%),
+  linear-gradient(180deg, #29101f 0%, #12060d 75%);
+ --panel:#240e1b;
+ --panel-2:#301324;
+ --line:#612848;
+ --cyan:#ff7eb3;
+ --pink:#ff4d79;
+ --amber:#ffc2d1;
+ --header-bg:#1a0a14eb;
+}
+
+/* Computer Mouse-like Multi-Color Glow Effect */
+#mouseGlowOrb{
+ position:fixed;
+ top:0; left:0;
+ width:280px; height:280px;
+ border-radius:50%;
+ pointer-events:none;
+ z-index:0;
+ transform:translate(-50%,-50%);
+ background:radial-gradient(circle, rgba(85,216,255,0.22) 0%, rgba(255,110,199,0.16) 38%, rgba(155,107,255,0.12) 60%, transparent 72%);
+ filter:blur(22px);
+ transition:opacity .25s ease;
+ opacity:0;
+}
+body.cursor-glow-on #mouseGlowOrb{opacity:1}
+
+/* Layout Columns per Line (1, 2, 3, 4, 5) */
+.cards{
+ display:grid !important;
+ grid-template-columns:1fr;
+ gap:12px;
+}
+.cards.cols-1{grid-template-columns:1fr}
+.cards.cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}
+.cards.cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}
+.cards.cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}
+.cards.cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}
+
+@media(max-width:700px){
+ .cards.cols-3,.cards.cols-4,.cards.cols-5{grid-template-columns:repeat(2, minmax(0, 1fr))}
+}
+
+/* Only Icon Small Size Mode */
+.cards.icon-small-mode .card{
+ padding:10px 8px;
+ align-items:center;
+ text-align:center;
+ gap:6px;
+}
+.cards.icon-small-mode .card-top{
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:6px;
+ width:100%;
+}
+.cards.icon-small-mode .avatar{
+ width:48px;
+ height:48px;
+ border-radius:14px;
+ transition:transform .2s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.cards.icon-small-mode .card:hover .avatar{
+ transform:scale(1.12);
+ border-color:var(--pink);
+ box-shadow:0 0 18px var(--cyan), 0 0 28px var(--pink);
+}
+.cards.icon-small-mode .details h4{
+ font-size:12px;
+ justify-content:center;
+ margin:0;
+ line-height:1.25;
+}
+.cards.icon-small-mode .details p,
+.cards.icon-small-mode .meta,
+.cards.icon-small-mode .card-book-bar{
+ display:none;
+}
+.cards.icon-small-mode .arrow-group{
+ gap:4px;
+ justify-content:center;
+}
+.cards.icon-small-mode .fav-btn,
+.cards.icon-small-mode .arrow{
+ width:28px;
+ height:28px;
+ font-size:13px;
+}
+.cards.icon-small-mode .edit-mini,
+.cards.icon-small-mode .hide-mini{
+ padding:3px 6px;
+ font-size:9.5px;
+}
+
+/* Multi-color animated border on hover for all cards (computer mouse feel) */
+.card{
+ position:relative;
+ z-index:1;
+}
+.card:hover{
+ border-color:var(--cyan);
+ box-shadow:0 8px 24px rgba(0,0,0,0.28), 0 0 16px rgba(85,216,255,0.22), 0 0 26px rgba(255,110,199,0.14);
+}
+
+/* Customer Layout & Color Customizer Strip */
+.custom-toolbar{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:16px;
+ padding:10px 12px;
+ margin:12px 0;
+}
+.ct-group{
+ display:flex;
+ align-items:center;
+ gap:5px;
+ flex-wrap:wrap;
+}
+.ct-label{
+ font-size:11px;
+ font-weight:800;
+ color:var(--muted);
+ margin-right:3px;
+}
+.ct-btn{
+ border:1px solid var(--line);
+ background:var(--panel-2);
+ color:var(--text);
+ border-radius:9px;
+ padding:5px 9px;
+ font-size:11px;
+ font-weight:800;
+ cursor:pointer;
+ transition:all .15s ease;
+}
+.ct-btn:hover{border-color:var(--cyan)}
+.ct-btn.active{
+ background:linear-gradient(135deg,var(--cyan),var(--purple));
+ color:#07101d;
+ border-color:transparent;
+}
+.swatch-btn{
+ width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,0.45);
+ cursor:pointer;transition:transform .15s ease;padding:0;
+}
+.swatch-btn:hover{transform:scale(1.18)}
+.swatch-btn.active{border-color:#fff;box-shadow:0 0 0 2px var(--cyan)}
+
+/* Admin Direct Quick Add Bar (Folder Name + Link) */
+.admin-direct-bar{
+ background:linear-gradient(135deg, rgba(16,44,64,0.85), rgba(25,22,52,0.85));
+ border:1.5px dashed var(--emerald);
+ border-radius:16px;
+ padding:12px 14px;
+ margin:12px 0;
+}
+.admin-direct-bar h4{
+ margin:0 0 8px;
+ font-size:13px;
+ color:var(--emerald);
+}
+.admin-direct-form{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:8px;
+}
+@media(min-width:680px){
+ .admin-direct-form{grid-template-columns:1.2fr 1.6fr 0.8fr auto;}
+}
+.admin-direct-form input,
+.admin-direct-form select{
+ padding:9px 11px;
+ border-radius:10px;
+ border:1px solid var(--line);
+ background:var(--panel-2);
+ color:var(--text);
+ font-size:12.5px;
+ outline:none;
+}
+.admin-direct-form input:focus{border-color:var(--cyan)}
+
 </style>
 </head>
 <body>
+<div id="mouseGlowOrb"></div>
 
 <!-- Front Student Name + One-Time Phone OTP Verification Gate (SMS / WhatsApp / Telegram) -->
 <div class="name-gate" id="studentNameGate" style="display:none">
@@ -686,6 +923,52 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11.5px;l
   <button class="chip" type="button" data-filter="School">कक्षा 10 व 12</button>
   <button class="chip" type="button" data-filter="JEE / NEET">JEE / NEET</button>
   <button class="chip" type="button" data-filter="Other">अन्य (Other)</button>
+ </div>
+
+ 
+ <!-- Customer & User Customization Toolbar (1-5 Columns, Icon Size, Multi-Theme Colors) -->
+ <div class="custom-toolbar" id="customLayoutBar" aria-label="लेआउट व थीम कस्टमाइज़ेशन">
+  <div class="ct-group">
+   <span class="ct-label">📐 1 लाइन में:</span>
+   <button type="button" class="ct-btn" data-cols="1" onclick="setCardsPerLine(1)">1</button>
+   <button type="button" class="ct-btn" data-cols="2" onclick="setCardsPerLine(2)">2</button>
+   <button type="button" class="ct-btn" data-cols="3" onclick="setCardsPerLine(3)">3</button>
+   <button type="button" class="ct-btn" data-cols="4" onclick="setCardsPerLine(4)">4</button>
+   <button type="button" class="ct-btn" data-cols="5" onclick="setCardsPerLine(5)">5</button>
+  </div>
+  <div class="ct-group">
+   <span class="ct-label">✨ मोड:</span>
+   <button type="button" class="ct-btn" id="smallIconToggleBtn" onclick="toggleSmallIconMode()">🔲 सिर्फ़ छोटा आइकन</button>
+   <button type="button" class="ct-btn" id="mouseGlowToggleBtn" onclick="toggleMouseGlow()">🖱️ माउस कलर ग्लो</button>
+  </div>
+  <div class="ct-group">
+   <span class="ct-label">🎨 कलर थीम:</span>
+   <button type="button" class="swatch-btn" data-t="dark" title="Cosmic Dark" style="background:linear-gradient(135deg,#0b1526,#55d8ff)" onclick="setAppTheme('dark')"></button>
+   <button type="button" class="swatch-btn" data-t="royal" title="Royal Gold" style="background:linear-gradient(135deg,#1d0f2e,#ffd166)" onclick="setAppTheme('royal')"></button>
+   <button type="button" class="swatch-btn" data-t="emerald" title="Emerald" style="background:linear-gradient(135deg,#09221b,#42f59b)" onclick="setAppTheme('emerald')"></button>
+   <button type="button" class="swatch-btn" data-t="ocean" title="Ocean Blue" style="background:linear-gradient(135deg,#04111d,#00e5ff)" onclick="setAppTheme('ocean')"></button>
+   <button type="button" class="swatch-btn" data-t="sunset" title="Sunset Orange" style="background:linear-gradient(135deg,#1a0a0f,#ff512f)" onclick="setAppTheme('sunset')"></button>
+   <button type="button" class="swatch-btn" data-t="neon" title="Neon Cyberpunk" style="background:linear-gradient(135deg,#05050a,#ff00cc)" onclick="setAppTheme('neon')"></button>
+   <button type="button" class="swatch-btn" data-t="rose" title="Rose Pink" style="background:linear-gradient(135deg,#170a12,#ff7eb3)" onclick="setAppTheme('rose')"></button>
+   <button type="button" class="swatch-btn" data-t="light" title="Clean Light" style="background:linear-gradient(135deg,#eef4fb,#0284c7)" onclick="setAppTheme('light')"></button>
+  </div>
+ </div>
+
+ <!-- Admin Direct Quick Folder Name + Link Add Bar -->
+ <div id="adminQuickDirectBar" class="admin-direct-bar" style="display:none">
+  <h4>👑 Admin डायरेक्ट ऐड: फ़ोल्डर नाम व लिंक सीधे जोड़ें</h4>
+  <form class="admin-direct-form" onsubmit="adminQuickAddFolderLink(event)">
+   <input id="aqFolderName" type="text" required placeholder="फ़ोल्डर / ऐप का नाम (जैसे: Sarkari Result)">
+   <input id="aqFolderLink" type="url" required placeholder="लिंक (https://...)">
+   <select id="aqFolderCat">
+    <option value="Other">अन्य (Other)</option>
+    <option value="Government Exams">UPSC / BPSC / Railway</option>
+    <option value="Lucent Books">Lucent Books</option>
+    <option value="School">कक्षा 10 व 12</option>
+    <option value="JEE / NEET">JEE / NEET</option>
+   </select>
+   <button type="submit" class="emerald-btn" style="justify-content:center">＋ सीधे जोड़ें</button>
+  </form>
  </div>
 
  <section class="cards" id="cards"></section>
@@ -858,6 +1141,10 @@ footer{text-align:center;padding:22px 18px;color:var(--muted);font-size:11.5px;l
     <button type="button" class="theme-card" data-t="dark" onclick="setAppTheme('dark')">🌌 Cosmic Dark (डिफ़ॉल्ट)</button>
     <button type="button" class="theme-card" data-t="royal" onclick="setAppTheme('royal')">👑 Royal Gold &amp; Purple</button>
     <button type="button" class="theme-card" data-t="emerald" onclick="setAppTheme('emerald')">🌿 Emerald Forest</button>
+    <button type="button" class="theme-card" data-t="ocean" onclick="setAppTheme('ocean')">🌊 Ocean Blue</button>
+    <button type="button" class="theme-card" data-t="sunset" onclick="setAppTheme('sunset')">🌅 Sunset Orange</button>
+    <button type="button" class="theme-card" data-t="neon" onclick="setAppTheme('neon')">⚡ Neon Cyberpunk</button>
+    <button type="button" class="theme-card" data-t="rose" onclick="setAppTheme('rose')">🌸 Rose Pink</button>
     <button type="button" class="theme-card" data-t="light" onclick="setAppTheme('light')">☀️ Daylight Clean Light</button>
    </div>
    <div class="field" style="margin-top:14px">
@@ -1963,7 +2250,7 @@ function closeNotesModal(){
 function applySavedTheme(){
  const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
  document.body.setAttribute("data-theme", savedTheme);
- document.querySelectorAll(".theme-card, .gate-tbtn").forEach(btn => {
+ document.querySelectorAll(".theme-card, .gate-tbtn, .swatch-btn").forEach(btn => {
   btn.classList.toggle("active", btn.dataset.t === savedTheme);
  });
  applyAppIcon();
@@ -2195,6 +2482,8 @@ function updateOwnerUI(){
  btn.textContent = isOwner ? "👑 Admin (लॉक करें)" : "🔒 Admin";
  btn.classList.toggle("unlocked", isOwner);
  addBtn.style.display = isOwner ? "inline-grid" : "none";
+ const aqBar = document.getElementById("adminQuickDirectBar");
+ if (aqBar) aqBar.style.display = isOwner ? "block" : "none";
  footer.innerHTML = isOwner
   ? `VIKRANT STUDY • <b>One Admin Lock अनलॉक है</b> — सभी बैच, डायरेक्ट लिंक, Posts, फ़ोल्डर Hide/Show और README.md एडिट करें।`
   : `VIKRANT STUDY • Vikrant Digital Seva Center • TrainRadar • ALL APP ONE ADMIN LOCK`;
@@ -2302,7 +2591,9 @@ function switchSection(sec){
  document.getElementById("navReport").classList.toggle("active", sec === "report");
 
  document.getElementById("filters").style.display = sec === "batches" ? "flex" : "none";
- document.getElementById("cards").style.display = sec === "batches" ? "flex" : "none";
+ const clb = document.getElementById("customLayoutBar"); if (clb) clb.style.display = sec === "batches" ? "flex" : "none";
+ const aqb = document.getElementById("adminQuickDirectBar"); if (aqb) aqb.style.display = (sec === "batches" && isOwner) ? "block" : "none";
+ document.getElementById("cards").style.display = sec === "batches" ? "grid" : "none";
  document.getElementById("booksOnePlaceSection").style.display = sec === "books" ? "block" : "none";
  document.getElementById("directorySection").style.display = sec === "directory" ? "block" : "none";
  document.getElementById("pyqSection").style.display = sec === "pyq" ? "block" : "none";
@@ -2397,6 +2688,7 @@ function render(){
      <button class="fav-btn ${isFav ? 'is-fav' : ''}" type="button" title="पसंदीदा बैच" onclick="toggleFavourite('${esc(b.slug)}')">${isFav ? "❤️" : "🤍"}</button>
      ${isOwner ? `<button class="hide-mini" type="button" onclick="toggleFolderVisibilityByAdmin('${esc(b.slug)}')">${isHidden ? "👁️ Show" : "🙈 Hide"}</button>` : ""}
      ${isOwner ? `<button class="edit-mini" type="button" onclick="openBatch('${esc(b.slug)}')">✏️ Edit</button>` : ""}
+     ${isOwner ? `<button class="edit-mini" style="border-color:#ff5e7e88;background:#3d1522;color:#ff9eb5" type="button" title="हटाएँ" onclick="removeBatchDirect('${esc(b.slug)}')">✕</button>` : ""}
      <a class="arrow" title="बैच पेज खोलें" href="${esc(htmlPath)}">›</a>
     </div>
    </div>
@@ -3077,7 +3369,127 @@ function closeBatch(){
  activeBatchSlug = null;
 }
 
+
+/* Customer Layout, Small Icon Mode & Mouse Multi-Color Glow */
+const CARDS_COLS_KEY = "vs_cards_cols_v1";
+const SMALL_ICON_MODE_KEY = "vs_small_icon_mode_v1";
+const MOUSE_GLOW_KEY = "vs_mouse_glow_v1";
+
+let cardsPerLine = parseInt(localStorage.getItem(CARDS_COLS_KEY) || "1", 10);
+if (![1,2,3,4,5].includes(cardsPerLine)) cardsPerLine = 1;
+let smallIconMode = localStorage.getItem(SMALL_ICON_MODE_KEY) === "true";
+let mouseGlowOn = localStorage.getItem(MOUSE_GLOW_KEY) !== "false";
+
+function applyLayoutPrefs(){
+ const cardsEl = document.getElementById("cards");
+ if (cardsEl) {
+  cardsEl.classList.remove("cols-1","cols-2","cols-3","cols-4","cols-5");
+  cardsEl.classList.add("cols-" + cardsPerLine);
+  cardsEl.classList.toggle("icon-small-mode", smallIconMode);
+ }
+ document.querySelectorAll('#customLayoutBar .ct-btn[data-cols]').forEach(btn => {
+  btn.classList.toggle("active", Number(btn.dataset.cols) === cardsPerLine);
+ });
+ const siBtn = document.getElementById("smallIconToggleBtn");
+ if (siBtn) siBtn.classList.toggle("active", smallIconMode);
+ const mgBtn = document.getElementById("mouseGlowToggleBtn");
+ if (mgBtn) mgBtn.classList.toggle("active", mouseGlowOn);
+ document.body.classList.toggle("cursor-glow-on", mouseGlowOn);
+}
+
+function setCardsPerLine(n){
+ if (![1,2,3,4,5].includes(n)) return;
+ cardsPerLine = n;
+ localStorage.setItem(CARDS_COLS_KEY, String(n));
+ applyLayoutPrefs();
+}
+
+function toggleSmallIconMode(){
+ smallIconMode = !smallIconMode;
+ localStorage.setItem(SMALL_ICON_MODE_KEY, smallIconMode ? "true" : "false");
+ applyLayoutPrefs();
+}
+
+function toggleMouseGlow(){
+ mouseGlowOn = !mouseGlowOn;
+ localStorage.setItem(MOUSE_GLOW_KEY, mouseGlowOn ? "true" : "false");
+ applyLayoutPrefs();
+}
+
+// Mouse / Touch multi-color glow tracker
+const glowColors = [
+ "radial-gradient(circle, rgba(85,216,255,0.28) 0%, rgba(155,107,255,0.16) 45%, transparent 72%)",
+ "radial-gradient(circle, rgba(255,110,199,0.28) 0%, rgba(255,190,66,0.16) 45%, transparent 72%)",
+ "radial-gradient(circle, rgba(66,245,155,0.28) 0%, rgba(0,210,255,0.16) 45%, transparent 72%)",
+ "radial-gradient(circle, rgba(255,190,66,0.28) 0%, rgba(255,81,47,0.16) 45%, transparent 72%)"
+];
+let glowColorIdx = 0;
+let glowLastSwitch = 0;
+
+document.addEventListener("pointermove", (e) => {
+ if (!mouseGlowOn) return;
+ const orb = document.getElementById("mouseGlowOrb");
+ if (!orb) return;
+ orb.style.left = e.clientX + "px";
+ orb.style.top = e.clientY + "px";
+ const now = Date.now();
+ if (now - glowLastSwitch > 450) {
+  glowColorIdx = (glowColorIdx + 1) % glowColors.length;
+  orb.style.background = glowColors[glowColorIdx];
+  glowLastSwitch = now;
+ }
+}, { passive: true });
+
+/* Admin Direct Quick Folder Name + Link Add */
+function adminQuickAddFolderLink(e){
+ e.preventDefault();
+ if (!isOwner) return alert("फ़ोल्डर व लिंक जोड़ने के लिए पहले 🔒 Admin Lock अनलॉक करें।");
+ const name = (document.getElementById("aqFolderName").value || "").trim();
+ const link = safeUrl((document.getElementById("aqFolderLink").value || "").trim());
+ const category = document.getElementById("aqFolderCat").value || "Other";
+ if (!name || !link) return alert("कृपया फ़ोल्डर का नाम और सही लिंक (https://...) डालें।");
+ const slug = toSlug(name);
+ if (batches.some(b => b.slug === slug)) return alert("इस नाम का फ़ोल्डर पहले से मौजूद है!");
+ const htmlFile = slug + ".html";
+ const newBatch = {
+  slug,
+  htmlFile,
+  isFree: true,
+  hiddenByAdmin: false,
+  telegramUrl: "",
+  youtubeUrl: "",
+  driveUrl: link,
+  githubUrl: "https://github.com/vikrant440/Vikrant-Digital-Seva-Center",
+  readmeActive: true,
+  readmeContent: `# ${name}\n\n- **Direct Link:** ${link}\n- **Category:** ${category}`,
+  notes: `Direct Link: ${link}`,
+  logoUrl: "",
+  name,
+  category,
+  desc: link,
+  initial: name.slice(0,3).toUpperCase(),
+  items: [{
+   id: "it_" + Date.now(),
+   title: name,
+   sub: "डायरेक्ट लिंक",
+   videoType: "vsplayer",
+   videoUrl: "",
+   telegramUrl: "",
+   youtubeUrl: "",
+   pdfUrl: link,
+   webUrl: link,
+   notes: ""
+  }]
+ };
+ batches.unshift(newBatch);
+ saveBatchLocally(newBatch);
+ e.target.reset();
+ render();
+ alert(`"${name}" सीधे जुड़ गया!`);
+}
+
 applySavedTheme();
+applyLayoutPrefs();
 checkFrontStudentName();
 updateOwnerUI();
 loadData();
