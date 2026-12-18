@@ -877,6 +877,89 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
  margin:10px 0;
 }
 
+
+.qlink-btn.seva{border-color:#42f59b;box-shadow:0 0 12px rgba(66,245,155,0.22)}
+.qlink-btn.train{border-color:#ffe600;box-shadow:0 0 12px rgba(255,230,0,0.22)}
+.qlink-btn.add{border-color:#55d8ff;box-shadow:0 0 12px rgba(85,216,255,0.22)}
+.qlink-btn:last-child{border-color:#ff6ec7;box-shadow:0 0 12px rgba(255,110,199,0.22)}
+
+
+/* Admin Only Up/Down Reorder Buttons */
+.move-mini{
+ border:1px solid #a855f788;
+ background:#241538;
+ color:#e9d5ff;
+ border-radius:7px;
+ padding:4px 7px;
+ font-size:10px;
+ font-weight:800;
+ cursor:pointer;
+ line-height:1;
+}
+.move-mini:hover{border-color:#c084fc;background:#351d54}
+.move-mini:disabled{opacity:0.35;cursor:not-allowed}
+
+
+/* Front Detail Folder Card (Folder Name + README + Direct Pic Upload) */
+.front-detail-card{
+ background:var(--panel);
+ border:1.5px solid var(--purple);
+ border-radius:20px;
+ padding:14px 16px;
+ margin:12px 0 14px;
+ box-shadow:0 8px 24px rgba(0,0,0,.18);
+}
+.front-detail-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ flex-wrap:wrap;
+}
+.front-detail-left{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ min-width:0;
+ flex:1;
+}
+.front-detail-thumb{
+ width:56px;height:56px;border-radius:14px;
+ background:var(--panel-2);border:1.5px solid var(--cyan);
+ display:grid;place-items:center;overflow:hidden;flex:none;
+}
+.front-detail-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.front-detail-meta h4{margin:0 0 3px;font-size:15px;color:var(--text)}
+.front-detail-meta small{display:block;color:var(--muted);font-size:11.5px}
+.front-detail-readme-preview{
+ margin-top:10px;
+ background:var(--panel-2);
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:10px 12px;
+ font-size:12.5px;
+ line-height:1.55;
+ white-space:pre-wrap;
+ max-height:150px;
+ overflow:auto;
+ color:var(--text);
+}
+.front-detail-editor{
+ margin-top:12px;
+ padding-top:12px;
+ border-top:1px dashed var(--line);
+ display:grid;
+ gap:8px;
+}
+.front-detail-grid{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:8px;
+}
+@media(min-width:640px){
+ .front-detail-grid{grid-template-columns:1fr 1fr;}
+}
+
 </style>
 </head>
 <body>
@@ -947,7 +1030,7 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
   </div>
 
   <div class="splash-bottom-zone">
-   <div class="splash-student-badge" id="splashStudentBadge">स्वागत है (Student Name)</div>
+   <div class="splash-student-badge" id="splashStudentBadge">Welcome (Student Name)</div>
    <div class="gate-theme-row" style="max-width:500px;margin:0">
     <button type="button" class="gate-tbtn" data-t="dark" onclick="setAppTheme('dark')">🌌 Cosmic Dark</button>
     <button type="button" class="gate-tbtn" data-t="royal" onclick="setAppTheme('royal')">👑 Royal Gold</button>
@@ -985,23 +1068,35 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
   <h2 id="heroAppHeading">VIKRANT <span>STUDY</span> — अपना बैच चुनें</h2>
   <input id="search" class="search" type="search" placeholder="बैच, Posts, Direct Link, Vikrant Digital Seva Center, TrainRadar, README खोजें..." oninput="render()">
 
-  <!-- Quick Direct Links Bar (Multicolor Cursor Icons) -->
-  <div class="quick-links-strip">
-   <a class="qlink-btn seva" href="https://vikrant440.github.io/Vikrant-Digital-Seva-Center/" target="_blank" rel="noopener"><span class="multicolor-mouse-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
-  <circle cx="10" cy="10" r="8" stroke="#ffe600" stroke-width="2.2" fill="rgba(85,216,255,0.18)"/>
-  <path d="M8.5 6.5L18.5 13.5L13.5 15L15.5 20.5L13 21.5L11 16L7.5 18.5L8.5 6.5Z" fill="#ffffff" stroke="#0b1322" stroke-width="1.6" stroke-linejoin="round"/>
+  <!-- Quick Direct Links Bar (Pic 1: Hide for users, show only for Admin) -->
+  <div class="quick-links-strip" id="quickLinksStrip">
+   <a class="qlink-btn seva" href="https://vikrant440.github.io/Vikrant-Digital-Seva-Center/" target="_blank" rel="noopener"><span class="multicolor-mouse-icon"><svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
+  <circle cx="11" cy="11" r="7.5" stroke="#ffe600" stroke-width="2.6" fill="rgba(0,170,255,0.22)"/>
+  <line x1="20.5" y1="6.5" x2="25" y2="5" stroke="#ffe600" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="21.5" y1="11.5" x2="26.5" y2="11.5" stroke="#ff6ec7" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="20" y1="16.5" x2="24.5" y2="18.5" stroke="#42f59b" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M9.5 7.5L20 15L14.5 16.5L17 22.5L14.2 23.6L11.8 17.6L8 20.4L9.5 7.5Z" fill="#ffffff" stroke="#08101d" stroke-width="1.8" stroke-linejoin="round"/>
 </svg></span> Vikrant Digital Seva Center ↗</a>
-   <a class="qlink-btn train" href="https://trainradar.co.in/" target="_blank" rel="noopener"><span class="multicolor-mouse-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
-  <circle cx="10" cy="10" r="8" stroke="#ffe600" stroke-width="2.2" fill="rgba(85,216,255,0.18)"/>
-  <path d="M8.5 6.5L18.5 13.5L13.5 15L15.5 20.5L13 21.5L11 16L7.5 18.5L8.5 6.5Z" fill="#ffffff" stroke="#0b1322" stroke-width="1.6" stroke-linejoin="round"/>
+   <a class="qlink-btn train" href="https://trainradar.co.in/" target="_blank" rel="noopener"><span class="multicolor-mouse-icon"><svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
+  <circle cx="11" cy="11" r="7.5" stroke="#ffe600" stroke-width="2.6" fill="rgba(0,170,255,0.22)"/>
+  <line x1="20.5" y1="6.5" x2="25" y2="5" stroke="#ffe600" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="21.5" y1="11.5" x2="26.5" y2="11.5" stroke="#ff6ec7" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="20" y1="16.5" x2="24.5" y2="18.5" stroke="#42f59b" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M9.5 7.5L20 15L14.5 16.5L17 22.5L14.2 23.6L11.8 17.6L8 20.4L9.5 7.5Z" fill="#ffffff" stroke="#08101d" stroke-width="1.8" stroke-linejoin="round"/>
 </svg></span> TrainRadar Live ↗</a>
-   <button class="qlink-btn add" type="button" onclick="openQuickDirectLinkModal()"><span class="multicolor-mouse-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
-  <circle cx="10" cy="10" r="8" stroke="#ffe600" stroke-width="2.2" fill="rgba(85,216,255,0.18)"/>
-  <path d="M8.5 6.5L18.5 13.5L13.5 15L15.5 20.5L13 21.5L11 16L7.5 18.5L8.5 6.5Z" fill="#ffffff" stroke="#0b1322" stroke-width="1.6" stroke-linejoin="round"/>
+   <button class="qlink-btn add" type="button" onclick="openQuickDirectLinkModal()"><span class="multicolor-mouse-icon"><svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
+  <circle cx="11" cy="11" r="7.5" stroke="#ffe600" stroke-width="2.6" fill="rgba(0,170,255,0.22)"/>
+  <line x1="20.5" y1="6.5" x2="25" y2="5" stroke="#ffe600" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="21.5" y1="11.5" x2="26.5" y2="11.5" stroke="#ff6ec7" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="20" y1="16.5" x2="24.5" y2="18.5" stroke="#42f59b" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M9.5 7.5L20 15L14.5 16.5L17 22.5L14.2 23.6L11.8 17.6L8 20.4L9.5 7.5Z" fill="#ffffff" stroke="#08101d" stroke-width="1.8" stroke-linejoin="round"/>
 </svg></span> + डायरेक्ट लिंक जोड़ें</button>
-   <button class="qlink-btn" type="button" onclick="downloadFullAppReadme()"><span class="multicolor-mouse-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
-  <circle cx="10" cy="10" r="8" stroke="#ffe600" stroke-width="2.2" fill="rgba(85,216,255,0.18)"/>
-  <path d="M8.5 6.5L18.5 13.5L13.5 15L15.5 20.5L13 21.5L11 16L7.5 18.5L8.5 6.5Z" fill="#ffffff" stroke="#0b1322" stroke-width="1.6" stroke-linejoin="round"/>
+   <button class="qlink-btn" type="button" onclick="downloadFullAppReadme()"><span class="multicolor-mouse-icon"><svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
+  <circle cx="11" cy="11" r="7.5" stroke="#ffe600" stroke-width="2.6" fill="rgba(0,170,255,0.22)"/>
+  <line x1="20.5" y1="6.5" x2="25" y2="5" stroke="#ffe600" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="21.5" y1="11.5" x2="26.5" y2="11.5" stroke="#ff6ec7" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="20" y1="16.5" x2="24.5" y2="18.5" stroke="#42f59b" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M9.5 7.5L20 15L14.5 16.5L17 22.5L14.2 23.6L11.8 17.6L8 20.4L9.5 7.5Z" fill="#ffffff" stroke="#08101d" stroke-width="1.8" stroke-linejoin="round"/>
 </svg></span> App README.md</button>
   </div>
  </section>
@@ -1036,13 +1131,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
    <button type="button" class="ct-btn" data-cols="5" onclick="setCardsPerLine(5)">5</button>
   </div>
   <div class="ct-group">
-   <button type="button" class="ct-btn multicolor-mouse-icon" id="mouseGlowToggleBtn" title="मल्टीकलर कर्सर ग्लो" onclick="toggleMouseGlow()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:middle">
-  <circle cx="10" cy="10" r="8" stroke="#ffe600" stroke-width="2.2" fill="rgba(85,216,255,0.18)"/>
-  <path d="M8.5 6.5L18.5 13.5L13.5 15L15.5 20.5L13 21.5L11 16L7.5 18.5L8.5 6.5Z" fill="#ffffff" stroke="#0b1322" stroke-width="1.6" stroke-linejoin="round"/>
-</svg></button>
-   <button type="button" class="saved-badge-pill" onclick="filter='FAV_BATCHES';switchSection('batches')" title="Saved Batches">
-    <span class="multicolor-heart">❤️</span> <b id="frontSavedBatchCount">0</b>
-   </button>
    <button type="button" class="ct-btn" id="adminHideToolbarBtn" style="display:none" onclick="toggleToolbarVisibilityByAdmin()">🙈 टूलबार छिपाएँ</button>
   </div>
   <div class="ct-group">
@@ -1075,6 +1163,46 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
   </form>
  </div>
 
+
+ <!-- Front Detail Folder Card (Folder Name + README + Direct Pic Upload) -->
+ <section class="front-detail-card" id="frontDetailFolderCard" aria-label="Last Detail Folder & README">
+  <div class="front-detail-head">
+   <div class="front-detail-left">
+    <div class="front-detail-thumb" id="frontDetailPicBox"></div>
+    <div class="front-detail-meta">
+     <h4>📁 <span id="frontDetailFolderNameDisplay">Vikrant Digital Seva Center</span></h4>
+     <small>अंतिम फ़ोल्डर विवरण • Add a README • Direct Pic Upload</small>
+    </div>
+   </div>
+   <div style="display:flex;gap:6px;flex-wrap:wrap">
+    <button type="button" class="mini-readme" onclick="toggleFrontDetailEditor()">✏️ Edit / README / Pic</button>
+    <button type="button" class="mini-action" onclick="downloadFrontDetailReadme()">📘 README.md</button>
+   </div>
+  </div>
+  <div class="front-detail-readme-preview" id="frontDetailReadmeDisplay"></div>
+
+  <div class="front-detail-editor" id="frontDetailEditorBox" style="display:none">
+   <div class="front-detail-grid">
+    <div class="field" style="margin:0">
+     <label>📁 फ़ोल्डर का नाम (Folder Name)</label>
+     <input id="frontDetailFolderInput" type="text" placeholder="जैसे: Vikrant Digital Seva Center">
+    </div>
+    <div class="field" style="margin:0">
+     <label>🖼️ Direct Pic Upload (फ़ोटो चुनें)</label>
+     <input id="frontDetailPicFile" type="file" accept="image/*" onchange="handleFrontDetailPicUpload(event)">
+    </div>
+   </div>
+   <div class="field" style="margin:0">
+    <label>📘 Add a README (README.md)</label>
+    <textarea id="frontDetailReadmeInput" rows="3" placeholder="# Folder README&#10;यहाँ फ़ोल्डर के बारे में README लिखें..."></textarea>
+   </div>
+   <div class="actions" style="margin-top:4px">
+    <button type="button" class="primary" onclick="saveFrontDetailFolder()">✓ सेव करें (No Data Loss)</button>
+    <button type="button" class="secondary" onclick="toggleFrontDetailEditor()">बंद करें</button>
+   </div>
+  </div>
+ </section>
+
  <section class="cards" id="cards"></section>
  <section id="booksOnePlaceSection" style="display:none"></section>
  <section id="directorySection" style="display:none"></section>
@@ -1086,7 +1214,7 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
 
 <nav class="bottom" aria-label="मुख्य नेविगेशन">
  <button class="active" id="navBatches" type="button" onclick="filter='all';switchSection('batches')"><b>⌂</b>सभी बैच</button>
- <button id="navSaved" type="button" onclick="filter='FAV_BATCHES';switchSection('batches')"><span class="saved-badge-pill" style="padding:3px 9px;gap:4px"><span class="multicolor-heart" style="font-size:15px">❤️</span><b id="navSavedCount">0</b></span></button>
+ <button id="navSaved" type="button" onclick="filter='FAV_BATCHES';switchSection('batches')"><span class="saved-badge-pill" style="padding:4px 11px;gap:6px;border-color:#ff6ec7;box-shadow:0 0 12px rgba(255,110,199,0.28)"><span class="multicolor-heart" style="font-size:16px">❤️</span><b id="navSavedCount" style="color:#ffd166;font-size:13.5px">0</b></span></button>
  <button id="navBooks" type="button" onclick="switchSection('books')"><b>📚</b>किताबें</button>
  <button id="navDirectory" type="button" onclick="switchSection('directory')"><b>📌</b>Posts</button>
  <button id="navReport" type="button" onclick="switchSection('report')"><b>📊</b>रिपोर्ट</button>
@@ -1858,7 +1986,7 @@ function checkFrontStudentName(){
 
 function openFullAppNameModeAgain(){
  applyAppIcon();
- document.getElementById("splashStudentBadge").textContent = studentName ? `स्वागत है (${studentName})` : "स्वागत है (Student Name)";
+ document.getElementById("splashStudentBadge").textContent = studentName ? `Welcome (${studentName})` : "Welcome (Student Name)";
  document.getElementById("fullPageAppSplash").style.display = "flex";
 }
 
@@ -1883,8 +2011,8 @@ function updateStudentNameUI(){
  }
  if (studentName) {
   btn.textContent = `👤 ${studentName}`;
-  banner.textContent = `स्वागत है (${studentName}) • VIKRANT STUDY • Vikrant Digital Seva Center`;
-  if (heroH2) heroH2.innerHTML = `VIKRANT <span>STUDY</span> • स्वागत है (${esc(studentName)})`;
+  banner.textContent = `Welcome (${studentName}) • VIKRANT STUDY • Vikrant Digital Seva Center`;
+  if (heroH2) heroH2.innerHTML = `VIKRANT <span>STUDY</span> • Welcome (${esc(studentName)})`;
  } else {
   btn.textContent = "👤 छात्र का नाम";
   banner.textContent = "✨ VIKRANT STUDY • Vikrant Digital Seva Center • TrainRadar";
@@ -2367,7 +2495,90 @@ function applySavedTheme(){
 }
 function setAppTheme(themeName){
  localStorage.setItem(THEME_KEY, themeName);
- applySavedTheme();
+ 
+/* Front Detail Folder Name + README + Direct Pic Upload */
+const FRONT_DETAIL_FOLDER_KEY = "vs_front_detail_folder_v1";
+
+let frontDetailFolder = {
+ folderName: "Vikrant Digital Seva Center",
+ readme: "# Vikrant Digital Seva Center\n\n- **Status:** Active\n- **Portal:** https://vikrant440.github.io/Vikrant-Digital-Seva-Center/\n- **Notes:** यहाँ अपना README अपडेट करें और Direct Pic अपलोड करें।",
+ picUrl: ""
+};
+
+try {
+ const savedFDF = JSON.parse(localStorage.getItem(FRONT_DETAIL_FOLDER_KEY) || "null");
+ if (savedFDF && typeof savedFDF === "object") {
+  frontDetailFolder = { ...frontDetailFolder, ...savedFDF };
+ }
+} catch(e){}
+
+function renderFrontDetailFolder(){
+ const nameEl = document.getElementById("frontDetailFolderNameDisplay");
+ const readmeEl = document.getElementById("frontDetailReadmeDisplay");
+ const picBox = document.getElementById("frontDetailPicBox");
+ const nameInp = document.getElementById("frontDetailFolderInput");
+ const readmeInp = document.getElementById("frontDetailReadmeInput");
+
+ if (nameEl) nameEl.textContent = frontDetailFolder.folderName || "Detail Folder";
+ if (readmeEl) readmeEl.textContent = frontDetailFolder.readme || "कोई README नहीं जोड़ा गया।";
+ if (picBox) {
+  const src = safeUrl(frontDetailFolder.picUrl) || OFFICIAL_LOGOS["vikrant-digital-seva-center"] || DEFAULT_VS_ICON;
+  picBox.innerHTML = `<img src="${esc(src)}" alt="Folder Pic">`;
+ }
+ if (nameInp && document.activeElement !== nameInp) nameInp.value = frontDetailFolder.folderName || "";
+ if (readmeInp && document.activeElement !== readmeInp) readmeInp.value = frontDetailFolder.readme || "";
+}
+
+function toggleFrontDetailEditor(){
+ const box = document.getElementById("frontDetailEditorBox");
+ if (!box) return;
+ const show = box.style.display === "none";
+ box.style.display = show ? "grid" : "none";
+ renderFrontDetailFolder();
+}
+
+function handleFrontDetailPicUpload(event){
+ const file = event.target.files && event.target.files[0];
+ if (!file) return;
+ const reader = new FileReader();
+ reader.onload = ev => {
+  frontDetailFolder.picUrl = String(ev.target.result || "");
+  localStorage.setItem(FRONT_DETAIL_FOLDER_KEY, JSON.stringify(frontDetailFolder));
+  renderFrontDetailFolder();
+  alert(`फ़ोटो "${file.name}" अपलोड हो गई!`);
+ };
+ reader.readAsDataURL(file);
+}
+
+function saveFrontDetailFolder(){
+ const nameInp = document.getElementById("frontDetailFolderInput");
+ const readmeInp = document.getElementById("frontDetailReadmeInput");
+ if (nameInp) frontDetailFolder.folderName = (nameInp.value || "").trim() || "Detail Folder";
+ if (readmeInp) frontDetailFolder.readme = (readmeInp.value || "").trim();
+ localStorage.setItem(FRONT_DETAIL_FOLDER_KEY, JSON.stringify(frontDetailFolder));
+ if (isOwner) {
+  fetch(`${FIREBASE_DB_URL}/vikrant_portal/front_detail_folder.json`, {
+   method: "PUT",
+   headers: { "Content-Type": "application/json" },
+   body: JSON.stringify(frontDetailFolder)
+  }).catch(()=>{});
+ }
+ renderFrontDetailFolder();
+ toggleFrontDetailEditor();
+ alert("फ़ोल्डर नाम और README सेव हो गए!");
+}
+
+function downloadFrontDetailReadme(){
+ const txt = `# ${frontDetailFolder.folderName || "Detail Folder"}\n\n${frontDetailFolder.readme || ""}`;
+ const blob = new Blob([txt], { type: "text/markdown;charset=utf-8" });
+ const a = document.createElement("a");
+ a.href = URL.createObjectURL(blob);
+ a.download = `${toSlug(frontDetailFolder.folderName || "folder")}-README.md`;
+ a.click();
+}
+
+applySavedTheme();
+renderFrontDetailFolder();
 }
 function saveCustomBg(){
  const iconInp = document.getElementById("customAppIconInput");
@@ -2538,6 +2749,15 @@ async function syncFromFirebase(){
     allBooks = data.books;
     localStorage.setItem(LOCAL_BOOKS_KEY, JSON.stringify(allBooks));
    }
+   if (Array.isArray(data.app_order)) {
+    localStorage.setItem(APP_ORDER_KEY, JSON.stringify(data.app_order));
+    applySavedAppOrder(data.app_order);
+   }
+   if (data.front_detail_folder && typeof data.front_detail_folder === 'object') {
+    frontDetailFolder = { ...frontDetailFolder, ...data.front_detail_folder };
+    localStorage.setItem(FRONT_DETAIL_FOLDER_KEY, JSON.stringify(frontDetailFolder));
+    renderFrontDetailFolder();
+   }
    if (Array.isArray(data.direct_files)) {
     directFiles = data.direct_files;
     localStorage.setItem(DIRECT_FILES_KEY, JSON.stringify(directFiles));
@@ -2578,6 +2798,21 @@ async function pushBooksToFirebase(){
  } catch (err) {}
 }
 
+
+const QUICK_LINKS_HIDDEN_KEY = "vs_quick_links_hidden_v1";
+let quickLinksHiddenByAdmin = localStorage.getItem(QUICK_LINKS_HIDDEN_KEY) === "true";
+
+function applyQuickLinksVisibility(){
+ const strip = document.getElementById("quickLinksStrip");
+ if (!strip) return;
+ if (isOwner) {
+  strip.style.display = "flex";
+  strip.style.opacity = quickLinksHiddenByAdmin ? "0.6" : "1";
+ } else {
+  strip.style.display = "none";
+ }
+}
+
 function updateOwnerUI(){
  const btn = document.getElementById("ownerBtn");
  const addBtn = document.getElementById("topAddBtn");
@@ -2589,6 +2824,7 @@ function updateOwnerUI(){
  const aqBar = document.getElementById("adminQuickDirectBar");
  if (aqBar) aqBar.style.display = isOwner ? "block" : "none";
  applyToolbarVisibility();
+ applyQuickLinksVisibility();
  footer.innerHTML = isOwner
   ? `VIKRANT STUDY • <b>One Admin Lock अनलॉक है</b> — सभी बैच, डायरेक्ट लिंक, Posts, फ़ोल्डर Hide/Show और README.md एडिट करें।`
   : `VIKRANT STUDY • Vikrant Digital Seva Center • TrainRadar • ALL APP ONE ADMIN LOCK`;
@@ -2663,6 +2899,7 @@ function loadData(){
   items: localB[slug].items || []
  }));
  batches = Array.from(bMap.values());
+ applySavedAppOrder();
 
  const savedLocalBooks = JSON.parse(localStorage.getItem(LOCAL_BOOKS_KEY) || "null");
  allBooks = Array.isArray(savedLocalBooks) ? savedLocalBooks : defaultOnePlaceBooks;
@@ -2696,6 +2933,8 @@ function switchSection(sec){
  document.getElementById("navReport").classList.toggle("active", sec === "report");
 
  document.getElementById("filters").style.display = sec === "batches" ? "flex" : "none";
+ const fdf = document.getElementById("frontDetailFolderCard"); if (fdf) fdf.style.display = sec === "batches" ? "block" : "none";
+ applyQuickLinksVisibility();
  applyToolbarVisibility();
  const aqb = document.getElementById("adminQuickDirectBar"); if (aqb) aqb.style.display = (sec === "batches" && isOwner) ? "block" : "none";
  document.getElementById("cards").style.display = sec === "batches" ? "grid" : "none";
@@ -2791,6 +3030,7 @@ function render(){
     </div>
     <div class="arrow-group">
      <button class="fav-btn ${isFav ? 'is-fav' : ''}" type="button" title="पसंदीदा बैच" onclick="toggleFavourite('${esc(b.slug)}')">${isFav ? "❤️" : "🤍"}</button>
+     ${isOwner ? `<button class="move-mini" type="button" title="ऊपर ले जाएँ" onclick="moveBatchUp('${esc(b.slug)}')">▲</button><button class="move-mini" type="button" title="नीचे ले जाएँ" onclick="moveBatchDown('${esc(b.slug)}')">▼</button>` : ""}
      ${isOwner ? `<button class="hide-mini" type="button" onclick="toggleFolderVisibilityByAdmin('${esc(b.slug)}')">${isHidden ? "👁️ Show" : "🙈 Hide"}</button>` : ""}
      ${isOwner ? `<button class="edit-mini" type="button" onclick="openBatch('${esc(b.slug)}')">✏️ Edit</button>` : ""}
      ${isOwner ? `<button class="edit-mini" style="border-color:#ff5e7e88;background:#3d1522;color:#ff9eb5" type="button" title="हटाएँ" onclick="removeBatchDirect('${esc(b.slug)}')">✕</button>` : ""}
@@ -2856,36 +3096,68 @@ function copyBooksHtml(){
 }
 
 function renderOnePlaceBooks(q){
- const allowedBookIds = ["bk_pw_1","bk_lu_gk","bk_lu_sc","bk_lu_va"];
- const list = allBooks.filter(b =>
-  (isOwner || allowedBookIds.includes(b.id) || b.board === "PW Books" || b.board === "Lucent") &&
-  (bookFilter === "all" || b.board === bookFilter) &&
-  (`${b.title} ${b.board}`).toLowerCase().includes(q || "")
+ const allowedBookIds = ["bk_lu_gk","bk_lu_sc","bk_lu_va","bk_pw_1"];
+ const priorityOrder = ["bk_lu_gk","bk_lu_sc","bk_lu_va","bk_pw_1"];
+ const baseList = allBooks.filter(b =>
+  isOwner ||
+  allowedBookIds.includes(b.id) ||
+  /lucent\s*(gk|general\s*science|vastunisth)|pw\s*books/i.test(String(b.title || ""))
  );
+ const list = baseList
+  .filter(b =>
+   (bookFilter === "all" || b.board === bookFilter) &&
+   (`${b.title} ${b.board}`).toLowerCase().includes(q || "")
+  )
+  .sort((a, b) => {
+   const ia = priorityOrder.indexOf(a.id);
+   const ib = priorityOrder.indexOf(b.id);
+   return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  });
+
+ const bookIconMap = {
+  "bk_lu_gk": OFFICIAL_LOGOS["lucent-gk"],
+  "bk_lu_sc": OFFICIAL_LOGOS["lucent-science"],
+  "bk_lu_va": OFFICIAL_LOGOS["lucent-vastunisth"],
+  "bk_pw_1": OFFICIAL_LOGOS["pw-books"]
+ };
+
+ const bookDescMap = {
+  "bk_lu_gk": "इतिहास, भूगोल, संविधान, अर्थव्यवस्था, विविध व कंप्यूटर",
+  "bk_lu_sc": "भौतिक विज्ञान, रसायन विज्ञान व जीव विज्ञान",
+  "bk_lu_va": "अध्यायवार वस्तुनिष्ठ प्रश्न (Objective MCQ) और प्रैक्टिस सेट",
+  "bk_pw_1": "PW किताबें व नोट्स"
+ };
 
  document.getElementById("booksOnePlaceSection").innerHTML = `
   <div class="panel-box"><div class="panel-inner">
-   <h3>📚 सभी किताबें और डायरेक्ट ड्राइव लिंक ${isOwner ? `(<code>books-library.html</code>)` : ""}</h3>
+   <h3>📚 किताबें (Lucent &amp; PW Books) ${isOwner ? `(<code>books-library.html</code>)` : ""}</h3>
    <div class="tabs" style="margin:8px 0 12px">
-    <button class="chip ${bookFilter==='all'?'active':''}" onclick="bookFilter='all';renderOnePlaceBooks(document.getElementById('search').value.toLowerCase().trim())">सभी (PW + 3 Lucent)</button>
+    <button class="chip ${bookFilter==='all'?'active':''}" onclick="bookFilter='all';renderOnePlaceBooks(document.getElementById('search').value.toLowerCase().trim())">सभी (${list.length})</button>
+    <button class="chip ${bookFilter==='Lucent'?'active':''}" onclick="bookFilter='Lucent';renderOnePlaceBooks(document.getElementById('search').value.toLowerCase().trim())">Lucent (3)</button>
     <button class="chip ${bookFilter==='PW Books'?'active':''}" onclick="bookFilter='PW Books';renderOnePlaceBooks(document.getElementById('search').value.toLowerCase().trim())">PW Books</button>
-    <button class="chip ${bookFilter==='Lucent'?'active':''}" onclick="bookFilter='Lucent';renderOnePlaceBooks(document.getElementById('search').value.toLowerCase().trim())">Lucent (तीनों किताबें)</button>
    </div>
 
-   <div class="folder-list">
-    ${list.length ? list.map(bk => `
-     <div class="folder-item">
-      <div class="folder-info">
-       <div class="folder-icon"><img src="${esc(makeAppNameIconSvg(bk.board, '#0b192c', '#1e1136', '#55d8ff'))}" alt="${esc(bk.board)}"></div>
-       <div class="folder-text"><b>${esc(bk.title)}</b><small>बोर्ड / श्रेणी: ${esc(bk.board)}</small></div>
+   <div class="cards cols-1">
+    ${list.length ? list.map(bk => {
+     const iconSrc = bookIconMap[bk.id] || makeAppNameIconSvg(bk.board || "Book", "#0b192c", "#1e1136", "#55d8ff");
+     const descTxt = bookDescMap[bk.id] || (bk.board + " किताबें व नोट्स");
+     const openHref = safeUrl(bk.pdfUrl) || safeUrl(bk.driveUrl) || "#";
+     return `
+     <article class="card">
+      <div class="card-top">
+       <div class="avatar"><img src="${esc(iconSrc)}" alt="${esc(bk.title)}"></div>
+       <div class="details">
+        <h4>${esc(bk.title)}</h4>
+        <p>${esc(descTxt)}</p>
+       </div>
+       <div class="arrow-group">
+        ${bk.driveUrl ? `<a class="mini-drive" href="${esc(bk.driveUrl)}" target="_blank" rel="noopener">📂 Drive ↗</a>` : ""}
+        ${isOwner ? `<button class="badge-btn badge-del" onclick="removeOnePlaceBook('${esc(bk.id)}')">✕ हटाएँ</button>` : ""}
+        <a class="arrow" title="किताब खोलें" href="${esc(openHref)}" ${openHref.startsWith("http") ? 'target="_blank" rel="noopener"' : ''}>›</a>
+       </div>
       </div>
-      <div class="folder-actions">
-       ${bk.driveUrl ? `<a class="badge-btn" href="${esc(bk.driveUrl)}" target="_blank">📂 Direct Drive ↗</a>` : ""}
-       ${bk.pdfUrl ? `<a class="badge-btn badge-book" href="${esc(bk.pdfUrl)}">📖 किताब खोलें ↗</a>` : ""}
-       ${isOwner ? `<button class="badge-btn badge-del" onclick="removeOnePlaceBook('${esc(bk.id)}')">✕ हटाएँ</button>` : ""}
-      </div>
-     </div>
-    `).join("") : `<p style="color:var(--muted);font-size:13px">कोई किताब नहीं मिली।</p>`}
+     </article>`;
+    }).join("") : `<p style="color:var(--muted);font-size:13px">कोई किताब नहीं मिली।</p>`}
    </div>
 
    ${isOwner ? `
@@ -2893,8 +3165,8 @@ function renderOnePlaceBooks(q){
      <b style="color:var(--emerald);font-size:13px">👑 Admin: नई किताब और डायरेक्ट ड्राइव लिंक जोड़ें</b>
      <form onsubmit="addOnePlaceBook(event)" style="margin-top:8px">
       <div class="quick-grid">
-       <div class="field" style="margin:0"><label>बोर्ड / श्रेणी</label><select id="opBookBoard"><option>Lucent</option><option>CBSE</option><option>Bihar Board</option><option>UPSC / Exam</option></select></div>
-       <div class="field" style="margin:0"><label>किताब का नाम *</label><input id="opBookTitle" required placeholder="जैसे: Lucent GK / Class 10 Maths"></div>
+       <div class="field" style="margin:0"><label>बोर्ड / श्रेणी</label><select id="opBookBoard"><option>Lucent</option><option>PW Books</option><option>CBSE</option><option>Bihar Board</option><option>UPSC / Exam</option></select></div>
+       <div class="field" style="margin:0"><label>किताब का नाम *</label><input id="opBookTitle" required placeholder="जैसे: Lucent GK / PW Books"></div>
       </div>
       <div class="quick-grid" style="margin-top:8px">
        <div class="field" style="margin:0"><label>📖 किताब / HTML फ़ाइल लिंक</label><input id="opBookUrl" placeholder="जैसे: lucent-gk.html या https://..."></div>
@@ -3022,7 +3294,9 @@ function renderDirectory(q){
        ${v1dm ? `<button class="badge-btn badge-1dm" onclick="downloadWith1DM('${esc(v1dm)}','${esc(b.name)}')">📥 1DM</button>` : ""}
        ${dUrl ? `<a class="badge-btn" href="${esc(dUrl)}" target="_blank" rel="noopener">📂 खोलें ↗</a>` : ""}
        ${b.notes ? `<button class="badge-btn badge-pdf" onclick="openNotesModal('${esc(b.slug)}')">📝 नोट्स</button>` : ""}
+       ${isOwner ? `<button class="move-mini" title="ऊपर ले जाएँ" onclick="moveBatchUp('${esc(b.slug)}')">▲</button><button class="move-mini" title="नीचे ले जाएँ" onclick="moveBatchDown('${esc(b.slug)}')">▼</button>` : ""}
        ${isOwner ? `<button class="badge-btn" onclick="toggleFolderVisibilityByAdmin('${esc(b.slug)}')">${isH ? "👁️ Show" : "🙈 Hide"}</button>` : ""}
+       ${isOwner ? `<button class="move-mini" title="ऊपर ले जाएँ" onclick="moveBatchUp('${esc(b.slug)}')">▲</button><button class="move-mini" title="नीचे ले जाएँ" onclick="moveBatchDown('${esc(b.slug)}')">▼</button>` : ""}
        ${isOwner ? `<button class="badge-btn badge-pdf" onclick="openBatch('${esc(b.slug)}')">✏️ Edit</button>` : ""}
        ${isOwner ? `<button class="badge-btn badge-book" onclick="downloadBatchHtml('${esc(b.slug)}')">💾 सेव</button>` : ""}
        ${isOwner ? `<button class="badge-btn badge-del" onclick="removeBatchDirect('${esc(b.slug)}')">✕ हटाएँ</button>` : ""}
@@ -3075,7 +3349,7 @@ function renderStudentReport(){
 
  document.getElementById("reportSection").innerHTML = `
   <div class="panel-box"><div class="panel-inner">
-   <h3>📊 छात्र रिपोर्ट ${studentName ? `— स्वागत है (${esc(studentName)})` : "(Student)"}</h3>
+   <h3>📊 छात्र रिपोर्ट ${studentName ? `— Welcome (${esc(studentName)})` : "(Student)"}</h3>
    <div class="stat-grid">
     <div class="stat-card"><b>${fmtTime(studyReport.daily[dk] || 0)}</b><small>📅 आज का समय (${dk})</small></div>
     <div class="stat-card"><b>${fmtTime(studyReport.monthly[mk] || 0)}</b><small>🗓️ इस महीने का समय (${mk})</small></div>
@@ -3476,6 +3750,63 @@ function closeBatch(){
 }
 
 
+
+/* Admin Only Custom App Order (Up / Down) — Preserved everywhere */
+const APP_ORDER_KEY = "vs_custom_app_order_v1";
+
+function getSavedAppOrder(){
+ try {
+  const arr = JSON.parse(localStorage.getItem(APP_ORDER_KEY) || "[]");
+  return Array.isArray(arr) ? arr : [];
+ } catch(e){ return []; }
+}
+
+function saveAppOrder(){
+ const order = batches.map(b => b.slug);
+ localStorage.setItem(APP_ORDER_KEY, JSON.stringify(order));
+ if (isOwner) {
+  fetch(`${FIREBASE_DB_URL}/vikrant_portal/app_order.json`, {
+   method: "PUT",
+   headers: { "Content-Type": "application/json" },
+   body: JSON.stringify(order)
+  }).catch(()=>{});
+ }
+}
+
+function applySavedAppOrder(remoteOrder){
+ const order = Array.isArray(remoteOrder) && remoteOrder.length ? remoteOrder : getSavedAppOrder();
+ if (!order.length) return;
+ const orderMap = new Map();
+ order.forEach((slug, i) => orderMap.set(slug, i));
+ batches.sort((a, b) => {
+  const ia = orderMap.has(a.slug) ? orderMap.get(a.slug) : 9999;
+  const ib = orderMap.has(b.slug) ? orderMap.get(b.slug) : 9999;
+  return ia - ib;
+ });
+}
+
+function moveBatchUp(slug){
+ if (!isOwner) return alert("यह विकल्प केवल Admin के लिए है।");
+ const idx = batches.findIndex(b => b.slug === slug);
+ if (idx <= 0) return;
+ const tmp = batches[idx - 1];
+ batches[idx - 1] = batches[idx];
+ batches[idx] = tmp;
+ saveAppOrder();
+ render();
+}
+
+function moveBatchDown(slug){
+ if (!isOwner) return alert("यह विकल्प केवल Admin के लिए है।");
+ const idx = batches.findIndex(b => b.slug === slug);
+ if (idx < 0 || idx >= batches.length - 1) return;
+ const tmp = batches[idx + 1];
+ batches[idx + 1] = batches[idx];
+ batches[idx] = tmp;
+ saveAppOrder();
+ render();
+}
+
 /* Customer Layout, Small Icon Mode & Mouse Multi-Color Glow */
 const CARDS_COLS_KEY = "vs_cards_cols_v1";
 const SMALL_ICON_MODE_KEY = "vs_small_icon_mode_v1";
@@ -3588,6 +3919,7 @@ function adminQuickAddFolderLink(e){
   }]
  };
  batches.unshift(newBatch);
+ saveAppOrder();
  saveBatchLocally(newBatch);
  e.target.reset();
  render();
@@ -3625,6 +3957,7 @@ function toggleToolbarVisibilityByAdmin(){
 applySavedTheme();
 applyLayoutPrefs();
 applyToolbarVisibility();
+applyQuickLinksVisibility();
 checkFrontStudentName();
 updateOwnerUI();
 loadData();
