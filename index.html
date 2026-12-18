@@ -790,6 +790,93 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
 }
 .admin-direct-form input:focus{border-color:var(--cyan)}
 
+
+/* Multicolor Mouse Pointer / Icon Animation */
+@keyframes multiColorShift {
+ 0%   { filter: drop-shadow(0 0 6px #55d8ff); color: #55d8ff; }
+ 25%  { filter: drop-shadow(0 0 6px #ff6ec7); color: #ff6ec7; }
+ 50%  { filter: drop-shadow(0 0 6px #42f59b); color: #42f59b; }
+ 75%  { filter: drop-shadow(0 0 6px #ffbe42); color: #ffbe42; }
+ 100% { filter: drop-shadow(0 0 6px #55d8ff); color: #55d8ff; }
+}
+.multicolor-heart{
+ display:inline-block;
+ font-size:20px;
+ animation: multiColorShift 2.5s linear infinite;
+}
+.multicolor-mouse-icon{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ animation: multiColorShift 3s linear infinite;
+}
+.saved-badge-pill{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ padding:6px 12px;
+ border-radius:999px;
+ background:var(--panel-2);
+ border:1.5px solid var(--pink);
+ font-size:12px;
+ font-weight:800;
+ color:var(--text);
+ cursor:pointer;
+}
+.saved-badge-pill b{
+ color:var(--amber);
+ font-size:13px;
+}
+
+/* Clean Floating Bottom Nav for Phone / Tablet / Computer */
+.bottom{
+ display:flex;
+ align-items:center;
+ justify-content:space-around;
+ gap:4px;
+ padding:6px 8px;
+}
+.bottom button{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:2px;
+}
+
+/* Phone, Tablet, Computer Comfortable Responsive Tuning */
+@media(max-width:600px){
+ main{padding:14px 10px}
+ .top{padding:10px 12px}
+ .cards{gap:10px}
+ .card{padding:11px 12px;border-radius:16px}
+ .avatar{width:50px;height:50px}
+ .quick-links-strip{gap:6px}
+ .qlink-btn{padding:6px 10px;font-size:11px}
+}
+@media(min-width:601px) and (max-width:1024px){
+ main{padding:20px 18px}
+ .cards{gap:12px}
+}
+@media(min-width:1025px){
+ main{max-width:1240px;padding:24px 28px}
+ .cards{gap:14px}
+}
+
+/* Admin Only Direct Icon Add / Hide Strip */
+.admin-icon-hide-bar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:8px;
+ padding:10px 14px;
+ border-radius:14px;
+ background:var(--panel-2);
+ border:1.5px dashed var(--cyan);
+ margin:10px 0;
+}
+
 </style>
 </head>
 <body>
@@ -937,9 +1024,11 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
    <button type="button" class="ct-btn" data-cols="5" onclick="setCardsPerLine(5)">5</button>
   </div>
   <div class="ct-group">
-   <span class="ct-label">✨ मोड:</span>
-   <button type="button" class="ct-btn" id="smallIconToggleBtn" onclick="toggleSmallIconMode()">🔲 सिर्फ़ छोटा आइकन</button>
-   <button type="button" class="ct-btn" id="mouseGlowToggleBtn" onclick="toggleMouseGlow()">🖱️ माउस कलर ग्लो</button>
+   <span class="ct-label">🖱️:</span>
+   <button type="button" class="ct-btn multicolor-mouse-icon" id="mouseGlowToggleBtn" title="मल्टीकलर माउस ग्लो" onclick="toggleMouseGlow()">🖱️</button>
+   <button type="button" class="saved-badge-pill" type="button" onclick="filter='FAV_BATCHES';switchSection('batches')" title="Saved Batches">
+    <span class="multicolor-heart">❤️</span> <b id="frontSavedBatchCount">0</b>
+   </button>
   </div>
   <div class="ct-group">
    <span class="ct-label">🎨 कलर थीम:</span>
@@ -981,10 +1070,10 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
 <footer id="mainFooter">VIKRANT STUDY • Vikrant Digital Seva Center • TrainRadar • ALL APP ONE ADMIN LOCK • OTP सत्यापित</footer>
 
 <nav class="bottom" aria-label="मुख्य नेविगेशन">
- <button class="active" id="navBatches" type="button" onclick="switchSection('batches')"><b>⌂</b>सभी बैच</button>
- <button id="navBooks" type="button" onclick="switchSection('books')"><b>📚</b>सभी किताबें</button>
- <button id="navDirectory" type="button" onclick="switchSection('directory')"><b>📌</b>Posts &amp; Links</button>
- <button id="navPyq" type="button" onclick="switchSection('pyq')"><b>📝</b>PYQ / UPSC</button>
+ <button class="active" id="navBatches" type="button" onclick="filter='all';switchSection('batches')"><b>⌂</b>सभी बैच</button>
+ <button id="navSaved" type="button" onclick="filter='FAV_BATCHES';switchSection('batches')"><b class="multicolor-heart">❤️</b><span id="navSavedCount">0</span></button>
+ <button id="navBooks" type="button" onclick="switchSection('books')"><b>📚</b>किताबें</button>
+ <button id="navDirectory" type="button" onclick="switchSection('directory')"><b>📌</b>Posts</button>
  <button id="navReport" type="button" onclick="switchSection('report')"><b>📊</b>रिपोर्ट</button>
 </nav>
 
@@ -1295,14 +1384,10 @@ const OFFICIAL_LOGOS = {
 };
 
 const defaultOnePlaceBooks = [
+ {id:"bk_pw_1", board:"PW Books", title:"PW Books (Physics Wallah किताबें व नोट्स)", pdfUrl:"pw-books.html", driveUrl:"https://drive.google.com/drive/"},
  {id:"bk_lu_gk", board:"Lucent", title:"Lucent General Knowledge (लुसेंट सामान्य ज्ञान)", pdfUrl:"lucent-gk.html", driveUrl:"https://drive.google.com/drive/"},
  {id:"bk_lu_sc", board:"Lucent", title:"Lucent General Science (लुसेंट सामान्य विज्ञान)", pdfUrl:"lucent-science.html", driveUrl:"https://drive.google.com/drive/"},
- {id:"bk_lu_va", board:"Lucent", title:"Lucent Vastunisth (लुसेंट वस्तुनिष्ठ सामान्य ज्ञान)", pdfUrl:"lucent-vastunisth.html", driveUrl:"https://drive.google.com/drive/"},
- {id:"bk_cb_10", board:"CBSE", title:"CBSE Class 10 NCERT Books (All Subjects)", pdfUrl:"https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1", driveUrl:"https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1"},
- {id:"bk_cb_12", board:"CBSE", title:"CBSE Class 12 NCERT Books (Physics, Chem, Maths, Bio)", pdfUrl:"https://cbseacademic.nic.in/", driveUrl:"https://drive.google.com/drive/"},
- {id:"bk_bh_10", board:"Bihar Board", title:"Bihar Board (BSEB) Class 10 Textbooks", pdfUrl:"https://biharboardonline.com/modelpapermatric.html", driveUrl:"https://drive.google.com/drive/"},
- {id:"bk_bh_12", board:"Bihar Board", title:"Bihar Board (BSEB) Class 12 Textbooks", pdfUrl:"https://biharboardonline.com/modelpaperinter.html", driveUrl:"https://drive.google.com/drive/"},
- {id:"bk_upsc_1", board:"UPSC / Exam", title:"UPSC & GS Foundation Reference Books", pdfUrl:"https://www.upsc.gov.in/", driveUrl:"https://drive.google.com/drive/"}
+ {id:"bk_lu_va", board:"Lucent", title:"Lucent Vastunisth (लुसेंट वस्तुनिष्ठ सामान्य ज्ञान)", pdfUrl:"lucent-vastunisth.html", driveUrl:"https://drive.google.com/drive/"}
 ];
 
 const defaultBatches = [
@@ -2335,6 +2420,10 @@ function updateTrackerBar(){
  document.getElementById("barTotalTime").textContent = fmtTime(studyReport.totalSec);
  document.getElementById("barDailyTime").textContent = fmtTime(studyReport.daily[dk] || 0);
  document.getElementById("barFavCount").textContent = String(favSlugs.length);
+ const fsc = document.getElementById("frontSavedBatchCount");
+ if (fsc) fsc.textContent = String(favSlugs.length);
+ const nsc = document.getElementById("navSavedCount");
+ if (nsc) nsc.textContent = String(favSlugs.length);
  document.getElementById("barBooksCount").textContent = String(allBooks.length);
 }
 
@@ -2751,7 +2840,9 @@ function copyBooksHtml(){
 }
 
 function renderOnePlaceBooks(q){
+ const allowedBookIds = ["bk_pw_1","bk_lu_gk","bk_lu_sc","bk_lu_va"];
  const list = allBooks.filter(b =>
+  (isOwner || allowedBookIds.includes(b.id) || b.board === "PW Books" || b.board === "Lucent") &&
   (bookFilter === "all" || b.board === bookFilter) &&
   (`${b.title} ${b.board}`).toLowerCase().includes(q || "")
  );
@@ -2760,10 +2851,9 @@ function renderOnePlaceBooks(q){
   <div class="panel-box"><div class="panel-inner">
    <h3>📚 सभी किताबें और डायरेक्ट ड्राइव लिंक ${isOwner ? `(<code>books-library.html</code>)` : ""}</h3>
    <div class="tabs" style="margin:8px 0 12px">
-    <button class="chip ${bookFilter==='all'?'active':''}" onclick="bookFilter='all';renderOnePlaceBooks(document.getElementById('search').value.toLowerCase().trim())">सभी किताबें (${allBooks.length})</button>
-    <button class="chip ${bookFilter==='Lucent'?'active':''}" onclick="bookFilter='Lucent';renderOnePlaceBooks(document.getElementById('search').value.toLowerCase().trim())">Lucent Books</button>
-    <button class="chip ${bookFilter==='CBSE'?'active':''}" onclick="bookFilter='CBSE';renderOnePlaceBooks(document.getElementById('search').value.toLowerCase().trim())">CBSE Books</button>
-    <button class="chip ${bookFilter==='Bihar Board'?'active':''}" onclick="bookFilter='Bihar Board';renderOnePlaceBooks(document.getElementById('search').value.toLowerCase().trim())">Bihar Board Books</button>
+    <button class="chip ${bookFilter==='all'?'active':''}" onclick="bookFilter='all';renderOnePlaceBooks(document.getElementById('search').value.toLowerCase().trim())">सभी (PW + 3 Lucent)</button>
+    <button class="chip ${bookFilter==='PW Books'?'active':''}" onclick="bookFilter='PW Books';renderOnePlaceBooks(document.getElementById('search').value.toLowerCase().trim())">PW Books</button>
+    <button class="chip ${bookFilter==='Lucent'?'active':''}" onclick="bookFilter='Lucent';renderOnePlaceBooks(document.getElementById('search').value.toLowerCase().trim())">Lucent (तीनों किताबें)</button>
    </div>
 
    <div class="folder-list">
