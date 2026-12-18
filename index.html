@@ -164,7 +164,6 @@ body[data-theme="light"].has-bg-pic::before{
 button,input,select,textarea{font:inherit}
 button{touch-action:manipulation}
 
-/* Front Student Name + One-Time Phone OTP Gate */
 .name-gate{
  position:fixed;inset:0;z-index:45;
  background-color:var(--bg);
@@ -227,7 +226,6 @@ button{touch-action:manipulation}
 }
 .gate-tbtn.active{border-color:var(--cyan);box-shadow:0 0 0 2px #55d8ff33;color:var(--cyan)}
 
-/* Full-Page Splash */
 .fullpage-app-splash{
  position:fixed;inset:0;z-index:42;
  background-color:var(--bg);
@@ -268,7 +266,6 @@ button{touch-action:manipulation}
  color:var(--emerald);font-size:clamp(15px,3.2vw,20px);font-weight:900
 }
 
-/* Top Bar */
 .top{
  position:sticky;top:0;z-index:12;
  padding:12px 20px;
@@ -298,7 +295,6 @@ button{touch-action:manipulation}
 .owner-pill.unlocked{border-color:#34a86e;background:linear-gradient(135deg,#113c28,#122b38);color:#7dffb3}
 .admin{border:1px solid #55d8ff66;background:linear-gradient(135deg,#193352,#2c1e4a);color:#fff;border-radius:12px;width:38px;height:38px;font-size:19px;cursor:pointer}
 
-/* Main Container */
 main{max-width:1120px;margin:0 auto;padding:20px 16px}
 @media(min-width:768px){main{padding:26px 24px}}
 
@@ -319,7 +315,6 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px}
 }
 .search:focus{border-color:var(--cyan)}
 
-/* Quick Direct Links Strip */
 .quick-links-strip{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 6px}
 .qlink-btn{
  display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:12px;
@@ -332,7 +327,6 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px}
 .qlink-btn.add{border-color:#55d8ff;color:#55d8ff;background:#0c2336;box-shadow:0 0 12px rgba(85,216,255,0.22)}
 .qlink-btn:last-child{border-color:#ff6ec7;box-shadow:0 0 12px rgba(255,110,199,0.22)}
 
-/* Separate Direct Add Buttons Bar (Pic, PDF, File, Link) */
 .direct-add-btns-grid{
  display:grid;
  grid-template-columns:repeat(2, 1fr);
@@ -384,7 +378,6 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px}
 .chip.free-chip.active{background:linear-gradient(135deg,#059669,#10b981)}
 .chip.fav-chip.active{background:linear-gradient(135deg,#db2777,#f43f5e)}
 
-/* One Line Left-to-Right App Icon + Name Strip */
 .cards{
  display:grid;
  grid-template-columns:1fr;
@@ -439,51 +432,6 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px}
  flex:1;
  min-width:0;
  text-align:left;
-}
-
-/* S1, S2, S3, S4, S5 Quick Buttons Strip */
-.s-links-strip{
- display:flex;
- flex-wrap:wrap;
- gap:6px;
- margin-top:8px;
- padding-top:8px;
- border-top:1px dashed var(--line);
-}
-.s-chip-btn{
- display:inline-flex;
- align-items:center;
- gap:4px;
- padding:5px 10px;
- border-radius:9px;
- border:1px solid var(--cyan);
- background:var(--panel-2);
- color:var(--cyan);
- font-size:11.5px;
- font-weight:800;
- text-decoration:none;
- transition:background .15s, transform .15s;
-}
-.s-chip-btn:hover{background:rgba(85,216,255,0.15);transform:translateY(-1px)}
-
-.s-edit-row{
- display:grid;
- grid-template-columns:1fr 1.6fr auto;
- gap:6px;
- align-items:center;
- margin-bottom:7px;
-}
-@media(max-width:520px){
- .s-edit-row{grid-template-columns:1fr 1fr auto}
-}
-.s-edit-row input{
- padding:8px 10px;
- border-radius:9px;
- border:1px solid var(--line);
- background:var(--panel-2);
- color:var(--text);
- font-size:12px;
- width:100%;
 }
 
 .card-top{
@@ -689,7 +637,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
 <body>
 <div id="mouseGlowOrb"></div>
 
-<!-- Front Student Name + One-Time Phone OTP Verification Gate -->
 <div class="name-gate" id="studentNameGate" style="display:none">
  <div class="name-gate-card">
   <div class="gate-app-icon-box">
@@ -731,7 +678,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
  </div>
 </div>
 
-<!-- Full-Page Splash -->
 <div class="fullpage-app-splash" id="fullPageAppSplash">
  <div class="splash-inner">
   <div class="splash-top-bar">
@@ -792,7 +738,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
   <h2 id="heroAppHeading">VIKRANT <span>STUDY</span> — अपना बैच चुनें</h2>
   <input id="search" class="search" type="search" placeholder="ऐप या बैच खोजें..." oninput="render()">
 
-  <!-- Quick Direct Links Bar (Admin only) -->
   <div class="quick-links-strip" id="quickLinksStrip" style="display:none">
    <a class="qlink-btn seva" href="https://vikrant440.github.io/Vikrant-Digital-Seva-Center/" target="_blank" rel="noopener">Vikrant Digital Seva Center ↗</a>
    <a class="qlink-btn train" href="https://trainradar.co.in/" target="_blank" rel="noopener">TrainRadar Live ↗</a>
@@ -819,7 +764,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
   <button class="chip" type="button" data-filter="Other">अन्य (Other)</button>
  </div>
 
- <!-- Customer & Admin Layout Customizer Toolbar -->
  <div class="custom-toolbar" id="customLayoutBar" aria-label="लेआउट व थीम कस्टमाइज़ेशन">
   <div class="ct-group">
    <span class="ct-label">📐 1 लाइन में:</span>
@@ -845,7 +789,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
   </div>
  </div>
 
- <!-- Admin Direct Quick Folder Name + Link Add Bar -->
  <div id="adminQuickDirectBar" class="admin-direct-bar" style="display:none">
   <h4>👑 Admin डायरेक्ट ऐड: फ़ोल्डर नाम व लिंक सीधे जोड़ें (नीचे ▲/▼ से क्रम बदलें)</h4>
   <form class="admin-direct-form" onsubmit="adminQuickAddFolderLink(event)">
@@ -869,7 +812,7 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
  <section id="reportSection" style="display:none"></section>
 </main>
 
-<footer id="mainFooter">VIKRANT STUDY • ALL APP ONE ADMIN LOCK • File: <code>vikrant-study-updated.html</code></footer>
+<footer id="mainFooter">VIKRANT STUDY • ALL APP ONE ADMIN LOCK</footer>
 
 <nav class="bottom" aria-label="मुख्य नेविगेशन">
  <button class="active" id="navBatches" type="button" onclick="filter='all';switchSection('batches')"><b>⌂</b>सभी बैच</button>
@@ -879,7 +822,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
  <button id="navReport" type="button" onclick="switchSection('report')"><b>📊</b>रिपोर्ट</button>
 </nav>
 
-<!-- Direct Add Modal (Pic / PDF / File / Link — Admin Only) -->
 <div class="overlay" id="directAddOverlay">
  <div class="modal" style="max-width:540px;border-color:var(--cyan)">
   <div class="modal-body">
@@ -888,25 +830,21 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
     <input type="hidden" id="daKind" value="link">
     <div class="field"><label>शीर्षक / नाम *</label><input id="daTitle" required placeholder="जैसे: नया पोस्ट, फोटो, PDF या लिंक"></div>
 
-    <!-- Pic Input -->
     <div id="daPicGroup" style="display:none">
      <div class="field"><label>🖼️ फोटो चुनें (Image File)</label><input id="daPicFile" type="file" accept="image/*" onchange="handleGenericFilePick(event,'daUrl','daFileName')"></div>
      <div class="field"><label>या फोटो का डायरेक्ट URL (https://...)</label><input id="daPicUrl" type="text" placeholder="https://..." oninput="document.getElementById('daUrl').value=this.value"></div>
     </div>
 
-    <!-- PDF Input -->
     <div id="daPdfGroup" style="display:none">
      <div class="field"><label>📄 PDF अपलोड करें (.pdf)</label><input id="daPdfFile" type="file" accept="application/pdf,.pdf" onchange="handleGenericFilePick(event,'daUrl','daFileName')"></div>
      <div class="field"><label>या PDF / Drive लिंक (https://...)</label><input id="daPdfUrl" type="text" placeholder="https://..." oninput="document.getElementById('daUrl').value=this.value"></div>
     </div>
 
-    <!-- File Input -->
     <div id="daFileGroup" style="display:none">
      <div class="field"><label>📁 कोई भी फ़ाइल चुनें (HTML, DOC, ZIP, आदि)</label><input id="daAnyFile" type="file" onchange="handleGenericFilePick(event,'daUrl','daFileName')"></div>
      <div class="field"><label>या फ़ाइल लिंक (https://...)</label><input id="daFileUrl" type="text" placeholder="https://..." oninput="document.getElementById('daUrl').value=this.value"></div>
     </div>
 
-    <!-- Link Input -->
     <div id="daLinkGroup" style="display:none">
      <div class="field"><label>🔗 डायरेक्ट लिंक (https://...) *</label><input id="daLinkUrl" type="url" placeholder="https://..." oninput="document.getElementById('daUrl').value=this.value"></div>
     </div>
@@ -924,7 +862,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
  </div>
 </div>
 
-<!-- In-App YouTube Player Modal -->
 <div class="overlay" id="ytPlayerOverlay">
  <div class="modal" style="max-width:780px">
   <div class="modal-body">
@@ -942,7 +879,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
  </div>
 </div>
 
-<!-- In-App Telegram Player Modal -->
 <div class="overlay" id="tgPlayerOverlay">
  <div class="modal" style="max-width:780px;border-color:#24A1DE">
   <div class="modal-body">
@@ -961,7 +897,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
  </div>
 </div>
 
-<!-- Direct File / Post Viewer & Edit Modal -->
 <div class="overlay" id="directFileViewOverlay">
  <div class="modal" style="max-width:740px;border-color:#42f59b">
   <div class="modal-body">
@@ -1011,7 +946,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
  </div>
 </div>
 
-<!-- Notes Modal -->
 <div class="overlay" id="notesViewOverlay">
  <div class="modal" style="max-width:620px">
   <div class="modal-body">
@@ -1021,7 +955,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
  </div>
 </div>
 
-<!-- README Modal -->
 <div class="overlay" id="readmeViewOverlay">
  <div class="modal" style="max-width:680px">
   <div class="modal-body">
@@ -1043,7 +976,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
  </div>
 </div>
 
-<!-- Theme Modal -->
 <div class="overlay" id="themeOverlay">
  <div class="modal" style="max-width:500px">
   <div class="modal-body">
@@ -1075,7 +1007,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
  </div>
 </div>
 
-<!-- Student Name & OTP Modal -->
 <div class="overlay" id="authOverlay">
  <div class="modal" style="max-width:440px">
   <div class="modal-body">
@@ -1085,7 +1016,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
  </div>
 </div>
 
-<!-- New Batch Modal (Admin Only) -->
 <div class="overlay" id="newBatchOverlay">
  <div class="modal">
   <div class="modal-body">
@@ -1127,7 +1057,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
  </div>
 </div>
 
-<!-- Batch Edit Modal (Admin Only) -->
 <div class="overlay" id="detailOverlay"><div class="modal" id="detailModal"></div></div>
 
 <script>
@@ -1137,9 +1066,7 @@ const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.firebaseio.c
 const VS_PLAYER_BASE = "https://vikrant440.github.io/VP-Player/";
 const SEVA_CENTER_URL = "https://vikrant440.github.io/Vikrant-Digital-Seva-Center/";
 const TRAIN_RADAR_URL = "https://trainradar.co.in/";
-const LAST_DETAIL_FILE_NAME = "vikrant-study-updated.html";
 
-/* Exact Existing Storage Keys Preserved — Zero Data Loss */
 const OWNER_PIN_KEY = "vs_owner_pin_secure_v1";
 const OWNER_STATE_KEY = "vs_is_owner_secure_v1";
 const LOCAL_BATCHES_KEY = "vs_local_batches_html_v7";
@@ -1156,6 +1083,26 @@ const APP_ORDER_KEY = "vs_custom_app_order_v1";
 const CARDS_COLS_KEY = "vs_cards_cols_v1";
 const MOUSE_GLOW_KEY = "vs_mouse_glow_v1";
 const TOOLBAR_HIDDEN_KEY = "vs_toolbar_hidden_by_admin_v1";
+
+const DEFAULT_DETAIL_HTML = `<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unacademy - detail</title>
+</head>
+<body>
+<h1>Unacademy — detail</h1>
+</body>
+</html>`;
+
+function createDefaultDetailFolder(){
+ return {
+  name: "detail",
+  htmlFile: "detail/index.html",
+  htmlContent: DEFAULT_DETAIL_HTML
+ };
+}
 
 function isAdminOnlyItem(slugOrIdOrTitle){
  const s = String(slugOrIdOrTitle || "").toLowerCase();
@@ -1245,20 +1192,29 @@ const defaultBatches = [
  { slug:"khan-global", htmlFile:"khan-global.html", isFree:false, hiddenByAdmin:false, telegramUrl:"", youtubeUrl:"", driveUrl:"https://drive.google.com/drive/", notes:"", logoUrl:"", name:"Khan Global", category:"Government Exams", desc:"खान ग्लोबल स्टडीज", initial:"KG", items:[] },
  { slug:"gyan-bindu", htmlFile:"gyan-bindu.html", isFree:false, hiddenByAdmin:false, telegramUrl:"", youtubeUrl:"", driveUrl:"https://drive.google.com/drive/", notes:"", logoUrl:"", name:"GYAN BINDU", category:"Government Exams", desc:"ज्ञान बिंदु GS अकादमी", initial:"GB", items:[] },
  { slug:"study-iq", htmlFile:"study-iq.html", isFree:false, hiddenByAdmin:false, telegramUrl:"", youtubeUrl:"", driveUrl:"https://drive.google.com/drive/", notes:"", logoUrl:"", name:"Study IQ", category:"Government Exams", desc:"स्टडी IQ तैयारी", initial:"IQ", items:[] },
- { slug:"unacademy", htmlFile:"unacademy.html", isFree:false, hiddenByAdmin:false, telegramUrl:"", youtubeUrl:"", driveUrl:"https://drive.google.com/drive/", notes:"", logoUrl:"", name:"Unacademy", category:"JEE / NEET", desc:"अनएकेडमी बैच", initial:"UA", items:[] }
+ { slug:"unacademy", htmlFile:"unacademy.html", isFree:false, hiddenByAdmin:false, telegramUrl:"", youtubeUrl:"", driveUrl:"", githubUrl:"", readmeActive:true, readmeContent:"# Unacademy\n\nFolder: `detail`", notes:"", logoUrl:"", name:"Unacademy", category:"JEE / NEET", desc:"detail", initial:"UA", items:[], detailFolder:createDefaultDetailFolder() }
 ];
 
-/* Default S1, S2, S3, S4, S5 buttons helper for every app */
-function ensureSLinks(b){
- if (Array.isArray(b.sLinks) && b.sLinks.length) return b.sLinks;
- b.sLinks = [
-  { label: "S1", url: getBatchHtmlFile(b) },
-  { label: "S2", url: safeUrl(b.driveUrl) || "" },
-  { label: "S3", url: safeUrl(b.telegramUrl) || "" },
-  { label: "S4", url: safeUrl(b.youtubeUrl) || "" },
-  { label: "S5", url: "" }
- ];
- return b.sLinks;
+function sanitizeBatchRecord(slug, raw){
+ const base = { ...raw, slug, htmlFile:getBatchHtmlFile({ ...raw, slug }), isFree:Boolean(raw.isFree), hiddenByAdmin:Boolean(raw.hiddenByAdmin), items:Array.isArray(raw.items)?raw.items:[] };
+ if (slug === "unacademy") {
+  const existingDetail = raw && raw.detailFolder && typeof raw.detailFolder === "object" ? raw.detailFolder : {};
+  return {
+   ...base,
+   telegramUrl: "",
+   youtubeUrl: "",
+   driveUrl: "",
+   notes: "",
+   desc: "detail",
+   items: [],
+   detailFolder: {
+    name: "detail",
+    htmlFile: normalizeHtmlPath(existingDetail.htmlFile || "detail/index.html", "detail/index"),
+    htmlContent: typeof existingDetail.htmlContent === "string" && existingDetail.htmlContent.trim() ? existingDetail.htmlContent : DEFAULT_DETAIL_HTML
+   }
+  };
+ }
+ return base;
 }
 
 let isOwner = localStorage.getItem(OWNER_STATE_KEY) === "true";
@@ -1281,7 +1237,6 @@ let lastActiveTgUrl = "";
 
 let toolbarHiddenByAdmin = localStorage.getItem(TOOLBAR_HIDDEN_KEY) === "true";
 
-/* OTP Functions */
 function selectOtpChannel(ch){
  selectedOtpChannel = ch;
  document.querySelectorAll(".otp-ch-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.ch === ch));
@@ -1344,7 +1299,6 @@ function resetOtpVerification(){
  closeAuthModal(); checkFrontStudentName();
 }
 
-/* Direct Add Modal (Pic / PDF / File / Link — Admin Only) */
 function openDirectAddModal(kind){
  if (!isOwner) return alert("यह सुविधा केवल Admin के लिए है। कृपया पहले ऊपर से 🔒 Admin Lock अनलॉक करें।");
  document.getElementById("daKind").value = kind;
@@ -1369,9 +1323,7 @@ function openDirectAddModal(kind){
  document.getElementById("daModalTitle").textContent = titleMap[kind] || "＋ डायरेक्ट जोड़ें";
  document.getElementById("directAddOverlay").style.display = "block";
 }
-function closeDirectAddModal(){
- document.getElementById("directAddOverlay").style.display = "none";
-}
+function closeDirectAddModal(){ document.getElementById("directAddOverlay").style.display = "none"; }
 function handleGenericFilePick(event, targetUrlId, targetNameId){
  const file = event.target.files && event.target.files[0];
  if (!file) return;
@@ -1421,7 +1373,7 @@ function submitDirectAdd(e){
 }
 
 function downloadFullAppReadme(){
- const txt = `# VIKRANT STUDY — All-in-One Learning Hub\n\n- **Last Detail File:** ${LAST_DETAIL_FILE_NAME}\n- **Vikrant Digital Seva Center:** ${SEVA_CENTER_URL}\n- **TrainRadar:** ${TRAIN_RADAR_URL}`;
+ const txt = `# VIKRANT STUDY — All-in-One Learning Hub\n\n- **Vikrant Digital Seva Center:** ${SEVA_CENTER_URL}\n- **TrainRadar:** ${TRAIN_RADAR_URL}`;
  const a = document.createElement("a");
  a.href = URL.createObjectURL(new Blob([txt], { type:"text/markdown;charset=utf-8" }));
  a.download = "README.md"; a.click();
@@ -1467,21 +1419,15 @@ function moveBatchUp(slug){
  if (!isOwner) return alert("यह विकल्प केवल Admin के लिए है।");
  const idx = batches.findIndex(b => b.slug === slug);
  if (idx <= 0) return;
- const tmp = batches[idx - 1];
- batches[idx - 1] = batches[idx];
- batches[idx] = tmp;
- saveAppOrder();
- render();
+ const tmp = batches[idx - 1]; batches[idx - 1] = batches[idx]; batches[idx] = tmp;
+ saveAppOrder(); render();
 }
 function moveBatchDown(slug){
  if (!isOwner) return alert("यह विकल्प केवल Admin के लिए है।");
  const idx = batches.findIndex(b => b.slug === slug);
  if (idx < 0 || idx >= batches.length - 1) return;
- const tmp = batches[idx + 1];
- batches[idx + 1] = batches[idx];
- batches[idx] = tmp;
- saveAppOrder();
- render();
+ const tmp = batches[idx + 1]; batches[idx + 1] = batches[idx]; batches[idx] = tmp;
+ saveAppOrder(); render();
 }
 
 function toggleFolderVisibilityByAdmin(slug){
@@ -1489,11 +1435,9 @@ function toggleFolderVisibilityByAdmin(slug){
  const b = batches.find(x => x.slug === slug);
  if (!b) return;
  b.hiddenByAdmin = !Boolean(b.hiddenByAdmin);
- saveBatchLocally(b);
- render();
+ saveBatchLocally(b); render();
 }
 
-/* Student Name & Splash */
 function checkFrontStudentName(){
  const gate = document.getElementById("studentNameGate");
  if (!studentName || !otpData || !otpData.verified) {
@@ -1550,14 +1494,12 @@ function saveStudentNameModal(e){
 }
 function closeAuthModal(){ document.getElementById("authOverlay").style.display = "none"; }
 
-/* Favourites */
 function getFavKey(){ return studentName ? `${FAV_BATCHES_KEY}_${encodeURIComponent(studentName.toLowerCase())}` : FAV_BATCHES_KEY; }
 function loadFavourites(){
  try { const arr = JSON.parse(localStorage.getItem(getFavKey()) || "[]"); favSlugs = Array.isArray(arr) ? arr : []; } catch(e){ favSlugs = []; }
  updateTrackerBar();
 }
 
-/* Media Helpers */
 function downloadWith1DM(videoUrl){
  const target = safeUrl(videoUrl);
  if (!target) return alert("कोई वीडियो लिंक उपलब्ध नहीं है।");
@@ -1617,7 +1559,6 @@ function openInAppYouTube(url, title){
 }
 function closeYtPlayer(){ document.getElementById("ytFrameContainer").innerHTML = ""; document.getElementById("ytPlayerOverlay").style.display = "none"; }
 
-/* Direct Files / Posts */
 function loadDirectFiles(){
  try {
   const saved = JSON.parse(localStorage.getItem(DIRECT_FILES_KEY) || "null");
@@ -1692,7 +1633,6 @@ function downloadActiveDirectFileReadme(){
  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([f.readmeContent||`# ${f.title}`],{type:"text/markdown;charset=utf-8"})); a.download = `${toSlug(f.fileName)}-README.md`; a.click();
 }
 
-/* Batch Delete / Notes / README */
 function removeBatchDirect(slug){
  if (!isOwner) return;
  const b = batches.find(x => x.slug === slug);
@@ -1744,7 +1684,6 @@ function openNotesModal(slug){
 }
 function closeNotesModal(){ document.getElementById("notesViewOverlay").style.display = "none"; }
 
-/* Theme */
 function applySavedTheme(){
  const savedTheme = localStorage.getItem(THEME_KEY) || "dark";
  document.body.setAttribute("data-theme", savedTheme);
@@ -1768,7 +1707,6 @@ function clearCustomBg(){ localStorage.removeItem(BG_PIC_KEY); localStorage.remo
 function openThemeModal(){ applySavedTheme(); document.getElementById("themeOverlay").style.display = "block"; }
 function closeThemeModal(){ document.getElementById("themeOverlay").style.display = "none"; }
 
-/* Time Tracker */
 function todayKey(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
 function monthKey(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`; }
 function fmtTime(sec){ sec = Math.max(0, Math.floor(sec||0)); const h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60; return h > 0 ? `${h}h ${m}m ${s}s` : `${m}m ${s}s`; }
@@ -1798,7 +1736,6 @@ setInterval(() => {
  }
 }, 1000);
 
-/* Utilities */
 function esc(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function safeUrl(u){
  const val = String(u || "").trim();
@@ -1817,7 +1754,6 @@ function renderBatchAvatar(b){
  return `<img src="${esc(logoSrc)}" alt="${esc(b.name)}" onerror="this.onerror=null;this.src='${esc(fallbackSvg)}'">`;
 }
 
-/* Firebase Sync */
 async function syncFromFirebase(){
  const badge = document.getElementById("fbSyncStatus");
  try {
@@ -1831,15 +1767,7 @@ async function syncFromFirebase(){
     Object.keys(data.batches).forEach(slug => {
      const fbB = data.batches[slug];
      if (fbB && fbB.name) {
-      bMap.set(slug, {
-       ...fbB,
-       slug,
-       htmlFile: getBatchHtmlFile(fbB),
-       isFree: Boolean(fbB.isFree),
-       hiddenByAdmin: Boolean(fbB.hiddenByAdmin),
-       items: slug === "unacademy" ? [] : (Array.isArray(fbB.items) ? fbB.items : []),
-       sLinks: Array.isArray(fbB.sLinks) ? fbB.sLinks : undefined
-      });
+      bMap.set(slug, sanitizeBatchRecord(slug, fbB));
      }
     });
     batches = Array.from(bMap.values());
@@ -1871,7 +1799,6 @@ async function pushBooksToFirebase(){
  try { await fetch(`${FIREBASE_DB_URL}/vikrant_portal/books.json`, { method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(allBooks) }); } catch(e){}
 }
 
-/* Admin Lock UI */
 function applyQuickLinksVisibility(){
  const strip = document.getElementById("quickLinksStrip");
  if (!strip) return;
@@ -1902,9 +1829,7 @@ function updateOwnerUI(){
  if (aqBar) aqBar.style.display = (isOwner && currentSection === "batches") ? "block" : "none";
  applyToolbarVisibility();
  applyQuickLinksVisibility();
- footer.innerHTML = isOwner
-  ? `VIKRANT STUDY • <b>Admin मोड अनलॉक है</b> — ▲/▼ से ऐप ऊपर-नीचे करें, S1–S5 व अधिक लिंक जोड़ें। • File: <code>${LAST_DETAIL_FILE_NAME}</code>`
-  : `VIKRANT STUDY • All-in-One Learning Hub • File: <code>${LAST_DETAIL_FILE_NAME}</code>`;
+ footer.innerHTML = isOwner ? `VIKRANT STUDY • <b>Admin मोड अनलॉक है</b> — ▲/▼ से ऐप ऊपर-नीचे करें, एडिट व डिलीट करें।` : `VIKRANT STUDY • All-in-One Learning Hub`;
 }
 function toggleOwnerMode(){
  if (isOwner) {
@@ -1928,30 +1853,27 @@ function toggleOwnerMode(){
  else if (entered !== null) alert("गलत PIN!");
 }
 
-/* Data Load */
 function loadData(){
  const bMap = new Map();
- defaultBatches.forEach(b => bMap.set(b.slug, { ...b, htmlFile:getBatchHtmlFile(b), isFree:Boolean(b.isFree), hiddenByAdmin:Boolean(b.hiddenByAdmin), items:b.slug === "unacademy" ? [] : (b.items||[]) }));
+ defaultBatches.forEach(b => bMap.set(b.slug, sanitizeBatchRecord(b.slug, b)));
  const localB = JSON.parse(localStorage.getItem(LOCAL_BATCHES_KEY) || "{}");
- Object.keys(localB).forEach(slug => bMap.set(slug, { ...localB[slug], htmlFile:getBatchHtmlFile(localB[slug]), isFree:Boolean(localB[slug].isFree), hiddenByAdmin:Boolean(localB[slug].hiddenByAdmin), items:slug === "unacademy" ? [] : (localB[slug].items||[]) }));
+ Object.keys(localB).forEach(slug => bMap.set(slug, sanitizeBatchRecord(slug, localB[slug])));
  batches = Array.from(bMap.values());
- /* Ensure Unacademy inside files are always cleared without touching other data */
- const ua = batches.find(x => x.slug === "unacademy");
- if (ua) { ua.items = []; }
+ localStorage.setItem(LOCAL_BATCHES_KEY, JSON.stringify(Object.fromEntries(batches.map(b => [b.slug, b]))));
  applySavedAppOrder();
  const savedLocalBooks = JSON.parse(localStorage.getItem(LOCAL_BOOKS_KEY) || "null");
  allBooks = Array.isArray(savedLocalBooks) ? savedLocalBooks : defaultOnePlaceBooks;
  loadDirectFiles(); loadFavourites(); loadStudyReport(); render(); syncFromFirebase();
 }
 function saveBatchLocally(batchObj){
+ const clean = sanitizeBatchRecord(batchObj.slug, batchObj);
  const localB = JSON.parse(localStorage.getItem(LOCAL_BATCHES_KEY) || "{}");
- localB[batchObj.slug] = batchObj;
+ localB[clean.slug] = clean;
  localStorage.setItem(LOCAL_BATCHES_KEY, JSON.stringify(localB));
- pushBatchToFirebase(batchObj);
+ pushBatchToFirebase(clean);
 }
 function saveBooksLocally(){ localStorage.setItem(LOCAL_BOOKS_KEY, JSON.stringify(allBooks)); pushBooksToFirebase(); updateTrackerBar(); }
 
-/* Section Switch */
 function switchSection(sec){
  currentSection = sec;
  document.getElementById("navBatches").classList.toggle("active", sec === "batches");
@@ -1968,7 +1890,6 @@ function switchSection(sec){
  render();
 }
 
-/* Main Render */
 function render(){
  const q = document.getElementById("search").value.toLowerCase().trim();
  if (currentSection === "books") return renderOnePlaceBooks(q);
@@ -2002,17 +1923,12 @@ function render(){
  if (!isOwner) {
   cardsEl.innerHTML = filtered.map(b => {
    const htmlPath = getBatchHtmlFile(b);
-   const sLinks = ensureSLinks(b).filter(s => s && s.url && safeUrl(s.url));
-   const sRow = sLinks.length
-    ? `<div class="s-links-strip">${sLinks.map(s => `<a class="s-chip-btn" href="${esc(safeUrl(s.url))}" ${safeUrl(s.url).startsWith("http")?'target="_blank" rel="noopener"':''}>${esc(s.label)}</a>`).join("")}</div>`
-    : "";
    return `
    <article class="card">
     <a class="user-app-row" href="${esc(htmlPath)}" title="${esc(b.name)}">
      <div class="avatar">${renderBatchAvatar(b)}</div>
      <div class="app-title">${esc(b.name)}</div>
     </a>
-    ${sRow}
    </article>`;
   }).join("");
  } else {
@@ -2022,16 +1938,12 @@ function render(){
    const fullIdx = batches.findIndex(x => x.slug === b.slug);
    const isFirst = fullIdx <= 0;
    const isLast = fullIdx >= batches.length - 1;
-   const sLinks = ensureSLinks(b).filter(s => s && s.url && safeUrl(s.url));
-   const sRow = sLinks.length
-    ? `<div class="s-links-strip">${sLinks.map(s => `<a class="s-chip-btn" href="${esc(safeUrl(s.url))}" ${safeUrl(s.url).startsWith("http")?'target="_blank" rel="noopener"':''}>${esc(s.label)}</a>`).join("")}</div>`
-    : "";
    return `
    <article class="card ${isHidden ? 'is-hidden-folder' : ''}">
     <div class="card-top">
      <div class="avatar">${renderBatchAvatar(b)}</div>
      <div class="details">
-      <h4>${esc(b.name)} ${isHidden ? `<span class="tag hidden-tag">🙈 ADMIN ONLY</span>` : ""}</h4>
+      <h4>${esc(b.name)} ${b.slug === "unacademy" ? `<span class="tag">📁 detail</span>` : ""} ${isHidden ? `<span class="tag hidden-tag">🙈 ADMIN ONLY</span>` : ""}</h4>
      </div>
      <div class="arrow-group">
       <button class="move-mini" type="button" title="ऊपर ले जाएँ" ${isFirst ? "disabled" : ""} onclick="moveBatchUp('${esc(b.slug)}')">▲ ऊपर</button>
@@ -2042,13 +1954,11 @@ function render(){
       <a class="arrow" title="खोलें" href="${esc(htmlPath)}">›</a>
      </div>
     </div>
-    ${sRow}
    </article>`;
   }).join("");
  }
 }
 
-/* Books */
 function addOnePlaceBook(e){
  e.preventDefault();
  if (!isOwner) return;
@@ -2094,7 +2004,6 @@ function renderOnePlaceBooks(q){
   </div></div>`;
 }
 
-/* Posts / Directory */
 function renderDirectory(q){
  const list = batches.filter(b => (isOwner || (!b.hiddenByAdmin && !isAdminOnlyItem(b.slug || b.name))) && (`${b.name} ${getBatchHtmlFile(b)} ${b.category}`).toLowerCase().includes(q));
  const filteredDF = directFiles.filter(f => {
@@ -2175,7 +2084,6 @@ function renderStudentReport(){
   </div></div>`;
 }
 
-/* Filters */
 document.getElementById("filters").addEventListener("click", e => {
  const btn = e.target.closest("button[data-filter]");
  if (!btn) return;
@@ -2184,7 +2092,6 @@ document.getElementById("filters").addEventListener("click", e => {
  render();
 });
 
-/* Batch CRUD + S1, S2, S3, S4, S5... Editor (Admin) */
 function openNewBatchModal(){ if (isOwner) document.getElementById("newBatchOverlay").style.display = "block"; }
 function closeNewBatchModal(){ document.getElementById("newBatchOverlay").style.display = "none"; }
 function createNewBatch(e){
@@ -2205,27 +2112,18 @@ function createNewBatch(e){
   name, category:document.getElementById("nbCat").value, desc:document.getElementById("nbDesc").value.trim(),
   initial:name.slice(0,3).toUpperCase(), items:[]
  };
- ensureSLinks(newBatch);
  batches.push(newBatch); saveAppOrder(); saveBatchLocally(newBatch);
  document.getElementById("newBatchForm").reset(); closeNewBatchModal(); render();
 }
 
-function addSLinkRowInEdit(slug){
+function downloadDetailHtml(slug){
  const b = batches.find(x => x.slug === slug);
- if (!b) return;
- const sLinks = ensureSLinks(b);
- const nextNum = sLinks.length + 1;
- sLinks.push({ label: `S${nextNum}`, url: "" });
- saveBatchLocally(b);
- openBatch(slug);
-}
-function removeSLinkRowInEdit(slug, idx){
- const b = batches.find(x => x.slug === slug);
- if (!b) return;
- const sLinks = ensureSLinks(b);
- sLinks.splice(idx, 1);
- saveBatchLocally(b);
- openBatch(slug);
+ if (!b || !b.detailFolder) return;
+ const html = b.detailFolder.htmlContent || DEFAULT_DETAIL_HTML;
+ const a = document.createElement("a");
+ a.href = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
+ a.download = (b.detailFolder.htmlFile || "detail/index.html").split("/").pop() || "index.html";
+ a.click();
 }
 
 function updateBatchHtmlFile(e, slug){
@@ -2244,51 +2142,40 @@ function updateBatchHtmlFile(e, slug){
  b.readmeContent = document.getElementById("editReadmePath").value.trim();
  b.notes = document.getElementById("editNotesPath").value.trim();
  b.logoUrl = safeUrl(document.getElementById("editLogoPath").value.trim());
-
- /* Read all S1, S2, S3, S4, S5... rows */
- const rows = document.querySelectorAll("#sLinksEditorWrap .s-edit-row");
- const updatedS = [];
- rows.forEach((row, i) => {
-  const lbl = (row.querySelector(".s-lbl-inp")?.value || `S${i+1}`).trim();
-  const rawU = (row.querySelector(".s-url-inp")?.value || "").trim();
-  updatedS.push({ label: lbl || `S${i+1}`, url: safeUrl(rawU) || rawU });
- });
- b.sLinks = updatedS;
-
+ if (slug === "unacademy") {
+  const detailPath = normalizeHtmlPath((document.getElementById("editDetailHtmlPath")?.value || "detail/index.html").trim(), "detail/index");
+  const detailHtml = document.getElementById("editDetailHtmlContent")?.value ?? DEFAULT_DETAIL_HTML;
+  b.items = [];
+  b.desc = "detail";
+  b.detailFolder = { name: "detail", htmlFile: detailPath, htmlContent: detailHtml };
+ }
  saveBatchLocally(b); openBatch(slug); render();
- alert("बदलाव और सभी S1–S5+ लिंक सेव हो गए!");
+ alert("बदलाव सेव हो गए!");
 }
+
 function openBatch(slug){
  if (!isOwner) return;
  const b = batches.find(x => x.slug === slug);
  if (!b) return;
  activeBatchSlug = slug;
  const htmlPath = getBatchHtmlFile(b);
- const sLinks = ensureSLinks(b);
- const sRowsHtml = sLinks.map((s, idx) => `
-  <div class="s-edit-row">
-   <input class="s-lbl-inp" type="text" value="${esc(s.label)}" placeholder="S${idx+1} नाम">
-   <input class="s-url-inp" type="text" value="${esc(s.url)}" placeholder="लिंक (https://... या file.html)">
-   <button type="button" class="badge-btn badge-del" onclick="removeSLinkRowInEdit('${esc(b.slug)}', ${idx})">✕</button>
-  </div>`).join("");
-
+ const isUnacademy = slug === "unacademy";
+ const detailFolder = b.detailFolder || createDefaultDetailFolder();
  document.getElementById("detailModal").innerHTML = `<div class="modal-body">
   <div class="modalhead"><h3>👑 एडिट: ${esc(b.name)}</h3><button class="close" onclick="closeBatch()">✕</button></div>
   <form onsubmit="updateBatchHtmlFile(event,'${esc(b.slug)}')" class="quick-add-box">
    <div class="field"><label>ऐप / बैच नाम</label><input id="editBatchName" value="${esc(b.name)}" required></div>
-
-   <div class="pdf-below-video-box" style="border-color:var(--cyan);margin-bottom:10px">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-     <b style="color:var(--cyan);font-size:12.5px">🔗 S Button Names &amp; Links (S1, S2, S3, S4, S5...)</b>
-     <button type="button" class="emerald-btn" style="padding:6px 10px;font-size:11.5px" onclick="addSLinkRowInEdit('${esc(b.slug)}')">＋ S बटन जोड़ें (S${sLinks.length+1})</button>
-    </div>
-    <div id="sLinksEditorWrap">${sRowsHtml}</div>
-   </div>
-
    <div class="quick-grid">
     <div class="field" style="margin:0"><label>Hide / Show</label><select id="editHiddenByAdmin"><option value="false" ${!b.hiddenByAdmin?"selected":""}>👁️ दिखाएँ</option><option value="true" ${b.hiddenByAdmin?"selected":""}>🙈 छिपाएँ</option></select></div>
     <div class="field" style="margin:0"><label>प्रकार</label><select id="editIsFree"><option value="true" ${b.isFree?"selected":""}>🆓 फ्री</option><option value="false" ${!b.isFree?"selected":""}>📘 रेगुलर</option></select></div>
    </div>
+   ${isUnacademy ? `
+   <div class="pdf-below-video-box">
+    <b style="color:var(--emerald);font-size:12.5px">📁 detail फ़ोल्डर — डायरेक्ट HTML बदलें (अन्य कंटेंट हटाया गया)</b>
+    <div class="field"><label>Detail HTML पथ</label><input id="editDetailHtmlPath" value="${esc(detailFolder.htmlFile || "detail/index.html")}" required></div>
+    <div class="field"><label>Direct HTML Code</label><textarea id="editDetailHtmlContent" rows="8" style="font-family:monospace;font-size:12px">${esc(detailFolder.htmlContent || DEFAULT_DETAIL_HTML)}</textarea></div>
+    <div class="actions" style="margin-top:6px"><button type="button" class="mini-action" onclick="downloadDetailHtml('${esc(b.slug)}')">📥 detail HTML डाउनलोड</button></div>
+   </div>` : ""}
    <div class="quick-grid" style="margin-top:8px">
     <div class="field" style="margin:0"><label>फोटो अपलोड</label><input type="file" accept="image/*" onchange="handlePhotoFilePick(event,'editLogoPath')"></div>
     <div class="field" style="margin:0"><label>फोटो URL</label><input id="editLogoPath" value="${esc(b.logoUrl||"")}"></div>
@@ -2310,7 +2197,6 @@ function openBatch(slug){
 }
 function closeBatch(){ document.getElementById("detailOverlay").style.display = "none"; activeBatchSlug = null; }
 
-/* Admin Quick Add */
 function adminQuickAddFolderLink(e){
  e.preventDefault();
  if (!isOwner) return alert("Admin अनलॉक करें।");
@@ -2321,12 +2207,10 @@ function adminQuickAddFolderLink(e){
  const slug = toSlug(name);
  if (batches.some(b => b.slug === slug)) return alert("यह नाम पहले से मौजूद है!");
  const newBatch = { slug, htmlFile:slug+".html", isFree:true, hiddenByAdmin:false, telegramUrl:"", youtubeUrl:"", driveUrl:link, githubUrl:"", readmeActive:true, readmeContent:`# ${name}\n${link}`, notes:"", logoUrl:"", name, category, desc:link, initial:name.slice(0,3).toUpperCase(), items:[] };
- ensureSLinks(newBatch);
  batches.unshift(newBatch); saveAppOrder(); saveBatchLocally(newBatch);
  e.target.reset(); render(); alert(`"${name}" जुड़ गया!`);
 }
 
-/* Layout Columns (Default 1 Line) & Mouse Glow */
 let cardsPerLine = parseInt(localStorage.getItem(CARDS_COLS_KEY) || "1", 10);
 if (![1,2,3,4,5].includes(cardsPerLine)) cardsPerLine = 1;
 let mouseGlowOn = localStorage.getItem(MOUSE_GLOW_KEY) !== "false";
@@ -2357,7 +2241,6 @@ document.addEventListener("pointermove", (e) => {
  if (now - glowLastSwitch > 450) { glowColorIdx = (glowColorIdx + 1) % glowColors.length; orb.style.background = glowColors[glowColorIdx]; glowLastSwitch = now; }
 }, { passive:true });
 
-/* Init */
 applySavedTheme();
 applyLayoutPrefs();
 checkFrontStudentName();
