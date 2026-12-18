@@ -141,6 +141,9 @@ body[data-theme="light"] .hero{
 .hbtn.unlocked{
   background:#10b981;border-color:#6ee7b7;color:#052e16;
 }
+.hbtn.dl-html{
+  background:rgba(234,179,8,0.22);border-color:rgba(253,224,71,0.55);color:#fef08a;
+}
 .hero-stats{
   position:relative;z-index:1;
   display:grid;
@@ -369,9 +372,6 @@ main{
 }
 .grid[data-layout="list"] .card-actions{
   width:auto;
-  display:flex;
-  gap:6px;
-  flex-wrap:wrap;
   margin-top:0;
 }
 
@@ -413,19 +413,21 @@ main{
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .card-actions{
-  display:grid;
-  grid-template-columns:1fr 1fr auto;
-  gap:7px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
   align-items:center;
   margin-top:auto;
 }
 .btn-s1{
+  flex:1 1 auto;
   background:var(--primary);color:#fff;border:0;border-radius:10px;
   padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;gap:4px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .btn-s2{
+  flex:1 1 auto;
   background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;
   padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;gap:4px;
@@ -439,6 +441,36 @@ main{
   background:rgba(244,63,94,0.14);color:#fb7185;border:1px solid rgba(244,63,94,0.35);
   border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;
 }
+
+/* Multiple S Buttons Editor (Admin Only) */
+.srv-list{
+  display:flex;flex-direction:column;gap:8px;margin-bottom:10px;
+}
+.srv-row{
+  display:grid;
+  grid-template-columns:0.8fr 1.6fr auto;
+  gap:7px;
+  align-items:center;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:8px;
+}
+.srv-row input{
+  width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);font-size:12.5px;outline:none;
+}
+.srv-row input:focus{border-color:var(--primary)}
+.srv-del-btn{
+  background:rgba(244,63,94,0.16);color:#fb7185;border:1px solid rgba(244,63,94,0.35);
+  border-radius:9px;width:32px;height:32px;font-weight:900;cursor:pointer;display:grid;place-items:center;
+}
+.add-srv-btn{
+  background:rgba(16,185,129,0.14);color:#34d399;border:1px dashed rgba(16,185,129,0.5);
+  border-radius:11px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;
+}
+.add-srv-btn:hover{background:rgba(16,185,129,0.22)}
 
 /* Bottom Navigation */
 .bottom-nav{
@@ -463,7 +495,7 @@ main{
   padding:16px;overflow:auto;
 }
 .modal{
-  max-width:640px;margin:4vh auto;background:var(--surface);
+  max-width:680px;margin:4vh auto;background:var(--surface);
   border-radius:22px;border:1px solid var(--line);
   box-shadow:var(--shadow-lg);overflow:hidden;
 }
@@ -535,6 +567,7 @@ main{
         <p class="hero-sub">S1 &amp; Category Wise • Dark &amp; Main Theme • One-Line / Multi-File View</p>
       </div>
       <div class="hero-controls">
+        <button class="hbtn dl-html" type="button" onclick="downloadHtmlFile()">📥 Download HTML</button>
         <button class="hbtn" type="button" onclick="openCustomizeModal()">🎨 Theme / Customize</button>
         <button class="hbtn" type="button" onclick="openAddAppModal()">＋ Add Folder / Link</button>
         <button class="hbtn" type="button" onclick="downloadReadme()">📘 README.md</button>
@@ -544,7 +577,7 @@ main{
 
     <div class="hero-stats">
       <div class="hstat">
-        <small>S1 &amp; S2 LIVE</small>
+        <small>S1 &amp; S2+ LIVE</small>
         <b id="statLive">0 Live Apps</b>
       </div>
       <div class="hstat">
@@ -676,14 +709,15 @@ main{
           <option value="2">2 Cards per Line (Compact Multi-File)</option>
         </select>
       </div>
-      <div style="display:flex;justify-content:flex-end;margin-top:14px">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:16px">
+        <button class="secondary-btn" type="button" onclick="downloadHtmlFile()">📥 Download HTML (Backup)</button>
         <button class="primary-btn" type="button" onclick="closeModal('customizeOverlay')">✓ Done</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- App Detail + README + Direct Edit/Rename S1 & S2 + Pic Add Modal -->
+<!-- App Detail + README + Direct Edit/Rename Multiple S Buttons + Pic Add Modal -->
 <div class="overlay" id="detailOverlay">
   <div class="modal">
     <div class="modal-head">
@@ -694,7 +728,7 @@ main{
   </div>
 </div>
 
-<!-- Add New Folder / Direct Link + Custom S1/S2 Label + Pic Add Modal (Admin) -->
+<!-- Add New Folder / Direct Link + Multiple S Buttons + Pic Add Modal (Admin) -->
 <div class="overlay" id="addOverlay">
   <div class="modal">
     <div class="modal-head">
@@ -721,26 +755,13 @@ main{
             </select>
           </div>
         </div>
-        <div class="grid-2">
-          <div class="field">
-            <label>S1 Button Name (Rename)</label>
-            <input id="newS1Label" placeholder="S1 ↗" value="S1">
-          </div>
-          <div class="field">
-            <label>S2 Button Name (Rename)</label>
-            <input id="newS2Label" placeholder="S2 ↗" value="S2">
-          </div>
+
+        <div class="field">
+          <label>S Buttons (S1, S2, S3, S4, S5...) — Name &amp; Link दोनों जोड़ें:</label>
+          <div class="srv-list" id="newSrvList"></div>
+          <button type="button" class="add-srv-btn" onclick="addServerRow('newSrvList')">＋ Add More S Button (S3, S4, S5...)</button>
         </div>
-        <div class="grid-2">
-          <div class="field">
-            <label>S1 Link (Primary URL / HTML File) *</label>
-            <input id="newS1" required placeholder="https://... या file.html">
-          </div>
-          <div class="field">
-            <label>S2 Link (Backup / Drive URL)</label>
-            <input id="newS2" placeholder="https://drive.google.com/...">
-          </div>
-        </div>
+
         <div class="grid-2">
           <div class="field">
             <label>📤 Pic / Logo Upload करें</label>
@@ -781,7 +802,7 @@ main{
   </div>
 </div>
 
-<script>
+<script id="appScript">
 "use strict";
 
 function makeIcon(label, bg1, bg2, accent){
@@ -809,6 +830,7 @@ function makeIcon(label, bg1, bg2, accent){
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
 
+/*__DEFAULT_APPS_START__*/
 const DEFAULT_APPS = [
   {
     id:"vikrant-digital-seva-center", name:"Vikrant Digital Seva Center", category:"Portals & Seva", range:"S1-S6", extra:"+4",
@@ -995,6 +1017,7 @@ const DEFAULT_APPS = [
     readme:"# Unacademy\n- JEE, NEET, UPSC & Govt Exam batches."
   }
 ];
+/*__DEFAULT_APPS_END__*/
 
 /* Preserved Storage Keys (Zero Data Loss) */
 const APPS_KEY = "vs_pic1_grid_apps_v1";
@@ -1018,6 +1041,83 @@ let mobileCols = Number(localStorage.getItem(MOBILE_COLS_KEY) || "1");
 
 function esc(s){
   return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function getServers(a){
+  if (Array.isArray(a.servers) && a.servers.length) {
+    return a.servers.filter(s => s && (s.url || s.label)).map((s, idx) => ({
+      label: String(s.label || ("S" + (idx + 1))).trim(),
+      url: String(s.url || "").trim()
+    }));
+  }
+  const list = [];
+  if (a.s1 || a.s1Label) list.push({ label: a.s1Label || "S1", url: a.s1 || "" });
+  if (a.s2 || a.s2Label) list.push({ label: a.s2Label || "S2", url: a.s2 || "" });
+  if (!list.length) list.push({ label: "S1", url: "#" });
+  return list;
+}
+
+function syncLegacyFields(a){
+  const srvs = getServers(a);
+  a.servers = srvs;
+  a.s1Label = srvs[0]?.label || "S1";
+  a.s1 = srvs[0]?.url || "";
+  a.s2Label = srvs[1]?.label || "S2";
+  a.s2 = srvs[1]?.url || "";
+  return a;
+}
+
+function renderServerRows(containerId, servers){
+  const box = document.getElementById(containerId);
+  if (!box) return;
+  const list = (servers && servers.length) ? servers : [{ label: "S1", url: "" }, { label: "S2", url: "" }];
+  box.innerHTML = list.map((s, i) => `
+    <div class="srv-row">
+      <input type="text" class="srv-label-inp" value="${esc(s.label)}" placeholder="S${i+1}">
+      <input type="text" class="srv-url-inp" value="${esc(s.url)}" placeholder="https://... या file.html">
+      <button type="button" class="srv-del-btn" title="Remove Button" onclick="removeServerRow(this)">✕</button>
+    </div>
+  `).join("");
+}
+
+function addServerRow(containerId){
+  const box = document.getElementById(containerId);
+  if (!box) return;
+  const nextNum = box.querySelectorAll(".srv-row").length + 1;
+  const row = document.createElement("div");
+  row.className = "srv-row";
+  row.innerHTML = `
+    <input type="text" class="srv-label-inp" value="S${nextNum}" placeholder="S${nextNum}">
+    <input type="text" class="srv-url-inp" value="" placeholder="https://... या file.html">
+    <button type="button" class="srv-del-btn" title="Remove Button" onclick="removeServerRow(this)">✕</button>
+  `;
+  box.appendChild(row);
+}
+
+function removeServerRow(btn){
+  const row = btn.closest(".srv-row");
+  const box = row && row.parentElement;
+  if (!box) return;
+  if (box.querySelectorAll(".srv-row").length <= 1) {
+    alert("कम से कम 1 S बटन होना जरूरी है।");
+    return;
+  }
+  row.remove();
+}
+
+function collectServerRows(containerId){
+  const box = document.getElementById(containerId);
+  if (!box) return [];
+  const rows = Array.from(box.querySelectorAll(".srv-row"));
+  const out = [];
+  rows.forEach((row, idx) => {
+    const label = (row.querySelector(".srv-label-inp")?.value || "").trim() || ("S" + (idx + 1));
+    const url = (row.querySelector(".srv-url-inp")?.value || "").trim();
+    if (url || out.length === 0) {
+      out.push({ label, url: url || "#" });
+    }
+  });
+  return out.length ? out : [{ label: "S1", url: "#" }];
 }
 
 function safeImg(u){
@@ -1062,18 +1162,16 @@ function loadState(){
   try {
     const raw = JSON.parse(localStorage.getItem(APPS_KEY) || "null");
     if (Array.isArray(raw) && raw.length) {
-      apps = raw.filter(a => a && a.id !== "vikrant-study").map(a => ({
+      apps = raw.filter(a => a && a.id !== "vikrant-study").map(a => syncLegacyFields({
         ...a,
-        s1Label: a.s1Label || "S1",
-        s2Label: a.s2Label || "S2",
         logoUrl: a.logoUrl || ""
       }));
       persistApps();
     } else {
-      apps = DEFAULT_APPS.map(a => ({...a}));
+      apps = DEFAULT_APPS.map(a => syncLegacyFields({...a}));
     }
   } catch(e){
-    apps = DEFAULT_APPS.map(a => ({...a}));
+    apps = DEFAULT_APPS.map(a => syncLegacyFields({...a}));
   }
   try {
     const fav = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
@@ -1188,7 +1286,8 @@ function render(){
     if (viewMode === "saved" && !savedIds.includes(a.id)) return false;
     if (activeCategory !== "all" && a.category !== activeCategory) return false;
     if (q) {
-      const pool = `${a.name} ${a.category} ${a.desc} ${a.s1} ${a.s2 || ""} ${a.s1Label || ""} ${a.s2Label || ""}`.toLowerCase();
+      const srvs = getServers(a).map(s => `${s.label} ${s.url}`).join(" ");
+      const pool = `${a.name} ${a.category} ${a.desc} ${srvs}`.toLowerCase();
       if (!pool.includes(q)) return false;
     }
     return true;
@@ -1205,16 +1304,22 @@ function render(){
     const fallbackSvg = makeIcon(a.name, a.c1 || "#0b192c", a.c2 || "#1e1136", a.ca || "#55d8ff");
     const iconSrc = safeImg(a.logoUrl) || fallbackSvg;
     const isFav = savedIds.includes(a.id);
-    const s1Href = esc(a.s1 || "#");
-    const s2Href = esc(a.s2 || a.s1 || "#");
-    const s1Lbl = esc(a.s1Label || "S1");
-    const s2Lbl = esc(a.s2Label || "S2");
+    const srvs = getServers(a);
+    const s1Lbl = esc(srvs[0]?.label || "S1");
+
+    const srvButtonsHtml = srvs.map((s, idx) => {
+      const href = esc(s.url || "#");
+      const tgt = String(s.url || "").startsWith("http") ? "_blank" : "_self";
+      const cls = idx === 0 ? "btn-s1" : "btn-s2";
+      return `<a class="${cls}" href="${href}" target="${tgt}" rel="noopener">${esc(s.label || ("S"+(idx+1)))} ↗</a>`;
+    }).join("");
+
     return `
       <article class="app-card" style="--accent:${esc(a.accent || '#6366f1')}">
         <div class="card-top">
           <div class="app-logo"><img src="${esc(iconSrc)}" alt="${esc(a.name)}" onerror="this.onerror=null;this.src='${esc(fallbackSvg)}'"></div>
           <div class="top-badges">
-            <span class="s1-pill">📡 ${s1Lbl}</span>
+            <span class="s1-pill">📡 ${s1Lbl}${srvs.length > 1 ? ` +${srvs.length-1}` : ""}</span>
             <button class="heart-btn" type="button" title="Save" onclick="toggleSave('${esc(a.id)}')">${isFav ? "❤️" : "🤍"}</button>
           </div>
         </div>
@@ -1222,13 +1327,12 @@ function render(){
           <h3>${esc(a.name)}</h3>
           <div class="card-meta">
             <span class="card-cat">${esc(a.category)}</span>
-            <span class="range-pill">${esc(a.range || "S1-S2")}</span>
+            <span class="range-pill">${esc(a.range || "S1-S"+srvs.length)}</span>
           </div>
           <p class="card-desc">${esc(a.desc || "")}</p>
         </div>
         <div class="card-actions">
-          <a class="btn-s1" href="${s1Href}" target="${String(a.s1||'').startsWith('http')?'_blank':'_self'}" rel="noopener">${s1Lbl} ↗</a>
-          <a class="btn-s2" href="${s2Href}" target="${String(a.s2||a.s1||'').startsWith('http')?'_blank':'_self'}" rel="noopener">${s2Lbl} ↗</a>
+          ${srvButtonsHtml}
           <button class="btn-more" type="button" onclick="openDetail('${esc(a.id)}')">⊞ ${esc(a.extra || "+More")}</button>
           ${isAdmin ? `<button class="btn-del" type="button" title="Remove Folder" onclick="deleteApp('${esc(a.id)}')">🗑</button>` : ""}
         </div>
@@ -1245,13 +1349,15 @@ function quickAddFolder(e){
   const category = document.getElementById("aqCat").value;
   if (!name || !s1) return;
   const id = name.toLowerCase().replace(/[^a-z0-9]+/g,"-") + "-" + Date.now();
-  apps.unshift({
-    id, name, category, s1, s2:s1, s1Label:"S1", s2Label:"S2", logoUrl:"",
-    range:"S1-S2", extra:"+2",
+  apps.unshift(syncLegacyFields({
+    id, name, category,
+    servers: [{ label: "S1", url: s1 }],
+    logoUrl:"",
+    range:"S1", extra:"+1",
     desc:"Direct link added by Admin",
     readme:`# ${name}\n- Direct Link: ${s1}\n- Category: ${category}`,
     accent:"#6366f1", c1:"#0f172a", c2:"#312e81", ca:"#55d8ff", live:true
-  });
+  }));
   persistApps();
   e.target.reset();
   render();
@@ -1260,19 +1366,21 @@ function quickAddFolder(e){
 function openDetail(id){
   const a = apps.find(x => x.id === id);
   if (!a) return;
+  const srvs = getServers(a);
   document.getElementById("dtTitle").textContent = a.name;
-  const s1Target = String(a.s1 || "").startsWith("http") ? "_blank" : "_self";
-  const s2Target = String(a.s2 || "").startsWith("http") ? "_blank" : "_self";
-  const s1Lbl = esc(a.s1Label || "S1");
-  const s2Lbl = esc(a.s2Label || "S2");
   const curLogo = safeImg(a.logoUrl);
 
+  const openBtnsHtml = srvs.map((s, idx) => {
+    const tgt = String(s.url || "").startsWith("http") ? "_blank" : "_self";
+    const cls = idx === 0 ? "primary-btn" : "secondary-btn";
+    return `<a class="${cls}" href="${esc(s.url || '#')}" target="${tgt}" rel="noopener">${idx===0?'🚀':'🔗'} Open ${esc(s.label)} ↗</a>`;
+  }).join("");
+
   document.getElementById("detailBody").innerHTML = `
-    <p style="margin:0 0 8px;color:var(--muted);font-size:13px"><b>Category:</b> ${esc(a.category)} • <b>Servers:</b> ${esc(a.range || "S1-S2")}</p>
+    <p style="margin:0 0 8px;color:var(--muted);font-size:13px"><b>Category:</b> ${esc(a.category)} • <b>Servers:</b> ${esc(a.range || ("S1-S"+srvs.length))} (${srvs.length} buttons)</p>
     <p style="margin:0 0 12px;font-size:14px">${esc(a.desc || "")}</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
-      <a class="primary-btn" href="${esc(a.s1 || '#')}" target="${s1Target}" rel="noopener">🚀 Open ${s1Lbl} ↗</a>
-      ${a.s2 ? `<a class="secondary-btn" href="${esc(a.s2)}" target="${s2Target}" rel="noopener">🔗 Open ${s2Lbl} ↗</a>` : ""}
+      ${openBtnsHtml}
       <button class="secondary-btn" type="button" onclick="toggleSave('${esc(a.id)}');openDetail('${esc(a.id)}')">${savedIds.includes(a.id) ? "❤️ Saved" : "🤍 Save App"}</button>
       ${isAdmin ? `<button class="danger-btn" type="button" onclick="deleteApp('${esc(a.id)}')">🗑 Remove Folder</button>` : ""}
     </div>
@@ -1282,13 +1390,10 @@ function openDetail(id){
       <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
       <form onsubmit="updateApp(event,'${esc(a.id)}')">
         <div class="field"><label>Folder Name (Rename)</label><input id="edName" value="${esc(a.name || '')}"></div>
-        <div class="grid-2">
-          <div class="field"><label>S1 Button Name (Direct Rename)</label><input id="edS1Label" value="${esc(a.s1Label || 'S1')}" placeholder="जैसे: Open, Live, PDF"></div>
-          <div class="field"><label>S2 Button Name (Direct Rename)</label><input id="edS2Label" value="${esc(a.s2Label || 'S2')}" placeholder="जैसे: Drive, Backup, Notes"></div>
-        </div>
-        <div class="grid-2">
-          <div class="field"><label>S1 Link Edit</label><input id="edS1" value="${esc(a.s1 || '')}"></div>
-          <div class="field"><label>S2 Link Edit</label><input id="edS2" value="${esc(a.s2 || '')}"></div>
+        <div class="field">
+          <label>S Buttons (S1, S2, S3, S4, S5...) — Name &amp; Link दोनों Edit/Add करें:</label>
+          <div class="srv-list" id="edSrvList"></div>
+          <button type="button" class="add-srv-btn" onclick="addServerRow('edSrvList')">＋ Add More S Button (S3, S4, S5...)</button>
         </div>
         <div class="grid-2">
           <div class="field"><label>📤 Pic / Logo Upload करें</label><input type="file" accept="image/*" onchange="handlePicUpload(event, 'edLogoUrl', 'edLogoPreview')"></div>
@@ -1301,8 +1406,9 @@ function openDetail(id){
         <div class="field"><label>README.md Edit</label><textarea id="edReadme" rows="3">${esc(a.readme || '')}</textarea></div>
         <button class="primary-btn" type="submit">✓ Update &amp; Save करें</button>
       </form>
-    ` : `<p style="margin:12px 0 0;font-size:12px;color:var(--muted)">🔒 S1/S2 Rename, Pic Add, Edit या Remove करने के लिए ऊपर से Admin Lock अनलॉक करें।</p>`}
+    ` : `<p style="margin:12px 0 0;font-size:12px;color:var(--muted)">🔒 S1/S2/S3+ Add, Rename, Pic Add, Edit या Remove करने के लिए ऊपर से Admin Lock अनलॉक करें।</p>`}
   `;
+  if (isAdmin) renderServerRows("edSrvList", srvs);
   document.getElementById("detailOverlay").style.display = "block";
 }
 
@@ -1312,12 +1418,11 @@ function updateApp(e, id){
   const a = apps.find(x => x.id === id);
   if (!a) return;
   a.name = document.getElementById("edName").value.trim() || a.name;
-  a.s1Label = document.getElementById("edS1Label").value.trim() || "S1";
-  a.s2Label = document.getElementById("edS2Label").value.trim() || "S2";
-  a.s1 = document.getElementById("edS1").value.trim();
-  a.s2 = document.getElementById("edS2").value.trim();
+  a.servers = collectServerRows("edSrvList");
+  a.range = "S1-S" + a.servers.length;
   a.logoUrl = document.getElementById("edLogoUrl").value.trim();
   a.readme = document.getElementById("edReadme").value.trim();
+  syncLegacyFields(a);
   persistApps();
   render();
   openDetail(id);
@@ -1343,6 +1448,7 @@ function openAddAppModal(){
     alert("नया Folder / Direct Link जोड़ने के लिए पहले ऊपर से 🔒 Admin अनलॉक करें।");
     return;
   }
+  renderServerRows("newSrvList", [{ label: "S1", url: "" }, { label: "S2", url: "" }]);
   updatePicPreview("", "newLogoPreview");
   document.getElementById("addOverlay").style.display = "block";
 }
@@ -1352,20 +1458,17 @@ function saveNewApp(e){
   if (!isAdmin) return;
   const name = document.getElementById("newTitle").value.trim();
   const category = document.getElementById("newCat").value;
-  const s1Label = document.getElementById("newS1Label").value.trim() || "S1";
-  const s2Label = document.getElementById("newS2Label").value.trim() || "S2";
-  const s1 = document.getElementById("newS1").value.trim();
-  const s2 = document.getElementById("newS2").value.trim();
+  const servers = collectServerRows("newSrvList");
   const logoUrl = document.getElementById("newLogoUrl").value.trim();
-  const range = document.getElementById("newRange").value.trim() || "S1-S2";
-  const extra = document.getElementById("newExtra").value.trim() || "+2";
+  const range = document.getElementById("newRange").value.trim() || ("S1-S" + servers.length);
+  const extra = document.getElementById("newExtra").value.trim() || ("+" + servers.length);
   const desc = document.getElementById("newDesc").value.trim();
   const readme = document.getElementById("newReadme").value.trim();
   const id = name.toLowerCase().replace(/[^a-z0-9]+/g,"-") + "-" + Date.now();
-  apps.unshift({
-    id, name, category, s1Label, s2Label, s1, s2, logoUrl, range, extra, desc, readme,
+  apps.unshift(syncLegacyFields({
+    id, name, category, servers, logoUrl, range, extra, desc, readme,
     accent:"#6366f1", c1:"#0f172a", c2:"#312e81", ca:"#55d8ff", live:true
-  });
+  }));
   persistApps();
   e.target.reset();
   updatePicPreview("", "newLogoPreview");
@@ -1416,11 +1519,29 @@ function toggleAdminLock(){
 
 function downloadReadme(){
   const txt = `# VIKRANT STUDY — S1 & Category-Wise Learning Hub\n\nTotal Apps: ${apps.length}\n\n` +
-    apps.map((a,i) => `${i+1}. **${a.name}** (${a.category})\n   - ${a.s1Label || "S1"}: ${a.s1}\n   - ${a.s2Label || "S2"}: ${a.s2 || "-"}\n   - ${a.desc}`).join("\n\n");
+    apps.map((a,i) => {
+      const srvs = getServers(a).map(s => `   - ${s.label}: ${s.url}`).join("\n");
+      return `${i+1}. **${a.name}** (${a.category})\n${srvs}\n   - ${a.desc}`;
+    }).join("\n\n");
   const blob = new Blob([txt], {type:"text/markdown;charset=utf-8"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "README.md";
+  a.click();
+}
+
+function downloadHtmlFile(){
+  const serialized = JSON.stringify(apps, null, 2);
+  let docHtml = "<!doctype html>\n" + document.documentElement.outerHTML;
+  const markerRe = /\/\*__DEFAULT_APPS_START__\*\/[\s\S]*?\/\*__DEFAULT_APPS_END__\*\//;
+  const replacement = `/*__DEFAULT_APPS_START__*/\nconst DEFAULT_APPS = ${serialized};\n/*__DEFAULT_APPS_END__*/`;
+  if (markerRe.test(docHtml)) {
+    docHtml = docHtml.replace(markerRe, replacement);
+  }
+  const blob = new Blob([docHtml], {type:"text/html;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "vikrant-study.html";
   a.click();
 }
 
