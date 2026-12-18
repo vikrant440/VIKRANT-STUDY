@@ -423,11 +423,13 @@ main{
   background:var(--primary);color:#fff;border:0;border-radius:10px;
   padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .btn-s2{
   background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;
   padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .btn-more{
   background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;
@@ -461,7 +463,7 @@ main{
   padding:16px;overflow:auto;
 }
 .modal{
-  max-width:620px;margin:4vh auto;background:var(--surface);
+  max-width:640px;margin:4vh auto;background:var(--surface);
   border-radius:22px;border:1px solid var(--line);
   box-shadow:var(--shadow-lg);overflow:hidden;
 }
@@ -513,6 +515,12 @@ main{
 .empty{
   grid-column:1/-1;background:var(--surface);border:1px dashed var(--line);
   border-radius:18px;padding:34px 16px;text-align:center;color:var(--muted);font-weight:700;
+}
+.pic-preview-row{
+  display:flex;align-items:center;gap:12px;margin-top:8px;
+}
+.pic-preview-row img{
+  width:52px;height:52px;border-radius:12px;object-fit:cover;border:1px solid var(--line);background:#0f172a;
 }
 </style>
 </head>
@@ -635,7 +643,7 @@ main{
   <button class="bnav-btn" id="bnAdd" type="button" onclick="openAddAppModal()"><span>＋</span>ADD LINK</button>
 </nav>
 
-<!-- Customize Modal (Theme + One Line / Multi-File + User Customizations) -->
+<!-- Customize Modal -->
 <div class="overlay" id="customizeOverlay">
   <div class="modal">
     <div class="modal-head">
@@ -675,7 +683,7 @@ main{
   </div>
 </div>
 
-<!-- App Detail + README + Admin Edit/Remove Modal -->
+<!-- App Detail + README + Direct Edit/Rename S1 & S2 + Pic Add Modal -->
 <div class="overlay" id="detailOverlay">
   <div class="modal">
     <div class="modal-head">
@@ -686,7 +694,7 @@ main{
   </div>
 </div>
 
-<!-- Add New Folder / Direct Link Modal (Admin) -->
+<!-- Add New Folder / Direct Link + Custom S1/S2 Label + Pic Add Modal (Admin) -->
 <div class="overlay" id="addOverlay">
   <div class="modal">
     <div class="modal-head">
@@ -715,6 +723,16 @@ main{
         </div>
         <div class="grid-2">
           <div class="field">
+            <label>S1 Button Name (Rename)</label>
+            <input id="newS1Label" placeholder="S1 ↗" value="S1">
+          </div>
+          <div class="field">
+            <label>S2 Button Name (Rename)</label>
+            <input id="newS2Label" placeholder="S2 ↗" value="S2">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
             <label>S1 Link (Primary URL / HTML File) *</label>
             <input id="newS1" required placeholder="https://... या file.html">
           </div>
@@ -722,6 +740,19 @@ main{
             <label>S2 Link (Backup / Drive URL)</label>
             <input id="newS2" placeholder="https://drive.google.com/...">
           </div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>📤 Pic / Logo Upload करें</label>
+            <input type="file" accept="image/*" onchange="handlePicUpload(event, 'newLogoUrl', 'newLogoPreview')">
+          </div>
+          <div class="field">
+            <label>🖼️ Pic / Logo URL (वैकल्पिक)</label>
+            <input id="newLogoUrl" placeholder="https://... या अपलोड करें" oninput="updatePicPreview(this.value, 'newLogoPreview')">
+          </div>
+        </div>
+        <div class="pic-preview-row" id="newLogoPreviewWrap" style="margin-bottom:10px">
+          <img id="newLogoPreview" src="" alt="Preview" style="display:none">
         </div>
         <div class="grid-2">
           <div class="field">
@@ -778,11 +809,11 @@ function makeIcon(label, bg1, bg2, accent){
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
 
-/* Note: "vikrant-study" folder removed as requested; all other folders preserved */
 const DEFAULT_APPS = [
   {
     id:"vikrant-digital-seva-center", name:"Vikrant Digital Seva Center", category:"Portals & Seva", range:"S1-S6", extra:"+4",
     s1:"https://vikrant440.github.io/Vikrant-Digital-Seva-Center/", s2:"vikrant-digital-seva-center.html",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"Official Digital Seva Center Portal",
     accent:"#10b981", c1:"#0b2942", c2:"#134e4a", ca:"#42f59b", live:true,
     readme:"# Vikrant Digital Seva Center\n- Official URL: https://vikrant440.github.io/Vikrant-Digital-Seva-Center/\n- Online Services & Digital Portal"
@@ -790,6 +821,7 @@ const DEFAULT_APPS = [
   {
     id:"train-radar", name:"TrainRadar", category:"Portals & Seva", range:"S1-S4", extra:"+2",
     s1:"https://trainradar.co.in/", s2:"train-radar.html",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"Live Train Status, PNR & Station Updates",
     accent:"#f59e0b", c1:"#3b2106", c2:"#78350f", ca:"#fbbf24", live:true,
     readme:"# TrainRadar Live\n- Official URL: https://trainradar.co.in/\n- Check live train running status."
@@ -797,6 +829,7 @@ const DEFAULT_APPS = [
   {
     id:"upsc-study", name:"UPSC STUDY", category:"UPSC / BPSC", range:"S1-S24", extra:"+22",
     s1:"upsc-study.html", s2:"https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"UPSC CSE — GS Mind Maps, History & Geography Optional, Prelims & Mains PYQ",
     accent:"#0ea5e9", c1:"#0c2442", c2:"#1e1b4b", ca:"#38bdf8", live:true,
     readme:"# UPSC STUDY\n- GS Prelims & Mains\n- History & Geography Optional Mind Maps\n- PYQ Archive"
@@ -804,6 +837,7 @@ const DEFAULT_APPS = [
   {
     id:"bpsc-study", name:"BPSC STUDY", category:"UPSC / BPSC", range:"S1-S18", extra:"+16",
     s1:"bpsc-study.html", s2:"https://bpsc.bihar.gov.in/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"70th / 71st BPSC — बिहार विशेष (Bihar GK), Prelims, Mains व PYQ फ़ोल्डर",
     accent:"#f97316", c1:"#3b1708", c2:"#7c2d12", ca:"#fbbf24", live:true,
     readme:"# BPSC STUDY\n- 70th / 71st BPSC CCE\n- Bihar Special GK, Budget & Economic Survey"
@@ -811,6 +845,7 @@ const DEFAULT_APPS = [
   {
     id:"lucent-gk", name:"Lucent GK (लुसेंट सामान्य ज्ञान)", category:"Lucent Books", range:"S1-S15", extra:"+13",
     s1:"lucent-gk.html", s2:"https://drive.google.com/drive/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"इतिहास, भूगोल, संविधान, अर्थव्यवस्था, विविध व कंप्यूटर",
     accent:"#ef4444", c1:"#7f1d1d", c2:"#b91c1c", ca:"#fde047", live:true,
     readme:"# Lucent GK\n- सामान्य ज्ञान के सभी अध्यायों के नोट्स और क्लासेस।"
@@ -818,6 +853,7 @@ const DEFAULT_APPS = [
   {
     id:"lucent-science", name:"Lucent General Science", category:"Lucent Books", range:"S1-S12", extra:"+10",
     s1:"lucent-science.html", s2:"https://drive.google.com/drive/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"भौतिक विज्ञान, रसायन विज्ञान व जीव विज्ञान",
     accent:"#10b981", c1:"#064e3b", c2:"#047857", ca:"#6ee7b7", live:true,
     readme:"# Lucent General Science\n- Physics, Chemistry & Biology Notes."
@@ -825,6 +861,7 @@ const DEFAULT_APPS = [
   {
     id:"lucent-vastunisth", name:"Lucent Vastunisth (MCQ)", category:"Lucent Books", range:"S1-S14", extra:"+12",
     s1:"lucent-vastunisth.html", s2:"https://drive.google.com/drive/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"अध्यायवार वस्तुनिष्ठ प्रश्न (Objective MCQ) और प्रैक्टिस सेट",
     accent:"#6366f1", c1:"#312e81", c2:"#4338ca", ca:"#93c5fd", live:true,
     readme:"# Lucent Vastunisth\n- Chapter-wise Objective MCQ Practice Sets."
@@ -832,6 +869,7 @@ const DEFAULT_APPS = [
   {
     id:"upsc-new-papers", name:"UPSC New Papers (Hi/En)", category:"UPSC / BPSC", range:"S1-S10", extra:"+8",
     s1:"upsc-new-papers.html", s2:"https://www.upsc.gov.in/examinations/previous-question-papers",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"UPSC नए प्रश्न पत्र — हिंदी और अंग्रेजी माध्यम",
     accent:"#64748b", c1:"#1e293b", c2:"#0f172a", ca:"#fbbf24", live:true,
     readme:"# UPSC New Papers\n- Official Hindi & English Medium Question Papers."
@@ -839,6 +877,7 @@ const DEFAULT_APPS = [
   {
     id:"bpsc-exam", name:"BPSC Exam & PYQ", category:"UPSC / BPSC", range:"S1-S12", extra:"+10",
     s1:"bpsc-exam.html", s2:"https://bpsc.bihar.gov.in/hi/question-booklets-2/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"BPSC Prelims, Mains, Previous Year Questions व नोट्स",
     accent:"#16a34a", c1:"#14532d", c2:"#166534", ca:"#fde047", live:true,
     readme:"# BPSC Exam & PYQ\n- Official BPSC Question Booklets & Archive."
@@ -846,6 +885,7 @@ const DEFAULT_APPS = [
   {
     id:"railway-all-exams", name:"Railway All Exams", category:"SSC / Govt / Railway", range:"S1-S16", extra:"+14",
     s1:"railway-all-exams.html", s2:"https://drive.google.com/drive/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"NTPC, Group D, ALP, JE — Previous Year Questions व क्लासेस",
     accent:"#2563eb", c1:"#1e3a8a", c2:"#1d4ed8", ca:"#38bdf8", live:true,
     readme:"# Railway All Exams\n- RRB NTPC, Group D, ALP, JE complete preparation."
@@ -853,6 +893,7 @@ const DEFAULT_APPS = [
   {
     id:"class-10-12-pyq", name:"Class 10 & 12 PYQ", category:"Boards & School", range:"S1-S20", extra:"+18",
     s1:"class-10-12-pyq.html", s2:"https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"कक्षा 10 और 12 (CBSE व Bihar Board) Previous Year Questions",
     accent:"#9333ea", c1:"#4c1d95", c2:"#6d28d9", ca:"#f472b6", live:true,
     readme:"# Class 10 & 12 PYQ\n- CBSE & Bihar Board (BSEB) Model & Previous Year Papers."
@@ -860,6 +901,7 @@ const DEFAULT_APPS = [
   {
     id:"target-board", name:"TARGET BOARD", category:"Boards & School", range:"S1-S14", extra:"+12",
     s1:"target-board.html", s2:"https://drive.google.com/drive/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"Target Board क्लासेस और नोट्स",
     accent:"#dc2626", c1:"#991b1b", c2:"#dc2626", ca:"#fde047", live:true,
     readme:"# TARGET BOARD\n- Bihar Board Matric & Inter classes and notes."
@@ -867,6 +909,7 @@ const DEFAULT_APPS = [
   {
     id:"career-will", name:"Career Will", category:"SSC / Govt / Railway", range:"S1-S19", extra:"+17",
     s1:"career-will.html", s2:"https://drive.google.com/drive/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"करियर विल बैच और PYQ",
     accent:"#0284c7", c1:"#0369a1", c2:"#0284c7", ca:"#7dd3fc", live:true,
     readme:"# Career Will\n- SSC, Banking, Railway & Govt Exam batches."
@@ -874,6 +917,7 @@ const DEFAULT_APPS = [
   {
     id:"physics-wallah", name:"Physics Wallah", category:"JEE / NEET & Defence", range:"S1-S39", extra:"+37",
     s1:"physics-wallah.html", s2:"https://drive.google.com/drive/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"PW स्कूल व प्रतियोगी बैच",
     accent:"#6366f1", c1:"#111827", c2:"#1f2937", ca:"#38bdf8", live:true,
     readme:"# Physics Wallah (PW)\n- School, Board, JEE & NEET batches."
@@ -881,6 +925,7 @@ const DEFAULT_APPS = [
   {
     id:"utkarsh-class", name:"UTKARSH CLASS", category:"SSC / Govt / Railway", range:"S1-S18", extra:"+16",
     s1:"utkarsh-class.html", s2:"https://drive.google.com/drive/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"उत्कर्ष क्लासेस बैच",
     accent:"#ea580c", c1:"#9a3412", c2:"#c2410c", ca:"#fed7aa", live:true,
     readme:"# Utkarsh Classes\n- Competitive & School exam preparation batches."
@@ -888,6 +933,7 @@ const DEFAULT_APPS = [
   {
     id:"mission-jeet", name:"Mission Jeet", category:"JEE / NEET & Defence", range:"S1-S21", extra:"+19",
     s1:"mission-jeet.html", s2:"https://drive.google.com/drive/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"मिशन जीत कोर्सेज",
     accent:"#059669", c1:"#065f46", c2:"#059669", ca:"#a7f3d0", live:true,
     readme:"# Mission Jeet\n- Targeted courses & practice sets."
@@ -895,6 +941,7 @@ const DEFAULT_APPS = [
   {
     id:"rwa", name:"RWA", category:"SSC / Govt / Railway", range:"S1-S22", extra:"+20",
     s1:"rwa.html", s2:"https://drive.google.com/drive/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"रोजगार विद अंकित बैच",
     accent:"#d97706", c1:"#b45309", c2:"#d97706", ca:"#fef08a", live:true,
     readme:"# RWA (Rojgar With Ankit)\n- Police, SSC, Teaching & Defence batches."
@@ -902,6 +949,7 @@ const DEFAULT_APPS = [
   {
     id:"vidykul", name:"VIDYKUL", category:"Boards & School", range:"S1-S12", extra:"+10",
     s1:"vidykul.html", s2:"https://drive.google.com/drive/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"विद्याकुल स्कूल बैच",
     accent:"#2563eb", c1:"#1e40af", c2:"#2563eb", ca:"#93c5fd", live:true,
     readme:"# Vidykul\n- State Board & School live classes."
@@ -909,6 +957,7 @@ const DEFAULT_APPS = [
   {
     id:"pw-books", name:"PW Books", category:"Lucent Books", range:"S1-S10", extra:"+8",
     s1:"pw-books.html", s2:"https://drive.google.com/drive/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"PW किताबें व नोट्स",
     accent:"#eab308", c1:"#18181b", c2:"#27272a", ca:"#fbbf24", live:true,
     readme:"# PW Books\n- Reference books, modules & mind maps."
@@ -916,6 +965,7 @@ const DEFAULT_APPS = [
   {
     id:"khan-global", name:"Khan Global", category:"UPSC / BPSC", range:"S1-S28", extra:"+26",
     s1:"khan-global.html", s2:"https://drive.google.com/drive/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"खान ग्लोबल स्टडीज",
     accent:"#0d9488", c1:"#0f766e", c2:"#0d9488", ca:"#5eead4", live:true,
     readme:"# Khan Global Studies (KGS)\n- UPSC, BPSC, SSC & Foundation batches."
@@ -923,6 +973,7 @@ const DEFAULT_APPS = [
   {
     id:"gyan-bindu", name:"GYAN BINDU", category:"UPSC / BPSC", range:"S1-S16", extra:"+14",
     s1:"gyan-bindu.html", s2:"https://drive.google.com/drive/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"ज्ञान बिंदु GS अकादमी",
     accent:"#7e22ce", c1:"#581c87", c2:"#7e22ce", ca:"#e9d5ff", live:true,
     readme:"# Gyan Bindu GS Academy\n- Bihar Daroga, BPSC & GS Foundation."
@@ -930,6 +981,7 @@ const DEFAULT_APPS = [
   {
     id:"study-iq", name:"Study IQ", category:"UPSC / BPSC", range:"S1-S14", extra:"+12",
     s1:"study-iq.html", s2:"https://drive.google.com/drive/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"स्टडी IQ तैयारी",
     accent:"#1d4ed8", c1:"#1d4ed8", c2:"#1e3a8a", ca:"#93c5fd", live:true,
     readme:"# Study IQ\n- Current Affairs, UPSC & State PCS courses."
@@ -937,6 +989,7 @@ const DEFAULT_APPS = [
   {
     id:"unacademy", name:"Unacademy", category:"JEE / NEET & Defence", range:"S1-S12", extra:"+10",
     s1:"unacademy.html", s2:"https://drive.google.com/drive/",
+    s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"अनएकेडमी बैच",
     accent:"#059669", c1:"#064e3b", c2:"#059669", ca:"#34d399", live:true,
     readme:"# Unacademy\n- JEE, NEET, UPSC & Govt Exam batches."
@@ -967,12 +1020,54 @@ function esc(s){
   return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
+function safeImg(u){
+  const v = String(u || "").trim();
+  if (!v) return "";
+  if (v.startsWith("data:image/")) return v;
+  try {
+    const x = new URL(v);
+    return (x.protocol === "http:" || x.protocol === "https:") ? x.href : "";
+  } catch(e){
+    return /^[a-zA-Z0-9_\-./]+\.(png|jpe?g|webp|gif|svg)$/i.test(v) ? v : "";
+  }
+}
+
+function handlePicUpload(event, targetInputId, previewImgId){
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const dataUrl = String(ev.target.result || "");
+    const inp = document.getElementById(targetInputId);
+    if (inp) inp.value = dataUrl;
+    updatePicPreview(dataUrl, previewImgId);
+  };
+  reader.readAsDataURL(file);
+}
+
+function updatePicPreview(src, previewImgId){
+  const img = document.getElementById(previewImgId);
+  if (!img) return;
+  const clean = safeImg(src);
+  if (clean) {
+    img.src = clean;
+    img.style.display = "block";
+  } else {
+    img.src = "";
+    img.style.display = "none";
+  }
+}
+
 function loadState(){
   try {
     const raw = JSON.parse(localStorage.getItem(APPS_KEY) || "null");
     if (Array.isArray(raw) && raw.length) {
-      // Remove only the "vikrant-study" folder if present, keeping all other user data intact
-      apps = raw.filter(a => a && a.id !== "vikrant-study");
+      apps = raw.filter(a => a && a.id !== "vikrant-study").map(a => ({
+        ...a,
+        s1Label: a.s1Label || "S1",
+        s2Label: a.s2Label || "S2",
+        logoUrl: a.logoUrl || ""
+      }));
       persistApps();
     } else {
       apps = DEFAULT_APPS.map(a => ({...a}));
@@ -1093,7 +1188,7 @@ function render(){
     if (viewMode === "saved" && !savedIds.includes(a.id)) return false;
     if (activeCategory !== "all" && a.category !== activeCategory) return false;
     if (q) {
-      const pool = `${a.name} ${a.category} ${a.desc} ${a.s1} ${a.s2 || ""}`.toLowerCase();
+      const pool = `${a.name} ${a.category} ${a.desc} ${a.s1} ${a.s2 || ""} ${a.s1Label || ""} ${a.s2Label || ""}`.toLowerCase();
       if (!pool.includes(q)) return false;
     }
     return true;
@@ -1107,16 +1202,19 @@ function render(){
   }
 
   document.getElementById("appGrid").innerHTML = filtered.map(a => {
-    const iconSrc = makeIcon(a.name, a.c1 || "#0b192c", a.c2 || "#1e1136", a.ca || "#55d8ff");
+    const fallbackSvg = makeIcon(a.name, a.c1 || "#0b192c", a.c2 || "#1e1136", a.ca || "#55d8ff");
+    const iconSrc = safeImg(a.logoUrl) || fallbackSvg;
     const isFav = savedIds.includes(a.id);
     const s1Href = esc(a.s1 || "#");
     const s2Href = esc(a.s2 || a.s1 || "#");
+    const s1Lbl = esc(a.s1Label || "S1");
+    const s2Lbl = esc(a.s2Label || "S2");
     return `
       <article class="app-card" style="--accent:${esc(a.accent || '#6366f1')}">
         <div class="card-top">
-          <div class="app-logo"><img src="${iconSrc}" alt="${esc(a.name)}"></div>
+          <div class="app-logo"><img src="${esc(iconSrc)}" alt="${esc(a.name)}" onerror="this.onerror=null;this.src='${esc(fallbackSvg)}'"></div>
           <div class="top-badges">
-            <span class="s1-pill">📡 S1</span>
+            <span class="s1-pill">📡 ${s1Lbl}</span>
             <button class="heart-btn" type="button" title="Save" onclick="toggleSave('${esc(a.id)}')">${isFav ? "❤️" : "🤍"}</button>
           </div>
         </div>
@@ -1129,8 +1227,8 @@ function render(){
           <p class="card-desc">${esc(a.desc || "")}</p>
         </div>
         <div class="card-actions">
-          <a class="btn-s1" href="${s1Href}" target="${String(a.s1||'').startsWith('http')?'_blank':'_self'}" rel="noopener">S1 ↗</a>
-          <a class="btn-s2" href="${s2Href}" target="${String(a.s2||a.s1||'').startsWith('http')?'_blank':'_self'}" rel="noopener">S2 ↗</a>
+          <a class="btn-s1" href="${s1Href}" target="${String(a.s1||'').startsWith('http')?'_blank':'_self'}" rel="noopener">${s1Lbl} ↗</a>
+          <a class="btn-s2" href="${s2Href}" target="${String(a.s2||a.s1||'').startsWith('http')?'_blank':'_self'}" rel="noopener">${s2Lbl} ↗</a>
           <button class="btn-more" type="button" onclick="openDetail('${esc(a.id)}')">⊞ ${esc(a.extra || "+More")}</button>
           ${isAdmin ? `<button class="btn-del" type="button" title="Remove Folder" onclick="deleteApp('${esc(a.id)}')">🗑</button>` : ""}
         </div>
@@ -1148,7 +1246,8 @@ function quickAddFolder(e){
   if (!name || !s1) return;
   const id = name.toLowerCase().replace(/[^a-z0-9]+/g,"-") + "-" + Date.now();
   apps.unshift({
-    id, name, category, s1, s2:s1, range:"S1-S2", extra:"+2",
+    id, name, category, s1, s2:s1, s1Label:"S1", s2Label:"S2", logoUrl:"",
+    range:"S1-S2", extra:"+2",
     desc:"Direct link added by Admin",
     readme:`# ${name}\n- Direct Link: ${s1}\n- Category: ${category}`,
     accent:"#6366f1", c1:"#0f172a", c2:"#312e81", ca:"#55d8ff", live:true
@@ -1164,12 +1263,16 @@ function openDetail(id){
   document.getElementById("dtTitle").textContent = a.name;
   const s1Target = String(a.s1 || "").startsWith("http") ? "_blank" : "_self";
   const s2Target = String(a.s2 || "").startsWith("http") ? "_blank" : "_self";
+  const s1Lbl = esc(a.s1Label || "S1");
+  const s2Lbl = esc(a.s2Label || "S2");
+  const curLogo = safeImg(a.logoUrl);
+
   document.getElementById("detailBody").innerHTML = `
     <p style="margin:0 0 8px;color:var(--muted);font-size:13px"><b>Category:</b> ${esc(a.category)} • <b>Servers:</b> ${esc(a.range || "S1-S2")}</p>
     <p style="margin:0 0 12px;font-size:14px">${esc(a.desc || "")}</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
-      <a class="primary-btn" href="${esc(a.s1 || '#')}" target="${s1Target}" rel="noopener">🚀 Open S1 ↗</a>
-      ${a.s2 ? `<a class="secondary-btn" href="${esc(a.s2)}" target="${s2Target}" rel="noopener">🔗 Open S2 / Drive ↗</a>` : ""}
+      <a class="primary-btn" href="${esc(a.s1 || '#')}" target="${s1Target}" rel="noopener">🚀 Open ${s1Lbl} ↗</a>
+      ${a.s2 ? `<a class="secondary-btn" href="${esc(a.s2)}" target="${s2Target}" rel="noopener">🔗 Open ${s2Lbl} ↗</a>` : ""}
       <button class="secondary-btn" type="button" onclick="toggleSave('${esc(a.id)}');openDetail('${esc(a.id)}')">${savedIds.includes(a.id) ? "❤️ Saved" : "🤍 Save App"}</button>
       ${isAdmin ? `<button class="danger-btn" type="button" onclick="deleteApp('${esc(a.id)}')">🗑 Remove Folder</button>` : ""}
     </div>
@@ -1178,13 +1281,27 @@ function openDetail(id){
     ${isAdmin ? `
       <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
       <form onsubmit="updateApp(event,'${esc(a.id)}')">
-        <div class="field"><label>Folder Name Edit</label><input id="edName" value="${esc(a.name || '')}"></div>
-        <div class="field"><label>S1 Link Edit</label><input id="edS1" value="${esc(a.s1 || '')}"></div>
-        <div class="field"><label>S2 Link Edit</label><input id="edS2" value="${esc(a.s2 || '')}"></div>
+        <div class="field"><label>Folder Name (Rename)</label><input id="edName" value="${esc(a.name || '')}"></div>
+        <div class="grid-2">
+          <div class="field"><label>S1 Button Name (Direct Rename)</label><input id="edS1Label" value="${esc(a.s1Label || 'S1')}" placeholder="जैसे: Open, Live, PDF"></div>
+          <div class="field"><label>S2 Button Name (Direct Rename)</label><input id="edS2Label" value="${esc(a.s2Label || 'S2')}" placeholder="जैसे: Drive, Backup, Notes"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>S1 Link Edit</label><input id="edS1" value="${esc(a.s1 || '')}"></div>
+          <div class="field"><label>S2 Link Edit</label><input id="edS2" value="${esc(a.s2 || '')}"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>📤 Pic / Logo Upload करें</label><input type="file" accept="image/*" onchange="handlePicUpload(event, 'edLogoUrl', 'edLogoPreview')"></div>
+          <div class="field"><label>🖼️ Pic / Logo URL</label><input id="edLogoUrl" value="${esc(a.logoUrl || '')}" placeholder="https://... या अपलोड करें" oninput="updatePicPreview(this.value, 'edLogoPreview')"></div>
+        </div>
+        <div class="pic-preview-row" style="margin-bottom:10px">
+          <img id="edLogoPreview" src="${esc(curLogo)}" alt="Preview" style="${curLogo ? 'display:block' : 'display:none'}">
+          ${curLogo ? `<button type="button" class="secondary-btn" style="padding:6px 10px;font-size:11.5px" onclick="document.getElementById('edLogoUrl').value='';updatePicPreview('','edLogoPreview')">Remove Pic</button>` : ""}
+        </div>
         <div class="field"><label>README.md Edit</label><textarea id="edReadme" rows="3">${esc(a.readme || '')}</textarea></div>
-        <button class="primary-btn" type="submit">✓ Update Save करें</button>
+        <button class="primary-btn" type="submit">✓ Update &amp; Save करें</button>
       </form>
-    ` : `<p style="margin:12px 0 0;font-size:12px;color:var(--muted)">🔒 Edit / Remove करने के लिए ऊपर से Admin Lock अनलॉक करें।</p>`}
+    ` : `<p style="margin:12px 0 0;font-size:12px;color:var(--muted)">🔒 S1/S2 Rename, Pic Add, Edit या Remove करने के लिए ऊपर से Admin Lock अनलॉक करें।</p>`}
   `;
   document.getElementById("detailOverlay").style.display = "block";
 }
@@ -1195,8 +1312,11 @@ function updateApp(e, id){
   const a = apps.find(x => x.id === id);
   if (!a) return;
   a.name = document.getElementById("edName").value.trim() || a.name;
+  a.s1Label = document.getElementById("edS1Label").value.trim() || "S1";
+  a.s2Label = document.getElementById("edS2Label").value.trim() || "S2";
   a.s1 = document.getElementById("edS1").value.trim();
   a.s2 = document.getElementById("edS2").value.trim();
+  a.logoUrl = document.getElementById("edLogoUrl").value.trim();
   a.readme = document.getElementById("edReadme").value.trim();
   persistApps();
   render();
@@ -1223,6 +1343,7 @@ function openAddAppModal(){
     alert("नया Folder / Direct Link जोड़ने के लिए पहले ऊपर से 🔒 Admin अनलॉक करें।");
     return;
   }
+  updatePicPreview("", "newLogoPreview");
   document.getElementById("addOverlay").style.display = "block";
 }
 
@@ -1231,19 +1352,23 @@ function saveNewApp(e){
   if (!isAdmin) return;
   const name = document.getElementById("newTitle").value.trim();
   const category = document.getElementById("newCat").value;
+  const s1Label = document.getElementById("newS1Label").value.trim() || "S1";
+  const s2Label = document.getElementById("newS2Label").value.trim() || "S2";
   const s1 = document.getElementById("newS1").value.trim();
   const s2 = document.getElementById("newS2").value.trim();
+  const logoUrl = document.getElementById("newLogoUrl").value.trim();
   const range = document.getElementById("newRange").value.trim() || "S1-S2";
   const extra = document.getElementById("newExtra").value.trim() || "+2";
   const desc = document.getElementById("newDesc").value.trim();
   const readme = document.getElementById("newReadme").value.trim();
   const id = name.toLowerCase().replace(/[^a-z0-9]+/g,"-") + "-" + Date.now();
   apps.unshift({
-    id, name, category, s1, s2, range, extra, desc, readme,
+    id, name, category, s1Label, s2Label, s1, s2, logoUrl, range, extra, desc, readme,
     accent:"#6366f1", c1:"#0f172a", c2:"#312e81", ca:"#55d8ff", live:true
   });
   persistApps();
   e.target.reset();
+  updatePicPreview("", "newLogoPreview");
   closeModal("addOverlay");
   render();
 }
@@ -1291,7 +1416,7 @@ function toggleAdminLock(){
 
 function downloadReadme(){
   const txt = `# VIKRANT STUDY — S1 & Category-Wise Learning Hub\n\nTotal Apps: ${apps.length}\n\n` +
-    apps.map((a,i) => `${i+1}. **${a.name}** (${a.category})\n   - S1: ${a.s1}\n   - S2: ${a.s2 || "-"}\n   - ${a.desc}`).join("\n\n");
+    apps.map((a,i) => `${i+1}. **${a.name}** (${a.category})\n   - ${a.s1Label || "S1"}: ${a.s1}\n   - ${a.s2Label || "S2"}: ${a.s2 || "-"}\n   - ${a.desc}`).join("\n\n");
   const blob = new Blob([txt], {type:"text/markdown;charset=utf-8"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
