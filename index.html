@@ -1111,7 +1111,6 @@ const CARDS_COLS_KEY = "vs_cards_cols_v1";
 const MOUSE_GLOW_KEY = "vs_mouse_glow_v1";
 const TOOLBAR_HIDDEN_KEY = "vs_toolbar_hidden_by_admin_v1";
 
-/* Helper: Identify Admin-Only Hidden Items (Vikrant Online / Seva Center & TrainRadar) */
 function isAdminOnlyItem(slugOrIdOrTitle){
  const s = String(slugOrIdOrTitle || "").toLowerCase();
  return s.includes("train-radar") || s.includes("trainradar") || s.includes("train_radar") ||
@@ -1377,7 +1376,6 @@ function applyAppIcon(){
  ["gateAppIconPreview","splashAppIconPreview","mainBrandLogo"].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = html; });
 }
 
-/* Admin Up/Down Reorder (Preserves All Data & Syncs to Firebase) */
 function getSavedAppOrder(){
  try {
   const arr = JSON.parse(localStorage.getItem(APP_ORDER_KEY) || "[]");
@@ -1898,7 +1896,7 @@ function switchSection(sec){
  render();
 }
 
-/* Main Render: One-Line Left-to-Right (App Icon LEFT, App Name RIGHT) */
+/* Main Render */
 function render(){
  const q = document.getElementById("search").value.toLowerCase().trim();
  if (currentSection === "books") return renderOnePlaceBooks(q);
@@ -2014,9 +2012,8 @@ function renderOnePlaceBooks(q){
   </div></div>`;
 }
 
-/* Posts / Directory */
+/* Posts / Directory — Hide all app names list from normal users, show only to Admin */
 function renderDirectory(q){
- // Hide TrainRadar & Vikrant Digital Seva Center (Vikrant Online) from normal users; show only to Admin
  const list = batches.filter(b => (isOwner || (!b.hiddenByAdmin && !isAdminOnlyItem(b.slug || b.name))) && (`${b.name} ${getBatchHtmlFile(b)} ${b.category}`).toLowerCase().includes(q));
  const filteredDF = directFiles.filter(f => {
   if (!isOwner && (f.hiddenByAdmin || isAdminOnlyItem(f.id || f.title))) return false;
@@ -2063,6 +2060,7 @@ function renderDirectory(q){
     }).join("") : `<div style="text-align:center;color:var(--muted);padding:14px;font-size:13px">अभी कोई पोस्ट उपलब्ध नहीं है।</div>`}
    </div>
 
+   ${isOwner ? `
    <h3>📁 सभी ऐप क्रम (Posts में सभी ऐप नाम)</h3>
    <table class="dir-table">
     <tr><th>क्र.</th><th>ऐप नाम</th><th>कार्य</th></tr>
@@ -2070,13 +2068,15 @@ function renderDirectory(q){
      const isHidden = Boolean(b.hiddenByAdmin || isAdminOnlyItem(b.slug || b.name));
      return `<tr>
       <td>${idx+1}</td>
-      <td><b>${esc(b.name)}</b> ${isHidden && isOwner ? `<span class="tag hidden-tag">🙈 ADMIN ONLY</span>` : ""}</td>
+      <td><b>${esc(b.name)}</b> ${isHidden ? `<span class="tag hidden-tag">🙈 ADMIN ONLY</span>` : ""}</td>
       <td style="display:flex;gap:5px;flex-wrap:wrap">
-       ${isOwner ? `<button class="move-mini" ${idx===0?"disabled":""} onclick="moveBatchUp('${esc(b.slug)}')">▲ ऊपर</button><button class="move-mini" ${idx===list.length-1?"disabled":""} onclick="moveBatchDown('${esc(b.slug)}')">▼ नीचे</button><button class="hide-mini" onclick="toggleFolderVisibilityByAdmin('${esc(b.slug)}')">${b.hiddenByAdmin ? "👁️ Show" : "🙈 Hide"}</button><button class="badge-btn badge-pdf" onclick="openBatch('${esc(b.slug)}')">✏️ Edit</button>` : `<a class="badge-btn badge-book" href="${esc(getBatchHtmlFile(b))}">खोलें ↗</a>`}
+       <button class="move-mini" ${idx===0?"disabled":""} onclick="moveBatchUp('${esc(b.slug)}')">▲ ऊपर</button>
+       <button class="move-mini" ${idx===list.length-1?"disabled":""} onclick="moveBatchDown('${esc(b.slug)}')">▼ नीचे</button>
+       <button class="badge-btn badge-pdf" onclick="openBatch('${esc(b.slug)}')">✏️ Edit</button>
       </td>
      </tr>`;
     }).join("")}
-   </table>
+   </table>` : `<div style="text-align:center;color:var(--muted);padding:10px;font-size:12.5px">🔒 सभी ऐप नाम केवल Admin को दिखाई देते हैं।</div>`}
   </div></div>`;
 }
 function renderPyqAndUpsc(){ render(); }
