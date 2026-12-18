@@ -899,67 +899,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
 .move-mini:hover{border-color:#c084fc;background:#351d54}
 .move-mini:disabled{opacity:0.35;cursor:not-allowed}
 
-
-/* Front Detail Folder Card (Folder Name + README + Direct Pic Upload) */
-.front-detail-card{
- background:var(--panel);
- border:1.5px solid var(--purple);
- border-radius:20px;
- padding:14px 16px;
- margin:12px 0 14px;
- box-shadow:0 8px 24px rgba(0,0,0,.18);
-}
-.front-detail-head{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- flex-wrap:wrap;
-}
-.front-detail-left{
- display:flex;
- align-items:center;
- gap:12px;
- min-width:0;
- flex:1;
-}
-.front-detail-thumb{
- width:56px;height:56px;border-radius:14px;
- background:var(--panel-2);border:1.5px solid var(--cyan);
- display:grid;place-items:center;overflow:hidden;flex:none;
-}
-.front-detail-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.front-detail-meta h4{margin:0 0 3px;font-size:15px;color:var(--text)}
-.front-detail-meta small{display:block;color:var(--muted);font-size:11.5px}
-.front-detail-readme-preview{
- margin-top:10px;
- background:var(--panel-2);
- border:1px solid var(--line);
- border-radius:12px;
- padding:10px 12px;
- font-size:12.5px;
- line-height:1.55;
- white-space:pre-wrap;
- max-height:150px;
- overflow:auto;
- color:var(--text);
-}
-.front-detail-editor{
- margin-top:12px;
- padding-top:12px;
- border-top:1px dashed var(--line);
- display:grid;
- gap:8px;
-}
-.front-detail-grid{
- display:grid;
- grid-template-columns:1fr;
- gap:8px;
-}
-@media(min-width:640px){
- .front-detail-grid{grid-template-columns:1fr 1fr;}
-}
-
 </style>
 </head>
 <body>
@@ -1162,46 +1101,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
    <button type="submit" class="emerald-btn" style="justify-content:center">＋ सीधे जोड़ें</button>
   </form>
  </div>
-
-
- <!-- Front Detail Folder Card (Folder Name + README + Direct Pic Upload) -->
- <section class="front-detail-card" id="frontDetailFolderCard" aria-label="Last Detail Folder & README">
-  <div class="front-detail-head">
-   <div class="front-detail-left">
-    <div class="front-detail-thumb" id="frontDetailPicBox"></div>
-    <div class="front-detail-meta">
-     <h4>📁 <span id="frontDetailFolderNameDisplay">Vikrant Digital Seva Center</span></h4>
-     <small>अंतिम फ़ोल्डर विवरण • Add a README • Direct Pic Upload</small>
-    </div>
-   </div>
-   <div style="display:flex;gap:6px;flex-wrap:wrap">
-    <button type="button" class="mini-readme" onclick="toggleFrontDetailEditor()">✏️ Edit / README / Pic</button>
-    <button type="button" class="mini-action" onclick="downloadFrontDetailReadme()">📘 README.md</button>
-   </div>
-  </div>
-  <div class="front-detail-readme-preview" id="frontDetailReadmeDisplay"></div>
-
-  <div class="front-detail-editor" id="frontDetailEditorBox" style="display:none">
-   <div class="front-detail-grid">
-    <div class="field" style="margin:0">
-     <label>📁 फ़ोल्डर का नाम (Folder Name)</label>
-     <input id="frontDetailFolderInput" type="text" placeholder="जैसे: Vikrant Digital Seva Center">
-    </div>
-    <div class="field" style="margin:0">
-     <label>🖼️ Direct Pic Upload (फ़ोटो चुनें)</label>
-     <input id="frontDetailPicFile" type="file" accept="image/*" onchange="handleFrontDetailPicUpload(event)">
-    </div>
-   </div>
-   <div class="field" style="margin:0">
-    <label>📘 Add a README (README.md)</label>
-    <textarea id="frontDetailReadmeInput" rows="3" placeholder="# Folder README&#10;यहाँ फ़ोल्डर के बारे में README लिखें..."></textarea>
-   </div>
-   <div class="actions" style="margin-top:4px">
-    <button type="button" class="primary" onclick="saveFrontDetailFolder()">✓ सेव करें (No Data Loss)</button>
-    <button type="button" class="secondary" onclick="toggleFrontDetailEditor()">बंद करें</button>
-   </div>
-  </div>
- </section>
 
  <section class="cards" id="cards"></section>
  <section id="booksOnePlaceSection" style="display:none"></section>
@@ -2495,90 +2394,7 @@ function applySavedTheme(){
 }
 function setAppTheme(themeName){
  localStorage.setItem(THEME_KEY, themeName);
- 
-/* Front Detail Folder Name + README + Direct Pic Upload */
-const FRONT_DETAIL_FOLDER_KEY = "vs_front_detail_folder_v1";
-
-let frontDetailFolder = {
- folderName: "Vikrant Digital Seva Center",
- readme: "# Vikrant Digital Seva Center\n\n- **Status:** Active\n- **Portal:** https://vikrant440.github.io/Vikrant-Digital-Seva-Center/\n- **Notes:** यहाँ अपना README अपडेट करें और Direct Pic अपलोड करें।",
- picUrl: ""
-};
-
-try {
- const savedFDF = JSON.parse(localStorage.getItem(FRONT_DETAIL_FOLDER_KEY) || "null");
- if (savedFDF && typeof savedFDF === "object") {
-  frontDetailFolder = { ...frontDetailFolder, ...savedFDF };
- }
-} catch(e){}
-
-function renderFrontDetailFolder(){
- const nameEl = document.getElementById("frontDetailFolderNameDisplay");
- const readmeEl = document.getElementById("frontDetailReadmeDisplay");
- const picBox = document.getElementById("frontDetailPicBox");
- const nameInp = document.getElementById("frontDetailFolderInput");
- const readmeInp = document.getElementById("frontDetailReadmeInput");
-
- if (nameEl) nameEl.textContent = frontDetailFolder.folderName || "Detail Folder";
- if (readmeEl) readmeEl.textContent = frontDetailFolder.readme || "कोई README नहीं जोड़ा गया।";
- if (picBox) {
-  const src = safeUrl(frontDetailFolder.picUrl) || OFFICIAL_LOGOS["vikrant-digital-seva-center"] || DEFAULT_VS_ICON;
-  picBox.innerHTML = `<img src="${esc(src)}" alt="Folder Pic">`;
- }
- if (nameInp && document.activeElement !== nameInp) nameInp.value = frontDetailFolder.folderName || "";
- if (readmeInp && document.activeElement !== readmeInp) readmeInp.value = frontDetailFolder.readme || "";
-}
-
-function toggleFrontDetailEditor(){
- const box = document.getElementById("frontDetailEditorBox");
- if (!box) return;
- const show = box.style.display === "none";
- box.style.display = show ? "grid" : "none";
- renderFrontDetailFolder();
-}
-
-function handleFrontDetailPicUpload(event){
- const file = event.target.files && event.target.files[0];
- if (!file) return;
- const reader = new FileReader();
- reader.onload = ev => {
-  frontDetailFolder.picUrl = String(ev.target.result || "");
-  localStorage.setItem(FRONT_DETAIL_FOLDER_KEY, JSON.stringify(frontDetailFolder));
-  renderFrontDetailFolder();
-  alert(`फ़ोटो "${file.name}" अपलोड हो गई!`);
- };
- reader.readAsDataURL(file);
-}
-
-function saveFrontDetailFolder(){
- const nameInp = document.getElementById("frontDetailFolderInput");
- const readmeInp = document.getElementById("frontDetailReadmeInput");
- if (nameInp) frontDetailFolder.folderName = (nameInp.value || "").trim() || "Detail Folder";
- if (readmeInp) frontDetailFolder.readme = (readmeInp.value || "").trim();
- localStorage.setItem(FRONT_DETAIL_FOLDER_KEY, JSON.stringify(frontDetailFolder));
- if (isOwner) {
-  fetch(`${FIREBASE_DB_URL}/vikrant_portal/front_detail_folder.json`, {
-   method: "PUT",
-   headers: { "Content-Type": "application/json" },
-   body: JSON.stringify(frontDetailFolder)
-  }).catch(()=>{});
- }
- renderFrontDetailFolder();
- toggleFrontDetailEditor();
- alert("फ़ोल्डर नाम और README सेव हो गए!");
-}
-
-function downloadFrontDetailReadme(){
- const txt = `# ${frontDetailFolder.folderName || "Detail Folder"}\n\n${frontDetailFolder.readme || ""}`;
- const blob = new Blob([txt], { type: "text/markdown;charset=utf-8" });
- const a = document.createElement("a");
- a.href = URL.createObjectURL(blob);
- a.download = `${toSlug(frontDetailFolder.folderName || "folder")}-README.md`;
- a.click();
-}
-
-applySavedTheme();
-renderFrontDetailFolder();
+ applySavedTheme();
 }
 function saveCustomBg(){
  const iconInp = document.getElementById("customAppIconInput");
@@ -2752,11 +2568,6 @@ async function syncFromFirebase(){
    if (Array.isArray(data.app_order)) {
     localStorage.setItem(APP_ORDER_KEY, JSON.stringify(data.app_order));
     applySavedAppOrder(data.app_order);
-   }
-   if (data.front_detail_folder && typeof data.front_detail_folder === 'object') {
-    frontDetailFolder = { ...frontDetailFolder, ...data.front_detail_folder };
-    localStorage.setItem(FRONT_DETAIL_FOLDER_KEY, JSON.stringify(frontDetailFolder));
-    renderFrontDetailFolder();
    }
    if (Array.isArray(data.direct_files)) {
     directFiles = data.direct_files;
@@ -2933,7 +2744,6 @@ function switchSection(sec){
  document.getElementById("navReport").classList.toggle("active", sec === "report");
 
  document.getElementById("filters").style.display = sec === "batches" ? "flex" : "none";
- const fdf = document.getElementById("frontDetailFolderCard"); if (fdf) fdf.style.display = sec === "batches" ? "block" : "none";
  applyQuickLinksVisibility();
  applyToolbarVisibility();
  const aqb = document.getElementById("adminQuickDirectBar"); if (aqb) aqb.style.display = (sec === "batches" && isOwner) ? "block" : "none";
