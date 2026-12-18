@@ -10,7 +10,7 @@
     --card: #121215;
     --card-hover: #1a1a1f;
     --border: #27272a;
-    --accent: #7c3aed; /* PW Signature Violet */
+    --accent: #7c3aed;
     --accent-light: #a78bfa;
     --accent-soft: rgba(124, 58, 237, 0.16);
     --gold: #f59e0b;
@@ -25,7 +25,6 @@
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
   body { background: var(--bg); color: var(--text); padding-bottom: 80px; transition: background 0.25s; }
 
-  /* Topbar */
   .topbar {
     position: sticky; top: 0; z-index: 40;
     background: rgba(5, 5, 5, 0.94); backdrop-filter: blur(10px);
@@ -55,8 +54,13 @@
   .btn-pass { background: #0d9488; border-color: #0d9488; color: #fff; }
   .btn-del { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--red); color: #fca5a5; padding: 4px 8px; border-radius: 6px; font-size: 11px; cursor: pointer; }
   .btn-del:hover { background: var(--red); color: #fff; }
+  .btn-move {
+    background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: #f8fafc;
+    padding: 4px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .btn-move:hover:not(:disabled) { border-color: var(--accent-light); background: var(--accent-soft); }
+  .btn-move:disabled { opacity: 0.35; cursor: not-allowed; }
 
-  /* Search & Category Chips */
   .search-wrap { padding: 12px 16px 6px; max-width: 1050px; margin: auto; display: flex; gap: 8px; }
   .search-wrap input {
     flex: 1; background: var(--card); border: 1px solid var(--border);
@@ -76,11 +80,9 @@
   }
   .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
-  /* Container & Grid */
   .container { padding: 10px 16px; max-width: 1050px; margin: auto; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 
-  /* Batch / Hub Card */
   .hub-card {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 14px; padding: 15px; display: flex; flex-direction: column; gap: 12px;
@@ -108,7 +110,7 @@
     display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
     padding-top: 10px; border-top: 1px solid var(--border); font-size: 11px; color: var(--muted);
   }
-  .quick-links { display: flex; gap: 5px; flex-wrap: wrap; }
+  .quick-links { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
   .q-btn {
     padding: 5px 8px; border-radius: 7px; font-size: 11px; font-weight: 700;
     text-decoration: none; color: #fff; background: #4f46e5; cursor: pointer; border: none;
@@ -118,7 +120,6 @@
   .q-btn.tg { background: #0088cc; }
   .q-btn.web { background: #7c3aed; }
 
-  /* Subject Tabs inside Batch */
   .sub-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--border); }
   .sub-tab {
     padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600;
@@ -126,23 +127,22 @@
   }
   .sub-tab.active { background: #2e1065; border-color: var(--accent); color: #ddd6fe; }
 
-  /* Item Card (Lecture / Notes / DPP / Telegram / Website) */
   .item-card {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 12px; padding: 13px; margin-bottom: 10px;
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
   }
   .item-card:hover { border-color: #3f3f46; }
-  .item-left { flex: 1; cursor: pointer; display: flex; align-items: center; gap: 12px; }
+  .item-left { flex: 1; cursor: pointer; display: flex; align-items: center; gap: 12px; min-width: 0; }
   .item-badge {
     width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
     font-size: 16px; flex-shrink: 0; background: #1e1b4b; border: 1px solid #312e81;
   }
-  .item-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: #f8fafc; }
+  .item-title { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: #f8fafc; word-break: break-word; }
   .item-meta { font-size: 11px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .sub-pill { background: #27272a; color: #e4e4e7; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+  .item-actions { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
 
-  /* Viewer */
   .viewer-box {
     width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 12px;
     overflow: hidden; border: 1px solid var(--border); margin-bottom: 14px;
@@ -159,11 +159,9 @@
     font-size: 13px; font-weight: 700; color: #fff; cursor: pointer; text-align: center; text-decoration: none;
   }
 
-  /* Admin Only */
   .admin-only { display: none !important; }
   body.is-admin .admin-only { display: inline-flex !important; }
 
-  /* Modal */
   .modal-bg {
     position: fixed; inset: 0; background: rgba(0,0,0,0.82);
     display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px;
@@ -171,7 +169,7 @@
   .modal-bg.open { display: flex; }
   .modal {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: 14px; width: 100%; max-width: 460px; padding: 18px;
+    border-radius: 14px; width: 100%; max-width: 480px; padding: 18px;
     max-height: 90vh; overflow-y: auto;
   }
   .modal h2 { font-size: 16px; margin-bottom: 14px; color: #fff; }
@@ -203,11 +201,13 @@
     <div class="pw-logo">PW</div>
     <div>
       <h1 id="headerTitle">PHYSICS <span>WALLAH</span> HUB</h1>
-      <small id="headerSub">BATCHES • LECTURES • CLASS NOTES • DPP</small>
+      <small id="headerSub">STUDY BEE • ARYAVIDYA • LECTURES • PDF • LINKS</small>
     </div>
   </div>
   <div class="top-actions">
     <button class="btn-sm" onclick="cycleTheme()">🎨 Theme</button>
+    <a class="btn-sm" href="https://physicswallah.studybeepro.in/study/batches" target="_blank">🐝 Study Bee</a>
+    <a class="btn-sm" href="https://stream.aryavidya.cc/" target="_blank">🎬 Aryavidya</a>
     <a id="globalTgBtn" class="btn-sm btn-tg-top" href="https://t.me/" target="_blank">✈️ Telegram</a>
     <button id="adminAddBtn" class="btn-sm btn-add admin-only" onclick="openAddModal()">+ जोड़ें</button>
     <button class="btn-sm btn-pass admin-only" onclick="openSettingsModal()">🔑 Settings</button>
@@ -216,14 +216,13 @@
 </div>
 
 <div id="searchWrap" class="search-wrap">
-  <input type="text" id="searchInput" placeholder="PW बैच, लेक्चर, नोट्स, DPP, Telegram या Website खोजें..." oninput="render()">
+  <input type="text" id="searchInput" placeholder="PW बैच, Study Bee, Aryavidya, PDF, Filename या Link खोजें..." oninput="render()">
 </div>
 
 <div id="catBar" class="chips-bar"></div>
 
 <div id="app" class="container"></div>
 
-<!-- Add / Settings Modal -->
 <div id="modalBg" class="modal-bg">
   <div class="modal">
     <h2 id="modalTitle">नया जोड़ें</h2>
@@ -236,12 +235,43 @@
 </div>
 
 <script>
-// Firebase Realtime Database URL (PW Portal के लिए नोड '/pw_hubs.json' और '/pw_config.json')
 const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app";
+const BACKUP_KEY = "pw_hubs_backup_v1";
+const CONFIG_BACKUP_KEY = "pw_config_backup_v1";
+
 let adminPassword = "1234";
 let globalTelegramUrl = "https://t.me/";
+let remoteLoadedOnce = false;
 
 const defaultHubs = [
+  {
+    id: 'pw_studybee', short: 'STB', color: '#0ea5e9',
+    title: 'Study Bee — PW Batches',
+    desc: 'Study Bee Batches Portal — Direct Access to Batches, Lectures & Notes',
+    cat: 'Study Bee / Aryavidya',
+    driveUrl: 'https://drive.google.com/',
+    notesUrl: 'https://drive.google.com/',
+    dppUrl: '',
+    telegramUrl: 'https://t.me/',
+    websiteUrl: 'https://physicswallah.studybeepro.in/study/batches',
+    items: [
+      { id: 'i_stb_1', title: 'Study Bee Batches Portal', fileName: 'studybee-batches.link', subject: 'Other', kind: 'Website', type: 'website', url: 'https://physicswallah.studybeepro.in/study/batches', date: 'आज' }
+    ]
+  },
+  {
+    id: 'pw_aryavidya', short: 'ARY', color: '#e11d48',
+    title: 'Aryavidya Stream Hub',
+    desc: 'Aryavidya Video Stream Portal & Direct Lecture Links',
+    cat: 'Study Bee / Aryavidya',
+    driveUrl: '',
+    notesUrl: '',
+    dppUrl: '',
+    telegramUrl: 'https://t.me/',
+    websiteUrl: 'https://stream.aryavidya.cc/',
+    items: [
+      { id: 'i_ary_1', title: 'Aryavidya Stream Portal', fileName: 'aryavidya-stream.link', subject: 'Other', kind: 'Website', type: 'website', url: 'https://stream.aryavidya.cc/', date: 'आज' }
+    ]
+  },
   {
     id: 'pw_b1', short: 'LAK', color: '#7c3aed',
     title: 'Lakshya JEE / NEET 2026',
@@ -250,46 +280,6 @@ const defaultHubs = [
     driveUrl: 'https://drive.google.com/',
     notesUrl: 'https://drive.google.com/',
     dppUrl: 'https://drive.google.com/',
-    telegramUrl: 'https://t.me/',
-    websiteUrl: 'https://www.pw.live/',
-    items: [
-      { id: 'i_101', title: 'Electrostatics L-01 | Electric Charge & Field', subject: 'Physics', kind: 'Lecture', type: 'youtube', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', date: 'आज' },
-      { id: 'i_102', title: 'Electrostatics L-01 Class Notes (PDF)', subject: 'Physics', kind: 'Class Notes', type: 'drive', url: 'https://drive.google.com/', date: 'आज' },
-      { id: 'i_103', title: 'Electrostatics DPP-01 with Solution', subject: 'Physics', kind: 'DPP', type: 'drive', url: 'https://drive.google.com/', date: 'आज' }
-    ]
-  },
-  {
-    id: 'pw_b2', short: 'ARJ', color: '#2563eb',
-    title: 'Arjuna JEE / NEET 2026',
-    desc: 'Class 11th Foundation Batch — Physics, Chemistry, Maths & Biology',
-    cat: 'JEE / NEET',
-    driveUrl: 'https://drive.google.com/',
-    notesUrl: 'https://drive.google.com/',
-    dppUrl: 'https://drive.google.com/',
-    telegramUrl: 'https://t.me/',
-    websiteUrl: 'https://www.pw.live/',
-    items: []
-  },
-  {
-    id: 'pw_b3', short: 'UDA', color: '#059669',
-    title: 'Udaan Class 10th Board Booster',
-    desc: 'CBSE & Bihar Board Class 10th All Subjects Video Lectures & PDF Notes',
-    cat: 'Foundation (9-10)',
-    driveUrl: 'https://drive.google.com/',
-    notesUrl: 'https://drive.google.com/',
-    dppUrl: '',
-    telegramUrl: 'https://t.me/',
-    websiteUrl: 'https://www.pw.live/',
-    items: []
-  },
-  {
-    id: 'pw_b4', short: 'SSC', color: '#d97706',
-    title: 'PW SSC / UPSC / BPSC Wallah',
-    desc: 'Government Exams GS, Polity, History, Maths & Reasoning Classes',
-    cat: 'UPSC / SSC',
-    driveUrl: 'https://drive.google.com/',
-    notesUrl: 'https://drive.google.com/',
-    dppUrl: '',
     telegramUrl: 'https://t.me/',
     websiteUrl: 'https://www.pw.live/',
     items: []
@@ -309,16 +299,33 @@ let state = {
 };
 let pendingLocalFile = null;
 
+function esc(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
 function showStatus(msg, isError = false) {
   const bar = document.getElementById('statusBar');
   bar.innerText = msg;
   bar.style.color = isError ? '#fca5a5' : '#6ee7b7';
   bar.style.background = isError ? '#450a0a' : '#1e1b4b';
   bar.style.display = 'block';
-  setTimeout(() => { bar.style.display = 'none'; }, 3800);
+  clearTimeout(showStatus._t);
+  showStatus._t = setTimeout(() => { bar.style.display = 'none'; }, 4200);
 }
 
-// IndexedDB for storing large direct-uploaded files locally in browser
+function readLocalBackup() {
+  try {
+    const raw = localStorage.getItem(BACKUP_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : null;
+  } catch { return null; }
+}
+
+function writeLocalBackup(data) {
+  try { localStorage.setItem(BACKUP_KEY, JSON.stringify(data)); } catch {}
+}
+
 function saveLargeFileToIDB(id, file) {
   return new Promise((resolve) => {
     const req = indexedDB.open('PWStudyHubFilesDB', 1);
@@ -349,39 +356,58 @@ function getLargeFileFromIDB(id) {
   });
 }
 
-// Firebase से PW बैच डेटा और Settings लोड करना
 async function loadFromFirebase() {
+  const localBackup = readLocalBackup();
   try {
     document.getElementById('app').innerHTML = `<div class="empty">PW Live Batches लोड हो रहे हैं...</div>`;
     const [hubsRes, cfgRes] = await Promise.all([
-      fetch(`${FIREBASE_DB_URL}/pw_hubs.json`),
-      fetch(`${FIREBASE_DB_URL}/pw_config.json`)
+      fetch(`${FIREBASE_DB_URL}/pw_hubs.json`, { cache: 'no-store' }),
+      fetch(`${FIREBASE_DB_URL}/pw_config.json`, { cache: 'no-store' })
     ]);
-    const data = await hubsRes.json();
-    const cfg = await cfgRes.json();
 
-    if (cfg && cfg.adminPass) adminPassword = String(cfg.adminPass);
-    if (cfg && cfg.globalTelegramUrl) {
-      globalTelegramUrl = cfg.globalTelegramUrl;
+    if (!hubsRes.ok) throw new Error('HTTP ' + hubsRes.status);
+    const data = await hubsRes.json();
+    const cfg = cfgRes.ok ? await cfgRes.json() : null;
+
+    const cachedCfg = (() => {
+      try { return JSON.parse(localStorage.getItem(CONFIG_BACKUP_KEY) || 'null'); } catch { return null; }
+    })();
+    const effectiveCfg = cfg || cachedCfg;
+    if (effectiveCfg && effectiveCfg.adminPass) adminPassword = String(effectiveCfg.adminPass);
+    if (effectiveCfg && effectiveCfg.globalTelegramUrl) {
+      globalTelegramUrl = effectiveCfg.globalTelegramUrl;
       document.getElementById('globalTgBtn').href = globalTelegramUrl;
     }
 
-    if (data && Array.isArray(data)) {
-      hubs = data.map(h => ({ ...h, items: h.items || [] }));
-    } else {
+    if (Array.isArray(data) && data.length > 0) {
+      hubs = data.map(h => ({ ...h, items: Array.isArray(h.items) ? h.items : [] }));
+      writeLocalBackup(hubs);
+      remoteLoadedOnce = true;
+    } else if (data === null && !localBackup) {
+      // Truly uninitialized DB: seed defaults once
       hubs = defaultHubs;
-      await saveToFirebase();
+      writeLocalBackup(hubs);
+      remoteLoadedOnce = true;
+      await saveToFirebase({ forceSeed: true });
+    } else {
+      // Prevent accidental wipe if DB returned null/empty after prior data
+      hubs = localBackup || defaultHubs;
+      showStatus("⚠️ Firebase खाली मिला — लोकल बैकअप सुरक्षित रखा गया है।", true);
     }
     render();
   } catch (err) {
-    hubs = defaultHubs;
+    hubs = localBackup || defaultHubs;
     render();
-    showStatus("❌ Firebase से कनेक्ट नहीं हो सका। इंटरनेट चेक करें।", true);
+    showStatus("❌ Firebase से कनेक्ट नहीं हुआ — लोकल बैकअप लोड किया गया।", true);
   }
 }
 
-// Firebase में लाइव सेव करना
-async function saveToFirebase() {
+async function saveToFirebase({ forceSeed = false } = {}) {
+  writeLocalBackup(hubs);
+  if (!Array.isArray(hubs) || (hubs.length === 0 && !forceSeed)) {
+    showStatus("⚠️ खाली डेटा से Firebase overwrite रोक दिया गया।", true);
+    return false;
+  }
   try {
     showStatus("PW पोर्टल लाइव अपडेट हो रहा है...");
     const res = await fetch(`${FIREBASE_DB_URL}/pw_hubs.json`, {
@@ -389,26 +415,68 @@ async function saveToFirebase() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(hubs)
     });
-    if (res.ok) showStatus("✅ सभी डिवाइस पर लाइव अपडेट हो गया!");
-    else showStatus("❌ फाइल बड़ी होने या Rules के कारण सेव नहीं हुआ!", true);
-  } catch (err) {
-    showStatus("❌ नेटवर्क एरर!", true);
+    if (res.ok) {
+      remoteLoadedOnce = true;
+      showStatus("✅ सभी डिवाइस पर लाइव अपडेट + बैकअप सेव हो गया!");
+      return true;
+    }
+    showStatus("❌ Firebase सेव फेल — लोकल बैकअप सुरक्षित है!", true);
+    return false;
+  } catch {
+    showStatus("❌ नेटवर्क एरर — लोकल बैकअप सुरक्षित है!", true);
+    return false;
   }
 }
 
 async function saveConfigToFirebase() {
+  const payload = { adminPass: adminPassword, globalTelegramUrl };
+  try { localStorage.setItem(CONFIG_BACKUP_KEY, JSON.stringify(payload)); } catch {}
   try {
     showStatus("Admin Settings सेव हो रही हैं...");
     const res = await fetch(`${FIREBASE_DB_URL}/pw_config.json`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ adminPass: adminPassword, globalTelegramUrl })
+      body: JSON.stringify(payload)
     });
     if (res.ok) showStatus("✅ नया पासवर्ड और Telegram लिंक लाइव सेव हो गया!");
     else showStatus("❌ Settings सेव नहीं हो सकीं!", true);
-  } catch (err) {
+  } catch {
     showStatus("❌ नेटवर्क एरर!", true);
   }
+}
+
+function exportBackupJson() {
+  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), config: { adminPassword, globalTelegramUrl }, hubs }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `pw-hub-backup-${Date.now()}.json`;
+  a.click();
+}
+
+function importBackupJson(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      const importedHubs = Array.isArray(parsed) ? parsed : parsed.hubs;
+      if (!Array.isArray(importedHubs)) return alert('अमान्य JSON बैकअप फाइल!');
+      hubs = importedHubs.map(h => ({ ...h, items: Array.isArray(h.items) ? h.items : [] }));
+      if (parsed.config?.adminPass) adminPassword = String(parsed.config.adminPass);
+      if (parsed.config?.globalTelegramUrl) {
+        globalTelegramUrl = parsed.config.globalTelegramUrl;
+        document.getElementById('globalTgBtn').href = globalTelegramUrl;
+      }
+      closeModal();
+      render();
+      await saveToFirebase();
+      await saveConfigToFirebase();
+    } catch {
+      alert('JSON पढ़ने में त्रुटि!');
+    }
+  };
+  reader.readAsText(file);
 }
 
 const themes = ['', 'theme-midnight', 'theme-amoled'];
@@ -445,18 +513,32 @@ function getYouTubeId(url) {
 function getDrivePreview(url) {
   if (!url) return '';
   const m = url.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
-  if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
-  return url;
+  return m ? `https://drive.google.com/file/d/${m[1]}/preview` : url;
 }
 
-function setCategory(cat) {
-  state.selectedCat = cat;
+function setCategory(cat) { state.selectedCat = cat; render(); }
+function setSubject(sub) { state.selectedSubject = sub; render(); }
+
+async function moveHub(hubId, delta) {
+  if (!state.isAdmin) return;
+  const idx = hubs.findIndex(h => h.id === hubId);
+  const target = idx + delta;
+  if (idx < 0 || target < 0 || target >= hubs.length) return;
+  [hubs[idx], hubs[target]] = [hubs[target], hubs[idx]];
   render();
+  await saveToFirebase();
 }
 
-function setSubject(sub) {
-  state.selectedSubject = sub;
+async function moveItem(itemId, delta) {
+  if (!state.isAdmin) return;
+  const hub = hubs.find(h => h.id === state.hubId);
+  if (!hub || !Array.isArray(hub.items)) return;
+  const idx = hub.items.findIndex(i => i.id === itemId);
+  const target = idx + delta;
+  if (idx < 0 || target < 0 || target >= hub.items.length) return;
+  [hub.items[idx], hub.items[target]] = [hub.items[target], hub.items[idx]];
   render();
+  await saveToFirebase();
 }
 
 function render() {
@@ -478,7 +560,7 @@ function render() {
 
     const categories = ['All', ...new Set(hubs.map(h => h.cat || 'General'))];
     catBar.innerHTML = categories.map(c => `
-      <div class="chip ${state.selectedCat === c ? 'active' : ''}" onclick="setCategory('${c}')">${c}</div>
+      <div class="chip ${state.selectedCat === c ? 'active' : ''}" onclick="setCategory('${esc(c)}')">${esc(c)}</div>
     `).join('');
 
     const list = hubs.filter(h => {
@@ -489,15 +571,15 @@ function render() {
 
     if (!list.length) { app.innerHTML = `<div class="empty">कोई PW बैच नहीं मिला।</div>`; return; }
 
-    app.innerHTML = `<div class="grid">` + list.map(h => `
+    app.innerHTML = `<div class="grid">` + list.map((h, idx) => `
       <div class="hub-card">
-        <div class="hub-top" onclick="openHub('${h.id}')">
-          <div class="hub-icon" style="background:${h.color || '#7c3aed'}">${h.short || 'PW'}</div>
+        <div class="hub-top" onclick="openHub('${esc(h.id)}')">
+          <div class="hub-icon" style="background:${esc(h.color || '#7c3aed')}">${esc(h.short || 'PW')}</div>
           <div class="hub-info">
-            <div class="hub-title">${h.title}</div>
-            <div class="hub-desc">${h.desc || ''}</div>
+            <div class="hub-title">${esc(h.title)}</div>
+            <div class="hub-desc">${esc(h.desc || '')}</div>
             <div class="tags">
-              <span class="tag">${h.cat || 'Batch'}</span>
+              <span class="tag">${esc(h.cat || 'Batch')}</span>
               <span class="tag tag-count">📚 ${(h.items || []).length} कंटेंट</span>
             </div>
           </div>
@@ -506,12 +588,14 @@ function render() {
         <div class="hub-footer">
           <span>⚡ PW Resources</span>
           <div class="quick-links">
-            ${h.telegramUrl ? `<a class="q-btn tg" href="${h.telegramUrl}" target="_blank">Telegram ↗</a>` : ''}
-            ${h.websiteUrl ? `<a class="q-btn web" href="${h.websiteUrl}" target="_blank">Website ↗</a>` : ''}
-            ${h.driveUrl ? `<a class="q-btn" href="${h.driveUrl}" target="_blank">Drive ↗</a>` : ''}
-            ${h.notesUrl ? `<a class="q-btn notes" href="${h.notesUrl}" target="_blank">Notes ↗</a>` : ''}
-            ${h.dppUrl ? `<a class="q-btn dpp" href="${h.dppUrl}" target="_blank">DPP ↗</a>` : ''}
-            <button class="btn-del admin-only" onclick="deleteHub('${h.id}')">हटाएं</button>
+            ${h.telegramUrl ? `<a class="q-btn tg" href="${esc(h.telegramUrl)}" target="_blank">Telegram ↗</a>` : ''}
+            ${h.websiteUrl ? `<a class="q-btn web" href="${esc(h.websiteUrl)}" target="_blank">Website ↗</a>` : ''}
+            ${h.driveUrl ? `<a class="q-btn" href="${esc(h.driveUrl)}" target="_blank">Drive ↗</a>` : ''}
+            ${h.notesUrl ? `<a class="q-btn notes" href="${esc(h.notesUrl)}" target="_blank">Notes ↗</a>` : ''}
+            ${h.dppUrl ? `<a class="q-btn dpp" href="${esc(h.dppUrl)}" target="_blank">DPP ↗</a>` : ''}
+            <button class="btn-move admin-only" title="ऊपर ले जाएं" ${idx === 0 ? 'disabled' : ''} onclick="moveHub('${esc(h.id)}', -1)">↑</button>
+            <button class="btn-move admin-only" title="नीचे ले जाएं" ${idx === list.length - 1 ? 'disabled' : ''} onclick="moveHub('${esc(h.id)}', 1)">↓</button>
+            <button class="btn-del admin-only" onclick="deleteHub('${esc(h.id)}')">हटाएं</button>
           </div>
         </div>
       </div>
@@ -519,18 +603,19 @@ function render() {
   }
   else if (state.view === 'items') {
     const hub = hubs.find(h => h.id === state.hubId);
+    if (!hub) { state.view = 'hubs'; render(); return; }
     headerTitle.innerText = hub.title;
     adminAddBtn.innerText = '+ फाइल / लिंक जोड़ें';
 
     const items = hub.items || [];
     const subjects = ['All', 'Physics', 'Chemistry', 'Maths', 'Biology', 'GS / GK', 'Other'];
     const subTabsHtml = `<div class="sub-tabs">` + subjects.map(s => `
-      <div class="sub-tab ${state.selectedSubject === s ? 'active' : ''}" onclick="setSubject('${s}')">${s}</div>
+      <div class="sub-tab ${state.selectedSubject === s ? 'active' : ''}" onclick="setSubject('${esc(s)}')">${esc(s)}</div>
     `).join('') + `</div>`;
 
     const list = items.filter(i => {
       const matchSub = state.selectedSubject === 'All' || (i.subject || 'Other') === state.selectedSubject;
-      const matchQ = i.title.toLowerCase().includes(q) || (i.kind || '').toLowerCase().includes(q);
+      const matchQ = (i.title || '').toLowerCase().includes(q) || (i.fileName || '').toLowerCase().includes(q) || (i.kind || '').toLowerCase().includes(q);
       return matchSub && matchQ;
     });
 
@@ -539,37 +624,42 @@ function render() {
       return;
     }
 
-    app.innerHTML = subTabsHtml + list.map(i => {
+    app.innerHTML = subTabsHtml + list.map((i, idx) => {
       let badgeIcon = '🎬';
       if (i.type === 'telegram' || i.kind === 'Telegram') badgeIcon = '✈️';
       else if (i.type === 'website' || i.kind === 'Website') badgeIcon = '🌐';
       else if (i.kind === 'DPP') badgeIcon = '📝';
-      else if (i.kind === 'Class Notes' || i.type === 'pdf' || i.type === 'local_pdf') badgeIcon = '📒';
+      else if (i.kind === 'Class Notes' || i.type === 'pdf' || i.type === 'local_pdf') badgeIcon = '📄';
 
       let typeLabel = 'Direct Video';
       if (i.type === 'youtube') typeLabel = 'YouTube Video';
       else if (i.type === 'telegram') typeLabel = 'Telegram Link';
-      else if (i.type === 'website') typeLabel = 'Website URL';
+      else if (i.type === 'website') typeLabel = 'Website Link';
       else if (i.type === 'drive') typeLabel = 'Google Drive';
-      else if (i.type === 'pdf') typeLabel = 'PDF Link';
+      else if (i.type === 'pdf') typeLabel = 'Direct PDF Link';
       else if (i.type === 'local_pdf') typeLabel = 'Direct PDF File';
       else if (i.type === 'local_video') typeLabel = 'Direct Video File';
 
       return `
         <div class="item-card">
-          <div class="item-left" onclick="openViewer('${i.id}')">
+          <div class="item-left" onclick="openViewer('${esc(i.id)}')">
             <div class="item-badge">${badgeIcon}</div>
             <div>
-              <div class="item-title">${i.title}</div>
+              <div class="item-title">${esc(i.title)}</div>
               <div class="item-meta">
-                <span class="sub-pill">${i.subject || 'General'}</span>
-                <span style="color:#a78bfa; font-weight:600;">${i.kind || 'Lecture'}</span>
+                <span class="sub-pill">${esc(i.subject || 'General')}</span>
+                <span style="color:#a78bfa; font-weight:600;">${esc(i.kind || 'Lecture')}</span>
                 <span>• ${typeLabel}</span>
-                <span>• 📅 ${i.date || 'आज'}</span>
+                ${i.fileName ? `<span>• 📎 ${esc(i.fileName)}</span>` : ''}
+                <span>• 📅 ${esc(i.date || 'आज')}</span>
               </div>
             </div>
           </div>
-          <button class="btn-del admin-only" onclick="deleteItem('${i.id}')">हटाएं</button>
+          <div class="item-actions">
+            <button class="btn-move admin-only" title="ऊपर ले जाएं" ${idx === 0 ? 'disabled' : ''} onclick="moveItem('${esc(i.id)}', -1)">↑</button>
+            <button class="btn-move admin-only" title="नीचे ले जाएं" ${idx === list.length - 1 ? 'disabled' : ''} onclick="moveItem('${esc(i.id)}', 1)">↓</button>
+            <button class="btn-del admin-only" onclick="deleteItem('${esc(i.id)}')">हटाएं</button>
+          </div>
         </div>
       `;
     }).join('');
@@ -583,16 +673,17 @@ async function renderViewer() {
   const app = document.getElementById('app');
   const headerTitle = document.getElementById('headerTitle');
   const hub = hubs.find(h => h.id === state.hubId);
-  const item = (hub.items || []).find(i => i.id === state.itemId);
+  const item = (hub?.items || []).find(i => i.id === state.itemId);
+  if (!item) { state.view = 'items'; render(); return; }
   headerTitle.innerText = item.title;
 
   if (item.type === 'telegram') {
     app.innerHTML = `
       <div class="tg-card-view">
         <div style="font-size:40px; margin-bottom:10px;">✈️</div>
-        <div style="font-size:18px; font-weight:700; margin-bottom:6px;">${item.title}</div>
-        <div style="font-size:13px; color:var(--muted); margin-bottom:16px;">यह Telegram चैनल / ग्रुप / लेक्चर लिंक है। नीचे बटन दबाकर Telegram में खोलें।</div>
-        <a class="btn-full" style="background:#0088cc; display:inline-block; max-width:280px;" href="${item.url}" target="_blank">✈️ Telegram पर खोलें ↗</a>
+        <div style="font-size:18px; font-weight:700; margin-bottom:6px;">${esc(item.title)}</div>
+        <div style="font-size:13px; color:var(--muted); margin-bottom:16px;">Telegram लिंक खोलने के लिए नीचे बटन दबाएं।</div>
+        <a class="btn-full" style="background:#0088cc; display:inline-block; max-width:280px;" href="${esc(item.url)}" target="_blank">✈️ Telegram पर खोलें ↗</a>
       </div>
     `;
     return;
@@ -601,16 +692,15 @@ async function renderViewer() {
   let resolvedUrl = item.url;
   if (item.url === 'idb://local') {
     const fileObj = await getLargeFileFromIDB(item.id);
-    if (fileObj) {
-      resolvedUrl = URL.createObjectURL(fileObj);
-    } else {
+    if (fileObj) resolvedUrl = URL.createObjectURL(fileObj);
+    else {
       app.innerHTML = `<div class="empty">यह बड़ी लोकल फाइल केवल उसी डिवाइस/ब्राउज़र पर उपलब्ध है जहाँ से इसे अपलोड किया गया था।</div>`;
       return;
     }
   }
 
   let embedHtml = '';
-  let isPdf = ['pdf', 'drive', 'local_pdf', 'website'].includes(item.type);
+  const isPdf = ['pdf', 'drive', 'local_pdf', 'website'].includes(item.type);
 
   if (item.type === 'youtube') {
     const ytId = getYouTubeId(resolvedUrl);
@@ -618,24 +708,25 @@ async function renderViewer() {
       ? `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0" allowfullscreen allow="autoplay; encrypted-media"></iframe>`
       : `<div class="empty">गलत YouTube लिंक। नीचे दिए गए बटन से सीधे खोलें।</div>`;
   } else if (item.type === 'drive') {
-    embedHtml = `<iframe src="${getDrivePreview(resolvedUrl)}" allowfullscreen></iframe>`;
+    embedHtml = `<iframe src="${esc(getDrivePreview(resolvedUrl))}" allowfullscreen></iframe>`;
   } else if (item.type === 'local_pdf') {
-    embedHtml = `<embed src="${resolvedUrl}" type="application/pdf" width="100%" height="100%">`;
+    embedHtml = `<embed src="${esc(resolvedUrl)}" type="application/pdf" width="100%" height="100%">`;
   } else if (item.type === 'pdf') {
     const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(resolvedUrl)}`;
-    embedHtml = `<iframe src="${viewerUrl}"></iframe>`;
+    embedHtml = `<iframe src="${esc(viewerUrl)}"></iframe>`;
   } else if (item.type === 'website') {
-    embedHtml = `<iframe src="${resolvedUrl}" allowfullscreen></iframe>`;
+    embedHtml = `<iframe src="${esc(resolvedUrl)}" allowfullscreen></iframe>`;
   } else {
-    embedHtml = `<video controls autoplay src="${resolvedUrl}"></video>`;
+    embedHtml = `<video controls autoplay src="${esc(resolvedUrl)}"></video>`;
   }
 
+  const downloadName = item.fileName || item.title;
   app.innerHTML = `
     <div class="viewer-box ${isPdf ? 'pdf-mode' : ''}">${embedHtml}</div>
-    <div style="font-size:16px; font-weight:700; margin-bottom:4px;">${item.title}</div>
-    <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">विषय: ${item.subject || 'General'} • प्रकार: ${item.kind || 'Content'}</div>
+    <div style="font-size:16px; font-weight:700; margin-bottom:4px;">${esc(item.title)}</div>
+    <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">विषय: ${esc(item.subject || 'General')} • प्रकार: ${esc(item.kind || 'Content')}${item.fileName ? ` • फाइल: ${esc(item.fileName)}` : ''}</div>
     <div class="btn-row">
-      <a class="btn-full" style="background:#ef4444;" href="${resolvedUrl}" target="_blank" download="${item.title}">🔗 बाहर खोलें / डाउनलोड करें</a>
+      <a class="btn-full" style="background:#ef4444;" href="${esc(resolvedUrl)}" target="_blank" download="${esc(downloadName)}">🔗 बाहर खोलें / डाउनलोड करें</a>
       <button class="btn-full" style="background:var(--accent);" onclick="render()">🔄 रीलोड करें</button>
     </div>
   `;
@@ -676,16 +767,26 @@ async function deleteItem(id) {
 function openSettingsModal() {
   if (!state.isAdmin) return;
   state.modalMode = 'settings';
-  document.getElementById('modalTitle').innerText = '🔑 Admin Password & Telegram Settings';
+  document.getElementById('modalTitle').innerText = '🔑 Admin Password, Telegram & Backup';
   document.getElementById('modalSaveBtn').innerText = 'Settings सेव करें';
   document.getElementById('modalBody').innerHTML = `
     <div class="form-group">
-      <label>नया Admin पासवर्ड सेट करें (सभी डिवाइस पर लाइव बदलेगा)</label>
-      <input type="text" id="s_pass" value="${adminPassword}" placeholder="नया पासवर्ड डालें">
+      <label>नया Admin पासवर्ड सेट करें</label>
+      <input type="text" id="s_pass" value="${esc(adminPassword)}" placeholder="नया पासवर्ड डालें">
     </div>
     <div class="form-group">
-      <label>मुख्य Telegram चैनल / ग्रुप लिंक (Top Bar के लिए)</label>
-      <input type="url" id="s_tg" value="${globalTelegramUrl}" placeholder="https://t.me/your_channel">
+      <label>मुख्य Telegram चैनल / ग्रुप लिंक</label>
+      <input type="url" id="s_tg" value="${esc(globalTelegramUrl)}" placeholder="https://t.me/your_channel">
+    </div>
+    <div class="form-group">
+      <label>Zero Data Loss Backup (JSON)</label>
+      <div class="btn-row" style="margin-top:4px;">
+        <button type="button" class="btn-full" style="background:#059669;" onclick="exportBackupJson()">⬇️ Export JSON</button>
+        <label class="btn-full" style="background:#2563eb; cursor:pointer;">
+          ⬆️ Import JSON
+          <input type="file" accept="application/json" style="display:none;" onchange="importBackupJson(this)">
+        </label>
+      </div>
     </div>
   `;
   document.getElementById('modalBg').classList.add('open');
@@ -697,13 +798,13 @@ function handleDirectFileSelect(input) {
   const sizeMB = file.size / (1024 * 1024);
   const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
   const titleInput = document.getElementById('f_ititle');
+  const fnameInput = document.getElementById('f_ifilename');
   const typeSelect = document.getElementById('f_itype');
   const kindSelect = document.getElementById('f_ikind');
   const infoEl = document.getElementById('fileSelectedInfo');
 
-  if (!titleInput.value.trim()) {
-    titleInput.value = file.name.replace(/\.[^/.]+$/, "");
-  }
+  if (fnameInput) fnameInput.value = file.name;
+  if (!titleInput.value.trim()) titleInput.value = file.name.replace(/\.[^/.]+$/, "");
   typeSelect.value = isPdf ? 'local_pdf' : 'local_video';
   if (isPdf && kindSelect.value === 'Lecture') kindSelect.value = 'Class Notes';
 
@@ -711,23 +812,13 @@ function handleDirectFileSelect(input) {
     infoEl.innerText = `⏳ फाइल पढ़ी जा रही है (${sizeMB.toFixed(2)} MB)...`;
     const reader = new FileReader();
     reader.onload = (e) => {
-      pendingLocalFile = {
-        file,
-        type: isPdf ? 'local_pdf' : 'local_video',
-        dataUrl: e.target.result,
-        isLargeLocal: false
-      };
-      infoEl.innerHTML = `✅ <b>${file.name}</b> (${sizeMB.toFixed(2)} MB) तैयार है — सभी डिवाइस पर Live सिंक होगी!`;
+      pendingLocalFile = { file, type: isPdf ? 'local_pdf' : 'local_video', dataUrl: e.target.result, isLargeLocal: false };
+      infoEl.innerHTML = `✅ <b>${esc(file.name)}</b> (${sizeMB.toFixed(2)} MB) तैयार है — Live सिंक होगी।`;
     };
     reader.readAsDataURL(file);
   } else {
-    pendingLocalFile = {
-      file,
-      type: isPdf ? 'local_pdf' : 'local_video',
-      dataUrl: null,
-      isLargeLocal: true
-    };
-    infoEl.innerHTML = `✅ <b>${file.name}</b> (${sizeMB.toFixed(1)} MB) तैयार है — बड़ी फाइल इस डिवाइस पर तुरंत चलेगी!`;
+    pendingLocalFile = { file, type: isPdf ? 'local_pdf' : 'local_video', dataUrl: null, isLargeLocal: true };
+    infoEl.innerHTML = `✅ <b>${esc(file.name)}</b> (${sizeMB.toFixed(1)} MB) तैयार है — इस डिवाइस पर चलेगी।`;
   }
 }
 
@@ -746,35 +837,37 @@ function openAddModal() {
   document.getElementById('modalSaveBtn').innerText = 'सेव करें (Live)';
 
   if (state.view === 'hubs') {
-    title.innerText = 'नया PW बैच जोड़ें (Telegram & Website URL सहित)';
+    title.innerText = 'नया बैच / पोर्टल जोड़ें';
     body.innerHTML = `
-      <div class="form-group"><label>बैच का नाम</label><input id="f_title" placeholder="जैसे: Prayas JEE 2026 / Yakeen NEET"></div>
-      <div class="form-group"><label>बैच कोड (Icon पर दिखेगा)</label><input id="f_short" placeholder="जैसे: PRY, YAK, LAK" maxlength="4"></div>
-      <div class="form-group"><label>विवरण (Description)</label><input id="f_desc" placeholder="जैसे: All Lectures, Class Notes & DPP"></div>
+      <div class="form-group"><label>बैच / पोर्टल का नाम</label><input id="f_title" placeholder="जैसे: Prayas JEE / Study Bee"></div>
+      <div class="form-group"><label>कोड (Icon)</label><input id="f_short" placeholder="PRY" maxlength="4"></div>
+      <div class="form-group"><label>विवरण</label><input id="f_desc" placeholder="Lectures, PDF Notes & Direct Links"></div>
       <div class="form-group"><label>कैटेगरी</label>
         <select id="f_cat">
+          <option value="Study Bee / Aryavidya">Study Bee / Aryavidya</option>
           <option value="JEE / NEET">JEE / NEET</option>
           <option value="Foundation (9-10)">Foundation (9-10)</option>
           <option value="UPSC / SSC">UPSC / SSC / State PCS</option>
           <option value="Boards (11-12)">Boards (11-12)</option>
         </select>
       </div>
-      <div class="form-group"><label>✈️ Telegram चैनल / ग्रुप लिंक</label><input id="f_tg" placeholder="https://t.me/..."></div>
-      <div class="form-group"><label>🌐 Website URL (वेबसाइट लिंक)</label><input id="f_web" placeholder="https://..."></div>
-      <div class="form-group"><label>📁 Direct Drive लिंक (वैकल्पिक)</label><input id="f_drive" placeholder="https://drive.google.com/..."></div>
-      <div class="form-group"><label>📒 Class Notes लिंक (वैकल्पिक)</label><input id="f_notes" placeholder="https://drive.google.com/..."></div>
-      <div class="form-group"><label>📝 DPP फोल्डर लिंक (वैकल्पिक)</label><input id="f_dpp" placeholder="https://drive.google.com/..."></div>
+      <div class="form-group"><label>🌐 Website URL</label><input id="f_web" placeholder="https://physicswallah.studybeepro.in/study/batches"></div>
+      <div class="form-group"><label>✈️ Telegram लिंक</label><input id="f_tg" placeholder="https://t.me/..."></div>
+      <div class="form-group"><label>📁 Drive लिंक</label><input id="f_drive" placeholder="https://drive.google.com/..."></div>
+      <div class="form-group"><label>📒 Notes लिंक</label><input id="f_notes" placeholder="https://drive.google.com/..."></div>
+      <div class="form-group"><label>📝 DPP लिंक</label><input id="f_dpp" placeholder="https://drive.google.com/..."></div>
     `;
   } else if (state.view === 'items') {
-    title.innerText = 'Direct फाइल या लिंक जोड़ें';
+    title.innerText = 'Direct (PDF, Link, Filename) जोड़ें';
     body.innerHTML = `
-      <div class="form-group"><label>कैसे जोड़ना चाहते हैं?</label>
+      <div class="form-group"><label>तरीका चुनें</label>
         <select id="f_addmode" onchange="toggleAddSourceUI()">
-          <option value="url">🔗 लिंक पेस्ट करें (YouTube / Telegram / Website / PDF / Video)</option>
-          <option value="file">📂 डिवाइस से Direct File अपलोड करें (PDF / Video)</option>
+          <option value="url">🔗 Direct Link (PDF / Video / Website / Telegram)</option>
+          <option value="file">📂 Direct File Upload (PDF / Video)</option>
         </select>
       </div>
-      <div class="form-group"><label>टाइटल (नाम)</label><input id="f_ititle" placeholder="जैसे: Kinematics L-01 या DPP-01"></div>
+      <div class="form-group"><label>टाइटल</label><input id="f_ititle" placeholder="जैसे: Electrostatics Notes"></div>
+      <div class="form-group"><label>Filename (वैकल्पिक)</label><input id="f_ifilename" placeholder="जैसे: electrostatics-notes.pdf"></div>
       <div class="form-group"><label>विषय (Subject)</label>
         <select id="f_isubject">
           <option value="Physics">Physics</option>
@@ -785,39 +878,39 @@ function openAddModal() {
           <option value="Other">Other</option>
         </select>
       </div>
-      <div class="form-group"><label>कंटेंट का प्रकार</label>
+      <div class="form-group"><label>कंटेंट प्रकार</label>
         <select id="f_ikind">
           <option value="Lecture">🎬 Video Lecture</option>
-          <option value="Class Notes">📒 Class Notes (PDF)</option>
-          <option value="DPP">📝 DPP / Practice Sheet</option>
-          <option value="Telegram">✈️ Telegram Link</option>
-          <option value="Website">🌐 Website Link</option>
+          <option value="Class Notes">📄 PDF / Class Notes</option>
+          <option value="DPP">📝 DPP</option>
+          <option value="Website">🌐 Link / Website</option>
+          <option value="Telegram">✈️ Telegram</option>
         </select>
       </div>
 
       <div id="directFileBox" class="form-group" style="display:none;">
-        <label>डिवाइस से PDF या Video चुनें</label>
+        <label>PDF या Video चुनें</label>
         <label class="file-drop">
           <input type="file" accept="application/pdf,video/*" onchange="handleDirectFileSelect(this)">
-          📂 यहाँ क्लिक करके PDF या Video फाइल चुनें
+          📂 यहाँ क्लिक करके PDF या Video चुनें
         </label>
-        <div id="fileSelectedInfo" class="helper-note">4.5 MB तक की PDF/वीडियो सभी डिवाइस पर Live सिंक होंगी, और बड़ी वीडियो फाइलें इस डिवाइस पर तुरंत चलेंगी।</div>
+        <div id="fileSelectedInfo" class="helper-note">4.5 MB तक की फाइल Live सिंक होगी; बड़ी फाइलें इस डिवाइस पर चलेंगी।</div>
       </div>
 
       <div id="urlInputBox">
-        <div class="form-group"><label>लिंक का प्रकार (Source)</label>
+        <div class="form-group"><label>लिंक प्रकार</label>
           <select id="f_itype">
-            <option value="youtube">▶️ YouTube वीडियो (URL)</option>
-            <option value="telegram">✈️ Telegram लिंक (Channel / Post / Bot)</option>
-            <option value="website">🌐 Website URL (वेबसाइट लिंक)</option>
-            <option value="pdf">📄 Direct PDF लिंक</option>
-            <option value="drive">📁 Google Drive (वीडियो या PDF लिंक)</option>
-            <option value="mp4">🎬 Direct MP4 वीडियो लिंक</option>
+            <option value="pdf">📄 Direct PDF Link</option>
+            <option value="website">🌐 Direct Link / Website</option>
+            <option value="youtube">▶️ YouTube Video</option>
+            <option value="telegram">✈️ Telegram Link</option>
+            <option value="drive">📁 Google Drive</option>
+            <option value="mp4">🎬 Direct MP4 Video</option>
             <option value="local_pdf" style="display:none;">Direct PDF File</option>
             <option value="local_video" style="display:none;">Direct Video File</option>
           </select>
         </div>
-        <div class="form-group"><label>लिंक (URL) यहाँ पेस्ट करें</label><input id="f_iurl" placeholder="https://youtube.com/... या https://t.me/... या https://..."></div>
+        <div class="form-group"><label>Direct Link (PDF / URL)</label><input id="f_iurl" placeholder="https://... या https://stream.aryavidya.cc/"></div>
       </div>
     `;
   }
@@ -849,7 +942,7 @@ async function saveModal() {
       title,
       short: (document.getElementById('f_short').value.trim() || 'PW').toUpperCase(),
       color: '#7c3aed',
-      desc: document.getElementById('f_desc').value.trim() || 'PW Study Material & Lectures',
+      desc: document.getElementById('f_desc').value.trim() || 'Study Material & Lectures',
       cat: document.getElementById('f_cat').value,
       telegramUrl: document.getElementById('f_tg').value.trim(),
       websiteUrl: document.getElementById('f_web').value.trim(),
@@ -861,6 +954,7 @@ async function saveModal() {
   } else if (state.view === 'items') {
     const mode = document.getElementById('f_addmode').value;
     const title = document.getElementById('f_ititle').value.trim();
+    const fileName = (document.getElementById('f_ifilename')?.value || '').trim();
     if (!title) return alert('टाइटल लिखना ज़रूरी है!');
 
     const hub = hubs.find(h => h.id === state.hubId);
@@ -869,38 +963,35 @@ async function saveModal() {
 
     if (mode === 'file') {
       if (!pendingLocalFile) return alert('कृपया पहले कोई PDF या Video फाइल चुनें!');
+      const finalFileName = fileName || pendingLocalFile.file.name;
       if (pendingLocalFile.isLargeLocal) {
         await saveLargeFileToIDB(newId, pendingLocalFile.file);
         hub.items.unshift({
-          id: newId,
-          title,
+          id: newId, title, fileName: finalFileName,
           subject: document.getElementById('f_isubject').value,
           kind: document.getElementById('f_ikind').value,
-          type: pendingLocalFile.type,
-          url: 'idb://local',
+          type: pendingLocalFile.type, url: 'idb://local',
           date: new Date().toLocaleDateString('hi-IN')
         });
       } else {
         hub.items.unshift({
-          id: newId,
-          title,
+          id: newId, title, fileName: finalFileName,
           subject: document.getElementById('f_isubject').value,
           kind: document.getElementById('f_ikind').value,
-          type: pendingLocalFile.type,
-          url: pendingLocalFile.dataUrl,
+          type: pendingLocalFile.type, url: pendingLocalFile.dataUrl,
           date: new Date().toLocaleDateString('hi-IN')
         });
       }
     } else {
       const url = document.getElementById('f_iurl').value.trim();
       if (!url) return alert('लिंक (URL) भरना ज़रूरी है!');
+      const selectedType = document.getElementById('f_itype').value;
+      const inferredName = fileName || (selectedType === 'pdf' ? url.split('/').pop().split('?')[0] : '');
       hub.items.unshift({
-        id: newId,
-        title,
+        id: newId, title, fileName: inferredName,
         subject: document.getElementById('f_isubject').value,
         kind: document.getElementById('f_ikind').value,
-        type: document.getElementById('f_itype').value,
-        url,
+        type: selectedType, url,
         date: new Date().toLocaleDateString('hi-IN')
       });
     }
