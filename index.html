@@ -441,6 +441,51 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px}
  text-align:left;
 }
 
+/* S1, S2, S3, S4, S5 Quick Buttons Strip */
+.s-links-strip{
+ display:flex;
+ flex-wrap:wrap;
+ gap:6px;
+ margin-top:8px;
+ padding-top:8px;
+ border-top:1px dashed var(--line);
+}
+.s-chip-btn{
+ display:inline-flex;
+ align-items:center;
+ gap:4px;
+ padding:5px 10px;
+ border-radius:9px;
+ border:1px solid var(--cyan);
+ background:var(--panel-2);
+ color:var(--cyan);
+ font-size:11.5px;
+ font-weight:800;
+ text-decoration:none;
+ transition:background .15s, transform .15s;
+}
+.s-chip-btn:hover{background:rgba(85,216,255,0.15);transform:translateY(-1px)}
+
+.s-edit-row{
+ display:grid;
+ grid-template-columns:1fr 1.6fr auto;
+ gap:6px;
+ align-items:center;
+ margin-bottom:7px;
+}
+@media(max-width:520px){
+ .s-edit-row{grid-template-columns:1fr 1fr auto}
+}
+.s-edit-row input{
+ padding:8px 10px;
+ border-radius:9px;
+ border:1px solid var(--line);
+ background:var(--panel-2);
+ color:var(--text);
+ font-size:12px;
+ width:100%;
+}
+
 .card-top{
  display:flex;
  flex-direction:row;
@@ -824,7 +869,7 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
  <section id="reportSection" style="display:none"></section>
 </main>
 
-<footer id="mainFooter">VIKRANT STUDY • ALL APP ONE ADMIN LOCK</footer>
+<footer id="mainFooter">VIKRANT STUDY • ALL APP ONE ADMIN LOCK • File: <code>vikrant-study-updated.html</code></footer>
 
 <nav class="bottom" aria-label="मुख्य नेविगेशन">
  <button class="active" id="navBatches" type="button" onclick="filter='all';switchSection('batches')"><b>⌂</b>सभी बैच</button>
@@ -1092,6 +1137,7 @@ const FIREBASE_DB_URL = "https://vikrant-study--portal-default-rtdb.firebaseio.c
 const VS_PLAYER_BASE = "https://vikrant440.github.io/VP-Player/";
 const SEVA_CENTER_URL = "https://vikrant440.github.io/Vikrant-Digital-Seva-Center/";
 const TRAIN_RADAR_URL = "https://trainradar.co.in/";
+const LAST_DETAIL_FILE_NAME = "vikrant-study-updated.html";
 
 /* Exact Existing Storage Keys Preserved — Zero Data Loss */
 const OWNER_PIN_KEY = "vs_owner_pin_secure_v1";
@@ -1201,6 +1247,19 @@ const defaultBatches = [
  { slug:"study-iq", htmlFile:"study-iq.html", isFree:false, hiddenByAdmin:false, telegramUrl:"", youtubeUrl:"", driveUrl:"https://drive.google.com/drive/", notes:"", logoUrl:"", name:"Study IQ", category:"Government Exams", desc:"स्टडी IQ तैयारी", initial:"IQ", items:[] },
  { slug:"unacademy", htmlFile:"unacademy.html", isFree:false, hiddenByAdmin:false, telegramUrl:"", youtubeUrl:"", driveUrl:"https://drive.google.com/drive/", notes:"", logoUrl:"", name:"Unacademy", category:"JEE / NEET", desc:"अनएकेडमी बैच", initial:"UA", items:[] }
 ];
+
+/* Default S1, S2, S3, S4, S5 buttons helper for every app */
+function ensureSLinks(b){
+ if (Array.isArray(b.sLinks) && b.sLinks.length) return b.sLinks;
+ b.sLinks = [
+  { label: "S1", url: getBatchHtmlFile(b) },
+  { label: "S2", url: safeUrl(b.driveUrl) || "" },
+  { label: "S3", url: safeUrl(b.telegramUrl) || "" },
+  { label: "S4", url: safeUrl(b.youtubeUrl) || "" },
+  { label: "S5", url: "" }
+ ];
+ return b.sLinks;
+}
 
 let isOwner = localStorage.getItem(OWNER_STATE_KEY) === "true";
 let studentName = (localStorage.getItem(STUDENT_NAME_KEY) || "").trim();
@@ -1362,7 +1421,7 @@ function submitDirectAdd(e){
 }
 
 function downloadFullAppReadme(){
- const txt = `# VIKRANT STUDY — All-in-One Learning Hub\n\n- **Vikrant Digital Seva Center:** ${SEVA_CENTER_URL}\n- **TrainRadar:** ${TRAIN_RADAR_URL}`;
+ const txt = `# VIKRANT STUDY — All-in-One Learning Hub\n\n- **Last Detail File:** ${LAST_DETAIL_FILE_NAME}\n- **Vikrant Digital Seva Center:** ${SEVA_CENTER_URL}\n- **TrainRadar:** ${TRAIN_RADAR_URL}`;
  const a = document.createElement("a");
  a.href = URL.createObjectURL(new Blob([txt], { type:"text/markdown;charset=utf-8" }));
  a.download = "README.md"; a.click();
@@ -1772,7 +1831,15 @@ async function syncFromFirebase(){
     Object.keys(data.batches).forEach(slug => {
      const fbB = data.batches[slug];
      if (fbB && fbB.name) {
-      bMap.set(slug, { ...fbB, slug, htmlFile:getBatchHtmlFile(fbB), isFree:Boolean(fbB.isFree), hiddenByAdmin:Boolean(fbB.hiddenByAdmin), items:Array.isArray(fbB.items)?fbB.items:[] });
+      bMap.set(slug, {
+       ...fbB,
+       slug,
+       htmlFile: getBatchHtmlFile(fbB),
+       isFree: Boolean(fbB.isFree),
+       hiddenByAdmin: Boolean(fbB.hiddenByAdmin),
+       items: slug === "unacademy" ? [] : (Array.isArray(fbB.items) ? fbB.items : []),
+       sLinks: Array.isArray(fbB.sLinks) ? fbB.sLinks : undefined
+      });
      }
     });
     batches = Array.from(bMap.values());
@@ -1835,7 +1902,9 @@ function updateOwnerUI(){
  if (aqBar) aqBar.style.display = (isOwner && currentSection === "batches") ? "block" : "none";
  applyToolbarVisibility();
  applyQuickLinksVisibility();
- footer.innerHTML = isOwner ? `VIKRANT STUDY • <b>Admin मोड अनलॉक है</b> — ▲/▼ से ऐप ऊपर-नीचे करें, एडिट व डिलीट करें।` : `VIKRANT STUDY • All-in-One Learning Hub`;
+ footer.innerHTML = isOwner
+  ? `VIKRANT STUDY • <b>Admin मोड अनलॉक है</b> — ▲/▼ से ऐप ऊपर-नीचे करें, S1–S5 व अधिक लिंक जोड़ें। • File: <code>${LAST_DETAIL_FILE_NAME}</code>`
+  : `VIKRANT STUDY • All-in-One Learning Hub • File: <code>${LAST_DETAIL_FILE_NAME}</code>`;
 }
 function toggleOwnerMode(){
  if (isOwner) {
@@ -1862,10 +1931,13 @@ function toggleOwnerMode(){
 /* Data Load */
 function loadData(){
  const bMap = new Map();
- defaultBatches.forEach(b => bMap.set(b.slug, { ...b, htmlFile:getBatchHtmlFile(b), isFree:Boolean(b.isFree), hiddenByAdmin:Boolean(b.hiddenByAdmin), items:b.items||[] }));
+ defaultBatches.forEach(b => bMap.set(b.slug, { ...b, htmlFile:getBatchHtmlFile(b), isFree:Boolean(b.isFree), hiddenByAdmin:Boolean(b.hiddenByAdmin), items:b.slug === "unacademy" ? [] : (b.items||[]) }));
  const localB = JSON.parse(localStorage.getItem(LOCAL_BATCHES_KEY) || "{}");
- Object.keys(localB).forEach(slug => bMap.set(slug, { ...localB[slug], htmlFile:getBatchHtmlFile(localB[slug]), isFree:Boolean(localB[slug].isFree), hiddenByAdmin:Boolean(localB[slug].hiddenByAdmin), items:localB[slug].items||[] }));
+ Object.keys(localB).forEach(slug => bMap.set(slug, { ...localB[slug], htmlFile:getBatchHtmlFile(localB[slug]), isFree:Boolean(localB[slug].isFree), hiddenByAdmin:Boolean(localB[slug].hiddenByAdmin), items:slug === "unacademy" ? [] : (localB[slug].items||[]) }));
  batches = Array.from(bMap.values());
+ /* Ensure Unacademy inside files are always cleared without touching other data */
+ const ua = batches.find(x => x.slug === "unacademy");
+ if (ua) { ua.items = []; }
  applySavedAppOrder();
  const savedLocalBooks = JSON.parse(localStorage.getItem(LOCAL_BOOKS_KEY) || "null");
  allBooks = Array.isArray(savedLocalBooks) ? savedLocalBooks : defaultOnePlaceBooks;
@@ -1930,12 +2002,17 @@ function render(){
  if (!isOwner) {
   cardsEl.innerHTML = filtered.map(b => {
    const htmlPath = getBatchHtmlFile(b);
+   const sLinks = ensureSLinks(b).filter(s => s && s.url && safeUrl(s.url));
+   const sRow = sLinks.length
+    ? `<div class="s-links-strip">${sLinks.map(s => `<a class="s-chip-btn" href="${esc(safeUrl(s.url))}" ${safeUrl(s.url).startsWith("http")?'target="_blank" rel="noopener"':''}>${esc(s.label)}</a>`).join("")}</div>`
+    : "";
    return `
    <article class="card">
     <a class="user-app-row" href="${esc(htmlPath)}" title="${esc(b.name)}">
      <div class="avatar">${renderBatchAvatar(b)}</div>
      <div class="app-title">${esc(b.name)}</div>
     </a>
+    ${sRow}
    </article>`;
   }).join("");
  } else {
@@ -1945,6 +2022,10 @@ function render(){
    const fullIdx = batches.findIndex(x => x.slug === b.slug);
    const isFirst = fullIdx <= 0;
    const isLast = fullIdx >= batches.length - 1;
+   const sLinks = ensureSLinks(b).filter(s => s && s.url && safeUrl(s.url));
+   const sRow = sLinks.length
+    ? `<div class="s-links-strip">${sLinks.map(s => `<a class="s-chip-btn" href="${esc(safeUrl(s.url))}" ${safeUrl(s.url).startsWith("http")?'target="_blank" rel="noopener"':''}>${esc(s.label)}</a>`).join("")}</div>`
+    : "";
    return `
    <article class="card ${isHidden ? 'is-hidden-folder' : ''}">
     <div class="card-top">
@@ -1961,6 +2042,7 @@ function render(){
       <a class="arrow" title="खोलें" href="${esc(htmlPath)}">›</a>
      </div>
     </div>
+    ${sRow}
    </article>`;
   }).join("");
  }
@@ -2012,7 +2094,7 @@ function renderOnePlaceBooks(q){
   </div></div>`;
 }
 
-/* Posts / Directory — Hide all app names list from normal users, show only to Admin */
+/* Posts / Directory */
 function renderDirectory(q){
  const list = batches.filter(b => (isOwner || (!b.hiddenByAdmin && !isAdminOnlyItem(b.slug || b.name))) && (`${b.name} ${getBatchHtmlFile(b)} ${b.category}`).toLowerCase().includes(q));
  const filteredDF = directFiles.filter(f => {
@@ -2102,7 +2184,7 @@ document.getElementById("filters").addEventListener("click", e => {
  render();
 });
 
-/* Batch CRUD (Admin) */
+/* Batch CRUD + S1, S2, S3, S4, S5... Editor (Admin) */
 function openNewBatchModal(){ if (isOwner) document.getElementById("newBatchOverlay").style.display = "block"; }
 function closeNewBatchModal(){ document.getElementById("newBatchOverlay").style.display = "none"; }
 function createNewBatch(e){
@@ -2123,9 +2205,29 @@ function createNewBatch(e){
   name, category:document.getElementById("nbCat").value, desc:document.getElementById("nbDesc").value.trim(),
   initial:name.slice(0,3).toUpperCase(), items:[]
  };
+ ensureSLinks(newBatch);
  batches.push(newBatch); saveAppOrder(); saveBatchLocally(newBatch);
  document.getElementById("newBatchForm").reset(); closeNewBatchModal(); render();
 }
+
+function addSLinkRowInEdit(slug){
+ const b = batches.find(x => x.slug === slug);
+ if (!b) return;
+ const sLinks = ensureSLinks(b);
+ const nextNum = sLinks.length + 1;
+ sLinks.push({ label: `S${nextNum}`, url: "" });
+ saveBatchLocally(b);
+ openBatch(slug);
+}
+function removeSLinkRowInEdit(slug, idx){
+ const b = batches.find(x => x.slug === slug);
+ if (!b) return;
+ const sLinks = ensureSLinks(b);
+ sLinks.splice(idx, 1);
+ saveBatchLocally(b);
+ openBatch(slug);
+}
+
 function updateBatchHtmlFile(e, slug){
  e.preventDefault();
  if (!isOwner) return;
@@ -2142,8 +2244,19 @@ function updateBatchHtmlFile(e, slug){
  b.readmeContent = document.getElementById("editReadmePath").value.trim();
  b.notes = document.getElementById("editNotesPath").value.trim();
  b.logoUrl = safeUrl(document.getElementById("editLogoPath").value.trim());
+
+ /* Read all S1, S2, S3, S4, S5... rows */
+ const rows = document.querySelectorAll("#sLinksEditorWrap .s-edit-row");
+ const updatedS = [];
+ rows.forEach((row, i) => {
+  const lbl = (row.querySelector(".s-lbl-inp")?.value || `S${i+1}`).trim();
+  const rawU = (row.querySelector(".s-url-inp")?.value || "").trim();
+  updatedS.push({ label: lbl || `S${i+1}`, url: safeUrl(rawU) || rawU });
+ });
+ b.sLinks = updatedS;
+
  saveBatchLocally(b); openBatch(slug); render();
- alert("बदलाव सेव हो गए!");
+ alert("बदलाव और सभी S1–S5+ लिंक सेव हो गए!");
 }
 function openBatch(slug){
  if (!isOwner) return;
@@ -2151,10 +2264,27 @@ function openBatch(slug){
  if (!b) return;
  activeBatchSlug = slug;
  const htmlPath = getBatchHtmlFile(b);
+ const sLinks = ensureSLinks(b);
+ const sRowsHtml = sLinks.map((s, idx) => `
+  <div class="s-edit-row">
+   <input class="s-lbl-inp" type="text" value="${esc(s.label)}" placeholder="S${idx+1} नाम">
+   <input class="s-url-inp" type="text" value="${esc(s.url)}" placeholder="लिंक (https://... या file.html)">
+   <button type="button" class="badge-btn badge-del" onclick="removeSLinkRowInEdit('${esc(b.slug)}', ${idx})">✕</button>
+  </div>`).join("");
+
  document.getElementById("detailModal").innerHTML = `<div class="modal-body">
   <div class="modalhead"><h3>👑 एडिट: ${esc(b.name)}</h3><button class="close" onclick="closeBatch()">✕</button></div>
   <form onsubmit="updateBatchHtmlFile(event,'${esc(b.slug)}')" class="quick-add-box">
    <div class="field"><label>ऐप / बैच नाम</label><input id="editBatchName" value="${esc(b.name)}" required></div>
+
+   <div class="pdf-below-video-box" style="border-color:var(--cyan);margin-bottom:10px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+     <b style="color:var(--cyan);font-size:12.5px">🔗 S Button Names &amp; Links (S1, S2, S3, S4, S5...)</b>
+     <button type="button" class="emerald-btn" style="padding:6px 10px;font-size:11.5px" onclick="addSLinkRowInEdit('${esc(b.slug)}')">＋ S बटन जोड़ें (S${sLinks.length+1})</button>
+    </div>
+    <div id="sLinksEditorWrap">${sRowsHtml}</div>
+   </div>
+
    <div class="quick-grid">
     <div class="field" style="margin:0"><label>Hide / Show</label><select id="editHiddenByAdmin"><option value="false" ${!b.hiddenByAdmin?"selected":""}>👁️ दिखाएँ</option><option value="true" ${b.hiddenByAdmin?"selected":""}>🙈 छिपाएँ</option></select></div>
     <div class="field" style="margin:0"><label>प्रकार</label><select id="editIsFree"><option value="true" ${b.isFree?"selected":""}>🆓 फ्री</option><option value="false" ${!b.isFree?"selected":""}>📘 रेगुलर</option></select></div>
@@ -2191,6 +2321,7 @@ function adminQuickAddFolderLink(e){
  const slug = toSlug(name);
  if (batches.some(b => b.slug === slug)) return alert("यह नाम पहले से मौजूद है!");
  const newBatch = { slug, htmlFile:slug+".html", isFree:true, hiddenByAdmin:false, telegramUrl:"", youtubeUrl:"", driveUrl:link, githubUrl:"", readmeActive:true, readmeContent:`# ${name}\n${link}`, notes:"", logoUrl:"", name, category, desc:link, initial:name.slice(0,3).toUpperCase(), items:[] };
+ ensureSLinks(newBatch);
  batches.unshift(newBatch); saveAppOrder(); saveBatchLocally(newBatch);
  e.target.reset(); render(); alert(`"${name}" जुड़ गया!`);
 }
