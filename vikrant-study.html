@@ -3,10 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#5b3df5">
+<meta name="theme-color" content="#0b1020">
 <title>VIKRANT STUDY | S1 & Category-Wise Learning Hub</title>
 <style>
 :root{
+  --bg:#080d1a;
+  --surface:#0f172a;
+  --surface-2:#162038;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --line:#263552;
+  --primary:#6366f1;
+  --primary-2:#8b5cf6;
+  --blue:#38bdf8;
+  --green:#10b981;
+  --pink:#f43f5e;
+  --amber:#f59e0b;
+  --shadow:0 8px 24px rgba(0,0,0,0.35);
+  --shadow-lg:0 18px 46px rgba(0,0,0,0.55);
+}
+
+/* Main / Light Theme */
+body[data-theme="light"]{
   --bg:#f4f6fc;
   --surface:#ffffff;
   --surface-2:#f8f9fe;
@@ -15,41 +33,67 @@
   --line:#e2e8f0;
   --primary:#5b3df5;
   --primary-2:#7c3aed;
-  --blue:#2563eb;
-  --green:#10b981;
-  --green-soft:#ecfdf5;
-  --pink:#f43f5e;
-  --amber:#f59e0b;
-  --cyan:#0ea5e9;
   --shadow:0 6px 20px rgba(18,24,43,0.06);
   --shadow-lg:0 16px 40px rgba(18,24,43,0.14);
 }
+/* Royal Dark Theme */
+body[data-theme="royal"]{
+  --bg:#12081d;
+  --surface:#1b0f2e;
+  --surface-2:#25163e;
+  --text:#faf5ff;
+  --muted:#c4b5fd;
+  --line:#442b6b;
+  --primary:#eab308;
+  --primary-2:#f59e0b;
+  --shadow:0 8px 26px rgba(0,0,0,0.45);
+  --shadow-lg:0 18px 48px rgba(0,0,0,0.65);
+}
+/* Emerald Dark Theme */
+body[data-theme="emerald"]{
+  --bg:#04120e;
+  --surface:#09211a;
+  --surface-2:#0f3026;
+  --text:#ecfdf5;
+  --muted:#6ee7b7;
+  --line:#1d5443;
+  --primary:#10b981;
+  --primary-2:#059669;
+  --shadow:0 8px 26px rgba(0,0,0,0.45);
+  --shadow-lg:0 18px 48px rgba(0,0,0,0.65);
+}
+
 *{box-sizing:border-box}
 body{
   margin:0;
-  padding-bottom:92px;
+  padding-bottom:96px;
   background:var(--bg);
   color:var(--text);
   font-family:Inter,system-ui,-apple-system,"Noto Sans Devanagari",Segoe UI,Roboto,Arial,sans-serif;
   min-height:100vh;
+  transition:background .25s ease, color .25s ease;
 }
 button,input,select,textarea{font:inherit}
 a{color:inherit;text-decoration:none}
 
-/* Hero Banner (Pic 1 Style) */
+/* Hero Banner */
 .hero-wrap{
-  max-width:1180px;
+  max-width:1200px;
   margin:0 auto;
   padding:14px 14px 0;
 }
 .hero{
-  background:linear-gradient(135deg,#4f46e5 0%,#6d28d9 52%,#7e22ce 100%);
+  background:linear-gradient(135deg,#3730a3 0%,#5b21b6 55%,#7e22ce 100%);
   border-radius:24px;
   padding:22px 20px 20px;
   color:#ffffff;
   position:relative;
   overflow:hidden;
-  box-shadow:0 14px 36px rgba(79,70,229,0.28);
+  box-shadow:0 14px 36px rgba(0,0,0,0.38);
+}
+body[data-theme="light"] .hero{
+  background:linear-gradient(135deg,#4f46e5 0%,#6d28d9 52%,#7e22ce 100%);
+  box-shadow:0 14px 36px rgba(79,70,229,0.25);
 }
 .hero::after{
   content:"";
@@ -74,19 +118,19 @@ a{color:inherit;text-decoration:none}
 }
 .hero-sub{
   margin:4px 0 0;
-  font-size:clamp(14px,2.8vw,17px);
+  font-size:clamp(13.5px,2.7vw,16.5px);
   font-weight:600;
   color:#eef2ff;
 }
 .hero-controls{
-  display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  display:flex;gap:7px;flex-wrap:wrap;align-items:center;
 }
 .hbtn{
   border:1px solid rgba(255,255,255,0.28);
-  background:rgba(255,255,255,0.16);
+  background:rgba(255,255,255,0.15);
   color:#fff;
   border-radius:12px;
-  padding:7px 12px;
+  padding:7px 11px;
   font-size:12px;
   font-weight:800;
   cursor:pointer;
@@ -105,50 +149,38 @@ a{color:inherit;text-decoration:none}
   margin:16px 0 14px;
 }
 .hstat{
-  background:rgba(255,255,255,0.13);
+  background:rgba(255,255,255,0.12);
   border:1px solid rgba(255,255,255,0.22);
   border-radius:14px;
   padding:10px 12px;
   backdrop-filter:blur(6px);
 }
 .hstat small{
-  display:block;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:0.5px;
-  color:#fde68a;
-  text-transform:uppercase;
+  display:block;font-size:10px;font-weight:800;letter-spacing:0.5px;
+  color:#fde68a;text-transform:uppercase;
 }
 .hstat b{
-  display:block;
-  font-size:clamp(13px,2.5vw,16px);
-  margin-top:3px;
-  color:#fff;
+  display:block;font-size:clamp(13px,2.5vw,16px);margin-top:3px;color:#fff;
 }
 .hero-actions{
   position:relative;z-index:1;
-  display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;
 }
 .hero-pill-btn{
-  border:0;
-  border-radius:14px;
-  padding:10px 16px;
-  font-size:13px;
-  font-weight:800;
-  cursor:pointer;
+  border:0;border-radius:12px;padding:9px 14px;font-size:12.5px;font-weight:800;cursor:pointer;
   display:inline-flex;align-items:center;gap:6px;
 }
 .hero-pill-btn.solid{background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.3)}
-.hero-pill-btn.ghost{background:transparent;color:#fff}
+.hero-pill-btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.18)}
 
 /* Main Container */
 main{
-  max-width:1180px;
+  max-width:1200px;
   margin:0 auto;
   padding:14px;
 }
 
-/* 3 Quick Stat Cards */
+/* 3 Quick Cards */
 .quick-cards{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -159,7 +191,7 @@ main{
   background:var(--surface);
   border:1px solid var(--line);
   border-radius:18px;
-  padding:14px 10px;
+  padding:13px 10px;
   text-align:center;
   box-shadow:var(--shadow);
   cursor:pointer;
@@ -168,18 +200,13 @@ main{
 .qcard:hover{transform:translateY(-2px);border-color:var(--primary)}
 .qcard.active{border:2px solid var(--primary)}
 .qicon{
-  width:46px;height:46px;
-  border-radius:14px;
-  margin:0 auto 8px;
-  display:grid;place-items:center;
-  color:#fff;
-  font-size:20px;
-  font-weight:900;
+  width:44px;height:44px;border-radius:13px;margin:0 auto 7px;
+  display:grid;place-items:center;color:#fff;font-size:19px;font-weight:900;
 }
 .qicon.all{background:linear-gradient(135deg,#4f46e5,#6366f1)}
 .qicon.live{background:linear-gradient(135deg,#059669,#10b981)}
 .qicon.saved{background:linear-gradient(135deg,#f97316,#ef4444)}
-.qcard b{font-size:13.5px;color:var(--text)}
+.qcard b{font-size:13px;color:var(--text)}
 
 /* Community Banner */
 .community-bar{
@@ -189,7 +216,7 @@ main{
   padding:12px 14px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   box-shadow:var(--shadow);
-  margin-bottom:16px;
+  margin-bottom:14px;
 }
 .comm-left{display:flex;align-items:center;gap:12px;min-width:0}
 .comm-icon{
@@ -197,77 +224,110 @@ main{
   background:linear-gradient(135deg,#0ea5e9,#2563eb);
   color:#fff;display:grid;place-items:center;font-size:19px;
 }
-.comm-left b{display:block;font-size:14.5px;color:var(--text)}
+.comm-left b{display:block;font-size:14px;color:var(--text)}
 .comm-left small{display:block;font-size:12px;color:var(--muted)}
 .join-btn{
   background:#2563eb;color:#fff;border:0;border-radius:12px;
-  padding:9px 18px;font-weight:800;font-size:13px;cursor:pointer;flex:none;
+  padding:9px 18px;font-weight:800;font-size:12.5px;cursor:pointer;flex:none;
 }
 
-/* Section Heading + Search + Chips */
+/* Section Head + Layout Switcher */
 .sec-head{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 10px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;margin:4px 0 10px;
 }
 .sec-head h2{
-  margin:0;font-size:17px;font-weight:900;color:var(--text);
+  margin:0;font-size:16.5px;font-weight:900;color:var(--text);
   display:flex;align-items:center;gap:6px;
 }
-.sec-count{
-  font-size:12px;font-weight:900;color:var(--primary);letter-spacing:0.4px;
+.layout-bar{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
 }
-.search-box{
-  position:relative;margin-bottom:12px;
-}
-.search-box input{
-  width:100%;
+.lbtn{
+  border:1px solid var(--line);
   background:var(--surface);
-  border:1.5px solid var(--line);
-  border-radius:16px;
-  padding:13px 16px 13px 42px;
-  font-size:14.5px;
-  color:var(--text);
-  outline:none;
-  box-shadow:var(--shadow);
+  color:var(--muted);
+  border-radius:10px;
+  padding:6px 11px;
+  font-size:11.5px;
+  font-weight:800;
+  cursor:pointer;
+}
+.lbtn.active{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#fff;
+}
+.sec-count{
+  font-size:12px;font-weight:900;color:var(--primary);letter-spacing:0.4px;margin-left:4px;
+}
+
+/* Search & Chips */
+.search-box{position:relative;margin-bottom:12px}
+.search-box input{
+  width:100%;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:16px;padding:12px 16px 12px 42px;font-size:14.5px;
+  color:var(--text);outline:none;box-shadow:var(--shadow);
 }
 .search-box input:focus{border-color:var(--primary)}
 .search-box .s-ico{
   position:absolute;left:14px;top:50%;transform:translateY(-50%);
   color:var(--muted);font-size:16px;pointer-events:none;
 }
-.chips{
-  display:flex;gap:8px;overflow:auto;padding-bottom:6px;margin-bottom:14px;
-}
+.chips{display:flex;gap:8px;overflow:auto;padding-bottom:6px;margin-bottom:14px}
 .chip{
-  white-space:nowrap;
-  background:var(--surface);
-  border:1px solid var(--line);
-  color:#334155;
-  border-radius:12px;
-  padding:8px 14px;
-  font-size:12.5px;
-  font-weight:800;
-  cursor:pointer;
-  box-shadow:0 2px 8px rgba(18,24,43,0.03);
+  white-space:nowrap;background:var(--surface);border:1px solid var(--line);
+  color:var(--muted);border-radius:12px;padding:8px 13px;font-size:12px;
+  font-weight:800;cursor:pointer;
 }
-.chip.active{
-  background:var(--primary);
-  border-color:var(--primary);
-  color:#fff;
-}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
 
-/* 3-Column Responsive Grid (Pic 1 Exact Style) */
-.grid{
+/* Admin Quick Add Bar */
+.admin-quick-bar{
+  background:var(--surface);
+  border:1.5px dashed var(--primary);
+  border-radius:16px;
+  padding:14px;
+  margin-bottom:14px;
+  display:none;
+}
+.admin-quick-bar.show{display:block}
+.aq-title{font-size:13px;font-weight:900;color:var(--primary);margin:0 0 10px}
+.aq-grid{
   display:grid;
   grid-template-columns:1fr;
-  gap:14px;
+  gap:8px;
 }
-@media(min-width:600px){
-  .grid{grid-template-columns:repeat(2,1fr)}
+@media(min-width:640px){
+  .aq-grid{grid-template-columns:1.2fr 1.5fr 1fr auto}
 }
-@media(min-width:920px){
-  .grid{grid-template-columns:repeat(3,1fr)}
+.aq-grid input,.aq-grid select{
+  width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--text);font-size:13px;outline:none;
 }
 
+/* Layouts: GRID (Multi per line) & LIST (One per line) */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(var(--cols, 3), 1fr);
+  gap:13px;
+}
+@media(max-width:900px){
+  .grid[data-layout="grid"]{
+    grid-template-columns:repeat(2, 1fr);
+  }
+}
+@media(max-width:560px){
+  .grid[data-layout="grid"]{
+    grid-template-columns:repeat(var(--mobile-cols, 1), 1fr);
+  }
+}
+.grid[data-layout="list"]{
+  grid-template-columns:1fr !important;
+  gap:10px;
+}
+
+/* App Card */
 .app-card{
   background:var(--surface);
   border:1px solid var(--line);
@@ -278,98 +338,113 @@ main{
   overflow:hidden;
   display:flex;
   flex-direction:column;
-  gap:11px;
-  transition:transform .16s ease, box-shadow .16s ease;
+  gap:10px;
+  transition:transform .15s ease, border-color .15s ease;
 }
 .app-card::before{
   content:"";
-  position:absolute;
-  top:0;left:0;right:0;height:4px;
+  position:absolute;top:0;left:0;right:0;height:4px;
   background:var(--accent, var(--primary));
 }
-.app-card:hover{
-  transform:translateY(-2px);
-  box-shadow:var(--shadow-lg);
+.app-card:hover{transform:translateY(-2px);border-color:var(--primary)}
+
+/* One Line List Mode Card Style */
+.grid[data-layout="list"] .app-card{
+  flex-direction:row;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  padding:12px 14px;
+  gap:12px;
 }
+.grid[data-layout="list"] .card-top{
+  width:auto;
+}
+.grid[data-layout="list"] .top-badges{
+  display:none;
+}
+.grid[data-layout="list"] .card-mid{
+  flex:1;
+  min-width:180px;
+}
+.grid[data-layout="list"] .card-actions{
+  width:auto;
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:0;
+}
+
 .card-top{
   display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
 }
 .app-logo{
-  width:52px;height:52px;border-radius:14px;overflow:hidden;flex:none;
+  width:50px;height:50px;border-radius:13px;overflow:hidden;flex:none;
   border:1px solid var(--line);background:#0f172a;display:grid;place-items:center;
 }
 .app-logo img{width:100%;height:100%;object-fit:cover;display:block}
 .top-badges{display:flex;align-items:center;gap:6px}
 .s1-pill{
   font-size:10.5px;font-weight:800;
-  color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;
+  color:#10b981;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);
   border-radius:999px;padding:3px 8px;display:inline-flex;align-items:center;gap:3px;
 }
 .heart-btn{
   border:0;background:transparent;font-size:18px;cursor:pointer;padding:2px 4px;line-height:1;
 }
 .card-mid h3{
-  margin:0 0 3px;font-size:16px;font-weight:900;color:var(--text);
+  margin:0 0 3px;font-size:15.5px;font-weight:900;color:var(--text);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .card-meta{
   display:flex;align-items:center;justify-content:space-between;gap:6px;
 }
 .card-cat{
-  font-size:12px;color:var(--muted);font-weight:600;
+  font-size:11.5px;color:var(--muted);font-weight:600;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .range-pill{
-  font-size:10.5px;font-weight:800;
+  font-size:10px;font-weight:800;
   padding:2px 7px;border-radius:7px;flex:none;
-  background:var(--pill-bg,#eef2ff);color:var(--pill-fg,#4f46e5);
+  background:rgba(99,102,241,0.18);color:var(--primary);
 }
 .card-desc{
-  margin:4px 0 0;font-size:11.5px;color:#475569;
+  margin:3px 0 0;font-size:11.5px;color:var(--muted);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .card-actions{
   display:grid;
   grid-template-columns:1fr 1fr auto;
-  gap:8px;
+  gap:7px;
   align-items:center;
   margin-top:auto;
 }
 .btn-s1{
   background:var(--primary);color:#fff;border:0;border-radius:10px;
-  padding:8px 10px;font-size:12.5px;font-weight:800;cursor:pointer;
+  padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;gap:4px;
 }
 .btn-s2{
-  background:#f8fafc;color:#1e293b;border:1px solid var(--line);border-radius:10px;
-  padding:8px 10px;font-size:12.5px;font-weight:800;cursor:pointer;
+  background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;
+  padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;gap:4px;
 }
 .btn-more{
-  background:#f8fafc;color:#334155;border:1px solid var(--line);border-radius:10px;
-  padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;
-  white-space:nowrap;
+  background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;
+  padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;
 }
-.btn-s1:hover{background:#4338ca}
-.btn-s2:hover,.btn-more:hover{background:#eef2ff;border-color:#c7d2fe}
+.btn-del{
+  background:rgba(244,63,94,0.14);color:#fb7185;border:1px solid rgba(244,63,94,0.35);
+  border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;
+}
 
-/* Floating Bottom Navigation (Pic 1 Style) */
+/* Bottom Navigation */
 .bottom-nav{
-  position:fixed;
-  bottom:12px;
-  left:50%;
-  transform:translateX(-50%);
-  z-index:20;
-  width:min(540px, calc(100% - 24px));
-  background:rgba(255,255,255,0.95);
-  border:1px solid var(--line);
-  border-radius:22px;
-  padding:6px;
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:4px;
-  box-shadow:0 12px 34px rgba(18,24,43,0.16);
-  backdrop-filter:blur(12px);
+  position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:20;
+  width:min(560px, calc(100% - 24px));
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;
+  padding:6px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+  box-shadow:0 12px 34px rgba(0,0,0,0.35);
 }
 .bnav-btn{
   border:0;background:transparent;color:var(--muted);
@@ -377,12 +452,12 @@ main{
   display:flex;flex-direction:column;align-items:center;gap:2px;
 }
 .bnav-btn span{font-size:17px;line-height:1}
-.bnav-btn.active{background:#eef2ff;color:var(--primary)}
+.bnav-btn.active{background:rgba(99,102,241,0.18);color:var(--primary)}
 
 /* Modals */
 .overlay{
   display:none;position:fixed;inset:0;z-index:50;
-  background:rgba(15,23,42,0.62);backdrop-filter:blur(6px);
+  background:rgba(2,6,23,0.75);backdrop-filter:blur(6px);
   padding:16px;overflow:auto;
 }
 .modal{
@@ -396,17 +471,17 @@ main{
 }
 .modal-head h3{margin:0;font-size:17px;font-weight:900}
 .close-btn{
-  border:1px solid var(--line);background:#f8fafc;color:#334155;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--text);
   border-radius:10px;width:34px;height:34px;font-weight:900;cursor:pointer;
 }
 .modal-body{padding:18px}
 .field{margin-bottom:12px}
-.field label{display:block;font-size:12px;font-weight:800;color:#334155;margin-bottom:5px}
+.field label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:5px}
 .field input,.field select,.field textarea{
   width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);
-  background:#f8fafc;color:var(--text);font-size:14px;outline:none;
+  background:var(--surface-2);color:var(--text);font-size:14px;outline:none;
 }
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary)}
 .grid-2{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:500px){.grid-2{grid-template-columns:1fr 1fr}}
 .primary-btn{
@@ -415,37 +490,45 @@ main{
   display:inline-flex;align-items:center;gap:6px;
 }
 .secondary-btn{
-  background:#f1f5f9;color:#1e293b;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:12px;
   padding:10px 16px;font-weight:800;font-size:13.5px;cursor:pointer;
 }
 .danger-btn{
-  background:#fef2f2;color:#dc2626;border:1px solid #fecaca;border-radius:12px;
+  background:rgba(244,63,94,0.16);color:#fb7185;border:1px solid rgba(244,63,94,0.4);border-radius:12px;
   padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer;
 }
 .readme-pre{
-  background:#f8fafc;border:1px solid var(--line);border-radius:12px;
-  padding:12px;white-space:pre-wrap;font-size:13px;line-height:1.6;color:#1e293b;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
+  padding:12px;white-space:pre-wrap;font-size:13px;line-height:1.6;color:var(--text);
   max-height:240px;overflow:auto;
 }
-.detail-links{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.theme-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;
+}
+.theme-opt{
+  border:1.5px solid var(--line);background:var(--surface-2);color:var(--text);
+  border-radius:14px;padding:12px;font-weight:800;cursor:pointer;text-align:left;
+}
+.theme-opt.active{border-color:var(--primary);box-shadow:0 0 0 2px rgba(99,102,241,0.3)}
 .empty{
   grid-column:1/-1;background:var(--surface);border:1px dashed var(--line);
   border-radius:18px;padding:34px 16px;text-align:center;color:var(--muted);font-weight:700;
 }
 </style>
 </head>
-<body>
+<body data-theme="dark">
 
-<!-- Hero Banner (Pic 1 Style) -->
+<!-- Hero Banner -->
 <div class="hero-wrap">
   <section class="hero">
     <div class="hero-top">
       <div>
         <h1 class="hero-title">VIKRANT STUDY</h1>
-        <p class="hero-sub">S1 &amp; Category Wise. All Apps, Books &amp; Direct Links</p>
+        <p class="hero-sub">S1 &amp; Category Wise • Dark &amp; Main Theme • One-Line / Multi-File View</p>
       </div>
       <div class="hero-controls">
-        <button class="hbtn" type="button" onclick="openAddAppModal()">＋ Add Link / App</button>
+        <button class="hbtn" type="button" onclick="openCustomizeModal()">🎨 Theme / Customize</button>
+        <button class="hbtn" type="button" onclick="openAddAppModal()">＋ Add Folder / Link</button>
         <button class="hbtn" type="button" onclick="downloadReadme()">📘 README.md</button>
         <button class="hbtn" id="adminBtn" type="button" onclick="toggleAdminLock()">🔒 Admin</button>
       </div>
@@ -461,8 +544,8 @@ main{
         <b id="statCats">0 Categories</b>
       </div>
       <div class="hstat">
-        <small>NO KEY</small>
-        <b>1-Tap Direct Open</b>
+        <small>LAYOUT &amp; THEME</small>
+        <b id="statTheme">Dark • Multi</b>
       </div>
     </div>
 
@@ -502,33 +585,97 @@ main{
     <a class="join-btn" href="https://t.me/" target="_blank" rel="noopener">JOIN</a>
   </div>
 
-  <!-- Category Header & Search -->
+  <!-- Admin Direct Folder Name & Link Add Bar -->
+  <section class="admin-quick-bar" id="adminQuickBar">
+    <p class="aq-title">👑 Admin Direct Folder Name &amp; Link Add (तुरंत जोड़ें):</p>
+    <form class="aq-grid" onsubmit="quickAddFolder(event)">
+      <input id="aqName" required placeholder="Folder / App Name (जैसे: SSC Notes)">
+      <input id="aqLink" required placeholder="Direct Link (https://... या file.html)">
+      <select id="aqCat">
+        <option>Portals &amp; Seva</option>
+        <option>UPSC / BPSC</option>
+        <option>SSC / Govt / Railway</option>
+        <option>Boards &amp; School</option>
+        <option>Lucent Books</option>
+        <option>JEE / NEET &amp; Defence</option>
+        <option>Other</option>
+      </select>
+      <button class="primary-btn" type="submit" style="justify-content:center">＋ Add Direct</button>
+    </form>
+  </section>
+
+  <!-- Section Header + One Line / Multi-File Switcher -->
   <div class="sec-head">
     <h2>✨ Category-Wise Platforms</h2>
-    <span class="sec-count"><span id="visibleCount">0</span> APPS</span>
+    <div class="layout-bar">
+      <button class="lbtn" id="layList" type="button" onclick="setLayout('list')">☰ 1 Line (One File)</button>
+      <button class="lbtn" id="layGrid2" type="button" onclick="setLayout('grid', 2)">▦ 2 in Line</button>
+      <button class="lbtn active" id="layGrid3" type="button" onclick="setLayout('grid', 3)">⊞ 3 in Line (Multi)</button>
+      <span class="sec-count"><span id="visibleCount">0</span> APPS</span>
+    </div>
   </div>
 
   <div class="search-box">
     <span class="s-ico">🔍</span>
-    <input id="searchInput" type="search" placeholder="Search Vikrant Study, Seva Center, TrainRadar, UPSC, BPSC, Lucent, PW..." oninput="render()">
+    <input id="searchInput" type="search" placeholder="Search Seva Center, TrainRadar, UPSC, BPSC, Lucent, PW..." oninput="render()">
   </div>
 
-  <!-- Category Filter Chips -->
+  <!-- Category Chips -->
   <div class="chips" id="catChips"></div>
 
-  <!-- 3-Column App Cards Grid -->
-  <section class="grid" id="appGrid"></section>
+  <!-- App Cards Grid / List -->
+  <section class="grid" id="appGrid" data-layout="grid"></section>
 </main>
 
 <!-- Floating Bottom Navigation -->
 <nav class="bottom-nav" aria-label="Bottom Navigation">
   <button class="bnav-btn active" id="bnHome" type="button" onclick="setViewMode('all')"><span>⌂</span>HOME</button>
   <button class="bnav-btn" id="bnSaved" type="button" onclick="setViewMode('saved')"><span>♡</span>SAVED (<span id="bnSavedCount">0</span>)</button>
-  <button class="bnav-btn" id="bnLinks" type="button" onclick="openAddAppModal()"><span>＋</span>ADD LINK</button>
-  <button class="bnav-btn" id="bnTg" type="button" onclick="window.open('https://t.me/','_blank')"><span>✈️</span>TELEGRAM</button>
+  <button class="bnav-btn" id="bnCust" type="button" onclick="openCustomizeModal()"><span>🎨</span>CUSTOMIZE</button>
+  <button class="bnav-btn" id="bnAdd" type="button" onclick="openAddAppModal()"><span>＋</span>ADD LINK</button>
 </nav>
 
-<!-- App Detail + README + Admin Edit Modal -->
+<!-- Customize Modal (Theme + One Line / Multi-File + User Customizations) -->
+<div class="overlay" id="customizeOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>🎨 App Customize (Theme &amp; Layout)</h3>
+      <button class="close-btn" type="button" onclick="closeModal('customizeOverlay')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>1. Theme चुनें (Dark Theme &amp; Main Theme):</label>
+        <div class="theme-grid">
+          <button type="button" class="theme-opt" data-t="dark" onclick="setTheme('dark')">🌙 Dark Theme (Default)</button>
+          <button type="button" class="theme-opt" data-t="light" onclick="setTheme('light')">☀️ Main Theme (Clean Light)</button>
+          <button type="button" class="theme-opt" data-t="royal" onclick="setTheme('royal')">👑 Royal Dark Gold</button>
+          <button type="button" class="theme-opt" data-t="emerald" onclick="setTheme('emerald')">🌿 Emerald Dark</button>
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label>2. File / Folder Show Mode (One Line या Multi-File):</label>
+        <div class="theme-grid">
+          <button type="button" class="theme-opt" onclick="setLayout('list');closeModal('customizeOverlay')">☰ One Line (1 File per Row)</button>
+          <button type="button" class="theme-opt" onclick="setLayout('grid', 2);closeModal('customizeOverlay')">▦ Multi-File (2 per Row)</button>
+          <button type="button" class="theme-opt" onclick="setLayout('grid', 3);closeModal('customizeOverlay')">⊞ Multi-File (3 per Row)</button>
+          <button type="button" class="theme-opt" onclick="setLayout('grid', 4);closeModal('customizeOverlay')">▤ Compact (4 per Row)</button>
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label>3. Mobile Screen पर एक लाइन में कितने Card दिखें:</label>
+        <select id="mobileColsSelect" onchange="setMobileCols(this.value)">
+          <option value="1">1 Card per Line (Full Width)</option>
+          <option value="2">2 Cards per Line (Compact Multi-File)</option>
+        </select>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:14px">
+        <button class="primary-btn" type="button" onclick="closeModal('customizeOverlay')">✓ Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- App Detail + README + Admin Edit/Remove Modal -->
 <div class="overlay" id="detailOverlay">
   <div class="modal">
     <div class="modal-head">
@@ -539,18 +686,18 @@ main{
   </div>
 </div>
 
-<!-- Add New App / Direct Link Modal -->
+<!-- Add New Folder / Direct Link Modal (Admin) -->
 <div class="overlay" id="addOverlay">
   <div class="modal">
     <div class="modal-head">
-      <h3>＋ नया App / Direct Link जोड़ें</h3>
+      <h3>＋ नया Folder / Direct Link जोड़ें (Admin)</h3>
       <button class="close-btn" type="button" onclick="closeModal('addOverlay')">✕</button>
     </div>
     <div class="modal-body">
       <form onsubmit="saveNewApp(event)">
         <div class="grid-2">
           <div class="field">
-            <label>App / Portal का नाम *</label>
+            <label>Folder / App का नाम *</label>
             <input id="newTitle" required placeholder="जैसे: SSC Notes Portal">
           </div>
           <div class="field">
@@ -582,7 +729,7 @@ main{
             <input id="newRange" placeholder="S1-S5" value="S1-S2">
           </div>
           <div class="field">
-            <label>Short Extra Count (जैसे: +5)</label>
+            <label>Extra Count (जैसे: +5)</label>
             <input id="newExtra" placeholder="+3" value="+2">
           </div>
         </div>
@@ -596,7 +743,7 @@ main{
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
           <button class="secondary-btn" type="button" onclick="closeModal('addOverlay')">बंद करें</button>
-          <button class="primary-btn" type="submit">✓ Save &amp; Add App</button>
+          <button class="primary-btn" type="submit">✓ Save &amp; Add Folder</button>
         </div>
       </form>
     </div>
@@ -606,7 +753,6 @@ main{
 <script>
 "use strict";
 
-/* SVG App Icon Generator */
 function makeIcon(label, bg1, bg2, accent){
   const clean = String(label || "VS").replace(/[<>&"]/g,"");
   const words = clean.split(/\s+/).filter(Boolean);
@@ -632,189 +778,190 @@ function makeIcon(label, bg1, bg2, accent){
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
 
-/* All Apps from Pic 2, 3, 4 + TrainRadar */
+/* Note: "vikrant-study" folder removed as requested; all other folders preserved */
 const DEFAULT_APPS = [
-  {
-    id:"vikrant-study", name:"VIKRANT STUDY", category:"Portals & Seva", range:"S1-S12", extra:"+10",
-    s1:"vikrant-study.html", s2:"https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS",
-    desc:"KGS PDF, Telegram Bot Classes, 1DM Download ON, PW Mind Map और Direct Google Drive",
-    accent:"#5b3df5", pillBg:"#eef2ff", pillFg:"#4f46e5", c1:"#0b192c", c2:"#1e1136", ca:"#55d8ff", live:true,
-    readme:"# 1. VIKRANT STUDY\n- All-in-One Learning Hub\n- KGS PDF, Gyan Bindu, PW Mind Map & NCERT Direct Drive"
-  },
   {
     id:"vikrant-digital-seva-center", name:"Vikrant Digital Seva Center", category:"Portals & Seva", range:"S1-S6", extra:"+4",
     s1:"https://vikrant440.github.io/Vikrant-Digital-Seva-Center/", s2:"vikrant-digital-seva-center.html",
-    desc:"नया फ़ाइल फ़ोल्डर • Official Digital Seva Center Portal",
-    accent:"#10b981", pillBg:"#ecfdf5", pillFg:"#047857", c1:"#0b2942", c2:"#134e4a", ca:"#42f59b", live:true,
-    readme:"# 2. Vikrant Digital Seva Center\n- Official URL: https://vikrant440.github.io/Vikrant-Digital-Seva-Center/\n- Online Services & Digital Portal"
+    desc:"Official Digital Seva Center Portal",
+    accent:"#10b981", c1:"#0b2942", c2:"#134e4a", ca:"#42f59b", live:true,
+    readme:"# Vikrant Digital Seva Center\n- Official URL: https://vikrant440.github.io/Vikrant-Digital-Seva-Center/\n- Online Services & Digital Portal"
   },
   {
     id:"train-radar", name:"TrainRadar", category:"Portals & Seva", range:"S1-S4", extra:"+2",
     s1:"https://trainradar.co.in/", s2:"train-radar.html",
     desc:"Live Train Status, PNR & Station Updates",
-    accent:"#f59e0b", pillBg:"#fffbeb", pillFg:"#b45309", c1:"#3b2106", c2:"#78350f", ca:"#fbbf24", live:true,
+    accent:"#f59e0b", c1:"#3b2106", c2:"#78350f", ca:"#fbbf24", live:true,
     readme:"# TrainRadar Live\n- Official URL: https://trainradar.co.in/\n- Check live train running status."
   },
   {
     id:"upsc-study", name:"UPSC STUDY", category:"UPSC / BPSC", range:"S1-S24", extra:"+22",
     s1:"upsc-study.html", s2:"https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS",
     desc:"UPSC CSE — GS Mind Maps, History & Geography Optional, Prelims & Mains PYQ",
-    accent:"#0ea5e9", pillBg:"#e0f2fe", pillFg:"#0369a1", c1:"#0c2442", c2:"#1e1b4b", ca:"#38bdf8", live:true,
-    readme:"# UPSC STUDY\n- GS Prelims & Mains\n- History & Geography Optional Mind Maps\n- PYQ Archive (2013–2026)"
+    accent:"#0ea5e9", c1:"#0c2442", c2:"#1e1b4b", ca:"#38bdf8", live:true,
+    readme:"# UPSC STUDY\n- GS Prelims & Mains\n- History & Geography Optional Mind Maps\n- PYQ Archive"
   },
   {
     id:"bpsc-study", name:"BPSC STUDY", category:"UPSC / BPSC", range:"S1-S18", extra:"+16",
     s1:"bpsc-study.html", s2:"https://bpsc.bihar.gov.in/",
     desc:"70th / 71st BPSC — बिहार विशेष (Bihar GK), Prelims, Mains व PYQ फ़ोल्डर",
-    accent:"#f97316", pillBg:"#fff7ed", pillFg:"#c2410c", c1:"#3b1708", c2:"#7c2d12", ca:"#fbbf24", live:true,
+    accent:"#f97316", c1:"#3b1708", c2:"#7c2d12", ca:"#fbbf24", live:true,
     readme:"# BPSC STUDY\n- 70th / 71st BPSC CCE\n- Bihar Special GK, Budget & Economic Survey"
   },
   {
     id:"lucent-gk", name:"Lucent GK (लुसेंट सामान्य ज्ञान)", category:"Lucent Books", range:"S1-S15", extra:"+13",
     s1:"lucent-gk.html", s2:"https://drive.google.com/drive/",
     desc:"इतिहास, भूगोल, संविधान, अर्थव्यवस्था, विविध व कंप्यूटर",
-    accent:"#ef4444", pillBg:"#fef2f2", pillFg:"#b91c1c", c1:"#7f1d1d", c2:"#b91c1c", ca:"#fde047", live:true,
+    accent:"#ef4444", c1:"#7f1d1d", c2:"#b91c1c", ca:"#fde047", live:true,
     readme:"# Lucent GK\n- सामान्य ज्ञान के सभी अध्यायों के नोट्स और क्लासेस।"
   },
   {
     id:"lucent-science", name:"Lucent General Science", category:"Lucent Books", range:"S1-S12", extra:"+10",
     s1:"lucent-science.html", s2:"https://drive.google.com/drive/",
     desc:"भौतिक विज्ञान, रसायन विज्ञान व जीव विज्ञान",
-    accent:"#10b981", pillBg:"#ecfdf5", pillFg:"#047857", c1:"#064e3b", c2:"#047857", ca:"#6ee7b7", live:true,
+    accent:"#10b981", c1:"#064e3b", c2:"#047857", ca:"#6ee7b7", live:true,
     readme:"# Lucent General Science\n- Physics, Chemistry & Biology Notes."
   },
   {
     id:"lucent-vastunisth", name:"Lucent Vastunisth (MCQ)", category:"Lucent Books", range:"S1-S14", extra:"+12",
     s1:"lucent-vastunisth.html", s2:"https://drive.google.com/drive/",
     desc:"अध्यायवार वस्तुनिष्ठ प्रश्न (Objective MCQ) और प्रैक्टिस सेट",
-    accent:"#6366f1", pillBg:"#eef2ff", pillFg:"#4338ca", c1:"#312e81", c2:"#4338ca", ca:"#93c5fd", live:true,
+    accent:"#6366f1", c1:"#312e81", c2:"#4338ca", ca:"#93c5fd", live:true,
     readme:"# Lucent Vastunisth\n- Chapter-wise Objective MCQ Practice Sets."
   },
   {
     id:"upsc-new-papers", name:"UPSC New Papers (Hi/En)", category:"UPSC / BPSC", range:"S1-S10", extra:"+8",
     s1:"upsc-new-papers.html", s2:"https://www.upsc.gov.in/examinations/previous-question-papers",
     desc:"UPSC नए प्रश्न पत्र — हिंदी और अंग्रेजी माध्यम",
-    accent:"#334155", pillBg:"#f1f5f9", pillFg:"#334155", c1:"#1e293b", c2:"#0f172a", ca:"#fbbf24", live:true,
+    accent:"#64748b", c1:"#1e293b", c2:"#0f172a", ca:"#fbbf24", live:true,
     readme:"# UPSC New Papers\n- Official Hindi & English Medium Question Papers."
   },
   {
     id:"bpsc-exam", name:"BPSC Exam & PYQ", category:"UPSC / BPSC", range:"S1-S12", extra:"+10",
     s1:"bpsc-exam.html", s2:"https://bpsc.bihar.gov.in/hi/question-booklets-2/",
     desc:"BPSC Prelims, Mains, Previous Year Questions व नोट्स",
-    accent:"#16a34a", pillBg:"#f0fdf4", pillFg:"#15803d", c1:"#14532d", c2:"#166534", ca:"#fde047", live:true,
+    accent:"#16a34a", c1:"#14532d", c2:"#166534", ca:"#fde047", live:true,
     readme:"# BPSC Exam & PYQ\n- Official BPSC Question Booklets & Archive."
   },
   {
     id:"railway-all-exams", name:"Railway All Exams", category:"SSC / Govt / Railway", range:"S1-S16", extra:"+14",
     s1:"railway-all-exams.html", s2:"https://drive.google.com/drive/",
     desc:"NTPC, Group D, ALP, JE — Previous Year Questions व क्लासेस",
-    accent:"#2563eb", pillBg:"#eff6ff", pillFg:"#1d4ed8", c1:"#1e3a8a", c2:"#1d4ed8", ca:"#38bdf8", live:true,
+    accent:"#2563eb", c1:"#1e3a8a", c2:"#1d4ed8", ca:"#38bdf8", live:true,
     readme:"# Railway All Exams\n- RRB NTPC, Group D, ALP, JE complete preparation."
   },
   {
     id:"class-10-12-pyq", name:"Class 10 & 12 PYQ", category:"Boards & School", range:"S1-S20", extra:"+18",
     s1:"class-10-12-pyq.html", s2:"https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1",
     desc:"कक्षा 10 और 12 (CBSE व Bihar Board) Previous Year Questions",
-    accent:"#9333ea", pillBg:"#faf5ff", pillFg:"#7e22ce", c1:"#4c1d95", c2:"#6d28d9", ca:"#f472b6", live:true,
+    accent:"#9333ea", c1:"#4c1d95", c2:"#6d28d9", ca:"#f472b6", live:true,
     readme:"# Class 10 & 12 PYQ\n- CBSE & Bihar Board (BSEB) Model & Previous Year Papers."
   },
   {
     id:"target-board", name:"TARGET BOARD", category:"Boards & School", range:"S1-S14", extra:"+12",
     s1:"target-board.html", s2:"https://drive.google.com/drive/",
     desc:"Target Board क्लासेस और नोट्स",
-    accent:"#dc2626", pillBg:"#fef2f2", pillFg:"#b91c1c", c1:"#991b1b", c2:"#dc2626", ca:"#fde047", live:true,
+    accent:"#dc2626", c1:"#991b1b", c2:"#dc2626", ca:"#fde047", live:true,
     readme:"# TARGET BOARD\n- Bihar Board Matric & Inter classes and notes."
   },
   {
     id:"career-will", name:"Career Will", category:"SSC / Govt / Railway", range:"S1-S19", extra:"+17",
     s1:"career-will.html", s2:"https://drive.google.com/drive/",
     desc:"करियर विल बैच और PYQ",
-    accent:"#0284c7", pillBg:"#e0f2fe", pillFg:"#0369a1", c1:"#0369a1", c2:"#0284c7", ca:"#7dd3fc", live:true,
+    accent:"#0284c7", c1:"#0369a1", c2:"#0284c7", ca:"#7dd3fc", live:true,
     readme:"# Career Will\n- SSC, Banking, Railway & Govt Exam batches."
   },
   {
     id:"physics-wallah", name:"Physics Wallah", category:"JEE / NEET & Defence", range:"S1-S39", extra:"+37",
     s1:"physics-wallah.html", s2:"https://drive.google.com/drive/",
     desc:"PW स्कूल व प्रतियोगी बैच",
-    accent:"#4f46e5", pillBg:"#eef2ff", pillFg:"#4338ca", c1:"#111827", c2:"#1f2937", ca:"#38bdf8", live:true,
+    accent:"#6366f1", c1:"#111827", c2:"#1f2937", ca:"#38bdf8", live:true,
     readme:"# Physics Wallah (PW)\n- School, Board, JEE & NEET batches."
   },
   {
     id:"utkarsh-class", name:"UTKARSH CLASS", category:"SSC / Govt / Railway", range:"S1-S18", extra:"+16",
     s1:"utkarsh-class.html", s2:"https://drive.google.com/drive/",
     desc:"उत्कर्ष क्लासेस बैच",
-    accent:"#ea580c", pillBg:"#fff7ed", pillFg:"#c2410c", c1:"#9a3412", c2:"#c2410c", ca:"#fed7aa", live:true,
+    accent:"#ea580c", c1:"#9a3412", c2:"#c2410c", ca:"#fed7aa", live:true,
     readme:"# Utkarsh Classes\n- Competitive & School exam preparation batches."
   },
   {
     id:"mission-jeet", name:"Mission Jeet", category:"JEE / NEET & Defence", range:"S1-S21", extra:"+19",
     s1:"mission-jeet.html", s2:"https://drive.google.com/drive/",
     desc:"मिशन जीत कोर्सेज",
-    accent:"#059669", pillBg:"#ecfdf5", pillFg:"#047857", c1:"#065f46", c2:"#059669", ca:"#a7f3d0", live:true,
+    accent:"#059669", c1:"#065f46", c2:"#059669", ca:"#a7f3d0", live:true,
     readme:"# Mission Jeet\n- Targeted courses & practice sets."
   },
   {
     id:"rwa", name:"RWA", category:"SSC / Govt / Railway", range:"S1-S22", extra:"+20",
     s1:"rwa.html", s2:"https://drive.google.com/drive/",
     desc:"रोजगार विद अंकित बैच",
-    accent:"#d97706", pillBg:"#fffbeb", pillFg:"#b45309", c1:"#b45309", c2:"#d97706", ca:"#fef08a", live:true,
+    accent:"#d97706", c1:"#b45309", c2:"#d97706", ca:"#fef08a", live:true,
     readme:"# RWA (Rojgar With Ankit)\n- Police, SSC, Teaching & Defence batches."
   },
   {
     id:"vidykul", name:"VIDYKUL", category:"Boards & School", range:"S1-S12", extra:"+10",
     s1:"vidykul.html", s2:"https://drive.google.com/drive/",
     desc:"विद्याकुल स्कूल बैच",
-    accent:"#2563eb", pillBg:"#eff6ff", pillFg:"#1d4ed8", c1:"#1e40af", c2:"#2563eb", ca:"#93c5fd", live:true,
+    accent:"#2563eb", c1:"#1e40af", c2:"#2563eb", ca:"#93c5fd", live:true,
     readme:"# Vidykul\n- State Board & School live classes."
   },
   {
     id:"pw-books", name:"PW Books", category:"Lucent Books", range:"S1-S10", extra:"+8",
     s1:"pw-books.html", s2:"https://drive.google.com/drive/",
     desc:"PW किताबें व नोट्स",
-    accent:"#eab308", pillBg:"#fefce8", pillFg:"#a16207", c1:"#18181b", c2:"#27272a", ca:"#fbbf24", live:true,
+    accent:"#eab308", c1:"#18181b", c2:"#27272a", ca:"#fbbf24", live:true,
     readme:"# PW Books\n- Reference books, modules & mind maps."
   },
   {
     id:"khan-global", name:"Khan Global", category:"UPSC / BPSC", range:"S1-S28", extra:"+26",
     s1:"khan-global.html", s2:"https://drive.google.com/drive/",
     desc:"खान ग्लोबल स्टडीज",
-    accent:"#0d9488", pillBg:"#f0fdfa", pillFg:"#0f766e", c1:"#0f766e", c2:"#0d9488", ca:"#5eead4", live:true,
+    accent:"#0d9488", c1:"#0f766e", c2:"#0d9488", ca:"#5eead4", live:true,
     readme:"# Khan Global Studies (KGS)\n- UPSC, BPSC, SSC & Foundation batches."
   },
   {
     id:"gyan-bindu", name:"GYAN BINDU", category:"UPSC / BPSC", range:"S1-S16", extra:"+14",
     s1:"gyan-bindu.html", s2:"https://drive.google.com/drive/",
     desc:"ज्ञान बिंदु GS अकादमी",
-    accent:"#7e22ce", pillBg:"#faf5ff", pillFg:"#6b21a8", c1:"#581c87", c2:"#7e22ce", ca:"#e9d5ff", live:true,
+    accent:"#7e22ce", c1:"#581c87", c2:"#7e22ce", ca:"#e9d5ff", live:true,
     readme:"# Gyan Bindu GS Academy\n- Bihar Daroga, BPSC & GS Foundation."
   },
   {
     id:"study-iq", name:"Study IQ", category:"UPSC / BPSC", range:"S1-S14", extra:"+12",
     s1:"study-iq.html", s2:"https://drive.google.com/drive/",
     desc:"स्टडी IQ तैयारी",
-    accent:"#1d4ed8", pillBg:"#eff6ff", pillFg:"#1e40af", c1:"#1d4ed8", c2:"#1e3a8a", ca:"#93c5fd", live:true,
+    accent:"#1d4ed8", c1:"#1d4ed8", c2:"#1e3a8a", ca:"#93c5fd", live:true,
     readme:"# Study IQ\n- Current Affairs, UPSC & State PCS courses."
   },
   {
     id:"unacademy", name:"Unacademy", category:"JEE / NEET & Defence", range:"S1-S12", extra:"+10",
     s1:"unacademy.html", s2:"https://drive.google.com/drive/",
     desc:"अनएकेडमी बैच",
-    accent:"#059669", pillBg:"#ecfdf5", pillFg:"#047857", c1:"#064e3b", c2:"#059669", ca:"#34d399", live:true,
+    accent:"#059669", c1:"#064e3b", c2:"#059669", ca:"#34d399", live:true,
     readme:"# Unacademy\n- JEE, NEET, UPSC & Govt Exam batches."
   }
 ];
 
-/* Storage Keys */
+/* Preserved Storage Keys (Zero Data Loss) */
 const APPS_KEY = "vs_pic1_grid_apps_v1";
 const SAVED_KEY = "vs_favourite_batches_v1";
 const PIN_KEY = "vs_owner_pin_secure_v1";
 const ADMIN_STATE_KEY = "vs_is_owner_secure_v1";
+const THEME_KEY = "vs_app_theme_v1";
+const LAYOUT_KEY = "vs_layout_mode_v1";
+const COLS_KEY = "vs_grid_cols_v1";
+const MOBILE_COLS_KEY = "vs_mobile_cols_v1";
 
 let apps = [];
 let savedIds = [];
 let activeCategory = "all";
-let viewMode = "all"; // all | live | saved
+let viewMode = "all";
 let isAdmin = localStorage.getItem(ADMIN_STATE_KEY) === "true";
+let currentTheme = localStorage.getItem(THEME_KEY) || "dark";
+let layoutMode = localStorage.getItem(LAYOUT_KEY) || "grid";
+let gridCols = Number(localStorage.getItem(COLS_KEY) || "3");
+let mobileCols = Number(localStorage.getItem(MOBILE_COLS_KEY) || "1");
 
 function esc(s){
   return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -824,7 +971,9 @@ function loadState(){
   try {
     const raw = JSON.parse(localStorage.getItem(APPS_KEY) || "null");
     if (Array.isArray(raw) && raw.length) {
-      apps = raw;
+      // Remove only the "vikrant-study" folder if present, keeping all other user data intact
+      apps = raw.filter(a => a && a.id !== "vikrant-study");
+      persistApps();
     } else {
       apps = DEFAULT_APPS.map(a => ({...a}));
     }
@@ -833,16 +982,59 @@ function loadState(){
   }
   try {
     const fav = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
-    savedIds = Array.isArray(fav) ? fav : [];
+    savedIds = Array.isArray(fav) ? fav.filter(id => id !== "vikrant-study") : [];
   } catch(e){
     savedIds = [];
   }
+  applyThemeAndLayout();
   updateAdminUI();
   render();
 }
 
 function persistApps(){
   localStorage.setItem(APPS_KEY, JSON.stringify(apps));
+}
+
+function applyThemeAndLayout(){
+  document.body.setAttribute("data-theme", currentTheme);
+  document.querySelectorAll(".theme-opt[data-t]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.t === currentTheme);
+  });
+  const grid = document.getElementById("appGrid");
+  grid.setAttribute("data-layout", layoutMode);
+  grid.style.setProperty("--cols", String(gridCols));
+  grid.style.setProperty("--mobile-cols", String(mobileCols));
+
+  document.getElementById("layList").classList.toggle("active", layoutMode === "list");
+  document.getElementById("layGrid2").classList.toggle("active", layoutMode === "grid" && gridCols === 2);
+  document.getElementById("layGrid3").classList.toggle("active", layoutMode === "grid" && gridCols >= 3);
+
+  const mcSel = document.getElementById("mobileColsSelect");
+  if (mcSel) mcSel.value = String(mobileCols);
+
+  const themeLabel = currentTheme === "light" ? "Main Light" : (currentTheme.charAt(0).toUpperCase() + currentTheme.slice(1));
+  const layLabel = layoutMode === "list" ? "1-Line" : `${gridCols}-Multi`;
+  document.getElementById("statTheme").textContent = `${themeLabel} • ${layLabel}`;
+}
+
+function setTheme(t){
+  currentTheme = t;
+  localStorage.setItem(THEME_KEY, t);
+  applyThemeAndLayout();
+}
+
+function setLayout(mode, cols){
+  layoutMode = mode;
+  if (cols) gridCols = cols;
+  localStorage.setItem(LAYOUT_KEY, layoutMode);
+  localStorage.setItem(COLS_KEY, String(gridCols));
+  applyThemeAndLayout();
+}
+
+function setMobileCols(val){
+  mobileCols = Number(val) === 2 ? 2 : 1;
+  localStorage.setItem(MOBILE_COLS_KEY, String(mobileCols));
+  applyThemeAndLayout();
 }
 
 function toggleSave(id){
@@ -872,9 +1064,7 @@ function setCategory(cat){
 
 function getCategories(){
   const map = new Map();
-  apps.forEach(a => {
-    map.set(a.category, (map.get(a.category) || 0) + 1);
-  });
+  apps.forEach(a => map.set(a.category, (map.get(a.category) || 0) + 1));
   return Array.from(map.entries());
 }
 
@@ -891,16 +1081,13 @@ function render(){
   document.getElementById("qcSavedCount").textContent = String(savedIds.length);
   document.getElementById("bnSavedCount").textContent = String(savedIds.length);
 
-  // Chips
-  const chipHtml = [
+  document.getElementById("catChips").innerHTML = [
     `<button class="chip ${activeCategory==='all'?'active':''}" type="button" onclick="setCategory('all')">All (${apps.length})</button>`,
     ...cats.map(([c, n]) =>
       `<button class="chip ${activeCategory===c?'active':''}" type="button" onclick="setCategory('${esc(c)}')">${esc(c)} (${n})</button>`
     )
   ].join("");
-  document.getElementById("catChips").innerHTML = chipHtml;
 
-  // Filter
   const filtered = apps.filter(a => {
     if (viewMode === "live" && a.live === false) return false;
     if (viewMode === "saved" && !savedIds.includes(a.id)) return false;
@@ -915,7 +1102,7 @@ function render(){
   document.getElementById("visibleCount").textContent = String(filtered.length);
 
   if (!filtered.length) {
-    document.getElementById("appGrid").innerHTML = `<div class="empty">कोई ऐप नहीं मिला। दूसरा फ़िल्टर या सर्च चुनें।</div>`;
+    document.getElementById("appGrid").innerHTML = `<div class="empty">कोई ऐप / फ़ोल्डर नहीं मिला। दूसरा फ़िल्टर या सर्च चुनें।</div>`;
     return;
   }
 
@@ -925,7 +1112,7 @@ function render(){
     const s1Href = esc(a.s1 || "#");
     const s2Href = esc(a.s2 || a.s1 || "#");
     return `
-      <article class="app-card" style="--accent:${esc(a.accent || '#5b3df5')};--pill-bg:${esc(a.pillBg || '#eef2ff')};--pill-fg:${esc(a.pillFg || '#4f46e5')}">
+      <article class="app-card" style="--accent:${esc(a.accent || '#6366f1')}">
         <div class="card-top">
           <div class="app-logo"><img src="${iconSrc}" alt="${esc(a.name)}"></div>
           <div class="top-badges">
@@ -945,10 +1132,30 @@ function render(){
           <a class="btn-s1" href="${s1Href}" target="${String(a.s1||'').startsWith('http')?'_blank':'_self'}" rel="noopener">S1 ↗</a>
           <a class="btn-s2" href="${s2Href}" target="${String(a.s2||a.s1||'').startsWith('http')?'_blank':'_self'}" rel="noopener">S2 ↗</a>
           <button class="btn-more" type="button" onclick="openDetail('${esc(a.id)}')">⊞ ${esc(a.extra || "+More")}</button>
+          ${isAdmin ? `<button class="btn-del" type="button" title="Remove Folder" onclick="deleteApp('${esc(a.id)}')">🗑</button>` : ""}
         </div>
       </article>
     `;
   }).join("");
+}
+
+function quickAddFolder(e){
+  e.preventDefault();
+  if (!isAdmin) return alert("Admin Lock अनलॉक करें।");
+  const name = document.getElementById("aqName").value.trim();
+  const s1 = document.getElementById("aqLink").value.trim();
+  const category = document.getElementById("aqCat").value;
+  if (!name || !s1) return;
+  const id = name.toLowerCase().replace(/[^a-z0-9]+/g,"-") + "-" + Date.now();
+  apps.unshift({
+    id, name, category, s1, s2:s1, range:"S1-S2", extra:"+2",
+    desc:"Direct link added by Admin",
+    readme:`# ${name}\n- Direct Link: ${s1}\n- Category: ${category}`,
+    accent:"#6366f1", c1:"#0f172a", c2:"#312e81", ca:"#55d8ff", live:true
+  });
+  persistApps();
+  e.target.reset();
+  render();
 }
 
 function openDetail(id){
@@ -960,23 +1167,24 @@ function openDetail(id){
   document.getElementById("detailBody").innerHTML = `
     <p style="margin:0 0 8px;color:var(--muted);font-size:13px"><b>Category:</b> ${esc(a.category)} • <b>Servers:</b> ${esc(a.range || "S1-S2")}</p>
     <p style="margin:0 0 12px;font-size:14px">${esc(a.desc || "")}</p>
-    <div class="detail-links">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
       <a class="primary-btn" href="${esc(a.s1 || '#')}" target="${s1Target}" rel="noopener">🚀 Open S1 ↗</a>
       ${a.s2 ? `<a class="secondary-btn" href="${esc(a.s2)}" target="${s2Target}" rel="noopener">🔗 Open S2 / Drive ↗</a>` : ""}
       <button class="secondary-btn" type="button" onclick="toggleSave('${esc(a.id)}');openDetail('${esc(a.id)}')">${savedIds.includes(a.id) ? "❤️ Saved" : "🤍 Save App"}</button>
-      ${isAdmin ? `<button class="danger-btn" type="button" onclick="deleteApp('${esc(a.id)}')">🗑 Delete</button>` : ""}
+      ${isAdmin ? `<button class="danger-btn" type="button" onclick="deleteApp('${esc(a.id)}')">🗑 Remove Folder</button>` : ""}
     </div>
     <h4 style="margin:12px 0 6px;font-size:13px;color:var(--primary)">📘 README.md</h4>
     <div class="readme-pre">${esc(a.readme || ("# " + a.name + "\n" + (a.desc || "")))}</div>
     ${isAdmin ? `
       <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
       <form onsubmit="updateApp(event,'${esc(a.id)}')">
+        <div class="field"><label>Folder Name Edit</label><input id="edName" value="${esc(a.name || '')}"></div>
         <div class="field"><label>S1 Link Edit</label><input id="edS1" value="${esc(a.s1 || '')}"></div>
         <div class="field"><label>S2 Link Edit</label><input id="edS2" value="${esc(a.s2 || '')}"></div>
         <div class="field"><label>README.md Edit</label><textarea id="edReadme" rows="3">${esc(a.readme || '')}</textarea></div>
         <button class="primary-btn" type="submit">✓ Update Save करें</button>
       </form>
-    ` : `<p style="margin:12px 0 0;font-size:12px;color:var(--muted)">🔒 Edit / Delete करने के लिए ऊपर से Admin Lock अनलॉक करें।</p>`}
+    ` : `<p style="margin:12px 0 0;font-size:12px;color:var(--muted)">🔒 Edit / Remove करने के लिए ऊपर से Admin Lock अनलॉक करें।</p>`}
   `;
   document.getElementById("detailOverlay").style.display = "block";
 }
@@ -986,6 +1194,7 @@ function updateApp(e, id){
   if (!isAdmin) return;
   const a = apps.find(x => x.id === id);
   if (!a) return;
+  a.name = document.getElementById("edName").value.trim() || a.name;
   a.s1 = document.getElementById("edS1").value.trim();
   a.s2 = document.getElementById("edS2").value.trim();
   a.readme = document.getElementById("edReadme").value.trim();
@@ -995,16 +1204,23 @@ function updateApp(e, id){
 }
 
 function deleteApp(id){
-  if (!isAdmin || !confirm("इस App को हटाना चाहते हैं?")) return;
+  if (!isAdmin || !confirm("इस Folder / File को हटाना चाहते हैं?")) return;
   apps = apps.filter(x => x.id !== id);
+  savedIds = savedIds.filter(x => x !== id);
+  localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds));
   persistApps();
   closeModal("detailOverlay");
   render();
 }
 
+function openCustomizeModal(){
+  applyThemeAndLayout();
+  document.getElementById("customizeOverlay").style.display = "block";
+}
+
 function openAddAppModal(){
   if (!isAdmin) {
-    alert("नया App / Direct Link जोड़ने के लिए पहले ऊपर से 🔒 Admin अनलॉक करें।");
+    alert("नया Folder / Direct Link जोड़ने के लिए पहले ऊपर से 🔒 Admin अनलॉक करें।");
     return;
   }
   document.getElementById("addOverlay").style.display = "block";
@@ -1024,8 +1240,7 @@ function saveNewApp(e){
   const id = name.toLowerCase().replace(/[^a-z0-9]+/g,"-") + "-" + Date.now();
   apps.unshift({
     id, name, category, s1, s2, range, extra, desc, readme,
-    accent:"#5b3df5", pillBg:"#eef2ff", pillFg:"#4f46e5",
-    c1:"#0f172a", c2:"#312e81", ca:"#55d8ff", live:true
+    accent:"#6366f1", c1:"#0f172a", c2:"#312e81", ca:"#55d8ff", live:true
   });
   persistApps();
   e.target.reset();
@@ -1041,6 +1256,8 @@ function updateAdminUI(){
   const btn = document.getElementById("adminBtn");
   btn.textContent = isAdmin ? "👑 Admin (Lock)" : "🔒 Admin";
   btn.classList.toggle("unlocked", isAdmin);
+  document.getElementById("adminQuickBar").classList.toggle("show", isAdmin);
+  render();
 }
 
 function toggleAdminLock(){
