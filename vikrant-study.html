@@ -1,1103 +1,825 @@
 <!DOCTYPE html>
-<html lang="hi" data-theme="cyber">
+<html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vikrant Study — RRB NTPC, SSC CHSL, MCQ Sets & VS Notes</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Vikrant Study — सभी ऐप्स अपडेट और फ़ीचर्स</title>
   <style>
     :root {
-      --bg-main: #090d16; --bg-card: #111827; --bg-card-hover: #1a2336; --bg-input: #0f172a;
-      --text-main: #f8fafc; --text-muted: #94a3b8; --border: #1e293b;
-      --accent-1: #38bdf8; --accent-2: #818cf8; --accent-3: #f472b6; --accent-4: #34d399; --accent-5: #fbbf24;
-      --danger: #ef4444; --grad: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
-    }
-    [data-theme="emerald"] {
-      --bg-main: #06110e; --bg-card: #0c1f1a; --bg-card-hover: #132e27; --bg-input: #081713;
-      --accent-1: #10b981; --accent-2: #06b6d4; --accent-3: #a3e635; --accent-4: #f59e0b; --accent-5: #38bdf8;
-    }
-    [data-theme="royal"] {
-      --bg-main: #0f0a14; --bg-card: #1b1224; --bg-card-hover: #261933; --bg-input: #140c1c;
-      --accent-1: #f59e0b; --accent-2: #f43f5e; --accent-3: #c084fc; --accent-4: #38bdf8; --accent-5: #10b981;
-    }
-    [data-theme="obsidian"] {
-      --bg-main: #0b0b0f; --bg-card: #16161e; --bg-card-hover: #21212c; --bg-input: #101016;
-      --accent-1: #ec4899; --accent-2: #8b5cf6; --accent-3: #06b6d4; --accent-4: #10b981; --accent-5: #f59e0b;
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --ink: #171923;
+      --muted: #5a6275;
+      --primary: #6d4aff;
+      --primary-2: #4f46e5;
+      --live: #10b981;
+      --border: #e5e8f0;
+      --chip: #f1f0ff;
+      --shadow: 0 10px 30px rgba(23, 25, 35, 0.06);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif; }
-    body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; line-height: 1.55; overflow-x: hidden; }
-
-    header {
-      background: rgba(17, 24, 39, 0.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
-      padding: 12px 18px; position: sticky; top: 0; z-index: 100;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 84px;
     }
-    .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }
-    .brand-logo { width: 42px; height: 42px; border-radius: 12px; background: var(--grad); display: grid; place-items: center; font-weight: 900; color: #090d16; font-size: 18px; flex-shrink: 0; }
-    .brand h1 { font-size: 1.15rem; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
-    .brand span { font-size: 0.73rem; color: var(--text-muted); display: block; }
 
-    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-    .timer-pill { display: flex; align-items: center; gap: 6px; background: var(--bg-input); border: 1px solid var(--accent-1); padding: 5px 10px; border-radius: 10px; font-weight: 700; }
-    .timer-pill.off { display: none; }
-    .timer-time { font-family: monospace; font-size: 0.98rem; color: var(--accent-1); }
-
-    .btn {
-      padding: 7px 11px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-main);
-      cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px;
     }
-    .btn:hover:not(:disabled) { background: var(--bg-card-hover); border-color: var(--accent-1); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary { background: var(--grad); color: #090d16; border: none; font-weight: 700; }
-    .btn-danger { background: rgba(239, 68, 68, 0.18); border-color: var(--danger); color: #fca5a5; }
-    .btn-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.35); border-color: #f87171; }
-    .btn-success { background: rgba(16, 185, 129, 0.18); border-color: var(--accent-4); color: #6ee7b7; }
-    .btn-warn { background: rgba(251, 191, 36, 0.16); border-color: var(--accent-5); color: #fde68a; }
-    .btn-sm { padding: 5px 9px; font-size: 0.74rem; }
 
-    select, input, textarea { background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main); padding: 7px 10px; border-radius: 9px; font-size: 0.83rem; width: 100%; }
-    select:focus, input:focus, textarea:focus { outline: none; border-color: var(--accent-1); }
-
-    .sub-bar {
-      padding: 10px 18px; background: var(--bg-card); border-bottom: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    /* Hero / Banner (Pic 1 inspired) */
+    .hero {
+      background: linear-gradient(135deg, #6d4aff 0%, #4338ca 65%, #312e81 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 16px 40px rgba(67, 56, 202, 0.25);
+      margin-bottom: 18px;
     }
-    .breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.88rem; }
-    .breadcrumb span { cursor: pointer; color: var(--accent-1); font-weight: 600; }
-    .breadcrumb span:last-child { color: var(--text-main); cursor: default; }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.18);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .hero h1 { font-size: clamp(20px, 3vw, 28px); font-weight: 800; }
+    .hero p { font-size: 13px; opacity: 0.9; }
 
-    /* Admin Direct Quick Bar */
-    .admin-quick-bar {
-      background: linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
-      border-bottom: 1px solid var(--accent-1);
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; opacity: .85; }
+    .stat .v { font-size: 18px; font-weight: 800; margin-top: 2px; }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-glass {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-glass.active { background: #fff; color: #312e81; }
+
+    /* Quick summary strip */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .quick-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+    .quick-card .num { font-weight: 800; font-size: 15px; margin-top: 6px; }
+    .quick-card .sub { font-size: 12px; color: var(--muted); }
+
+    /* Community Notice */
+    .notice {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .notice-left { display: flex; align-items: center; gap: 12px; }
+    .notice-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: #eef2ff; color: var(--primary-2);
+      display: grid; place-items: center; font-weight: 800;
+    }
+    .btn-primary {
+      background: var(--primary-2);
+      color: #fff;
+      border: none;
       padding: 10px 18px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 13px;
     }
-    .quick-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 
-    main { padding: 18px; max-width: 1460px; width: 100%; margin: 0 auto; flex: 1; }
+    /* Search & Filter */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+    .section-head h2 { font-size: 19px; font-weight: 800; }
+    .count-pill { font-size: 12px; font-weight: 700; color: var(--primary-2); }
 
-    /* 1-Line Row एवं Multiple File Grid कस्टमाइज़ेशन */
-    .grid { display: grid; gap: 14px; margin-top: 12px; }
-    .grid.layout-auto { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-    .grid.layout-multi-2 { grid-template-columns: repeat(2, 1fr); }
-    .grid.layout-multi-3 { grid-template-columns: repeat(3, 1fr); }
-    .grid.layout-multi-4 { grid-template-columns: repeat(4, 1fr); }
-    @media (max-width: 900px) { .grid.layout-multi-3, .grid.layout-multi-4 { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 580px) { .grid.layout-multi-2, .grid.layout-multi-3, .grid.layout-multi-4 { grid-template-columns: 1fr; } }
+    .search-box {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
 
-    .grid.layout-oneline { display: flex; flex-direction: column; gap: 8px; }
-    .grid.layout-oneline .card { flex-direction: row; align-items: center; padding: 8px 12px; border-radius: 10px; border-top: 1px solid var(--border); border-left: 4px solid var(--accent-1); }
-    .grid.layout-oneline .card-thumb { width: 44px; height: 44px; font-size: 1.35rem; border-radius: 8px; flex-shrink: 0; }
-    .grid.layout-oneline .card-thumb .badge { display: none; }
-    .grid.layout-oneline .card-body { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 0 0 12px; gap: 12px; flex-wrap: wrap; }
-    .grid.layout-oneline .card-info-wrap { flex: 1; min-width: 210px; }
-    .grid.layout-oneline .card-title { font-size: 0.92rem; }
-    .grid.layout-oneline .card-desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 540px; font-size: 0.76rem; }
-    .grid.layout-oneline .card-actions { margin-top: 0; padding-top: 0; border-top: none; flex-shrink: 0; }
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
-    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: 0.22s; display: flex; flex-direction: column; }
-    .card:hover { transform: translateY(-2px); border-color: var(--accent-1); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); }
-    .card-thumb { width: 100%; height: 108px; font-size: 2.1rem; background: var(--bg-input); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-    .card-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .badge { position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 20px; font-size: 0.68rem; font-weight: 700; background: rgba(9, 13, 22, 0.88); color: var(--accent-1); border: 1px solid var(--accent-1); }
-    .card-body { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-    .card-title { font-size: 0.96rem; font-weight: 700; }
-    .card-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; }
-    .card-actions { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 6px; }
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .app-meta { display: flex; align-items: center; gap: 12px; }
+    .app-logo {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: grid; place-items: center;
+      color: #fff; font-weight: 800; font-size: 13px;
+      flex-shrink: 0;
+    }
+    .app-title { font-weight: 800; font-size: 15px; }
+    .app-cat { font-size: 12px; color: var(--muted); }
+    .badges { display: flex; align-items: center; gap: 6px; }
+    .live-badge {
+      background: #ecfdf5; color: #047857;
+      border: 1px solid #a7f3d0;
+      font-size: 11px; font-weight: 800;
+      padding: 3px 8px; border-radius: 999px;
+    }
+    .save-btn {
+      background: #f8fafc; border: 1px solid var(--border);
+      border-radius: 10px; width: 34px; height: 34px;
+      cursor: pointer; font-size: 15px;
+    }
+    .desc { font-size: 13px; color: #334155; }
+    .features {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .feat {
+      background: var(--chip); color: var(--primary-2);
+      font-size: 11px; font-weight: 700;
+      padding: 4px 9px; border-radius: 8px;
+    }
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+      padding-top: 6px;
+    }
+    .btn-s {
+      flex: 1;
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      background: #f8fafc;
+      cursor: pointer;
+    }
+    .btn-s.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
-    .c-0 { border-top: 4px solid #38bdf8; } .c-1 { border-top: 4px solid #f472b6; }
-    .c-2 { border-top: 4px solid #34d399; } .c-3 { border-top: 4px solid #fbbf24; }
-    .c-4 { border-top: 4px solid #a78bfa; } .c-5 { border-top: 4px solid #fb7185; }
-    .c-6 { border-top: 4px solid #2dd4bf; } .c-7 { border-top: 4px solid #60a5fa; }
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(520px, calc(100% - 24px));
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px;
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.14);
+      z-index: 20;
+    }
+    .nav-btn {
+      background: none; border: none; padding: 8px;
+      border-radius: 14px; font-weight: 800; font-size: 12px;
+      color: var(--muted); cursor: pointer;
+    }
+    .nav-btn.active { background: #eef2ff; color: var(--primary-2); }
 
-    .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 15px; padding: 16px; margin-bottom: 16px; overflow-x: auto; }
-    .panel h2 { font-size: 1.1rem; color: var(--accent-1); margin-bottom: 10px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.84rem; }
-    th, td { border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: middle; line-height: 1.45; }
-    th { background: rgba(56, 189, 248, 0.14); color: var(--accent-1); }
-
-    .viewer-box { background: #000; border: 1px solid var(--accent-1); border-radius: 13px; overflow: hidden; margin-bottom: 16px; }
-    .viewer-header { background: var(--bg-card); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 8px; }
-    .viewer-frame { width: 100%; height: 480px; border: none; background: #0b0f19; }
-    .viewer-box.fullscreen { position: fixed; inset: 0; z-index: 9999; border-radius: 0; display: flex; flex-direction: column; }
-    .viewer-box.fullscreen .viewer-frame { flex: 1; height: auto; }
-
-    .readme-box { background: var(--bg-input); border-left: 4px solid var(--accent-2); padding: 11px; border-radius: 9px; white-space: pre-wrap; font-size: 0.84rem; line-height: 1.55; margin-top: 8px; }
-    .mcq-opt { display: block; width: 100%; text-align: left; padding: 8px 11px; margin: 4px 0; background: var(--bg-input); border: 1px solid var(--border); border-radius: 8px; color: var(--text-main); cursor: pointer; font-size: 0.8rem; }
-    .mcq-opt.correct { background: rgba(16, 185, 129, 0.25); border-color: #10b981; }
-    .mcq-opt.wrong { background: rgba(239, 68, 68, 0.25); border-color: #ef4444; }
-
-    /* SSC CHSL MCQ Quiz & Set Styles */
-    .bseb-portal-box { background: var(--bg-card); border: 1px solid var(--accent-1); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
-    .bseb-set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 12px; margin-top: 12px; }
-    .bseb-set-card { background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .bseb-quiz-wrap { display: grid; grid-template-columns: 1fr 275px; gap: 16px; margin-top: 12px; }
-    @media (max-width: 860px) { .bseb-quiz-wrap { grid-template-columns: 1fr; } }
-    .bseb-opt-row { background: var(--bg-input); border: 2px solid var(--border); border-radius: 11px; padding: 12px 15px; cursor: pointer; display: flex; align-items: center; gap: 12px; margin-bottom: 10px; transition: 0.18s; }
-    .bseb-opt-row:hover { border-color: var(--accent-1); background: var(--bg-card-hover); }
-    .bseb-opt-row.selected { border-color: var(--accent-1); background: rgba(56, 189, 248, 0.15); }
-    .bseb-opt-row.correct { border-color: #22c55e; background: rgba(34, 197, 94, 0.18); }
-    .bseb-opt-row.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.18); }
-    .bseb-palette { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
-    .bseb-pbtn { aspect-ratio: 1; border-radius: 7px; border: 1px solid var(--border); background: var(--bg-input); color: var(--text-main); font-weight: 700; font-size: 0.8rem; cursor: pointer; }
-    .bseb-pbtn.active { border: 2px solid var(--accent-1); }
-    .bseb-pbtn.ans { background: #22c55e; color: #090d16; border-color: #22c55e; }
-    .bseb-pbtn.skip { background: #fbbf24; color: #090d16; border-color: #fbbf24; }
-
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(4px); display: none; place-items: center; z-index: 1000; padding: 15px; }
-    .modal-backdrop.open { display: grid; }
-    .modal { background: var(--bg-card); border: 1px solid var(--accent-1); border-radius: 15px; width: 100%; max-width: 550px; max-height: 90vh; overflow-y: auto; padding: 18px; }
-    .modal h3 { margin-bottom: 12px; color: var(--accent-1); }
-    .form-group { margin-bottom: 11px; }
-    .form-group label { display: block; font-size: 0.79rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
-    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
-
-    .admin-only { display: inline-flex; }
-    body.locked .admin-only { display: none !important; }
-    .vs-toast { position: fixed; bottom: 18px; right: 18px; background: var(--bg-card); border: 1px solid var(--accent-1); color: var(--text-main); padding: 10px 16px; border-radius: 11px; font-size: 0.85rem; font-weight: 600; z-index: 2000; box-shadow: 0 10px 25px rgba(0,0,0,0.6); display: none; }
-    footer { border-top: 1px solid var(--border); background: var(--bg-card); padding: 12px 18px; text-align: center; font-size: 0.78rem; color: var(--text-muted); margin-top: 24px; }
+    @media (max-width: 640px) {
+      .quick-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
-<body class="locked">
-
-<header>
-  <div class="brand" onclick="goHome()">
-    <div class="brand-logo">VS</div>
-    <div>
-      <h1>Vikrant Study — RRB NTPC, SSC CHSL & VS Notes</h1>
-      <span>परीक्षा हब • 2025–2017 PYQ फ़ोल्डर • सभी 20 MCQ टेस्ट सेट • कस्टम व्यू व थीम</span>
-    </div>
-  </div>
-
-  <div class="header-controls">
-    <!-- यूज़र कस्टमाइज़ेशन: 1-Line या Multiple File Show Option -->
-    <select id="viewModeSelect" style="width:auto;" onchange="changeViewMode(this.value)" title="फ़ोल्डर और फ़ाइल दिखाने का तरीका">
-      <option value="oneline">📏 1-Line व्यू (एक लाइन में)</option>
-      <option value="auto" selected>🗂️ Multiple फ़ाइल (Auto Grid)</option>
-      <option value="multi-2">🗂️ Multiple (2 एक साथ)</option>
-      <option value="multi-3">🗂️ Multiple (3 एक साथ)</option>
-      <option value="multi-4">🗂️ Multiple (4 एक साथ)</option>
-    </select>
-
-    <!-- यूज़र कस्टमाइज़ेशन: Main Theme + Custom Color -->
-    <select id="themeSelect" style="width:auto;" onchange="changeTheme(this.value)" title="मुख्य थीम बदलें">
-      <option value="cyber">🎨 साइबर डार्क</option>
-      <option value="emerald">🎨 एमराल्ड डार्क</option>
-      <option value="royal">🎨 रॉयल डार्क</option>
-      <option value="obsidian">🎨 ओब्सीडियन डार्क</option>
-    </select>
-    <input type="color" id="customAccentPicker" value="#38bdf8" style="width:36px; height:33px; padding:2px; cursor:pointer;" onchange="changeCustomAccent(this.value)" title="अपना कस्टम थीम रंग चुनें" />
-
-    <div id="timerBox" class="timer-pill">
-      <span>⏱️</span>
-      <span id="timerDisplay" class="timer-time">01:30:00</span>
-      <button class="btn btn-sm" onclick="toggleTimerRun()" id="timerRunBtn">▶</button>
-      <button class="btn btn-sm" onclick="resetTimer()">↺</button>
-    </div>
-
-    <button class="btn admin-only" onclick="openTimerModal()">⏱️ टाइमर</button>
-    <button class="btn admin-only" onclick="openBackupModal()">💾 बैकअप</button>
-    <button class="btn admin-only" onclick="openPassModal()">🔑 पासवर्ड</button>
-    <button id="adminToggleBtn" class="btn btn-primary" onclick="toggleAdminLock()" title="डिफ़ॉल्ट पासवर्ड: admin123">🔒 एडमिन अनलॉक</button>
-  </div>
-</header>
-
-<div class="sub-bar">
-  <div class="breadcrumb" id="breadcrumb"></div>
-  <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-    <input type="text" id="searchInput" placeholder="🔍 वर्ष (2017-2025), MCQ या फ़ाइल खोजें..." style="width:230px;" oninput="renderCurrentView()" />
-    <label class="btn btn-warn" style="cursor:pointer;">
-      📕 Direct PDF <input type="file" accept="application/pdf,.pdf" multiple style="display:none;" onchange="handleDirectPdfAdd(this)" />
-    </label>
-    <label class="btn btn-success admin-only" style="cursor:pointer;">
-      📂 Direct Multi-Files <input type="file" multiple style="display:none;" onchange="handleDirectFileAdd(this)" />
-    </label>
-    <button class="btn btn-primary admin-only" onclick="openFolderModal()">📁 + नया फ़ोल्डर</button>
-    <button class="btn btn-success admin-only" onclick="openFileModal()">🔗 + लिंक / फ़ाइल</button>
-  </div>
-</div>
-
-<!-- एडमिन डायरेक्ट कंट्रोल बार (Direct Folder + Link Add और Bulk Delete) -->
-<div class="admin-quick-bar admin-only">
-  <div class="quick-group">
-    <strong style="color:var(--accent-1); font-size:0.82rem;">⚡ एडमिन डायरेक्ट फ़ोल्डर + लिंक:</strong>
-    <input type="text" id="directFldName" placeholder="फ़ोल्डर का नाम (उदा. SSC CHSL 2026)" style="width:190px;" />
-    <input type="text" id="directFldLink" placeholder="सीधा लिंक URL (https://...)" style="width:230px;" />
-    <button class="btn btn-primary btn-sm" onclick="addDirectFolderWithLink()">➕ फ़ोल्डर व लिंक जोड़ें</button>
-  </div>
-  <div class="quick-group">
-    <button class="btn btn-danger btn-sm" onclick="deleteCurrentFolderAllFiles()">🗑️ इस फ़ोल्डर की सभी फ़ाइलें हटाएं</button>
-    <button class="btn btn-danger btn-sm" onclick="deleteCurrentFolderSubfolders()">🗑️ सभी सब-फ़ोल्डर हटाएं</button>
-  </div>
-</div>
-
-<main id="appMain"></main>
-
-<footer>
-  Vikrant Study — RRB NTPC, SSC CHSL (2025–2017 PYQ फ़ोल्डर + सभी 20 MCQ टेस्ट सेट), VS Notes एवं कस्टम 1-Line / Multiple व्यू
-</footer>
-
-<div id="vsToast" class="vs-toast"></div>
-
-<!-- Modals -->
-<div class="modal-backdrop" id="folderModal">
-  <div class="modal">
-    <h3>📁 फ़ोल्डर बनाएं / संपादित करें</h3>
-    <input type="hidden" id="editFolderId" />
-    <div class="form-group"><label>फ़ोल्डर का नाम</label><input type="text" id="fName" /></div>
-    <div class="form-group"><label>आइकॉन (Emoji)</label><input type="text" id="fIcon" value="📁" /></div>
-    <div class="form-group"><label>कवर फोटो</label><input type="text" id="fPic" /><input type="file" accept="image/*" style="margin-top:5px;" onchange="handleImageUpload(this, 'fPic')" /></div>
-    <div class="form-group"><label>विवरण</label><textarea id="fReadme" rows="3"></textarea></div>
-    <div class="modal-footer"><button class="btn" onclick="closeModal('folderModal')">रद्द करें</button><button class="btn btn-primary" onclick="saveFolder()">सहेजें</button></div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="fileModal">
-  <div class="modal">
-    <h3>🔗 लिंक / फ़ाइल / PDF / प्रश्न जोड़ें</h3>
-    <input type="hidden" id="editFileId" />
-    <div class="form-group"><label>शीर्षक</label><input type="text" id="fileTitle" /></div>
-    <div class="form-group">
-      <label>प्रकार</label>
-      <select id="fileType">
-        <option value="link_drive">📕 PDF / Google Drive / वेब लिंक</option>
-        <option value="link_yt">▶️ YouTube लिंक</option>
-        <option value="link_tg">✈️ Telegram लिंक</option>
-        <option value="video_local">🎬 वीडियो / लोकल फ़ाइल</option>
-        <option value="mcq_item">✅ MCQ प्रश्न (4 विकल्प)</option>
-      </select>
-    </div>
-    <div class="form-group"><label>लिंक / URL या फ़ाइल चुनें</label><input type="text" id="fileUrl" /><input type="file" style="margin-top:5px;" onchange="handleModalFileUpload(this)" /></div>
-    <div class="form-group"><label>कवर फोटो</label><input type="text" id="filePic" /><input type="file" accept="image/*" style="margin-top:5px;" onchange="handleImageUpload(this, 'filePic')" /></div>
-    <div class="form-group" id="mcqFields" style="display:none;">
-      <label>4 विकल्प (कौमा से अलग करें) व सही विकल्प संख्या (1-4)</label>
-      <input type="text" id="mcqOpts" placeholder="विकल्प 1, विकल्प 2, विकल्प 3, विकल्प 4" style="margin-bottom:5px;" />
-      <input type="number" id="mcqAns" min="1" max="4" placeholder="सही विकल्प (1-4)" />
-    </div>
-    <div class="form-group"><label>विवरण</label><textarea id="fileReadme" rows="3"></textarea></div>
-    <div class="modal-footer"><button class="btn" onclick="closeModal('fileModal')">रद्द करें</button><button class="btn btn-primary" onclick="saveFile()">सहेजें</button></div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="readmeModal">
-  <div class="modal">
-    <h3 id="readmeTitle">विवरण</h3>
-    <img id="readmePic" src="" style="width:100%; max-height:175px; object-fit:cover; border-radius:9px; margin-bottom:8px; display:none;" />
-    <div id="readmeBody" class="readme-box"></div>
-    <div class="modal-footer"><button class="btn btn-primary" onclick="closeModal('readmeModal')">बंद करें</button></div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="timerModal">
-  <div class="modal">
-    <h3>⏱️ अध्ययन टाइमर सेटिंग</h3>
-    <div class="form-group"><label>स्थिति</label><select id="timerOnOff"><option value="true">ON (चालू)</option><option value="false">OFF (बंद)</option></select></div>
-    <div class="form-group"><label>समय (मिनट में)</label><input type="number" id="timerMins" min="1" max="600" value="90" /></div>
-    <div class="modal-footer"><button class="btn" onclick="closeModal('timerModal')">रद्द करें</button><button class="btn btn-primary" onclick="saveTimerModal()">सहेजें</button></div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="passModal">
-  <div class="modal">
-    <h3>🔑 एडमिन पासवर्ड बदलें</h3>
-    <div class="form-group"><label>नया पासवर्ड</label><input type="password" id="newPassInput" /></div>
-    <div class="modal-footer"><button class="btn" onclick="closeModal('passModal')">रद्द करें</button><button class="btn btn-primary" onclick="saveNewPass()">अपडेट करें</button></div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="backupModal">
-  <div class="modal">
-    <h3>💾 बैकअप और रीस्टोर (JSON)</h3>
-    <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
-      <button class="btn btn-primary" onclick="exportJson()">⬇️ बैकअप JSON डाउनलोड</button>
-      <label class="btn btn-success" style="cursor:pointer;">⬆️ बैकअप JSON रीस्टोर <input type="file" accept=".json" style="display:none;" onchange="importJson(this)" /></label>
-    </div>
-    <button class="btn btn-danger btn-sm" onclick="resetState()">⚠️ डिफ़ॉल्ट डेटा पर रीसेट करें</button>
-    <div class="modal-footer"><button class="btn" onclick="closeModal('backupModal')">बंद करें</button></div>
-  </div>
-</div>
-
-<div class="modal-backdrop" id="dialogModal">
-  <div class="modal" style="max-width:440px;">
-    <h3 id="dialogTitle">सूचना</h3>
-    <p id="dialogMsg" style="font-size:0.88rem; margin-bottom:12px;"></p>
-    <div id="dialogInputWrap" class="form-group" style="display:none;"><input type="password" id="dialogInput" placeholder="पासवर्ड डालें..." /></div>
-    <div class="modal-footer"><button id="dialogCancelBtn" class="btn" onclick="closeModal('dialogModal')">रद्द करें</button><button id="dialogOkBtn" class="btn btn-primary">ठीक है</button></div>
-  </div>
-</div>
-
-<script>
-  function showToast(text) {
-    const el = document.getElementById("vsToast");
-    el.textContent = text; el.style.display = "block";
-    clearTimeout(window._vsToastTimer);
-    window._vsToastTimer = setTimeout(() => { el.style.display = "none"; }, 3200);
-  }
-  function openDialog({ title, message, showInput = false, showCancel = true, onConfirm }) {
-    const modal = document.getElementById("dialogModal");
-    document.getElementById("dialogTitle").textContent = title || "सूचना";
-    document.getElementById("dialogMsg").textContent = message || "";
-    const inputWrap = document.getElementById("dialogInputWrap"), inputEl = document.getElementById("dialogInput");
-    inputWrap.style.display = showInput ? "block" : "none"; inputEl.value = "";
-    document.getElementById("dialogCancelBtn").style.display = showCancel ? "inline-flex" : "none";
-    modal.classList.add("open");
-    if (showInput) setTimeout(() => inputEl.focus(), 80);
-    document.getElementById("dialogOkBtn").onclick = () => { const val = inputEl.value; closeModal("dialogModal"); if (onConfirm) onConfirm(val); };
-  }
-  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
-  /* =========================================================================
-     SSC CHSL सभी 20 MCQ टेस्ट सेट + 2026 CURRENT AFFAIRS (IN HINDI)
-     ========================================================================= */
-  const chslReasoningPool = [
-    { q: "14 : 210 :: 18 : ? — सही संख्या चुनें।", o: ["324", "342", "360", "306"], a: 1, y: "CHSL PYQ 2024", exp: "n × (n + 1): 14×15=210, वैसे ही 18×19=342।" },
-    { q: "श्रृंखला पूरी करें: 7, 13, 25, 49, 97, ?", o: ["191", "193", "195", "189"], a: 1, y: "CHSL PYQ 2025", exp: "प्रत्येक पद में (×2 - 1): 97×2 - 1 = 193।" },
-    { q: "यदि '+' का अर्थ '÷', '÷' का अर्थ '-', '-' का अर्थ '×' और '×' का अर्थ '+' है, तो 36 + 6 - 3 × 5 ÷ 3 = ?", o: ["20", "24", "18", "22"], a: 0, y: "CHSL PYQ 2024", exp: "36÷6×3 + 5 - 3 = 18 + 5 - 3 = 20।" },
-    { q: "विषम शब्द चुनें:", o: ["टोक्यो", "पेरिस", "बर्लिन", "न्यूयॉर्क"], a: 3, y: "CHSL PYQ 2022", exp: "न्यूयॉर्क शहर है, जबकि बाकी तीन देशों की राजधानियाँ हैं।" },
-    { q: "3:40 बजे घड़ी की दोनों सुइयों के बीच कितने डिग्री का कोण बनेगा?", o: ["130°", "120°", "125°", "140°"], a: 0, y: "CHSL PYQ 2021", exp: "|30×3 - 5.5×40| = |90 - 220| = 130°।" }
-  ];
-  const chslGkPool = [
-    { q: "[Current Affairs 2026] ICC पुरुष T20 विश्व कप 2026 की सह-मेजबानी किन देशों ने की?", o: ["भारत और श्रीलंका", "ऑस्ट्रेलिया और न्यूजीलैंड", "इंग्लैंड और आयरलैंड", "दक्षिण अफ्रीका और जिम्बाब्वे"], a: 0, y: "CA 2026", exp: "ICC पुरुष T20 विश्व कप 2026 भारत और श्रीलंका द्वारा आयोजित किया गया।" },
-    { q: "[Current Affairs 2026] खेलो इंडिया यूथ गेम्स 2026 का आयोजन कहाँ हुआ?", o: ["हैदराबाद (तेलंगाना)", "भोपाल", "चेन्नई", "गुवाहाटी"], a: 0, y: "CA 2026", exp: "खेलो इंडिया यूथ गेम्स 2026 हैदराबाद में आयोजित हुआ।" },
-    { q: "भारतीय संविधान के किस अनुच्छेद में 'अस्पृश्यता का अंत' है?", o: ["अनुच्छेद 17", "अनुच्छेद 15", "अनुच्छेद 19", "अनुच्छेद 21"], a: 0, y: "CHSL PYQ 2023", exp: "अनुच्छेद 17 अस्पृश्यता का अंत करता है।" },
-    { q: "सत्त्रिया शास्त्रीय नृत्य किस राज्य से संबंधित है?", o: ["असम", "मणिपुर", "ओडिशा", "केरल"], a: 0, y: "CHSL PYQ 2024", exp: "सत्त्रिया असम का शास्त्रीय नृत्य है।" },
-    { q: "[Current Affairs 2026] वर्ष 2026 में ब्रिक्स (BRICS) शिखर सम्मेलन की अध्यक्षता किसने की?", o: ["भारत", "ब्राजील", "रूस", "दक्षिण अफ्रीका"], a: 0, y: "CA 2026", exp: "2026 में ब्रिक्स शिखर सम्मेलन की मेजबानी और अध्यक्षता भारत ने की।" }
-  ];
-  const chslMathsPool = [
-    { q: "यदि x + 1/x = 5 है, तो x³ + 1/x³ का मान क्या होगा?", o: ["110", "125", "140", "115"], a: 0, y: "CHSL PYQ 2024", exp: "5³ - 3(5) = 125 - 15 = 110।" },
-    { q: "A किसी कार्य को 12 दिन और B 18 दिन में करता है। दोनों मिलकर कार्य कितने दिन में करेंगे?", o: ["7.2 दिन", "6.5 दिन", "8 दिन", "7.5 दिन"], a: 0, y: "CHSL PYQ 2023", exp: "36 / (3 + 2) = 36 / 5 = 7.2 दिन।" },
-    { q: "20% और 10% की दो क्रमिक छूटों के समतुल्य एकल छूट क्या होगी?", o: ["28%", "30%", "25%", "27%"], a: 0, y: "CHSL PYQ 2024", exp: "20 + 10 - (20×10)/100 = 28%।" },
-    { q: "₹8,000 पर 10% वार्षिक दर से 2 वर्ष का चक्रवृद्धि ब्याज कितना होगा?", o: ["₹1,680", "₹1,600", "₹1,720", "₹1,540"], a: 0, y: "CHSL PYQ 2021", exp: "2 वर्ष का प्रभावी CI = 21% => 8000 का 21% = ₹1,680।" },
-    { q: "एक वर्ग का विकर्ण 10√2 सेमी है। वर्ग का परिमाप क्या होगा?", o: ["40 सेमी", "20 सेमी", "40√2 सेमी", "30 सेमी"], a: 0, y: "CHSL PYQ 2025", exp: "भुजा = 10 सेमी, परिमाप = 4 × 10 = 40 सेमी।" }
-  ];
-  const chslEnglishPool = [
-    { q: "Select the SYNONYM of 'BENEVOLENT':", o: ["Generous", "Cruel", "Selfish", "Hostile"], a: 0, y: "CHSL PYQ 2024", exp: "Benevolent means kind and generous (परोपकारी)." },
-    { q: "Select the ANTONYM of 'EPHEMERAL':", o: ["Permanent", "Transient", "Fleeting", "Brief"], a: 0, y: "CHSL PYQ 2025", exp: "Ephemeral means short-lived; opposite is Permanent." },
-    { q: "Idiom: 'To burn the midnight oil'", o: ["To work or study late into the night", "To waste money", "To start a fire", "To quarrel"], a: 0, y: "CHSL PYQ 2023", exp: "देर रात तक मेहनत करना या पढ़ना।" },
-    { q: "One-word substitution: 'A person who speaks many languages'", o: ["Polyglot", "Monolingual", "Introvert", "Altruist"], a: 0, y: "CHSL PYQ 2022", exp: "Polyglot = बहुभाषी।" },
-    { q: "Idiom: 'Once in a blue moon'", o: ["Very rarely", "Every month", "During eclipse", "Frequently"], a: 0, y: "CHSL PYQ 2025", exp: "Once in a blue moon = बहुत कम / कभी-कभार।" }
-  ];
-
-  function generateChslSetQuestions(setNum) {
-    const out = [];
-    const buildSec = (pool, subj, startIdx) => {
-      for (let i = 0; i < 25; i++) {
-        const base = pool[(i + setNum) % pool.length];
-        const shift = (setNum + i) % 4;
-        const opts = [];
-        let ansIdx = 0;
-        for (let k = 0; k < 4; k++) {
-          const orig = (k + shift) % 4;
-          opts.push(base.o[orig]);
-          if (orig === base.a) ansIdx = k;
-        }
-        out.push({ id: startIdx + i + 1, subject: subj, q: setNum === 1 ? base.q : `[MCQ Set ${setNum}] ${base.q}`, options: opts, ans: ansIdx, year: base.y, exp: base.exp });
-      }
-    };
-    buildSec(chslReasoningPool, "Reasoning (रीजनिंग)", 0);
-    buildSec(chslGkPool, "GK & 2026 CA", 25);
-    buildSec(chslMathsPool, "Maths (गणित)", 50);
-    buildSec(chslEnglishPool, "English Language", 75);
-    return out;
-  }
-
-  const chslCurrentAffairsHindi = [
-    { cat: "बजट 2026-27", title: "केंद्रीय बजट 2026-27 के मुख्य बिंदु", pts: ["1 फरवरी 2026 को प्रस्तुत बजट में गरीब, युवा, अन्नदाता और नारी पर विशेष फोकस रखा गया।", "बुनियादी ढांचे, रेलवे, डिजिटल पब्लिक इंफ्रास्ट्रक्चर, AI और सेमीकंडक्टर को बढ़ावा दिया गया।", "राष्ट्रीय हरित हाइड्रोजन मिशन और MSME क्रेडिट गारंटी को मजबूती मिली।"] },
-    { cat: "खेल व पुरस्कार 2026", title: "खेल एवं पुरस्कार 2026 (हिंदी नोट्स)", pts: ["ICC पुरुष T20 विश्व कप 2026 की मेजबानी भारत और श्रीलंका ने संयुक्त रूप से की।", "खेलो इंडिया यूथ गेम्स 2026 का आयोजन हैदराबाद (तेलंगाना) में हुआ।", "77वें गणतंत्र दिवस 2026 के अवसर पर पद्म पुरस्कारों की घोषणा की गई।"] },
-    { cat: "विज्ञान, रक्षा व राष्ट्रीय 2026", title: "ISRO, रक्षा अभ्यास एवं प्रमुख नियुक्तियां 2026", pts: ["ISRO ने गगनयान मिशन के अंतर्गत 'व्योममित्र' के साथ परीक्षण उड़ान की दिशा में कदम बढ़ाया।", "भारतीय नौसेना ने विशाखापत्तनम में बहुपक्षीय अभ्यास 'मिलन (MILAN) 2026' आयोजित किया।", "2026 में ब्रिक्स (BRICS) शिखर सम्मेलन की अध्यक्षता भारत ने की और 16वें वित्त आयोग की सिफारिशें प्रभावी हुईं।"] }
-  ];
-
-  let chslState = {
-    viewMode: "hub", activeTab: "mock", setNum: 1, qIdx: 0, questions: [], answers: [], skipped: [], revealAns: false,
-    secLeft: 3600, timer: null, scores: JSON.parse(localStorage.getItem("vikrant_chsl_20sets_scores") || "{}"), caFilter: ""
-  };
-
-  function startChslSet(sNum) {
-    clearInterval(chslState.timer);
-    chslState.setNum = sNum; chslState.questions = generateChslSetQuestions(sNum); chslState.qIdx = 0;
-    chslState.answers = new Array(100).fill(null); chslState.skipped = new Array(100).fill(false);
-    chslState.revealAns = false; chslState.secLeft = 3600; chslState.viewMode = "quiz";
-    chslState.timer = setInterval(() => {
-      chslState.secLeft--;
-      const el = document.getElementById("chslLiveTimer");
-      if (el) {
-        const m = Math.floor(chslState.secLeft / 60), s = chslState.secLeft % 60;
-        el.textContent = `⏱️ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-      }
-      if (chslState.secLeft <= 0) { clearInterval(chslState.timer); finishChslTest(); }
-    }, 1000);
-    renderCurrentView();
-  }
-
-  function finishChslTest() {
-    clearInterval(chslState.timer);
-    let correct = 0, wrong = 0, skipped = 0;
-    for (let i = 0; i < 100; i++) {
-      if (chslState.answers[i] === null) skipped++;
-      else if (chslState.answers[i] === chslState.questions[i].ans) correct++;
-      else wrong++;
-    }
-    const net = (correct * 2) - (wrong * 0.5);
-    const grade = net >= 160 ? "A+" : net >= 135 ? "A" : net >= 105 ? "B" : net >= 75 ? "C" : "D";
-    chslState.scores[chslState.setNum] = { score: net.toFixed(2), grade, correct, wrong, skipped };
-    localStorage.setItem("vikrant_chsl_20sets_scores", JSON.stringify(chslState.scores));
-    chslState.viewMode = "result"; renderCurrentView();
-  }
-
-  function renderChslHubHTML() {
-    const caTabActive = chslState.activeTab === "ca";
-    const topBar = `
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-        <button class="btn ${!caTabActive ? 'btn-primary' : ''}" onclick="chslState.activeTab='mock'; chslState.viewMode='hub'; renderCurrentView();">📝 सभी 20 MCQ टेस्ट सेट (100 Qs/Set)</button>
-        <button class="btn ${caTabActive ? 'btn-warn' : ''}" onclick="chslState.activeTab='ca'; renderCurrentView();">📰 2026 Current Affairs Notes (हिंदी में)</button>
-      </div>
-    `;
-
-    if (caTabActive) {
-      const qTxt = (chslState.caFilter || "").toLowerCase().trim();
-      const filteredCa = chslCurrentAffairsHindi.filter(item => !qTxt || (item.title + " " + item.cat + " " + item.pts.join(" ")).toLowerCase().includes(qTxt));
-      return `
-        <div class="bseb-portal-box">
-          <h2 style="color:var(--accent-5);">📰 SSC CHSL 2026 — करेंट अफेयर्स नोट्स (हिंदी में)</h2>
-          ${topBar}
-          <input type="text" placeholder="🔍 2026 करेंट अफेयर्स खोजें..." value="${chslState.caFilter}" oninput="chslState.caFilter=this.value; renderCurrentView();" style="max-width:400px; margin-bottom:12px;" />
-          <div class="grid layout-auto">
-            ${filteredCa.map((c, i) => `
-              <div class="card c-${i % 8}">
-                <div class="card-body">
-                  <span style="font-size:0.72rem; color:var(--accent-5); font-weight:700;">${c.cat}</span>
-                  <div class="card-title">${c.title}</div>
-                  <ul style="padding-left:18px; font-size:0.82rem; color:var(--text-muted); display:flex; flex-direction:column; gap:6px; margin-top:6px;">
-                    ${c.pts.map(p => `<li>${p}</li>`).join("")}
-                  </ul>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      `;
-    }
-
-    if (chslState.viewMode === "quiz") {
-      const qObj = chslState.questions[chslState.qIdx], ch = chslState.answers[chslState.qIdx], letters = ["A", "B", "C", "D"];
-      const m = Math.floor(chslState.secLeft / 60), s = chslState.secLeft % 60;
-      const optsHtml = qObj.options.map((o, idx) => {
-        let cls = "bseb-opt-row";
-        if (chslState.revealAns && idx === qObj.ans) cls += " correct";
-        else if (chslState.revealAns && idx === ch && ch !== qObj.ans) cls += " wrong";
-        else if (idx === ch) cls += " selected";
-        return `<div class="${cls}" onclick="chslState.answers[chslState.qIdx]=(chslState.answers[chslState.qIdx]===${idx}?null:${idx}); chslState.skipped[chslState.qIdx]=false; renderCurrentView();"><strong>${letters[idx]}</strong><span style="flex:1;">${o}</span></div>`;
-      }).join("");
-
-      let palHtml = "";
-      for (let i = 0; i < 100; i++) {
-        let pCls = "bseb-pbtn";
-        if (i === chslState.qIdx) pCls += " active";
-        if (chslState.answers[i] !== null) pCls += " ans";
-        else if (chslState.skipped[i]) pCls += " skip";
-        palHtml += `<button class="${pCls}" onclick="chslState.qIdx=${i}; chslState.revealAns=false; renderCurrentView();">${i + 1}</button>`;
-      }
-
-      return `
-        <div class="bseb-portal-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid var(--border); padding-bottom:10px;">
-            <div><button class="btn btn-sm" onclick="clearInterval(chslState.timer); chslState.viewMode='hub'; renderCurrentView();">← सभी 20 MCQ सेट</button> <strong>SSC CHSL MCQ Test Set #${chslState.setNum}</strong></div>
-            <div id="chslLiveTimer" class="timer-pill" style="color:var(--accent-5); border-color:var(--accent-5);">⏱️ ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}</div>
-          </div>
-          <div class="bseb-quiz-wrap">
-            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:18px;">
-              <div style="display:flex; justify-content:space-between; margin-bottom:10px; font-size:0.82rem; color:var(--accent-1);"><strong>प्रश्न ${chslState.qIdx + 1} / 100 (${qObj.subject})</strong><span>${qObj.year}</span></div>
-              <div style="font-size:1.05rem; font-weight:700; margin-bottom:16px;">${qObj.q}</div>
-              <div>${optsHtml}</div>
-              ${chslState.revealAns ? `<div class="readme-box" style="border-left-color:#22c55e; margin-top:10px;"><strong>सही उत्तर: (${letters[qObj.ans]}) ${qObj.options[qObj.ans]}</strong><div style="margin-top:4px; color:var(--text-muted);">व्याख्या: ${qObj.exp}</div></div>` : ""}
-              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
-                <button class="btn" onclick="if(chslState.qIdx>0){chslState.qIdx--; chslState.revealAns=false; renderCurrentView();}" ${chslState.qIdx===0?"disabled":""}>⬅️ Back</button>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <button class="btn btn-warn" onclick="chslState.answers[chslState.qIdx]=null; chslState.skipped[chslState.qIdx]=true; if(chslState.qIdx<99)chslState.qIdx++; chslState.revealAns=false; renderCurrentView();">⏭️ Skip</button>
-                  <button class="btn" onclick="chslState.revealAns=!chslState.revealAns; renderCurrentView();">${chslState.revealAns ? "🙈 Hide" : "👁️ Answer"}</button>
-                  <button class="btn btn-primary" onclick="if(chslState.qIdx<99){chslState.qIdx++; chslState.revealAns=false; renderCurrentView();}else{finishChslTest();}">Next ➡️</button>
-                  <button class="btn btn-success" onclick="finishChslTest()">✅ Submit</button>
-                </div>
-              </div>
-            </div>
-            <div style="background:var(--bg-main); border:1px solid var(--border); border-radius:12px; padding:12px; height:fit-content;">
-              <strong style="font-size:0.84rem; color:var(--accent-1);">प्रश्न पैलेट (1–100)</strong>
-              <div class="bseb-palette" style="max-height:280px; overflow-y:auto;">${palHtml}</div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    if (chslState.viewMode === "result") {
-      const r = chslState.scores[chslState.setNum] || { score: "0.00", grade: "D", correct: 0, wrong: 0, skipped: 100 };
-      return `
-        <div class="bseb-portal-box" style="text-align:center;">
-          <h2 style="color:var(--accent-1);">📊 SSC CHSL MCQ Test Set #${chslState.setNum} — परिणाम</h2>
-          <div style="font-size:2.2rem; font-weight:800; color:var(--accent-4); margin:10px 0;">${r.score} / 200 (Grade ${r.grade})</div>
-          <p style="font-size:0.9rem; color:var(--text-muted);">✅ सही (+2): ${r.correct} | ❌ गलत (-0.50): ${r.wrong} | ⏭️ छोड़े गए: ${r.skipped}</p>
-          <div style="display:flex; gap:10px; justify-content:center; margin-top:14px;">
-            <button class="btn btn-primary" onclick="startChslSet(${chslState.setNum})">🔄 पुनः प्रयास करें</button>
-            <button class="btn" onclick="chslState.viewMode='hub'; renderCurrentView();">📚 सभी 20 MCQ सेट देखें</button>
-          </div>
-        </div>
-      `;
-    }
-
-    let setsCards = "";
-    for (let s = 1; s <= 20; s++) {
-      const prev = chslState.scores[s];
-      setsCards += `
-        <div class="bseb-set-card">
+<body>
+  <div class="container">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-badge">VS</div>
           <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;"><strong style="color:var(--accent-1);">📋 SSC CHSL MCQ Set #${s}</strong><span style="font-size:0.72rem; color:var(--text-muted);">100 MCQs</span></div>
-            <p style="font-size:0.78rem; color:var(--text-muted);">PYQ (2017–2025) + CA 2026 • +2 / -0.50</p>
-            ${prev ? `<div style="font-size:0.78rem; color:var(--accent-4); margin-top:5px; font-weight:700;">✔ स्कोर: ${prev.score}/200 (Grade ${prev.grade})</div>` : ""}
+            <h1>Vikrant Study — S1 व श्रेणी अनुसार अपडेट</h1>
+            <p>सभी ऐप्स के नए अपडेट, फ़ीचर्स और डायरेक्ट एक्सेस हब (हिंदी में)</p>
           </div>
-          <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="startChslSet(${s})">▶ MCQ सेट ${s} शुरू करें</button>
         </div>
-      `;
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="k">S1 व S2 लाइव</div>
+          <div class="v" id="liveCount">19 लाइव ऐप्स</div>
+        </div>
+        <div class="stat">
+          <div class="k">श्रेणियाँ</div>
+          <div class="v">6 श्रेणियाँ</div>
+        </div>
+        <div class="stat">
+          <div class="k">बिना की (NO KEY)</div>
+          <div class="v">1-Tap डायरेक्ट ओपन</div>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <button class="btn-glass active" id="btnAllCats">सभी श्रेणियाँ देखें</button>
+        <button class="btn-glass" id="btnLiveS1">लाइव S1 सर्वर (19)</button>
+      </div>
+    </section>
+
+    <!-- Quick Cards -->
+    <div class="quick-grid">
+      <div class="quick-card" data-tab="all">
+        <div>📚</div>
+        <div class="num" id="totalAppsLabel">सभी (19)</div>
+        <div class="sub">सभी उपलब्ध ऐप्स व फ़ोल्डर</div>
+      </div>
+      <div class="quick-card" data-tab="live">
+        <div>📡</div>
+        <div class="num">लाइव S1 (19)</div>
+        <div class="sub">तुरंत चलने वाले सर्वर</div>
+      </div>
+      <div class="quick-card" data-tab="saved">
+        <div>❤️</div>
+        <div class="num" id="savedCountLabel">सहेजे गए (0)</div>
+        <div class="sub">आपके पसंदीदा ऐप्स</div>
+      </div>
+    </div>
+
+    <!-- Community Box -->
+    <div class="notice">
+      <div class="notice-left">
+        <div class="notice-icon">✈️</div>
+        <div>
+          <strong>Vikrant Study — आधिकारिक समुदाय व अपडेट</strong>
+          <div class="sub">नए बैच, PDF फ़ोल्डर, बॉट क्लासेस और सर्वर सपोर्ट</div>
+        </div>
+      </div>
+      <a class="btn-primary" href="https://vikrant440.github.io/Vikrant-Digital-Seva-Center/" target="_blank" rel="noopener">ओपन करें</a>
+    </div>
+
+    <!-- Category-Wise Section -->
+    <div class="section-head">
+      <h2>✨ श्रेणी-अनुसार प्लेटफ़ॉर्म और फ़ीचर्स</h2>
+      <span class="count-pill" id="visibleCount">19 ऐप्स</span>
+    </div>
+
+    <input id="searchInput" class="search-box" type="text" placeholder="Vikrant Study, BPSC, UPSC, Lucent, Physics Wallah, RWA, Utkarsh खोजें..." />
+
+    <div class="filters" id="categoryFilters"></div>
+
+    <div class="grid" id="appsGrid"></div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-nav="home">🏠 होम</button>
+    <button class="nav-btn" data-nav="saved">❤️ सहेजे गए</button>
+    <button class="nav-btn" data-nav="telegram">✈️ अपडेट्स</button>
+  </nav>
+
+  <script>
+    const APPS = [
+      {
+        id: "vikrant-seva",
+        name: "Vikrant Digital Seva Center",
+        short: "Seva",
+        color: "#0f766e",
+        category: "डिजिटल सेवा",
+        server: "S1–S10",
+        live: true,
+        desc: "नया फ़ाइल फ़ोल्डर और डिजिटल सेवा पोर्टल अपडेट।",
+        features: ["नया फ़ाइल फ़ोल्डर", "1-Tap एक्सेस", "तुरंत अपडेट"],
+        url: "https://vikrant440.github.io/Vikrant-Digital-Seva-Center/"
+      },
+      {
+        id: "vikrant-study",
+        name: "VIKRANT STUDY",
+        short: "VS",
+        color: "#4f46e5",
+        category: "ऑल-इन-वन हब",
+        server: "S1–S45",
+        live: true,
+        desc: "KGS PDF, Telegram Bot Classes, 1DM Download ON, PW Mind Map और Direct Google Drive सपोर्ट।",
+        features: ["KGS PDF", "Telegram Bot Classes", "1DM Download ON", "PW Mind Map", "Direct Google Drive"],
+        url: "#vikrant-study"
+      },
+      {
+        id: "upsc-study",
+        name: "UPSC STUDY",
+        short: "UPSC",
+        color: "#1d4ed8",
+        category: "UPSC / सिविल सेवा",
+        server: "S1–S28",
+        live: true,
+        desc: "UPSC CSE — GS Mind Maps, History & Geography Optional, Prelims & Mains PYQ।",
+        features: ["GS Mind Maps", "History & Geography Optional", "Prelims & Mains PYQ"],
+        url: "#upsc-study"
+      },
+      {
+        id: "bpsc-study",
+        name: "BPSC STUDY",
+        short: "BPSC",
+        color: "#b45309",
+        category: "UPSC / सिविल सेवा",
+        server: "S1–S24",
+        live: true,
+        desc: "70th / 71st BPSC — बिहार विशेष (Bihar GK), Prelims, Mains व PYQ फ़ोल्डर।",
+        features: ["70th / 71st BPSC", "बिहार विशेष (Bihar GK)", "Prelims, Mains व PYQ"],
+        url: "#bpsc-study"
+      },
+      {
+        id: "lucent-gk",
+        name: "Lucent GK (लुसेंट सामान्य ज्ञान)",
+        short: "GK",
+        color: "#dc2626",
+        category: "पुस्तकें व PYQ",
+        server: "S1–S15",
+        live: true,
+        desc: "इतिहास, भूगोल, संविधान, अर्थव्यवस्था, विविध व कंप्यूटर के संपूर्ण नोट्स।",
+        features: ["इतिहास व भूगोल", "संविधान व अर्थव्यवस्था", "विविध व कंप्यूटर"],
+        url: "#lucent-gk"
+      },
+      {
+        id: "lucent-sci",
+        name: "Lucent General Science (सामान्य विज्ञान)",
+        short: "SCI",
+        color: "#059669",
+        category: "पुस्तकें व PYQ",
+        server: "S1–S14",
+        live: true,
+        desc: "भौतिक विज्ञान, रसायन विज्ञान व जीव विज्ञान के अध्यायवार अपडेट।",
+        features: ["भौतिक विज्ञान", "रसायन विज्ञान", "जीव विज्ञान"],
+        url: "#lucent-sci"
+      },
+      {
+        id: "lucent-mcq",
+        name: "Lucent Vastunisth (वस्तुनिष्ठ सामान्य ज्ञान)",
+        short: "MCQ",
+        color: "#7c3aed",
+        category: "पुस्तकें व PYQ",
+        server: "S1–S16",
+        live: true,
+        desc: "अध्यायवार वस्तुनिष्ठ प्रश्न (Objective MCQ) और प्रैक्टिस सेट।",
+        features: ["Objective MCQ", "अध्यायवार अभ्यास", "प्रैक्टिस सेट"],
+        url: "#lucent-mcq"
+      },
+      {
+        id: "upsc-pyq",
+        name: "UPSC New Papers (Hindi & English)",
+        short: "PYQ",
+        color: "#334155",
+        category: "UPSC / सिविल सेवा",
+        server: "S1–S18",
+        live: true,
+        desc: "UPSC नए प्रश्न पत्र — हिंदी और अंग्रेजी माध्यम में उपलब्ध।",
+        features: ["हिंदी माध्यम", "अंग्रेज़ी माध्यम", "नए प्रश्न पत्र"],
+        url: "#upsc-pyq"
+      },
+      {
+        id: "bpsc-pyq",
+        name: "BPSC Exam & PYQ",
+        short: "BPSC",
+        color: "#047857",
+        category: "UPSC / सिविल सेवा",
+        server: "S1–S19",
+        live: true,
+        desc: "BPSC Prelims, Mains, Previous Year Questions व नोट्स।",
+        features: ["Prelims & Mains", "PYQ बैंक", "हैंडरिटन नोट्स"],
+        url: "#bpsc-pyq"
+      },
+      {
+        id: "railway-exams",
+        name: "Railway All Exams (NTPC, Group D, ALP, JE)",
+        short: "RLY",
+        color: "#2563eb",
+        category: "रेलवे व सरकारी परीक्षा",
+        server: "S1–S26",
+        live: true,
+        desc: "रेलवे की सभी परीक्षाओं के Previous Year Questions व क्लासेस।",
+        features: ["NTPC & Group D", "ALP & JE", "PYQ व क्लासेस"],
+        url: "#railway"
+      },
+      {
+        id: "board-pyq",
+        name: "Class 10 & 12 PYQ (CBSE & Bihar Board)",
+        short: "10/12",
+        color: "#4338ca",
+        category: "बोर्ड व स्कूल",
+        server: "S1–S20",
+        live: true,
+        desc: "कक्षा 10 और 12 (CBSE व Bihar Board) के Previous Year Questions।",
+        features: ["CBSE Board", "Bihar Board", "Class 10 & 12 PYQ"],
+        url: "#board-pyq"
+      },
+      {
+        id: "target-board",
+        name: "TARGET BOARD",
+        short: "TB",
+        color: "#db2777",
+        category: "बोर्ड व स्कूल",
+        server: "S1–S22",
+        live: true,
+        desc: "Target Board क्लासेस और नोट्स (बिहार बोर्ड विशेष)।",
+        features: ["लाइव/रिकॉर्डेड क्लासेस", "चैप्टर नोट्स", "बोर्ड तैयारी"],
+        url: "#target-board"
+      },
+      {
+        id: "career-will",
+        name: "Career Will",
+        short: "CW",
+        color: "#0284c7",
+        category: "कोचिंग बैच",
+        server: "S1–S31",
+        live: true,
+        desc: "करियर विल बैच और PYQ संग्रह।",
+        features: ["बैच अपडेट", "PYQ प्रैक्टिस", "नोट्स"],
+        url: "#career-will"
+      },
+      {
+        id: "physics-wallah",
+        name: "Physics Wallah",
+        short: "PW",
+        color: "#5b21b6",
+        category: "कोचिंग बैच",
+        server: "S1–S39",
+        live: true,
+        desc: "PW स्कूल, प्रतियोगी बैच, किताबें व नोट्स।",
+        features: ["स्कूल व प्रतियोगी बैच", "किताबें व नोट्स", "Mind Maps"],
+        url: "#pw"
+      },
+      {
+        id: "utkarsh",
+        name: "UTKARSH CLASS",
+        short: "UK",
+        color: "#ea580c",
+        category: "कोचिंग बैच",
+        server: "S1–S29",
+        live: true,
+        desc: "उत्कर्ष क्लासेस बैच और करंट अफेयर्स अपडेट।",
+        features: ["बैच फ़ोल्डर", "करंट अफेयर्स", "PDF नोट्स"],
+        url: "#utkarsh"
+      },
+      {
+        id: "mission-jeet",
+        name: "Mission Jeet",
+        short: "MJ",
+        color: "#15803d",
+        category: "कोचिंग बैच",
+        server: "S1–S21",
+        live: true,
+        desc: "मिशन जीत कोर्सेज और प्रैक्टिस सामग्री।",
+        features: ["कोर्स बैच", "टेस्ट व नोट्स", "S1/S2 सर्वर"],
+        url: "#mission-jeet"
+      },
+      {
+        id: "rwa",
+        name: "RWA",
+        short: "RWA",
+        color: "#d97706",
+        category: "रेलवे व सरकारी परीक्षा",
+        server: "S1–S33",
+        live: true,
+        desc: "रोजगार विद अंकित बैच और मॉक/PYQ अपडेट।",
+        features: ["सरकारी भर्ती बैच", "प्रैक्टिस सेट", "PDF अपडेट"],
+        url: "#rwa"
+      },
+      {
+        id: "vidykul",
+        name: "VIDYKUL",
+        short: "VK",
+        color: "#1d4ed8",
+        category: "बोर्ड व स्कूल",
+        server: "S1–S17",
+        live: true,
+        desc: "विद्याकुल स्कूल बैच और बोर्ड रिवीज़न नोट्स।",
+        features: ["स्कूल बैच", "रिवीज़न नोट्स", "बोर्ड फोकस"],
+        url: "#vidykul"
+      },
+      {
+        id: "khan-global",
+        name: "Khan Global",
+        short: "KGS",
+        color: "#0d9488",
+        category: "कोचिंग बैच",
+        server: "S1–S35",
+        live: true,
+        desc: "खान ग्लोबल स्टडीज बैच, GS नोट्स व PDF।",
+        features: ["GS बैच", "PDF फ़ोल्डर", "करंट अपडेट"],
+        url: "#kgs"
+      },
+      {
+        id: "gyan-bindu",
+        name: "GYAN BINDU",
+        short: "GB",
+        color: "#6d28d9",
+        category: "कोचिंग बैच",
+        server: "S1–S15",
+        live: true,
+        desc: "ज्ञान बिंदु GS अकादमी बैच व नोट्स।",
+        features: ["GS अकादमी", "क्लास नोट्स", "टेस्ट सीरीज़"],
+        url: "#gyan-bindu"
+      },
+      {
+        id: "study-iq",
+        name: "Study IQ",
+        short: "SIQ",
+        color: "#1e40af",
+        category: "UPSC / सिविल सेवा",
+        server: "S1–S27",
+        live: true,
+        desc: "स्टडी IQ तैयारी बैच, एडिटोरियल व करंट अफेयर्स।",
+        features: ["करंट अफेयर्स", "बैच क्लासेस", "नोट्स"],
+        url: "#study-iq"
+      },
+      {
+        id: "unacademy",
+        name: "Unacademy",
+        short: "UA",
+        color: "#16a34a",
+        category: "कोचिंग बैच",
+        server: "S1–S25",
+        live: true,
+        desc: "अनएकेडमी बैच, रिकॉर्डेड लेक्चर व स्टडी मटेरियल।",
+        features: ["बैच आर्काइव", "स्टडी मटेरियल", "S1/S2 सपोर्ट"],
+        url: "#unacademy"
+      }
+    ];
+
+    const CATEGORIES = [
+      "सभी",
+      "डिजिटल सेवा",
+      "ऑल-इन-वन हब",
+      "UPSC / सिविल सेवा",
+      "रेलवे व सरकारी परीक्षा",
+      "बोर्ड व स्कूल",
+      "पुस्तकें व PYQ",
+      "कोचिंग बैच"
+    ];
+
+    let state = {
+      category: "सभी",
+      search: "",
+      onlyLive: false,
+      onlySaved: false,
+      saved: JSON.parse(localStorage.getItem("vikrant_saved") || "[]")
+    };
+
+    const grid = document.getElementById("appsGrid");
+    const filtersEl = document.getElementById("categoryFilters");
+    const searchInput = document.getElementById("searchInput");
+
+    function updateCounters() {
+      const total = APPS.length;
+      document.getElementById("liveCount").textContent = `${total} लाइव ऐप्स`;
+      document.getElementById("btnLiveS1").textContent = `लाइव S1 सर्वर (${total})`;
+      document.getElementById("totalAppsLabel").textContent = `सभी (${total})`;
+      document.getElementById("savedCountLabel").textContent = `सहेजे गए (${state.saved.length})`;
     }
 
-    return `<div class="bseb-portal-box"><h2 style="color:var(--accent-1);">🏛️ SSC CHSL MCQ Test Portal — सभी 20 MCQ टेस्ट सेट एवं 2026 करेंट अफेयर्स</h2>${topBar}<div class="bseb-set-grid">${setsCards}</div></div>`;
-  }
+    function renderFilters() {
+      filtersEl.innerHTML = CATEGORIES.map(cat => `
+        <button class="chip ${state.category === cat && !state.onlySaved ? "active" : ""}" data-cat="${cat}">
+          ${cat}
+        </button>
+      `).join("");
 
-  /* =========================================================================
-     SSC CHSL 2025–2017 NEW FOLDERS & LINKS (1 TO 20 SET FOLDERS REMOVED)
-     ========================================================================= */
-  const chslYearEntries = [
-    { year: 2025, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook" },
-    { year: 2024, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook" },
-    { year: 2023, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook" },
-    { year: 2022, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook" },
-    { year: 2021, url: "https://testbook.com/ssc-chsl/previous-year-papers?utm_source=chatgpt.com", src: "Testbook" },
-    { year: 2020, url: "https://docs.aglasem.com/org/ssc/ssc-chsl/question-paper?utm_source=chatgpt.com", src: "AglaSem" },
-    { year: 2019, url: "https://docs.aglasem.com/org/ssc/ssc-chsl/question-paper?utm_source=chatgpt.com", src: "AglaSem" },
-    { year: 2018, url: "https://docs.aglasem.com/org/ssc/ssc-chsl/question-paper?utm_source=chatgpt.com", src: "AglaSem" },
-    { year: 2017, url: "https://docs.aglasem.com/org/ssc/ssc-chsl/question-paper?utm_source=chatgpt.com", src: "AglaSem" }
-  ];
+      filtersEl.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          state.onlySaved = false;
+          render();
+        });
+      });
+    }
 
-  const chslYearFolders = chslYearEntries.map(entry => ({
-    id: `f_chsl_yr_${entry.year}`,
-    parentId: "f_chsl",
-    name: `SSC CHSL ${entry.year}`,
-    icon: "📁",
-    pic: "",
-    readme: `SSC CHSL ${entry.year} प्रश्न पत्र लिंक (${entry.src})`
-  }));
+    function toggleSave(id) {
+      if (state.saved.includes(id)) {
+        state.saved = state.saved.filter(x => x !== id);
+      } else {
+        state.saved.push(id);
+      }
+      localStorage.setItem("vikrant_saved", JSON.stringify(state.saved));
+      render();
+    }
 
-  const chslYearFiles = chslYearEntries.map(entry => ({
-    id: `fl_chsl_yr_${entry.year}`,
-    folderId: `f_chsl_yr_${entry.year}`,
-    title: `SSC CHSL ${entry.year} Previous Year Paper (${entry.src})`,
-    type: "link_drive",
-    url: entry.url,
-    pic: "",
-    readme: `SSC CHSL ${entry.year} लिंक (${entry.src})`
-  }));
+    function render() {
+      updateCounters();
+      renderFilters();
 
-  const ntpcFolders = Array.from({ length: 10 }, (_, i) => ({
-    id: `f_ntpc_s${i + 1}`, parentId: "f_ntpc", name: `RRB NTPC प्रैक्टिस ${i + 1}`, icon: "🚂", pic: "",
-    readme: `RRB NTPC CBT-1 / CBT-2 प्रैक्टिस ${i + 1}।`
-  }));
+      const q = state.search.trim().toLowerCase();
+      const filtered = APPS.filter(app => {
+        const matchCat = state.category === "सभी" || app.category === state.category;
+        const matchLive = !state.onlyLive || app.live;
+        const matchSaved = !state.onlySaved || state.saved.includes(app.id);
+        const matchQuery = !q ||
+          app.name.toLowerCase().includes(q) ||
+          app.desc.toLowerCase().includes(q) ||
+          app.category.toLowerCase().includes(q) ||
+          app.features.some(f => f.toLowerCase().includes(q));
+        return matchCat && matchLive && matchSaved && matchQuery;
+      });
 
-  const DEFAULT_STATE = {
-    adminPass: "admin123",
-    theme: "cyber",
-    customAccent: "#38bdf8",
-    viewMode: "auto", // 'oneline' | 'auto' | 'multi-2' | 'multi-3' | 'multi-4'
-    timerEnabled: true,
-    timerMinutes: 90,
-    folders: [
-      { id: "f_ntpc", parentId: "root", name: "1. RRB NTPC परीक्षा हब", icon: "🚂", pic: "", readme: "RRB NTPC परीक्षा का संपूर्ण विवरण (हिंदी में) एवं प्रैक्टिस फ़ोल्डर।", specialView: "ntpc_detail" },
-      { id: "f_chsl", parentId: "root", name: "2. SSC CHSL परीक्षा हब (2025–2017 + 20 MCQ Sets)", icon: "🏛️", pic: "", readme: "SSC CHSL 2025 से 2017 तक के नए फ़ोल्डर व लिंक, सभी 20 MCQ टेस्ट सेट और 2026 करेंट अफेयर्स।", specialView: "chsl_detail" },
-      { id: "f_vs_notes", parentId: "root", name: "3. VS Notes (YouTube & Telegram)", icon: "📓", pic: "", readme: "VS Notes फ़ोल्डर — Telegram चैनल लिंक और YouTube वीडियो लेक्चर।" },
-      { id: "f_other", parentId: "root", name: "4. अन्य अध्ययन सामग्री (PDF & Links)", icon: "🗂️", pic: "", readme: "यहाँ सीधे PDF, फ़ाइलें और लिंक जोड़ें या 1-Line / Multiple व्यू में देखें।" },
-      ...ntpcFolders,
-      ...chslYearFolders
-    ],
-    files: [
-      ...chslYearFiles,
-      { id: "fl_vs_yt", folderId: "f_vs_notes", title: "VS Notes YouTube क्लास (In-App Video Player)", type: "link_yt", url: "https://www.youtube.com/watch?v=aqz-KE-bpKQ", pic: "", readme: "यूट्यूब वीडियो लेक्चर।" },
-      { id: "fl_vs_tg", folderId: "f_vs_notes", title: "VS Notes Telegram चैनल लिंक", type: "link_tg", url: "https://t.me/vikrantstudy", pic: "", readme: "टेलीग्राम चैनल लिंक।" }
-    ]
-  };
+      document.getElementById("visibleCount").textContent = `${filtered.length} ऐप्स`;
 
-  function loadSafeState() {
-    const saved = localStorage.getItem("vikrant_other_exams_app_v1");
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      parsed.folders = parsed.folders || [];
-      parsed.files = parsed.files || [];
-
-      // 1 से 20 पुराने सेट फ़ोल्डर व उनकी फ़ाइलें हटाएं (बिना किसी अन्य डेटा लॉस के)
-      const oldSetFolderIds = new Set(
-        parsed.folders
-          .filter(f => f.parentId === "f_chsl" && /^f_chsl_s\d+$/.test(f.id))
-          .map(f => f.id)
-      );
-      if (oldSetFolderIds.size > 0) {
-        parsed.folders = parsed.folders.filter(f => !oldSetFolderIds.has(f.id));
-        parsed.files = parsed.files.filter(fl => !oldSetFolderIds.has(fl.folderId));
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card"><p class="desc">कोई ऐप नहीं मिला। खोज या फ़िल्टर बदलकर देखें।</p></div>`;
+        return;
       }
 
-      // मुख्य SSC CHSL फ़ोल्डर का विवरण अपडेट करें
-      const mainChsl = parsed.folders.find(f => f.id === "f_chsl");
-      if (mainChsl) {
-        mainChsl.name = "2. SSC CHSL परीक्षा हब (2025–2017 + 20 MCQ Sets)";
-        mainChsl.readme = "SSC CHSL 2025 से 2017 तक के नए फ़ोल्डर व लिंक, सभी 20 MCQ टेस्ट सेट और 2026 करेंट अफेयर्स।";
-      }
-
-      // 2025 से 2017 तक के नए फ़ोल्डर व लिंक सुरक्षित जोड़ें
-      chslYearFolders.forEach(yrFld => {
-        if (!parsed.folders.some(f => f.id === yrFld.id)) {
-          parsed.folders.push(structuredClone(yrFld));
-        }
-      });
-      chslYearFiles.forEach(yrFl => {
-        if (!parsed.files.some(fl => fl.id === yrFl.id)) {
-          parsed.files.push(structuredClone(yrFl));
-        }
-      });
-
-      return parsed;
-    }
-    return structuredClone(DEFAULT_STATE);
-  }
-
-  let appState = loadSafeState();
-  saveState();
-
-  let isAdmin = false;
-  let currentFolderId = "root";
-  let viewerObj = null;
-  let timerSec = (appState.timerMinutes || 90) * 60;
-  let timerRef = null;
-
-  function saveState() { localStorage.setItem("vikrant_other_exams_app_v1", JSON.stringify(appState)); }
-  function changeTheme(t) {
-    appState.theme = t;
-    document.documentElement.setAttribute("data-theme", t);
-    document.documentElement.style.removeProperty("--accent-1");
-    saveState(); showToast("थीम बदल दी गई है");
-  }
-  function changeCustomAccent(hex) {
-    appState.customAccent = hex;
-    document.documentElement.style.setProperty("--accent-1", hex);
-    saveState(); showToast("🎨 कस्टम थीम रंग लागू किया गया");
-  }
-  function changeViewMode(mode) {
-    appState.viewMode = mode; saveState(); renderCurrentView();
-    showToast(mode === "oneline" ? "📏 1-Line व्यू चालू किया गया" : "🗂️ Multiple फ़ाइल व्यू चालू किया गया");
-  }
-
-  function toggleAdminLock() {
-    if (isAdmin) {
-      isAdmin = false; document.body.classList.add("locked"); document.getElementById("adminToggleBtn").textContent = "🔒 एडमिन अनलॉक"; renderCurrentView();
-    } else {
-      openDialog({ title: "🔒 एडमिन मोड अनलॉक करें", message: "पासवर्ड दर्ज करें (डिफ़ॉल्ट: admin123):", showInput: true, showCancel: true, onConfirm: (p) => {
-        if (p === appState.adminPass) { isAdmin = true; document.body.classList.remove("locked"); document.getElementById("adminToggleBtn").textContent = "🔓 एडमिन खुला है"; renderCurrentView(); showToast("✅ एडमिन मोड अनलॉक हो गया!"); }
-        else showToast("❌ गलत पासवर्ड!");
-      }});
-    }
-  }
-  function openPassModal() { document.getElementById("newPassInput").value = ""; document.getElementById("passModal").classList.add("open"); }
-  function saveNewPass() { const np = document.getElementById("newPassInput").value.trim(); if (!np) return; appState.adminPass = np; saveState(); closeModal("passModal"); showToast("✅ पासवर्ड बदल गया!"); }
-
-  function renderTimer() {
-    const box = document.getElementById("timerBox");
-    if (!appState.timerEnabled) { box.classList.add("off"); return; }
-    box.classList.remove("off");
-    const h = String(Math.floor(timerSec / 3600)).padStart(2, "0"), m = String(Math.floor((timerSec % 3600) / 60)).padStart(2, "0"), s = String(timerSec % 60).padStart(2, "0");
-    document.getElementById("timerDisplay").textContent = `${h}:${m}:${s}`;
-  }
-  function toggleTimerRun() {
-    const btn = document.getElementById("timerRunBtn");
-    if (timerRef) { clearInterval(timerRef); timerRef = null; btn.textContent = "▶"; }
-    else { timerRef = setInterval(() => { if (timerSec > 0) { timerSec--; renderTimer(); } else { clearInterval(timerRef); timerRef = null; btn.textContent = "▶"; } }, 1000); btn.textContent = "⏸"; }
-  }
-  function resetTimer() { clearInterval(timerRef); timerRef = null; document.getElementById("timerRunBtn").textContent = "▶"; timerSec = (appState.timerMinutes || 90) * 60; renderTimer(); }
-  function openTimerModal() { document.getElementById("timerOnOff").value = String(appState.timerEnabled); document.getElementById("timerMins").value = appState.timerMinutes; document.getElementById("timerModal").classList.add("open"); }
-  function saveTimerModal() { appState.timerEnabled = document.getElementById("timerOnOff").value === "true"; appState.timerMinutes = parseInt(document.getElementById("timerMins").value, 10) || 90; saveState(); resetTimer(); closeModal("timerModal"); renderCurrentView(); }
-
-  function goHome() { currentFolderId = "root"; viewerObj = null; renderCurrentView(); }
-  function openFolder(id) { currentFolderId = id; viewerObj = null; renderCurrentView(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-
-  function renderBreadcrumb() {
-    const bc = document.getElementById("breadcrumb"), chain = [];
-    let c = appState.folders.find(x => x.id === currentFolderId);
-    while (c) { chain.unshift(c); c = appState.folders.find(x => x.id === c.parentId); }
-    let h = `<span onclick="goHome()">🏠 Vikrant Study होम</span>`;
-    chain.forEach(f => { h += ` / <span onclick="openFolder('${f.id}')">${f.icon} ${f.name}</span>`; });
-    bc.innerHTML = h;
-  }
-
-  function openViewer(file) {
-    let url = (file.url || "").trim(), mode = "iframe";
-    if (file.type === "link_yt") { const m = url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/); if (m) url = `https://www.youtube.com/embed/${m[1]}?autoplay=1`; }
-    else if (file.type === "link_drive") { const dm = url.match(/\/d\/([a-zA-Z0-9_-]+)/); if (dm) url = `https://drive.google.com/file/d/${dm[1]}/preview`; }
-    else if (file.type === "link_tg" && url.includes("t.me/") && !url.includes("?embed=1")) url += (url.includes("?") ? "&embed=1" : "?embed=1");
-    else if (file.type === "video_local" || url.startsWith("data:video/")) mode = "video";
-    viewerObj = { title: file.title, url, raw: file.url, mode };
-    renderCurrentView(); window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-  function toggleFull() { const el = document.getElementById("viewerBox"); if (el) el.classList.toggle("fullscreen"); }
-
-  function renderSpecialView(folder) {
-    if (folder.specialView === "ntpc_detail") {
-      return `
-        <div class="panel">
-          <h2>🚂 RRB NTPC — संपूर्ण परीक्षा विवरण (हिंदी में)</h2>
-          <table>
-            <tr><th>परीक्षा का बिंदु</th><th>विवरण (Hindi)</th></tr>
-            <tr><td><strong>चयन प्रक्रिया / चरण</strong></td><td>1. <strong>CBT-1</strong> (प्रथम चरण कंप्यूटर आधारित परीक्षा)<br>2. <strong>CBT-2</strong> (द्वितीय चरण कंप्यूटर आधारित परीक्षा — मेरिट का मुख्य आधार)<br>3. <strong>CBAT / Typing Skill Test</strong> (पद के अनुसार)<br>4. <strong>दस्तावेज़ सत्यापन (DV) एवं मेडिकल परीक्षा</strong></td></tr>
-            <tr><td><strong>CBT-1 परीक्षा पैटर्न</strong></td><td>कुल <strong>100 प्रश्न</strong> (100 अंक) • समय: <strong>90 मिनट</strong>:<br>• सामान्य जागरूकता: <strong>40 प्रश्न</strong> | गणित: <strong>30 प्रश्न</strong> | रीजनिंग: <strong>30 प्रश्न</strong></td></tr>
-            <tr><td><strong>CBT-2 परीक्षा पैटर्न</strong></td><td>कुल <strong>120 प्रश्न</strong> (120 अंक) • समय: <strong>90 मिनट</strong>:<br>• सामान्य जागरूकता: <strong>50 प्रश्न</strong> | गणित: <strong>35 प्रश्न</strong> | रीजनिंग: <strong>35 प्रश्न</strong></td></tr>
-            <tr><td><strong>नेगेटिव मार्किंग</strong></td><td>प्रत्येक गलत उत्तर पर <strong>1/3 अंक</strong> की नेगेटिव मार्किंग।</td></tr>
-          </table>
-        </div>
-      `;
-    }
-    if (folder.specialView === "chsl_detail") {
-      return `
-        <div class="panel">
-          <h2>🏛️ SSC CHSL — परीक्षा विवरण, 2025–2017 PYQ लिंक एवं सभी 20 MCQ टेस्ट सेट</h2>
-          <table>
-            <tr><th>चरण / विषय</th><th>विवरण (Hindi)</th></tr>
-            <tr><td><strong>परीक्षा पैटर्न</strong></td><td><strong>Tier-I</strong> (100 प्रश्न, 200 अंक, 60 मिनट — Reasoning, GK & CA, Maths, English) एवं <strong>Tier-II</strong>।</td></tr>
-            <tr><td><strong>अंक योजना</strong></td><td>सही उत्तर पर <strong>+2.00 अंक</strong> तथा गलत उत्तर पर <strong>-0.50 अंक</strong> की नेगेटिव मार्किंग।</td></tr>
-          </table>
-        </div>
-        ${renderChslHubHTML()}
-      `;
-    }
-    return "";
-  }
-
-  function getLayoutClass() {
-    const m = appState.viewMode || "auto";
-    if (m === "oneline") return "layout-oneline";
-    if (m === "multi-2") return "layout-multi-2";
-    if (m === "multi-3") return "layout-multi-3";
-    if (m === "multi-4") return "layout-multi-4";
-    return "layout-auto";
-  }
-
-  function renderCurrentView() {
-    renderBreadcrumb();
-    const main = document.getElementById("appMain");
-    const q = document.getElementById("searchInput").value.toLowerCase();
-    const currFolder = appState.folders.find(x => x.id === currentFolderId);
-    const layoutCls = getLayoutClass();
-
-    let html = "";
-
-    if (viewerObj) {
-      html += `
-        <div id="viewerBox" class="viewer-box">
-          <div class="viewer-header">
-            <strong>🎬 / 📄 ${viewerObj.title}</strong>
-            <div style="display:flex; gap:6px;">
-              <a href="${viewerObj.raw}" target="_blank" class="btn btn-sm">↗️ नए टैब में खोलें</a>
-              <button class="btn btn-sm btn-primary" onclick="toggleFull()">⛶ फुल स्क्रीन</button>
-              <button class="btn btn-sm btn-danger" onclick="viewerObj=null; renderCurrentView()">✖ बंद करें</button>
-            </div>
-          </div>
-          ${viewerObj.mode === "video" ? `<video class="viewer-frame" src="${viewerObj.url}" controls autoplay></video>` : `<iframe class="viewer-frame" src="${viewerObj.url}" allow="autoplay; fullscreen" allowfullscreen></iframe>`}
-        </div>
-      `;
-    }
-
-    if (currFolder && currFolder.readme) {
-      html += `
-        <div class="panel">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <h2>${currFolder.icon} ${currFolder.name}</h2>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn btn-sm admin-only" onclick="editFolder('${currFolder.id}')">✏️ एडिट</button>
-              <button class="btn btn-sm btn-success admin-only" onclick="openFolderModal()">📁 + सब-फ़ोल्डर</button>
-              <button class="btn btn-sm btn-primary admin-only" onclick="openFileModal()">🔗 + लिंक / फ़ाइल</button>
-              <button class="btn btn-sm btn-danger admin-only" onclick="deleteFolder('${currFolder.id}')">🗑️ फ़ोल्डर डिलीट</button>
-            </div>
-          </div>
-          <div class="readme-box">${currFolder.readme}</div>
-        </div>
-      `;
-    }
-
-    // सभी फ़ोल्डर (All Folders) दिखाने का सेक्शन सबसे ऊपर
-    const childFolders = appState.folders.filter(f => f.parentId === currentFolderId && f.name.toLowerCase().includes(q));
-    if (childFolders.length > 0) {
-      html += `
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:6px;">
-          <h3 style="color:var(--accent-1);">📁 सभी फ़ोल्डर (${childFolders.length})</h3>
-          <div style="display:flex; gap:5px; flex-wrap:wrap;">
-            <button class="btn btn-sm ${appState.viewMode==='oneline'?'btn-primary':''}" onclick="changeViewMode('oneline')">📏 1-Line</button>
-            <button class="btn btn-sm ${appState.viewMode==='multi-2'?'btn-primary':''}" onclick="changeViewMode('multi-2')">2x</button>
-            <button class="btn btn-sm ${appState.viewMode==='multi-3'?'btn-primary':''}" onclick="changeViewMode('multi-3')">3x</button>
-            <button class="btn btn-sm ${appState.viewMode==='auto'?'btn-primary':''}" onclick="changeViewMode('auto')">Auto Grid</button>
-          </div>
-        </div>
-        <div class="grid ${layoutCls}">
-      `;
-      childFolders.forEach((f, idx) => {
-        const firstLinkFile = appState.files.find(fl => fl.folderId === f.id && fl.url);
-        html += `
-          <div class="card c-${idx % 8}">
-            <div class="card-thumb" onclick="openFolder('${f.id}')" style="cursor:pointer;">
-              ${f.pic ? `<img src="${f.pic}" alt="${f.name}" />` : `<span>${f.icon || '📁'}</span>`}
-              <span class="badge">फ़ोल्डर</span>
-            </div>
-            <div class="card-body">
-              <div class="card-info-wrap">
-                <div class="card-title" onclick="openFolder('${f.id}')" style="cursor:pointer;">${f.name}</div>
-                <div class="card-desc">${f.readme || ""}</div>
+      grid.innerHTML = filtered.map(app => {
+        const isSaved = state.saved.includes(app.id);
+        return `
+          <article class="card">
+            <div class="card-top">
+              <div class="app-meta">
+                <div class="app-logo" style="background:${app.color}">${app.short}</div>
+                <div>
+                  <div class="app-title">${app.name}</div>
+                  <div class="app-cat">${app.category}</div>
+                </div>
               </div>
-              <div class="card-actions">
-                <button class="btn btn-sm btn-primary" onclick="openFolder('${f.id}')">📂 खोलें</button>
-                ${firstLinkFile ? `<a href="${firstLinkFile.url}" target="_blank" class="btn btn-sm btn-success">↗️ सीधा लिंक</a>` : ""}
-                <button class="btn btn-sm" onclick="openReadmeModal('${f.name.replace(/'/g, "")}', '${encodeURIComponent(f.readme || '')}', '${encodeURIComponent(f.pic || '')}')">📖 विवरण</button>
-                <button class="btn btn-sm admin-only" onclick="editFolder('${f.id}')" title="फ़ोल्डर एडिट करें">✏️</button>
-                <button class="btn btn-sm btn-danger admin-only" onclick="deleteFolder('${f.id}')" title="फ़ोल्डर डिलीट करें">🗑️ डिलीट</button>
+              <div class="badges">
+                <span class="live-badge">● S1 लाइव</span>
+                <button class="save-btn" onclick="toggleSave('${app.id}')" title="सहेजें">${isSaved ? "❤️" : "🤍"}</button>
               </div>
             </div>
-          </div>
+            <p class="desc">${app.desc}</p>
+            <div class="features">
+              ${app.features.map(f => `<span class="feat">${f}</span>`).join("")}
+            </div>
+            <div class="card-footer">
+              <a class="btn-s primary" href="${app.url}" ${app.url.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>S1 ओपन</a>
+              <span class="btn-s">${app.server}</span>
+            </div>
+          </article>
         `;
-      });
-      html += `</div>`;
+      }).join("");
     }
 
-    // इस फ़ोल्डर की फ़ाइलें एवं लिंक
-    const folderFiles = appState.files.filter(f => f.folderId === currentFolderId && (f.title.toLowerCase().includes(q) || (f.readme && f.readme.toLowerCase().includes(q))));
-    if (folderFiles.length > 0) {
-      html += `<h3 style="margin-top:20px; color:var(--accent-3);">📄 फ़ाइलें, PDF एवं लिंक (${folderFiles.length})</h3><div class="grid ${layoutCls}">`;
-      folderFiles.forEach((fl, idx) => {
-        let mcqHtml = "";
-        if (fl.type === "mcq_item" && fl.mcqOpts) {
-          mcqHtml = fl.mcqOpts.map((op, i) => `<button class="mcq-opt" onclick="checkMcq(this, ${i + 1}, ${fl.mcqAns})">${String.fromCharCode(65 + i)}. ${op}</button>`).join("");
+    searchInput.addEventListener("input", e => {
+      state.search = e.target.value;
+      render();
+    });
+
+    document.getElementById("btnAllCats").addEventListener("click", () => {
+      state.onlyLive = false;
+      state.onlySaved = false;
+      state.category = "सभी";
+      document.getElementById("btnAllCats").classList.add("active");
+      document.getElementById("btnLiveS1").classList.remove("active");
+      render();
+    });
+
+    document.getElementById("btnLiveS1").addEventListener("click", () => {
+      state.onlyLive = true;
+      state.onlySaved = false;
+      document.getElementById("btnLiveS1").classList.add("active");
+      document.getElementById("btnAllCats").classList.remove("active");
+      render();
+    });
+
+    document.querySelectorAll(".quick-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const tab = card.dataset.tab;
+        state.onlyLive = tab === "live";
+        state.onlySaved = tab === "saved";
+        state.category = "सभी";
+        render();
+      });
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const nav = btn.dataset.nav;
+        if (nav === "home") {
+          state.onlySaved = false;
+          state.onlyLive = false;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else if (nav === "saved") {
+          state.onlySaved = true;
+        } else if (nav === "telegram") {
+          window.open("https://vikrant440.github.io/Vikrant-Digital-Seva-Center/", "_blank", "noopener");
         }
-        html += `
-          <div class="card c-${(idx + 2) % 8}">
-            <div class="card-thumb">
-              ${fl.pic ? `<img src="${fl.pic}" alt="${fl.title}" />` : `<span>${iconForType(fl.type)}</span>`}
-              <span class="badge">${labelForType(fl.type)}</span>
-            </div>
-            <div class="card-body">
-              <div class="card-info-wrap">
-                <div class="card-title">${fl.title}</div>
-                ${mcqHtml || `<div class="card-desc">${fl.readme || ""}</div>`}
-              </div>
-              <div class="card-actions">
-                ${fl.url ? `<a href="${fl.url}" target="_blank" class="btn btn-sm btn-success">↗️ लिंक खोलें</a>` : ""}
-                ${fl.url ? `<button class="btn btn-sm btn-primary" onclick='openViewer(${JSON.stringify(fl).replace(/'/g, "&apos;")})'>🖥️ ऐप में देखें</button>` : ""}
-                <button class="btn btn-sm" onclick="openReadmeModal('${fl.title.replace(/'/g, "")}', '${encodeURIComponent(fl.readme || '')}', '${encodeURIComponent(fl.pic || '')}')">📖</button>
-                <button class="btn btn-sm admin-only" onclick="editFile('${fl.id}')" title="फ़ाइल एडिट करें">✏️</button>
-                <button class="btn btn-sm btn-danger admin-only" onclick="deleteFile('${fl.id}')" title="फ़ाइल डिलीट करें">🗑️ डिलीट</button>
-              </div>
-            </div>
-          </div>
-        `;
+        render();
       });
-      html += `</div>`;
-    }
-
-    if (currFolder && currFolder.specialView) {
-      html += `<div style="margin-top:20px;">${renderSpecialView(currFolder)}</div>`;
-    }
-
-    main.innerHTML = html;
-  }
-
-  function iconForType(t) { return t === "link_yt" ? "▶️" : t === "link_tg" ? "✈️" : t === "video_local" ? "🎬" : t === "mcq_item" ? "✅" : "📕"; }
-  function labelForType(t) { return t === "link_yt" ? "YOUTUBE" : t === "link_tg" ? "TELEGRAM" : t === "video_local" ? "VIDEO" : t === "mcq_item" ? "MCQ" : "PDF / LINK"; }
-  function checkMcq(btn, chosen, ans) {
-    btn.parentElement.querySelectorAll(".mcq-opt").forEach((b, idx) => { b.disabled = true; if (idx + 1 === ans) b.classList.add("correct"); else if (idx + 1 === chosen) b.classList.add("wrong"); });
-  }
-
-  /* =========================================================================
-     ADMIN DIRECT FOLDER + LINK ADD & MULTI-FILE UPLOAD / BULK DELETE
-     ========================================================================= */
-  function addDirectFolderWithLink() {
-    const name = document.getElementById("directFldName").value.trim();
-    const link = document.getElementById("directFldLink").value.trim();
-    if (!name) { showToast("⚠️ कृपया फ़ोल्डर का नाम लिखें!"); return; }
-    const newFldId = "fld_" + Date.now();
-    appState.folders.push({
-      id: newFldId,
-      parentId: currentFolderId,
-      name: name,
-      icon: "📁",
-      pic: "",
-      readme: link ? `डायरेक्ट फ़ोल्डर और लिंक: ${link}` : `डायरेक्ट फ़ोल्डर: ${name}`
     });
-    if (link) {
-      let fType = "link_drive";
-      if (link.includes("youtube.com") || link.includes("youtu.be")) fType = "link_yt";
-      else if (link.includes("t.me")) fType = "link_tg";
-      appState.files.push({
-        id: "fl_" + (Date.now() + 1),
-        folderId: newFldId,
-        title: `${name} — सीधा लिंक`,
-        type: fType,
-        url: link,
-        pic: "",
-        readme: `डायरेक्ट लिंक: ${link}`
-      });
-    }
-    document.getElementById("directFldName").value = "";
-    document.getElementById("directFldLink").value = "";
-    saveState(); renderCurrentView();
-    showToast(`✅ फ़ोल्डर '${name}'${link ? " और लिंक" : ""} जुड़ गया!`);
-  }
 
-  function handleDirectPdfAdd(input) {
-    const files = Array.from(input.files || []);
-    if (!files.length) return;
-    let done = 0;
-    files.forEach((f, idx) => {
-      const r = new FileReader();
-      r.onload = e => {
-        appState.files.push({ id: "pdf_" + Date.now() + "_" + idx, folderId: currentFolderId, title: f.name, type: "link_drive", url: e.target.result, pic: "", readme: `Direct PDF: ${f.name}` });
-        done++;
-        if (done === files.length) { saveState(); renderCurrentView(); input.value = ""; showToast(`📕 ${files.length} PDF फ़ाइलें जुड़ गईं!`); }
-      };
-      r.readAsDataURL(f);
-    });
-  }
-
-  function handleDirectFileAdd(input) {
-    const files = Array.from(input.files || []);
-    if (!files.length) return;
-    let done = 0;
-    files.forEach((f, idx) => {
-      const r = new FileReader();
-      r.onload = e => {
-        const dataUrl = e.target.result;
-        appState.files.push({ id: "fl_" + Date.now() + "_" + idx, folderId: currentFolderId, title: f.name, type: f.type.includes("video") ? "video_local" : "link_drive", url: dataUrl, pic: f.type.includes("image") ? dataUrl : "", readme: `फ़ाइल: ${f.name}` });
-        done++;
-        if (done === files.length) { saveState(); renderCurrentView(); input.value = ""; showToast(`✅ ${files.length} फ़ाइलें जुड़ गईं!`); }
-      };
-      r.readAsDataURL(f);
-    });
-  }
-
-  function handleModalFileUpload(input) {
-    const f = input.files[0]; if (!f) return;
-    if (!document.getElementById("fileTitle").value) document.getElementById("fileTitle").value = f.name;
-    const r = new FileReader(); r.onload = e => { document.getElementById("fileUrl").value = e.target.result; }; r.readAsDataURL(f);
-  }
-  function handleImageUpload(input, targetId) {
-    const f = input.files[0]; if (!f) return;
-    const r = new FileReader(); r.onload = e => { document.getElementById(targetId).value = e.target.result; }; r.readAsDataURL(f);
-  }
-
-  function openFolderModal() { document.getElementById("editFolderId").value = ""; document.getElementById("fName").value = ""; document.getElementById("fIcon").value = "📁"; document.getElementById("fPic").value = ""; document.getElementById("fReadme").value = ""; document.getElementById("folderModal").classList.add("open"); }
-  function editFolder(id) { const f = appState.folders.find(x => x.id === id); if (!f) return; document.getElementById("editFolderId").value = f.id; document.getElementById("fName").value = f.name; document.getElementById("fIcon").value = f.icon || "📁"; document.getElementById("fPic").value = f.pic || ""; document.getElementById("fReadme").value = f.readme || ""; document.getElementById("folderModal").classList.add("open"); }
-  function saveFolder() {
-    const id = document.getElementById("editFolderId").value, name = document.getElementById("fName").value.trim(); if (!name) return;
-    const icon = document.getElementById("fIcon").value.trim() || "📁", pic = document.getElementById("fPic").value.trim(), readme = document.getElementById("fReadme").value;
-    if (id) Object.assign(appState.folders.find(x => x.id === id), { name, icon, pic, readme });
-    else appState.folders.push({ id: "fld_" + Date.now(), parentId: currentFolderId, name, icon, pic, readme });
-    saveState(); closeModal("folderModal"); renderCurrentView(); showToast("✅ फ़ोल्डर सहेजा गया!");
-  }
-
-  function removeFolderRecursive(targetId) {
-    const children = appState.folders.filter(f => f.parentId === targetId);
-    children.forEach(c => removeFolderRecursive(c.id));
-    appState.folders = appState.folders.filter(f => f.id !== targetId);
-    appState.files = appState.files.filter(fl => fl.folderId !== targetId);
-  }
-
-  function deleteFolder(id) {
-    const fld = appState.folders.find(f => f.id === id);
-    openDialog({
-      title: "🗑️ फ़ोल्डर डिलीट करें?",
-      message: `क्या आप वाकई "${fld ? fld.name : "इस फ़ोल्डर"}" और इसके अंदर की सभी फ़ाइलों को हटाना चाहते हैं?`,
-      showCancel: true,
-      onConfirm: () => {
-        const wasInside = currentFolderId === id;
-        const parentId = fld ? fld.parentId : "root";
-        removeFolderRecursive(id);
-        if (wasInside) currentFolderId = parentId || "root";
-        saveState(); renderCurrentView(); showToast("🗑️ फ़ोल्डर हटा दिया गया!");
-      }
-    });
-  }
-
-  function deleteCurrentFolderSubfolders() {
-    const subs = appState.folders.filter(f => f.parentId === currentFolderId);
-    if (!subs.length) { showToast("इस स्थान पर कोई सब-फ़ोल्डर नहीं है।"); return; }
-    openDialog({
-      title: "🗑️ सभी सब-फ़ोल्डर हटाएं?",
-      message: `क्या आप यहाँ मौजूद सभी ${subs.length} फ़ोल्डरों को डिलीट करना चाहते हैं?`,
-      showCancel: true,
-      onConfirm: () => {
-        subs.forEach(s => removeFolderRecursive(s.id));
-        saveState(); renderCurrentView(); showToast(`🗑️ ${subs.length} फ़ोल्डर हटा दिए गए!`);
-      }
-    });
-  }
-
-  function deleteCurrentFolderAllFiles() {
-    const fls = appState.files.filter(f => f.folderId === currentFolderId);
-    if (!fls.length) { showToast("इस फ़ोल्डर में हटाने के लिए कोई फ़ाइल नहीं है।"); return; }
-    openDialog({
-      title: "🗑️ सभी फ़ाइलें हटाएं?",
-      message: `क्या आप इस फ़ोल्डर की सभी ${fls.length} फ़ाइलें और लिंक डिलीट करना चाहते हैं?`,
-      showCancel: true,
-      onConfirm: () => {
-        appState.files = appState.files.filter(f => f.folderId !== currentFolderId);
-        saveState(); renderCurrentView(); showToast(`🗑️ ${fls.length} फ़ाइलें हटा दी गईं!`);
-      }
-    });
-  }
-
-  document.getElementById("fileType").addEventListener("change", function () { document.getElementById("mcqFields").style.display = this.value === "mcq_item" ? "block" : "none"; });
-  function openFileModal() { document.getElementById("editFileId").value = ""; document.getElementById("fileTitle").value = ""; document.getElementById("fileType").value = "link_drive"; document.getElementById("fileUrl").value = ""; document.getElementById("filePic").value = ""; document.getElementById("fileReadme").value = ""; document.getElementById("mcqFields").style.display = "none"; document.getElementById("fileModal").classList.add("open"); }
-  function editFile(id) { const f = appState.files.find(x => x.id === id); if (!f) return; document.getElementById("editFileId").value = f.id; document.getElementById("fileTitle").value = f.title; document.getElementById("fileType").value = f.type; document.getElementById("fileUrl").value = f.url || ""; document.getElementById("filePic").value = f.pic || ""; document.getElementById("fileReadme").value = f.readme || ""; document.getElementById("mcqFields").style.display = f.type === "mcq_item" ? "block" : "none"; if (f.mcqOpts) document.getElementById("mcqOpts").value = f.mcqOpts.join(", "); if (f.mcqAns) document.getElementById("mcqAns").value = f.mcqAns; document.getElementById("fileModal").classList.add("open"); }
-  function saveFile() {
-    const id = document.getElementById("editFileId").value, title = document.getElementById("fileTitle").value.trim(); if (!title) return;
-    const type = document.getElementById("fileType").value, url = document.getElementById("fileUrl").value.trim(), pic = document.getElementById("filePic").value.trim(), readme = document.getElementById("fileReadme").value;
-    const mcqOpts = document.getElementById("mcqOpts").value.split(",").map(s => s.trim()).filter(Boolean), mcqAns = parseInt(document.getElementById("mcqAns").value, 10) || 1;
-    if (id) Object.assign(appState.files.find(x => x.id === id), { title, type, url, pic, readme, mcqOpts, mcqAns });
-    else appState.files.push({ id: "fl_" + Date.now(), folderId: currentFolderId, title, type, url, pic, readme, mcqOpts, mcqAns });
-    saveState(); closeModal("fileModal"); renderCurrentView(); showToast("✅ फ़ाइल / लिंक सहेजा गया!");
-  }
-  function deleteFile(id) {
-    const fl = appState.files.find(f => f.id === id);
-    openDialog({
-      title: "🗑️ फ़ाइल डिलीट करें?",
-      message: `क्या आप वाकई "${fl ? fl.title : "इस फ़ाइल"}" को हटाना चाहते हैं?`,
-      showCancel: true,
-      onConfirm: () => { appState.files = appState.files.filter(f => f.id !== id); saveState(); renderCurrentView(); showToast("🗑️ फ़ाइल हटा दी गई!"); }
-    });
-  }
-
-  function openReadmeModal(title, encText, encPic) {
-    document.getElementById("readmeTitle").textContent = "📖 " + title;
-    document.getElementById("readmeBody").textContent = decodeURIComponent(encText) || "कोई विवरण नहीं।";
-    const pic = decodeURIComponent(encPic), img = document.getElementById("readmePic");
-    if (pic) { img.src = pic; img.style.display = "block"; } else img.style.display = "none";
-    document.getElementById("readmeModal").classList.add("open");
-  }
-  function openBackupModal() { document.getElementById("backupModal").classList.add("open"); }
-  function exportJson() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" })); a.download = "vikrant_study_backup.json"; a.click(); }
-  function importJson(input) { const f = input.files[0]; if (!f) return; const r = new FileReader(); r.onload = e => { try { appState = JSON.parse(e.target.result); saveState(); renderCurrentView(); closeModal("backupModal"); showToast("✅ बैकअप रीस्टोर हो गया!"); } catch {} }; r.readAsText(f); }
-  function resetState() { closeModal("backupModal"); openDialog({ title: "रीसेट करें?", message: "क्या आप डिफ़ॉल्ट डेटा पर रीसेट करना चाहते हैं?", showCancel: true, onConfirm: () => { appState = structuredClone(DEFAULT_STATE); saveState(); renderCurrentView(); showToast("🔄 डिफ़ॉल्ट डेटा पर रीसेट किया गया"); } }); }
-
-  window.onload = function () {
-    document.documentElement.setAttribute("data-theme", appState.theme || "cyber");
-    if (appState.customAccent) {
-      document.documentElement.style.setProperty("--accent-1", appState.customAccent);
-      document.getElementById("customAccentPicker").value = appState.customAccent;
-    }
-    document.getElementById("themeSelect").value = appState.theme || "cyber";
-    document.getElementById("viewModeSelect").value = appState.viewMode || "auto";
-    renderTimer();
-    renderCurrentView();
-  };
-</script>
+    render();
+  </script>
 </body>
 </html>
