@@ -352,8 +352,12 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px}
 .chip.free-chip.active{background:linear-gradient(135deg,#059669,#10b981)}
 .chip.fav-chip.active{background:linear-gradient(135deg,#db2777,#f43f5e)}
 
-/* Cards Grid — Default Only App Icon + Name for Users */
-.cards{display:grid;grid-template-columns:repeat(auto-fill, minmax(112px, 1fr));gap:14px}
+/* One Line Left-to-Right App Icon + Name Strip */
+.cards{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:10px;
+}
 .cards.cols-1{grid-template-columns:1fr}
 .cards.cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}
 .cards.cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}
@@ -361,74 +365,76 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px}
 .cards.cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}
 
 .card{
- width:100%;border-radius:22px;padding:14px 12px;
+ width:100%;border-radius:18px;padding:10px 14px;
  background:var(--panel);
  border:1.5px solid var(--line);
- box-shadow:0 6px 20px rgba(0,0,0,.14);
- display:flex;flex-direction:column;gap:8px;
- transition:transform .16s, border-color .16s;
+ box-shadow:0 5px 16px rgba(0,0,0,.14);
+ transition:transform .16s, border-color .16s, box-shadow .16s;
  position:relative;z-index:1;
 }
 .card.is-hidden-folder{opacity:0.68;border-style:dashed;border-color:var(--amber)}
 .card:hover{
- transform:translateY(-2px);
+ transform:translateX(3px);
  border-color:var(--cyan);
- box-shadow:0 8px 24px rgba(0,0,0,0.28), 0 0 16px rgba(85,216,255,0.22), 0 0 26px rgba(255,110,199,0.14);
+ box-shadow:0 8px 22px rgba(0,0,0,0.28), 0 0 14px rgba(85,216,255,0.22), 0 0 22px rgba(255,110,199,0.14);
 }
 
-/* Clean Icon + Name Tile for Regular Users */
-.user-app-tile{
+/* One-Line Left-to-Right Tile for Regular Users (Icon LEFT, Name RIGHT) */
+.user-app-row{
  display:flex;
- flex-direction:column;
+ flex-direction:row;
  align-items:center;
- justify-content:center;
- text-align:center;
+ justify-content:flex-start;
+ gap:14px;
  text-decoration:none;
  color:var(--text);
- gap:9px;
- padding:6px 4px;
+ width:100%;
+ padding:2px 0;
 }
-.user-app-tile .avatar{
- width:68px;
- height:68px;
- border-radius:18px;
+.user-app-row .avatar{
+ width:48px;
+ height:48px;
+ border-radius:14px;
+ flex:none;
 }
-.user-app-tile .app-title{
- font-size:13px;
+.user-app-row .app-title{
+ font-size:15px;
  font-weight:800;
  color:var(--text);
  line-height:1.25;
- word-break:break-word;
- display:-webkit-box;
- -webkit-line-clamp:2;
- -webkit-box-orient:vertical;
+ white-space:nowrap;
  overflow:hidden;
+ text-overflow:ellipsis;
+ flex:1;
+ min-width:0;
+ text-align:left;
 }
 
-/* Admin Row Card View */
-.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* Admin One-Line Left-to-Right Row Card */
+.card-top{
+ display:flex;
+ flex-direction:row;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap;
+}
 .avatar{
- width:60px;height:60px;flex:none;border-radius:16px;
+ width:50px;height:50px;flex:none;border-radius:14px;
  background:#091322;
  border:1.5px solid var(--line);
  display:grid;place-items:center;font-size:12px;font-weight:900;color:#ffffff;
  overflow:hidden;position:relative;padding:2px;
  box-shadow:0 4px 12px rgba(0,0,0,.22)
 }
-.avatar img, .avatar svg{width:100%;height:100%;object-fit:cover;border-radius:13px;display:block}
+.avatar img, .avatar svg{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block}
 .details{min-width:0;flex:1}
-.details h4{font-size:15.5px;margin:0;color:var(--text);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.details h4{font-size:15px;margin:0;color:var(--text);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
 .arrow-group{display:flex;align-items:center;gap:5px;flex:none;flex-wrap:wrap}
-.fav-btn{
- border:1px solid var(--line);background:var(--panel-2);color:#ff6ec7;
- width:32px;height:32px;border-radius:50%;font-size:14px;cursor:pointer;
- display:grid;place-items:center
-}
-.fav-btn.is-fav{background:#47142b;border-color:#ff6ec7}
 .arrow{
  border:1px solid var(--cyan);background:var(--panel-2);
- color:var(--cyan);width:34px;height:34px;border-radius:50%;font-size:19px;cursor:pointer;flex:none;
+ color:var(--cyan);width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer;flex:none;
  display:grid;place-items:center;text-decoration:none;font-weight:900
 }
 .edit-mini{
@@ -518,9 +524,6 @@ main{max-width:1120px;margin:0 auto;padding:20px 16px}
 .badge-btn{font-size:11px;padding:6px 10px;border-radius:8px;text-decoration:none;border:1px solid #357696;background:#12334a;color:#7be3ff;cursor:pointer;font-weight:700}
 .badge-pdf{border-color:#805c1d;background:#38280f;color:#ffd478}
 .badge-book{border-color:#267a52;background:#103825;color:#82ffc2}
-.badge-yt{border-color:#991b1b;background:#450a0a;color:#fca5a5}
-.badge-tg{border-color:#24A1DE88;background:#0c2d42;color:#7dd3fc}
-.badge-1dm{border-color:#f9731699;background:#431407;color:#fdba74}
 .badge-del{border-color:#75273d;background:#38121c;color:#ff9eb5}
 
 .yt-frame-wrap{position:relative;width:100%;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);margin-top:10px}
@@ -581,7 +584,6 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
  100% { filter: drop-shadow(0 0 6px #55d8ff); color: #55d8ff; }
 }
 .multicolor-heart{display:inline-block;font-size:20px;animation: multiColorShift 2.5s linear infinite}
-.multicolor-mouse-icon{display:inline-flex;align-items:center;justify-content:center;animation: multiColorShift 3s linear infinite}
 .saved-badge-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--panel-2);border:1.5px solid var(--pink);font-size:12px;font-weight:800;color:var(--text);cursor:pointer}
 .saved-badge-pill b{color:var(--amber);font-size:13px}
 
@@ -593,10 +595,11 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
 @media(max-width:600px){
  main{padding:14px 10px}
  .top{padding:10px 12px}
- .cards{gap:10px}
- .card{padding:11px 10px;border-radius:16px}
- .user-app-tile .avatar{width:56px;height:56px}
- .user-app-tile .app-title{font-size:12px}
+ .cards{gap:8px}
+ .card{padding:9px 11px;border-radius:15px}
+ .user-app-row{gap:11px}
+ .user-app-row .avatar{width:42px;height:42px}
+ .user-app-row .app-title{font-size:14px}
 }
 @media(min-width:1025px){
  main{max-width:1240px;padding:24px 28px}
@@ -779,7 +782,7 @@ body.cursor-glow-on #mouseGlowOrb{opacity:1}
   </form>
  </div>
 
- <section class="cards" id="cards"></section>
+ <section class="cards cols-1" id="cards"></section>
  <section id="booksOnePlaceSection" style="display:none"></section>
  <section id="directorySection" style="display:none"></section>
  <section id="pyqSection" style="display:none"></section>
@@ -1289,11 +1292,6 @@ function toggleFolderVisibilityByAdmin(slug){
  saveBatchLocally(b);
  render();
 }
-function setAllFoldersVisibilityByAdmin(hideAll){
- if (!isOwner) return alert("केवल Admin के पास अधिकार है।");
- batches.forEach(b => { b.hiddenByAdmin = Boolean(hideAll); saveBatchLocally(b); });
- render();
-}
 
 /* Student Name & Splash */
 function checkFrontStudentName(){
@@ -1358,12 +1356,6 @@ function loadFavourites(){
  try { const arr = JSON.parse(localStorage.getItem(getFavKey()) || "[]"); favSlugs = Array.isArray(arr) ? arr : []; } catch(e){ favSlugs = []; }
  updateTrackerBar();
 }
-function toggleFavourite(slug){
- if (favSlugs.includes(slug)) favSlugs = favSlugs.filter(s => s !== slug);
- else favSlugs.push(slug);
- localStorage.setItem(getFavKey(), JSON.stringify(favSlugs));
- updateTrackerBar(); render();
-}
 
 /* Media Helpers */
 function downloadWith1DM(videoUrl){
@@ -1424,7 +1416,6 @@ function openInAppYouTube(url, title){
  document.getElementById("ytPlayerOverlay").style.display = "block";
 }
 function closeYtPlayer(){ document.getElementById("ytFrameContainer").innerHTML = ""; document.getElementById("ytPlayerOverlay").style.display = "none"; }
-function buildVsPlayerUrl(videoUrl){ const clean = safeUrl(videoUrl); return clean ? `${VS_PLAYER_BASE}?url=${encodeURIComponent(clean)}` : VS_PLAYER_BASE; }
 
 /* Direct Files / Posts */
 function loadDirectFiles(){
@@ -1450,25 +1441,6 @@ function handleDirectLinkAdd(e){
  if (!cleanUrl) return alert("सही लिंक डालें।");
  directFiles.unshift({ id:"df_link_"+Date.now(), fileName:toSlug(title||"link")+"-link.html", title:title||cleanUrl, fileUrl:cleanUrl, telegramUrl:"", photoUrl:"", fileContent:"", readmeContent:readmeTxt || `# 🔗 ${title||cleanUrl}\n${cleanUrl}` });
  saveDirectFiles(); e.target.reset(); renderDirectory(document.getElementById("search").value.toLowerCase().trim());
-}
-function handleDirectFileUpload(e){
- e.preventDefault();
- if (!isOwner) return alert("Admin अनलॉक करें।");
- const fileInput = document.getElementById("dfUploadInput");
- const titleInput = document.getElementById("dfTitleInput").value.trim();
- const urlInput = safeUrl(document.getElementById("dfUrlInput").value.trim());
- const tgInput = safeUrl(document.getElementById("dfTgUrlInput").value.trim());
- const photoInput = safeUrl(document.getElementById("dfPhotoUrlInput").value.trim());
- const readmeInput = document.getElementById("dfReadmeInput").value.trim();
- const file = fileInput && fileInput.files && fileInput.files[0];
- const finalizeAdd = (fName, fContent) => {
-  const finalName = fName || (titleInput ? toSlug(titleInput)+".html" : "post-"+Date.now()+".txt");
-  const finalTitle = titleInput || finalName;
-  directFiles.unshift({ id:"df_"+Date.now(), fileName:finalName, title:finalTitle, fileUrl:urlInput, telegramUrl:tgInput, photoUrl:photoInput, fileContent:fContent||"", readmeContent:readmeInput || `# ${finalTitle}` });
-  saveDirectFiles(); e.target.reset(); renderDirectory(document.getElementById("search").value.toLowerCase().trim());
- };
- if (file) { const r = new FileReader(); r.onload = ev => finalizeAdd(file.name, String(ev.target.result||"")); r.readAsText(file); }
- else finalizeAdd("", "");
 }
 function removeDirectFile(dfId){
  if (!isOwner || !confirm("हटाना चाहते हैं?")) return;
@@ -1632,15 +1604,11 @@ function safeUrl(u){
 function toSlug(name){ return String(name).toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || ("batch-"+Date.now()); }
 function normalizeHtmlPath(rawPath, fallbackSlug){ let c = String(rawPath||"").trim().replace(/^\/+|\/+$/g,""); if (!c) return `${fallbackSlug}.html`; if (!/\.html?$/i.test(c)) c += ".html"; return c; }
 function getBatchHtmlFile(b){ return normalizeHtmlPath(b.htmlFile, b.slug); }
-function getOnlyFileName(path){ return String(path||"").split("/").pop() || "batch.html"; }
 function getBatchLogoUrl(b){ return safeUrl(b.logoUrl) || OFFICIAL_LOGOS[b.slug] || makeAppNameIconSvg(b.name||b.initial||"VIKRANT STUDY","#0f172a","#1e293b","#55d8ff"); }
 function renderBatchAvatar(b){
  const logoSrc = getBatchLogoUrl(b);
  const fallbackSvg = OFFICIAL_LOGOS[b.slug] || makeAppNameIconSvg(b.name||"VIKRANT STUDY","#0b192c","#1e1136","#55d8ff");
  return `<img src="${esc(logoSrc)}" alt="${esc(b.name)}" onerror="this.onerror=null;this.src='${esc(fallbackSvg)}'">`;
-}
-function triggerDownload(filename, content){
- const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([content],{type:"text/html;charset=utf-8"})); a.download = filename; a.click();
 }
 
 /* Firebase Sync */
@@ -1774,7 +1742,7 @@ function switchSection(sec){
  render();
 }
 
-/* Main Render: Users see ONLY App Icon + App Name; Admin sees ▲ Up / ▼ Down + Edit / Hide / Delete */
+/* Main Render: One-Line Left-to-Right (App Icon LEFT, App Name RIGHT) */
 function render(){
  const q = document.getElementById("search").value.toLowerCase().trim();
  if (currentSection === "books") return renderOnePlaceBooks(q);
@@ -1806,19 +1774,19 @@ function render(){
  }
 
  if (!isOwner) {
-  // User View: ONLY App Icon and App Name
+  // User View: ONE LINE — App Icon (LEFT) + App Name (RIGHT)
   cardsEl.innerHTML = filtered.map(b => {
    const htmlPath = getBatchHtmlFile(b);
    return `
    <article class="card">
-    <a class="user-app-tile" href="${esc(htmlPath)}" title="${esc(b.name)}">
+    <a class="user-app-row" href="${esc(htmlPath)}" title="${esc(b.name)}">
      <div class="avatar">${renderBatchAvatar(b)}</div>
      <div class="app-title">${esc(b.name)}</div>
     </a>
    </article>`;
   }).join("");
  } else {
-  // Admin View: Icon + Name + ▲ Up / ▼ Down Reorder + Hide/Show + Edit + Delete
+  // Admin View: ONE LINE — Icon (LEFT) + Name + ▲ Up / ▼ Down + Hide/Show + Edit + Delete
   cardsEl.innerHTML = filtered.map(b => {
    const htmlPath = getBatchHtmlFile(b);
    const isHidden = Boolean(b.hiddenByAdmin);
@@ -2052,9 +2020,9 @@ function adminQuickAddFolderLink(e){
  e.target.reset(); render(); alert(`"${name}" जुड़ गया!`);
 }
 
-/* Layout Columns & Mouse Glow */
-let cardsPerLine = parseInt(localStorage.getItem(CARDS_COLS_KEY) || "3", 10);
-if (![1,2,3,4,5].includes(cardsPerLine)) cardsPerLine = 3;
+/* Layout Columns (Default 1 Line) & Mouse Glow */
+let cardsPerLine = parseInt(localStorage.getItem(CARDS_COLS_KEY) || "1", 10);
+if (![1,2,3,4,5].includes(cardsPerLine)) cardsPerLine = 1;
 let mouseGlowOn = localStorage.getItem(MOUSE_GLOW_KEY) !== "false";
 
 function applyLayoutPrefs(){
