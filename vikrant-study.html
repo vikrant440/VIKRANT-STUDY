@@ -437,6 +437,12 @@ main{
   background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;
   padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;
 }
+.btn-move{
+  background:rgba(99,102,241,0.15);color:var(--text);border:1px solid var(--line);
+  border-radius:10px;padding:8px 9px;font-size:11.5px;font-weight:900;cursor:pointer;line-height:1;
+}
+.btn-move:hover:not(:disabled){border-color:var(--primary);background:rgba(99,102,241,0.28)}
+.btn-move:disabled{opacity:0.35;cursor:not-allowed}
 .btn-del{
   background:rgba(244,63,94,0.14);color:#fb7185;border:1px solid rgba(244,63,94,0.35);
   border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;
@@ -1188,6 +1194,38 @@ function persistApps(){
   localStorage.setItem(APPS_KEY, JSON.stringify(apps));
 }
 
+function getFilteredApps(){
+  const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+  return apps.filter(a => {
+    if (viewMode === "live" && a.live === false) return false;
+    if (viewMode === "saved" && !savedIds.includes(a.id)) return false;
+    if (activeCategory !== "all" && a.category !== activeCategory) return false;
+    if (q) {
+      const srvs = getServers(a).map(s => `${s.label} ${s.url}`).join(" ");
+      const pool = `${a.name} ${a.category} ${a.desc} ${srvs}`.toLowerCase();
+      if (!pool.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function moveApp(id, delta){
+  if (!isAdmin) return alert("Admin Lock अनलॉक करें।");
+  const filtered = getFilteredApps();
+  const fIdx = filtered.findIndex(a => a.id === id);
+  if (fIdx === -1) return;
+  const targetIdx = fIdx + delta;
+  if (targetIdx < 0 || targetIdx >= filtered.length) return;
+
+  const idxA = apps.findIndex(a => a.id === filtered[fIdx].id);
+  const idxB = apps.findIndex(a => a.id === filtered[targetIdx].id);
+  if (idxA === -1 || idxB === -1) return;
+
+  [apps[idxA], apps[idxB]] = [apps[idxB], apps[idxA]];
+  persistApps();
+  render();
+}
+
 function applyThemeAndLayout(){
   document.body.setAttribute("data-theme", currentTheme);
   document.querySelectorAll(".theme-opt[data-t]").forEach(btn => {
@@ -1262,7 +1300,6 @@ function getCategories(){
 }
 
 function render(){
-  const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
   const cats = getCategories();
   const liveCount = apps.filter(a => a.live !== false).length;
 
@@ -1281,17 +1318,7 @@ function render(){
     )
   ].join("");
 
-  const filtered = apps.filter(a => {
-    if (viewMode === "live" && a.live === false) return false;
-    if (viewMode === "saved" && !savedIds.includes(a.id)) return false;
-    if (activeCategory !== "all" && a.category !== activeCategory) return false;
-    if (q) {
-      const srvs = getServers(a).map(s => `${s.label} ${s.url}`).join(" ");
-      const pool = `${a.name} ${a.category} ${a.desc} ${srvs}`.toLowerCase();
-      if (!pool.includes(q)) return false;
-    }
-    return true;
-  });
+  const filtered = getFilteredApps();
 
   document.getElementById("visibleCount").textContent = String(filtered.length);
 
@@ -1300,19 +1327,25 @@ function render(){
     return;
   }
 
-  document.getElementById("appGrid").innerHTML = filtered.map(a => {
+  document.getElementById("appGrid").innerHTML = filtered.map((a, idx) => {
     const fallbackSvg = makeIcon(a.name, a.c1 || "#0b192c", a.c2 || "#1e1136", a.ca || "#55d8ff");
     const iconSrc = safeImg(a.logoUrl) || fallbackSvg;
     const isFav = savedIds.includes(a.id);
     const srvs = getServers(a);
     const s1Lbl = esc(srvs[0]?.label || "S1");
 
-    const srvButtonsHtml = srvs.map((s, idx) => {
+    const srvButtonsHtml = srvs.map((s, sIdx) => {
       const href = esc(s.url || "#");
       const tgt = String(s.url || "").startsWith("http") ? "_blank" : "_self";
-      const cls = idx === 0 ? "btn-s1" : "btn-s2";
-      return `<a class="${cls}" href="${href}" target="${tgt}" rel="noopener">${esc(s.label || ("S"+(idx+1)))} ↗</a>`;
+      const cls = sIdx === 0 ? "btn-s1" : "btn-s2";
+      return `<a class="${cls}" href="${href}" target="${tgt}" rel="noopener">${esc(s.label || ("S"+(sIdx+1)))} ↗</a>`;
     }).join("");
+
+    const adminMoveHtml = isAdmin ? `
+      <button class="btn-move" type="button" title="Move Up" ${idx === 0 ? "disabled" : ""} onclick="moveApp('${esc(a.id)}', -1)">▲</button>
+      <button class="btn-move" type="button" title="Move Down" ${idx === filtered.length - 1 ? "disabled" : ""} onclick="moveApp('${esc(a.id)}', 1)">▼</button>
+      <button class="btn-del" type="button" title="Remove Folder" onclick="deleteApp('${esc(a.id)}')">🗑</button>
+    ` : "";
 
     return `
       <article class="app-card" style="--accent:${esc(a.accent || '#6366f1')}">
@@ -1334,7 +1367,7 @@ function render(){
         <div class="card-actions">
           ${srvButtonsHtml}
           <button class="btn-more" type="button" onclick="openDetail('${esc(a.id)}')">⊞ ${esc(a.extra || "+More")}</button>
-          ${isAdmin ? `<button class="btn-del" type="button" title="Remove Folder" onclick="deleteApp('${esc(a.id)}')">🗑</button>` : ""}
+          ${adminMoveHtml}
         </div>
       </article>
     `;
@@ -1382,7 +1415,11 @@ function openDetail(id){
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
       ${openBtnsHtml}
       <button class="secondary-btn" type="button" onclick="toggleSave('${esc(a.id)}');openDetail('${esc(a.id)}')">${savedIds.includes(a.id) ? "❤️ Saved" : "🤍 Save App"}</button>
-      ${isAdmin ? `<button class="danger-btn" type="button" onclick="deleteApp('${esc(a.id)}')">🗑 Remove Folder</button>` : ""}
+      ${isAdmin ? `
+        <button class="secondary-btn" type="button" onclick="moveApp('${esc(a.id)}', -1);openDetail('${esc(a.id)}')">▲ Up</button>
+        <button class="secondary-btn" type="button" onclick="moveApp('${esc(a.id)}', 1);openDetail('${esc(a.id)}')">▼ Down</button>
+        <button class="danger-btn" type="button" onclick="deleteApp('${esc(a.id)}')">🗑 Remove Folder</button>
+      ` : ""}
     </div>
     <h4 style="margin:12px 0 6px;font-size:13px;color:var(--primary)">📘 README.md</h4>
     <div class="readme-pre">${esc(a.readme || ("# " + a.name + "\n" + (a.desc || "")))}</div>
