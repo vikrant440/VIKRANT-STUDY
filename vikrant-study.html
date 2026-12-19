@@ -295,7 +295,13 @@ main{
   display:none;
 }
 .admin-quick-bar.show{display:block}
-.aq-title{font-size:13px;font-weight:900;color:var(--primary);margin:0 0 10px}
+.aq-top{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.aq-title{font-size:13px;font-weight:900;color:var(--primary);margin:0}
+.aq-sync-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.aq-status{font-size:11.5px;color:var(--muted);font-weight:700}
 .aq-grid{
   display:grid;
   grid-template-columns:1fr;
@@ -351,7 +357,6 @@ main{
 }
 .app-card:hover{transform:translateY(-2px);border-color:var(--primary)}
 
-/* One Line List Mode Card Style */
 .grid[data-layout="list"] .app-card{
   flex-direction:row;
   align-items:center;
@@ -360,24 +365,12 @@ main{
   padding:12px 14px;
   gap:12px;
 }
-.grid[data-layout="list"] .card-top{
-  width:auto;
-}
-.grid[data-layout="list"] .top-badges{
-  display:none;
-}
-.grid[data-layout="list"] .card-mid{
-  flex:1;
-  min-width:180px;
-}
-.grid[data-layout="list"] .card-actions{
-  width:auto;
-  margin-top:0;
-}
+.grid[data-layout="list"] .card-top{width:auto}
+.grid[data-layout="list"] .top-badges{display:none}
+.grid[data-layout="list"] .card-mid{flex:1;min-width:180px}
+.grid[data-layout="list"] .card-actions{width:auto;margin-top:0}
 
-.card-top{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
-}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .app-logo{
   width:50px;height:50px;border-radius:13px;overflow:hidden;flex:none;
   border:1px solid var(--line);background:#0f172a;display:grid;place-items:center;
@@ -389,177 +382,77 @@ main{
   color:#10b981;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);
   border-radius:999px;padding:3px 8px;display:inline-flex;align-items:center;gap:3px;
 }
-.heart-btn{
-  border:0;background:transparent;font-size:18px;cursor:pointer;padding:2px 4px;line-height:1;
-}
+.heart-btn{border:0;background:transparent;font-size:18px;cursor:pointer;padding:2px 4px;line-height:1}
 .card-mid h3{
   margin:0 0 3px;font-size:15.5px;font-weight:900;color:var(--text);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.card-meta{
-  display:flex;align-items:center;justify-content:space-between;gap:6px;
-}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .card-cat{
   font-size:11.5px;color:var(--muted);font-weight:600;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .range-pill{
-  font-size:10px;font-weight:800;
-  padding:2px 7px;border-radius:7px;flex:none;
+  font-size:10px;font-weight:800;padding:2px 7px;border-radius:7px;flex:none;
   background:rgba(99,102,241,0.18);color:var(--primary);
 }
 .card-desc{
   margin:3px 0 0;font-size:11.5px;color:var(--muted);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.card-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  align-items:center;
-  margin-top:auto;
-}
+.card-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto}
 .btn-s1{
-  flex:1 1 auto;
-  background:var(--primary);color:#fff;border:0;border-radius:10px;
+  flex:1 1 auto;background:var(--primary);color:#fff;border:0;border-radius:10px;
   padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;gap:4px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .btn-s2{
-  flex:1 1 auto;
-  background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;
+  flex:1 1 auto;background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;
   padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;gap:4px;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.btn-more{
-  background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;
-  padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;
-}
-.btn-move{
-  background:rgba(99,102,241,0.15);color:var(--text);border:1px solid var(--line);
-  border-radius:10px;padding:8px 9px;font-size:11.5px;font-weight:900;cursor:pointer;line-height:1;
-}
+.btn-more{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.btn-move{background:rgba(99,102,241,0.15);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 9px;font-size:11.5px;font-weight:900;cursor:pointer;line-height:1}
 .btn-move:hover:not(:disabled){border-color:var(--primary);background:rgba(99,102,241,0.28)}
 .btn-move:disabled{opacity:0.35;cursor:not-allowed}
-.btn-del{
-  background:rgba(244,63,94,0.14);color:#fb7185;border:1px solid rgba(244,63,94,0.35);
-  border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;
-}
+.btn-del{background:rgba(244,63,94,0.14);color:#fb7185;border:1px solid rgba(244,63,94,0.35);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer}
 
-/* Multiple S Buttons Editor (Admin Only) */
-.srv-list{
-  display:flex;flex-direction:column;gap:8px;margin-bottom:10px;
-}
-.srv-row{
-  display:grid;
-  grid-template-columns:0.8fr 1.6fr auto;
-  gap:7px;
-  align-items:center;
-  background:var(--surface-2);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:8px;
-}
-.srv-row input{
-  width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--line);
-  background:var(--surface);color:var(--text);font-size:12.5px;outline:none;
-}
+.srv-list{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.srv-row{display:grid;grid-template-columns:0.8fr 1.6fr auto;gap:7px;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:8px}
+.srv-row input{width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:12.5px;outline:none}
 .srv-row input:focus{border-color:var(--primary)}
-.srv-del-btn{
-  background:rgba(244,63,94,0.16);color:#fb7185;border:1px solid rgba(244,63,94,0.35);
-  border-radius:9px;width:32px;height:32px;font-weight:900;cursor:pointer;display:grid;place-items:center;
-}
-.add-srv-btn{
-  background:rgba(16,185,129,0.14);color:#34d399;border:1px dashed rgba(16,185,129,0.5);
-  border-radius:11px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer;
-  display:inline-flex;align-items:center;gap:6px;margin-bottom:12px;
-}
-.add-srv-btn:hover{background:rgba(16,185,129,0.22)}
+.srv-del-btn{background:rgba(244,63,94,0.16);color:#fb7185;border:1px solid rgba(244,63,94,0.35);border-radius:9px;width:32px;height:32px;font-weight:900;cursor:pointer;display:grid;place-items:center}
+.add-srv-btn{background:rgba(16,185,129,0.14);color:#34d399;border:1px dashed rgba(16,185,129,0.5);border-radius:11px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin-bottom:12px}
 
-/* Bottom Navigation */
-.bottom-nav{
-  position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:20;
-  width:min(560px, calc(100% - 24px));
-  background:var(--surface);border:1px solid var(--line);border-radius:22px;
-  padding:6px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
-  box-shadow:0 12px 34px rgba(0,0,0,0.35);
-}
-.bnav-btn{
-  border:0;background:transparent;color:var(--muted);
-  border-radius:16px;padding:7px 4px;font-size:11px;font-weight:800;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;gap:2px;
-}
+.bottom-nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:20;width:min(560px, calc(100% - 24px));background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:6px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;box-shadow:0 12px 34px rgba(0,0,0,0.35)}
+.bnav-btn{border:0;background:transparent;color:var(--muted);border-radius:16px;padding:7px 4px;font-size:11px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
 .bnav-btn span{font-size:17px;line-height:1}
 .bnav-btn.active{background:rgba(99,102,241,0.18);color:var(--primary)}
 
-/* Modals */
-.overlay{
-  display:none;position:fixed;inset:0;z-index:50;
-  background:rgba(2,6,23,0.75);backdrop-filter:blur(6px);
-  padding:16px;overflow:auto;
-}
-.modal{
-  max-width:680px;margin:4vh auto;background:var(--surface);
-  border-radius:22px;border:1px solid var(--line);
-  box-shadow:var(--shadow-lg);overflow:hidden;
-}
-.modal-head{
-  padding:16px 18px;border-bottom:1px solid var(--line);
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-}
+.overlay{display:none;position:fixed;inset:0;z-index:50;background:rgba(2,6,23,0.75);backdrop-filter:blur(6px);padding:16px;overflow:auto}
+.modal{max-width:680px;margin:4vh auto;background:var(--surface);border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow-lg);overflow:hidden}
+.modal-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
 .modal-head h3{margin:0;font-size:17px;font-weight:900}
-.close-btn{
-  border:1px solid var(--line);background:var(--surface-2);color:var(--text);
-  border-radius:10px;width:34px;height:34px;font-weight:900;cursor:pointer;
-}
+.close-btn{border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:10px;width:34px;height:34px;font-weight:900;cursor:pointer}
 .modal-body{padding:18px}
 .field{margin-bottom:12px}
 .field label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:5px}
-.field input,.field select,.field textarea{
-  width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);
-  background:var(--surface-2);color:var(--text);font-size:14px;outline:none;
-}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface-2);color:var(--text);font-size:14px;outline:none}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary)}
 .grid-2{display:grid;grid-template-columns:1fr;gap:10px}
 @media(min-width:500px){.grid-2{grid-template-columns:1fr 1fr}}
-.primary-btn{
-  background:var(--primary);color:#fff;border:0;border-radius:12px;
-  padding:10px 16px;font-weight:800;font-size:13.5px;cursor:pointer;
-  display:inline-flex;align-items:center;gap:6px;
-}
-.secondary-btn{
-  background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:12px;
-  padding:10px 16px;font-weight:800;font-size:13.5px;cursor:pointer;
-}
-.danger-btn{
-  background:rgba(244,63,94,0.16);color:#fb7185;border:1px solid rgba(244,63,94,0.4);border-radius:12px;
-  padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer;
-}
-.readme-pre{
-  background:var(--surface-2);border:1px solid var(--line);border-radius:12px;
-  padding:12px;white-space:pre-wrap;font-size:13px;line-height:1.6;color:var(--text);
-  max-height:240px;overflow:auto;
-}
-.theme-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;
-}
-.theme-opt{
-  border:1.5px solid var(--line);background:var(--surface-2);color:var(--text);
-  border-radius:14px;padding:12px;font-weight:800;cursor:pointer;text-align:left;
-}
+.primary-btn{background:var(--primary);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:800;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.secondary-btn{background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:800;font-size:13.5px;cursor:pointer}
+.danger-btn{background:rgba(244,63,94,0.16);color:#fb7185;border:1px solid rgba(244,63,94,0.4);border-radius:12px;padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer}
+.readme-pre{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px;white-space:pre-wrap;font-size:13px;line-height:1.6;color:var(--text);max-height:240px;overflow:auto}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.theme-opt{border:1.5px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:14px;padding:12px;font-weight:800;cursor:pointer;text-align:left}
 .theme-opt.active{border-color:var(--primary);box-shadow:0 0 0 2px rgba(99,102,241,0.3)}
-.empty{
-  grid-column:1/-1;background:var(--surface);border:1px dashed var(--line);
-  border-radius:18px;padding:34px 16px;text-align:center;color:var(--muted);font-weight:700;
-}
-.pic-preview-row{
-  display:flex;align-items:center;gap:12px;margin-top:8px;
-}
-.pic-preview-row img{
-  width:52px;height:52px;border-radius:12px;object-fit:cover;border:1px solid var(--line);background:#0f172a;
-}
+.empty{grid-column:1/-1;background:var(--surface);border:1px dashed var(--line);border-radius:18px;padding:34px 16px;text-align:center;color:var(--muted);font-weight:700}
+.pic-preview-row{display:flex;align-items:center;gap:12px;margin-top:8px}
+.pic-preview-row img{width:52px;height:52px;border-radius:12px;object-fit:cover;border:1px solid var(--line);background:#0f172a}
 </style>
 </head>
 <body data-theme="dark">
@@ -632,9 +525,16 @@ main{
     <a class="join-btn" href="https://t.me/" target="_blank" rel="noopener">JOIN</a>
   </div>
 
-  <!-- Admin Direct Folder Name & Link Add Bar -->
+  <!-- Admin Direct Folder Name & Link Add Bar + Admin-Only Firebase Sync -->
   <section class="admin-quick-bar" id="adminQuickBar">
-    <p class="aq-title">👑 Admin Direct Folder Name &amp; Link Add (तुरंत जोड़ें):</p>
+    <div class="aq-top">
+      <p class="aq-title">👑 Admin Direct Folder Name &amp; Link Add (तुरंत जोड़ें):</p>
+      <div class="aq-sync-row">
+        <button class="secondary-btn" type="button" style="padding:6px 10px;font-size:11.5px" onclick="adminPushFirebase()">☁️ Sync to Firebase</button>
+        <button class="secondary-btn" type="button" style="padding:6px 10px;font-size:11.5px" onclick="adminPullFirebase()">⬇️ Pull Cloud</button>
+        <span class="aq-status" id="fbSyncStatus">Firebase: Admin Only</span>
+      </div>
+    </div>
     <form class="aq-grid" onsubmit="quickAddFolder(event)">
       <input id="aqName" required placeholder="Folder / App Name (जैसे: SSC Notes)">
       <input id="aqLink" required placeholder="Direct Link (https://... या file.html)">
@@ -667,10 +567,7 @@ main{
     <input id="searchInput" type="search" placeholder="Search Seva Center, TrainRadar, UPSC, BPSC, Lucent, PW..." oninput="render()">
   </div>
 
-  <!-- Category Chips -->
   <div class="chips" id="catChips"></div>
-
-  <!-- App Cards Grid / List -->
   <section class="grid" id="appGrid" data-layout="grid"></section>
 </main>
 
@@ -723,7 +620,7 @@ main{
   </div>
 </div>
 
-<!-- App Detail + README + Direct Edit/Rename Multiple S Buttons + Pic Add Modal -->
+<!-- Detail Modal -->
 <div class="overlay" id="detailOverlay">
   <div class="modal">
     <div class="modal-head">
@@ -734,7 +631,7 @@ main{
   </div>
 </div>
 
-<!-- Add New Folder / Direct Link + Multiple S Buttons + Pic Add Modal (Admin) -->
+<!-- Add Modal -->
 <div class="overlay" id="addOverlay">
   <div class="modal">
     <div class="modal-head">
@@ -761,13 +658,11 @@ main{
             </select>
           </div>
         </div>
-
         <div class="field">
           <label>S Buttons (S1, S2, S3, S4, S5...) — Name &amp; Link दोनों जोड़ें:</label>
           <div class="srv-list" id="newSrvList"></div>
           <button type="button" class="add-srv-btn" onclick="addServerRow('newSrvList')">＋ Add More S Button (S3, S4, S5...)</button>
         </div>
-
         <div class="grid-2">
           <div class="field">
             <label>📤 Pic / Logo Upload करें</label>
@@ -808,8 +703,26 @@ main{
   </div>
 </div>
 
+<!-- Firebase Compat SDKs (loaded only when Admin uses cloud sync) -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
 <script id="appScript">
 "use strict";
+
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDZCohztyAMv5vAh5aIX98F-e7wlCiMqmk",
+  authDomain: "vikrant-study--portal.firebaseapp.com",
+  databaseURL: "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "vikrant-study--portal",
+  storageBucket: "vikrant-study--portal.firebasestorage.app",
+  messagingSenderId: "415342933896",
+  appId: "1:415342933896:web:6932b009f9c7d548acec3d",
+  measurementId: "G-3Y3DQ51RFX"
+};
+
+let adminDb = null;
 
 function makeIcon(label, bg1, bg2, accent){
   const clean = String(label || "VS").replace(/[<>&"]/g,"");
@@ -1045,6 +958,73 @@ let layoutMode = localStorage.getItem(LAYOUT_KEY) || "grid";
 let gridCols = Number(localStorage.getItem(COLS_KEY) || "3");
 let mobileCols = Number(localStorage.getItem(MOBILE_COLS_KEY) || "1");
 
+function setFbStatus(msg){
+  const el = document.getElementById("fbSyncStatus");
+  if (el) el.textContent = msg;
+}
+
+function getAdminFirebaseDb(){
+  if (!isAdmin) return null;
+  if (adminDb) return adminDb;
+  if (typeof firebase === "undefined") {
+    setFbStatus("Firebase SDK not loaded");
+    return null;
+  }
+  const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+  adminDb = app.database();
+  return adminDb;
+}
+
+async function adminPushFirebase(){
+  if (!isAdmin) return alert("Admin Lock अनलॉक करें।");
+  const db = getAdminFirebaseDb();
+  if (!db) return;
+  try {
+    setFbStatus("Syncing...");
+    await db.ref("vikrant_study_admin/hub").set({
+      apps,
+      savedIds,
+      updatedAt: new Date().toISOString()
+    });
+    setFbStatus("Firebase: Synced ✓");
+  } catch (err) {
+    setFbStatus("Sync failed (check RTDB rules)");
+    alert("Firebase Sync Error: " + (err && err.message ? err.message : err));
+  }
+}
+
+async function adminPullFirebase(){
+  if (!isAdmin) return alert("Admin Lock अनलॉक करें।");
+  const db = getAdminFirebaseDb();
+  if (!db) return;
+  try {
+    setFbStatus("Pulling...");
+    const snap = await db.ref("vikrant_study_admin/hub").get();
+    const val = snap.val();
+    if (!val || !Array.isArray(val.apps)) {
+      setFbStatus("Firebase: No backup found");
+      return;
+    }
+    const byId = new Map(apps.map(a => [a.id, a]));
+    val.apps.forEach(remoteApp => {
+      if (remoteApp && remoteApp.id) {
+        byId.set(remoteApp.id, syncLegacyFields({ ...(byId.get(remoteApp.id) || {}), ...remoteApp }));
+      }
+    });
+    apps = Array.from(byId.values());
+    persistApps();
+    if (Array.isArray(val.savedIds)) {
+      savedIds = Array.from(new Set([...savedIds, ...val.savedIds]));
+      localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds));
+    }
+    render();
+    setFbStatus("Firebase: Merged ✓");
+  } catch (err) {
+    setFbStatus("Pull failed (check RTDB rules)");
+    alert("Firebase Pull Error: " + (err && err.message ? err.message : err));
+  }
+}
+
 function esc(s){
   return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
@@ -1119,9 +1099,7 @@ function collectServerRows(containerId){
   rows.forEach((row, idx) => {
     const label = (row.querySelector(".srv-label-inp")?.value || "").trim() || ("S" + (idx + 1));
     const url = (row.querySelector(".srv-url-inp")?.value || "").trim();
-    if (url || out.length === 0) {
-      out.push({ label, url: url || "#" });
-    }
+    if (url || out.length === 0) out.push({ label, url: url || "#" });
   });
   return out.length ? out : [{ label: "S1", url: "#" }];
 }
@@ -1168,10 +1146,7 @@ function loadState(){
   try {
     const raw = JSON.parse(localStorage.getItem(APPS_KEY) || "null");
     if (Array.isArray(raw) && raw.length) {
-      apps = raw.filter(a => a && a.id !== "vikrant-study").map(a => syncLegacyFields({
-        ...a,
-        logoUrl: a.logoUrl || ""
-      }));
+      apps = raw.filter(a => a && a.id !== "vikrant-study").map(a => syncLegacyFields({ ...a, logoUrl: a.logoUrl || "" }));
       persistApps();
     } else {
       apps = DEFAULT_APPS.map(a => syncLegacyFields({...a}));
@@ -1216,11 +1191,9 @@ function moveApp(id, delta){
   if (fIdx === -1) return;
   const targetIdx = fIdx + delta;
   if (targetIdx < 0 || targetIdx >= filtered.length) return;
-
   const idxA = apps.findIndex(a => a.id === filtered[fIdx].id);
   const idxB = apps.findIndex(a => a.id === filtered[targetIdx].id);
   if (idxA === -1 || idxB === -1) return;
-
   [apps[idxA], apps[idxB]] = [apps[idxB], apps[idxA]];
   persistApps();
   render();
@@ -1235,45 +1208,23 @@ function applyThemeAndLayout(){
   grid.setAttribute("data-layout", layoutMode);
   grid.style.setProperty("--cols", String(gridCols));
   grid.style.setProperty("--mobile-cols", String(mobileCols));
-
   document.getElementById("layList").classList.toggle("active", layoutMode === "list");
   document.getElementById("layGrid2").classList.toggle("active", layoutMode === "grid" && gridCols === 2);
   document.getElementById("layGrid3").classList.toggle("active", layoutMode === "grid" && gridCols >= 3);
-
   const mcSel = document.getElementById("mobileColsSelect");
   if (mcSel) mcSel.value = String(mobileCols);
-
   const themeLabel = currentTheme === "light" ? "Main Light" : (currentTheme.charAt(0).toUpperCase() + currentTheme.slice(1));
   const layLabel = layoutMode === "list" ? "1-Line" : `${gridCols}-Multi`;
   document.getElementById("statTheme").textContent = `${themeLabel} • ${layLabel}`;
 }
 
-function setTheme(t){
-  currentTheme = t;
-  localStorage.setItem(THEME_KEY, t);
-  applyThemeAndLayout();
-}
-
-function setLayout(mode, cols){
-  layoutMode = mode;
-  if (cols) gridCols = cols;
-  localStorage.setItem(LAYOUT_KEY, layoutMode);
-  localStorage.setItem(COLS_KEY, String(gridCols));
-  applyThemeAndLayout();
-}
-
-function setMobileCols(val){
-  mobileCols = Number(val) === 2 ? 2 : 1;
-  localStorage.setItem(MOBILE_COLS_KEY, String(mobileCols));
-  applyThemeAndLayout();
-}
+function setTheme(t){ currentTheme = t; localStorage.setItem(THEME_KEY, t); applyThemeAndLayout(); }
+function setLayout(mode, cols){ layoutMode = mode; if (cols) gridCols = cols; localStorage.setItem(LAYOUT_KEY, layoutMode); localStorage.setItem(COLS_KEY, String(gridCols)); applyThemeAndLayout(); }
+function setMobileCols(val){ mobileCols = Number(val) === 2 ? 2 : 1; localStorage.setItem(MOBILE_COLS_KEY, String(mobileCols)); applyThemeAndLayout(); }
 
 function toggleSave(id){
-  if (savedIds.includes(id)) {
-    savedIds = savedIds.filter(x => x !== id);
-  } else {
-    savedIds.push(id);
-  }
+  if (savedIds.includes(id)) savedIds = savedIds.filter(x => x !== id);
+  else savedIds.push(id);
   localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds));
   render();
 }
@@ -1288,10 +1239,7 @@ function setViewMode(mode){
   render();
 }
 
-function setCategory(cat){
-  activeCategory = cat;
-  render();
-}
+function setCategory(cat){ activeCategory = cat; render(); }
 
 function getCategories(){
   const map = new Map();
@@ -1302,7 +1250,6 @@ function getCategories(){
 function render(){
   const cats = getCategories();
   const liveCount = apps.filter(a => a.live !== false).length;
-
   document.getElementById("statLive").textContent = `${liveCount} Live Apps`;
   document.getElementById("statCats").textContent = `${cats.length} Categories`;
   document.getElementById("liveBtnCount").textContent = String(liveCount);
@@ -1319,7 +1266,6 @@ function render(){
   ].join("");
 
   const filtered = getFilteredApps();
-
   document.getElementById("visibleCount").textContent = String(filtered.length);
 
   if (!filtered.length) {
@@ -1385,8 +1331,7 @@ function quickAddFolder(e){
   apps.unshift(syncLegacyFields({
     id, name, category,
     servers: [{ label: "S1", url: s1 }],
-    logoUrl:"",
-    range:"S1", extra:"+1",
+    logoUrl:"", range:"S1", extra:"+1",
     desc:"Direct link added by Admin",
     readme:`# ${name}\n- Direct Link: ${s1}\n- Category: ${category}`,
     accent:"#6366f1", c1:"#0f172a", c2:"#312e81", ca:"#55d8ff", live:true
@@ -1402,7 +1347,6 @@ function openDetail(id){
   const srvs = getServers(a);
   document.getElementById("dtTitle").textContent = a.name;
   const curLogo = safeImg(a.logoUrl);
-
   const openBtnsHtml = srvs.map((s, idx) => {
     const tgt = String(s.url || "").startsWith("http") ? "_blank" : "_self";
     const cls = idx === 0 ? "primary-btn" : "secondary-btn";
@@ -1475,16 +1419,9 @@ function deleteApp(id){
   render();
 }
 
-function openCustomizeModal(){
-  applyThemeAndLayout();
-  document.getElementById("customizeOverlay").style.display = "block";
-}
-
+function openCustomizeModal(){ applyThemeAndLayout(); document.getElementById("customizeOverlay").style.display = "block"; }
 function openAddAppModal(){
-  if (!isAdmin) {
-    alert("नया Folder / Direct Link जोड़ने के लिए पहले ऊपर से 🔒 Admin अनलॉक करें।");
-    return;
-  }
+  if (!isAdmin) return alert("नया Folder / Direct Link जोड़ने के लिए पहले ऊपर से 🔒 Admin अनलॉक करें।");
   renderServerRows("newSrvList", [{ label: "S1", url: "" }, { label: "S2", url: "" }]);
   updatePicPreview("", "newLogoPreview");
   document.getElementById("addOverlay").style.display = "block";
@@ -1513,15 +1450,14 @@ function saveNewApp(e){
   render();
 }
 
-function closeModal(id){
-  document.getElementById(id).style.display = "none";
-}
+function closeModal(id){ document.getElementById(id).style.display = "none"; }
 
 function updateAdminUI(){
   const btn = document.getElementById("adminBtn");
   btn.textContent = isAdmin ? "👑 Admin (Lock)" : "🔒 Admin";
   btn.classList.toggle("unlocked", isAdmin);
   document.getElementById("adminQuickBar").classList.toggle("show", isAdmin);
+  if (isAdmin) getAdminFirebaseDb();
   render();
 }
 
@@ -1572,9 +1508,7 @@ function downloadHtmlFile(){
   let docHtml = "<!doctype html>\n" + document.documentElement.outerHTML;
   const markerRe = /\/\*__DEFAULT_APPS_START__\*\/[\s\S]*?\/\*__DEFAULT_APPS_END__\*\//;
   const replacement = `/*__DEFAULT_APPS_START__*/\nconst DEFAULT_APPS = ${serialized};\n/*__DEFAULT_APPS_END__*/`;
-  if (markerRe.test(docHtml)) {
-    docHtml = docHtml.replace(markerRe, replacement);
-  }
+  if (markerRe.test(docHtml)) docHtml = docHtml.replace(markerRe, replacement);
   const blob = new Blob([docHtml], {type:"text/html;charset=utf-8"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
