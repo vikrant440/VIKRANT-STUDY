@@ -1877,6 +1877,7 @@ function saveBooksLocally(){ localStorage.setItem(LOCAL_BOOKS_KEY, JSON.stringif
 function switchSection(sec){
  currentSection = sec;
  document.getElementById("navBatches").classList.toggle("active", sec === "batches");
+ document.getElementById("navSaved").classList.toggle("active", sec === "batches" && filter === "FAV_BATCHES");
  document.getElementById("navBooks").classList.toggle("active", sec === "books");
  document.getElementById("navDirectory").classList.toggle("active", sec === "directory");
  document.getElementById("navReport").classList.toggle("active", sec === "report");
