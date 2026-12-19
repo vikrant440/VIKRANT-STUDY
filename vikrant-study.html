@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1020">
-<title>विक्रांत स्टडी (VIKRANT STUDY) | S1 एवं श्रेणी-वार लर्निंग हब</title>
+<title>विक्रांत स्टडी | S1 और श्रेणी-वार लर्निंग हब</title>
 
-<!-- Firebase App, Auth & Firestore (Compat SDK - सभी ब्राउज़र में आसान और स्थिर) -->
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<!-- Firebase Compat SDK (v10.12.2) - सीधे HTML में काम करने के लिए -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
 
 <style>
 :root{
@@ -119,7 +119,7 @@ body[data-theme="light"] .hero{
   font-size:clamp(26px,5.2vw,38px);
   font-weight:900;
   letter-spacing:0.4px;
-  line-height:1.1;
+  line-height:1.15;
   color:#fde047;
 }
 .hero-sub{
@@ -150,18 +150,12 @@ body[data-theme="light"] .hero{
 .hbtn.dl-html{
   background:rgba(234,179,8,0.22);border-color:rgba(253,224,71,0.55);color:#fef08a;
 }
-.hbtn.fb-btn{
-  background:rgba(249,115,22,0.26);border-color:rgba(253,186,116,0.55);color:#ffedd5;
-}
 .hero-stats{
   position:relative;z-index:1;
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:10px;
   margin:16px 0 14px;
-}
-@media(max-width:560px){
-  .hero-stats{grid-template-columns:repeat(2,1fr)}
 }
 .hstat{
   background:rgba(255,255,255,0.12);
@@ -171,8 +165,8 @@ body[data-theme="light"] .hero{
   backdrop-filter:blur(6px);
 }
 .hstat small{
-  display:block;font-size:10px;font-weight:800;letter-spacing:0.5px;
-  color:#fde68a;text-transform:uppercase;
+  display:block;font-size:10.5px;font-weight:800;letter-spacing:0.4px;
+  color:#fde68a;
 }
 .hstat b{
   display:block;font-size:clamp(13px,2.5vw,16px);margin-top:3px;color:#fff;
@@ -187,13 +181,21 @@ body[data-theme="light"] .hero{
 }
 .hero-pill-btn.solid{background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.3)}
 .hero-pill-btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.18)}
-.fb-status-pill{
-  font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:999px;
-  background:rgba(15,23,42,0.45);border:1px solid rgba(255,255,255,0.25);color:#fde68a;
+.sync-badge{
+  margin-left:auto;
+  font-size:11.5px;
+  font-weight:800;
+  padding:6px 11px;
+  border-radius:999px;
+  background:rgba(16,185,129,0.2);
+  border:1px solid rgba(110,231,183,0.45);
+  color:#a7f3d0;
   display:inline-flex;align-items:center;gap:5px;
 }
-.fb-status-pill.connected{
-  background:rgba(16,185,129,0.25);border-color:rgba(110,231,183,0.6);color:#bbf7d0;
+.sync-badge.warn{
+  background:rgba(245,158,11,0.2);
+  border-color:rgba(251,191,36,0.5);
+  color:#fde68a;
 }
 
 /* मुख्य कंटेनर */
@@ -254,7 +256,7 @@ main{
   padding:9px 18px;font-weight:800;font-size:12.5px;cursor:pointer;flex:none;
 }
 
-/* अनुभाग शीर्षक और लेआउट स्विचर */
+/* अनुभाग शीर्षक + लेआउट स्विचर */
 .sec-head{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   flex-wrap:wrap;margin:4px 0 10px;
@@ -285,7 +287,7 @@ main{
   font-size:12px;font-weight:900;color:var(--primary);letter-spacing:0.4px;margin-left:4px;
 }
 
-/* खोज और श्रेणियाँ */
+/* खोज और श्रेणियां */
 .search-box{position:relative;margin-bottom:12px}
 .search-box input{
   width:100%;background:var(--surface);border:1.5px solid var(--line);
@@ -329,7 +331,7 @@ main{
   background:var(--surface-2);color:var(--text);font-size:13px;outline:none;
 }
 
-/* लेआउट: ग्रिड और लिस्ट */
+/* लेआउट: ग्रिड और सूची */
 .grid{
   display:grid;
   grid-template-columns:repeat(var(--cols, 3), 1fr);
@@ -485,7 +487,7 @@ main{
 }
 .add-srv-btn:hover{background:rgba(16,185,129,0.22)}
 
-/* निचला नेविगेशन */
+/* निचला नेविगेशन बार */
 .bottom-nav{
   position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:20;
   width:min(560px, calc(100% - 24px));
@@ -501,7 +503,7 @@ main{
 .bnav-btn span{font-size:17px;line-height:1}
 .bnav-btn.active{background:rgba(99,102,241,0.18);color:var(--primary)}
 
-/* मोडल */
+/* मॉडल */
 .overlay{
   display:none;position:fixed;inset:0;z-index:50;
   background:rgba(2,6,23,0.75);backdrop-filter:blur(6px);
@@ -567,26 +569,6 @@ main{
 .pic-preview-row img{
   width:52px;height:52px;border-radius:12px;object-fit:cover;border:1px solid var(--line);background:#0f172a;
 }
-.info-box{
-  background:rgba(56,189,248,0.1);
-  border:1px solid rgba(56,189,248,0.35);
-  border-radius:12px;
-  padding:10px 12px;
-  font-size:12.5px;
-  line-height:1.55;
-  color:var(--text);
-  margin-bottom:12px;
-}
-.uid-chip{
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  background:rgba(16,185,129,0.16);
-  border:1px solid rgba(16,185,129,0.4);
-  color:#34d399;
-  padding:2px 7px;
-  border-radius:7px;
-  font-size:12px;
-  word-break:break-all;
-}
 </style>
 </head>
 <body data-theme="dark">
@@ -596,11 +578,10 @@ main{
   <section class="hero">
     <div class="hero-top">
       <div>
-        <h1 class="hero-title">विक्रांत स्टडी (VIKRANT STUDY)</h1>
-        <p class="hero-sub">S1 एवं श्रेणी-वार • डार्क एवं मुख्य थीम • 1-लाइन / मल्टी-फ़ाइल व्यू</p>
+        <h1 class="hero-title">विक्रांत स्टडी</h1>
+        <p class="hero-sub">S1 और श्रेणी-वार • डार्क एवं मुख्य थीम • एक-लाइन / मल्टी-फ़ाइल व्यू</p>
       </div>
       <div class="hero-controls">
-        <button class="hbtn fb-btn" type="button" onclick="openFirebaseModal()">🔥 Firebase सेटिंग</button>
         <button class="hbtn dl-html" type="button" onclick="downloadHtmlFile()">📥 HTML डाउनलोड</button>
         <button class="hbtn" type="button" onclick="openCustomizeModal()">🎨 थीम / कस्टमाइज़</button>
         <button class="hbtn" type="button" onclick="openAddAppModal()">＋ फ़ोल्डर / लिंक जोड़ें</button>
@@ -615,11 +596,11 @@ main{
         <b id="statLive">0 लाइव ऐप्स</b>
       </div>
       <div class="hstat">
-        <small>श्रेणियाँ (CATEGORIES)</small>
+        <small>श्रेणियाँ</small>
         <b id="statCats">0 श्रेणियाँ</b>
       </div>
       <div class="hstat">
-        <small>लेआउट एवं थीम</small>
+        <small>लेआउट और थीम</small>
         <b id="statTheme">डार्क • मल्टी</b>
       </div>
     </div>
@@ -627,7 +608,7 @@ main{
     <div class="hero-actions">
       <button class="hero-pill-btn solid" type="button" onclick="setCategory('all')">🧭 सभी श्रेणियाँ देखें</button>
       <button class="hero-pill-btn ghost" type="button" onclick="setViewMode('live')">📡 लाइव S1 सर्वर (<span id="liveBtnCount">0</span>)</button>
-      <span class="fb-status-pill" id="fbStatusPill">⚪ Firebase: ऑफ़लाइन / लोकल सेव</span>
+      <span class="sync-badge warn" id="cloudSyncBadge">☁️ फायरबेस जुड़ रहा है...</span>
     </div>
   </section>
 </div>
@@ -645,7 +626,7 @@ main{
     </div>
     <div class="qcard" id="qcSaved" onclick="setViewMode('saved')">
       <div class="qicon saved">♡</div>
-      <b>सेव किए गए (<span id="qcSavedCount">0</span>)</b>
+      <b>सहेजे गए (<span id="qcSavedCount">0</span>)</b>
     </div>
   </div>
 
@@ -655,34 +636,34 @@ main{
       <div class="comm-icon">✈️</div>
       <div>
         <b>आधिकारिक विक्रांत स्टडी कम्युनिटी</b>
-        <small>लाइव पोर्टल अपडेट, PDF नोट्स और सहायता</small>
+        <small>लाइव पोर्टल अपडेट, PDF और सहायता</small>
       </div>
     </div>
-    <a class="join-btn" href="https://t.me/" target="_blank" rel="noopener">जुड़ें (JOIN)</a>
+    <a class="join-btn" href="https://t.me/" target="_blank" rel="noopener">जुड़ें</a>
   </div>
 
-  <!-- एडमिन डायरेक्ट फ़ोल्डर नाम और लिंक बार -->
+  <!-- एडमिन डायरेक्ट फ़ोल्डर नाम और लिंक जोड़ें बार -->
   <section class="admin-quick-bar" id="adminQuickBar">
-    <p class="aq-title">👑 एडमिन त्वरित फ़ोल्डर नाम एवं लिंक जोड़ें (तुरंत जोड़ें):</p>
+    <p class="aq-title">👑 एडमिन डायरेक्ट फ़ोल्डर नाम और लिंक जोड़ें (तुरंत जोड़ें):</p>
     <form class="aq-grid" onsubmit="quickAddFolder(event)">
-      <input id="aqName" required placeholder="फ़ोल्डर / ऐप का नाम (जैसे: SSC नोट्स)">
+      <input id="aqName" required placeholder="फ़ोल्डर / ऐप नाम (जैसे: SSC नोट्स)">
       <input id="aqLink" required placeholder="डायरेक्ट लिंक (https://... या file.html)">
       <select id="aqCat">
-        <option>Portals &amp; Seva</option>
+        <option>पोर्टल और सेवा</option>
         <option>UPSC / BPSC</option>
-        <option>SSC / Govt / Railway</option>
-        <option>Boards &amp; School</option>
-        <option>Lucent Books</option>
-        <option>JEE / NEET &amp; Defence</option>
-        <option>Other</option>
+        <option>SSC / सरकारी / रेलवे</option>
+        <option>बोर्ड और स्कूल</option>
+        <option>लुसेंट किताबें</option>
+        <option>JEE / NEET और डिफेंस</option>
+        <option>अन्य</option>
       </select>
-      <button class="primary-btn" type="submit" style="justify-content:center">＋ तुरंत जोड़ें</button>
+      <button class="primary-btn" type="submit" style="justify-content:center">＋ सीधे जोड़ें</button>
     </form>
   </section>
 
-  <!-- अनुभाग शीर्षक + 1-लाइन / मल्टी-फ़ाइल स्विचर -->
+  <!-- अनुभाग शीर्षक + एक लाइन / मल्टी-फ़ाइल स्विचर -->
   <div class="sec-head">
-    <h2>✨ श्रेणी-वार प्लेटफॉर्म</h2>
+    <h2>✨ श्रेणी-वार प्लेटफ़ॉर्म</h2>
     <div class="layout-bar">
       <button class="lbtn" id="layList" type="button" onclick="setLayout('list')">☰ 1 लाइन (एक फ़ाइल)</button>
       <button class="lbtn" id="layGrid2" type="button" onclick="setLayout('grid', 2)">▦ 2 एक लाइन में</button>
@@ -693,106 +674,45 @@ main{
 
   <div class="search-box">
     <span class="s-ico">🔍</span>
-    <input id="searchInput" type="search" placeholder="सेवा केंद्र, ट्रेन रडार, UPSC, BPSC, लुसेंट, PW खोजें..." oninput="render()">
+    <input id="searchInput" type="search" placeholder="खोजें: सेवा केंद्र, ट्रेनराडार, UPSC, BPSC, लुसेंट, PW..." oninput="render()">
   </div>
 
   <!-- श्रेणी चिप्स -->
   <div class="chips" id="catChips"></div>
 
-  <!-- ऐप कार्ड ग्रिड / लिस्ट -->
+  <!-- ऐप कार्ड ग्रिड / सूची -->
   <section class="grid" id="appGrid" data-layout="grid"></section>
 </main>
 
-<!-- निचला नेविगेशन -->
-<nav class="bottom-nav" aria-label="निचला नेविगेशन">
+<!-- फ़्लोटिंग निचला नेविगेशन -->
+<nav class="bottom-nav" aria-label="मुख्य नेविगेशन">
   <button class="bnav-btn active" id="bnHome" type="button" onclick="setViewMode('all')"><span>⌂</span>होम</button>
-  <button class="bnav-btn" id="bnSaved" type="button" onclick="setViewMode('saved')"><span>♡</span>सेव (<span id="bnSavedCount">0</span>)</button>
+  <button class="bnav-btn" id="bnSaved" type="button" onclick="setViewMode('saved')"><span>♡</span>सहेजे (<span id="bnSavedCount">0</span>)</button>
   <button class="bnav-btn" id="bnCust" type="button" onclick="openCustomizeModal()"><span>🎨</span>कस्टमाइज़</button>
   <button class="bnav-btn" id="bnAdd" type="button" onclick="openAddAppModal()"><span>＋</span>लिंक जोड़ें</button>
 </nav>
 
-<!-- Firebase कॉन्फ़िगरेशन और क्लाउड सिंक मोडल -->
-<div class="overlay" id="firebaseOverlay">
-  <div class="modal">
-    <div class="modal-head">
-      <h3>🔥 Firebase कॉन्फ़िगरेशन एवं क्लाउड सिंक</h3>
-      <button class="close-btn" type="button" onclick="closeModal('firebaseOverlay')">✕</button>
-    </div>
-    <div class="modal-body">
-      <div class="info-box">
-        <b>🔐 एडमिन यूज़र UID:</b> <span class="uid-chip" id="displayAdminUid">X1X2OR2xQ4XDrvKBSrVh0sR48Ls1</span><br>
-        आपका सारा डेटा बिना किसी नुकसान (No Data Loss) के <b>localStorage</b> में सुरक्षित रहता है। नीचे अपनी Firebase Config भरें ताकि डेटा सीधे Firestore क्लाउड में भी सिंक हो सके।
-      </div>
-
-      <div class="field">
-        <label>apiKey</label>
-        <input id="fbApiKey" placeholder="AIzaSy...">
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label>authDomain</label>
-          <input id="fbAuthDomain" placeholder="your-app.firebaseapp.com">
-        </div>
-        <div class="field">
-          <label>projectId</label>
-          <input id="fbProjectId" placeholder="your-app-id">
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label>storageBucket</label>
-          <input id="fbStorageBucket" placeholder="your-app.appspot.com">
-        </div>
-        <div class="field">
-          <label>messagingSenderId</label>
-          <input id="fbSenderId" placeholder="1234567890">
-        </div>
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label>appId</label>
-          <input id="fbAppId" placeholder="1:1234567890:web:abcdef">
-        </div>
-        <div class="field">
-          <label>Admin User UID</label>
-          <input id="fbAdminUid" value="X1X2OR2xQ4XDrvKBSrVh0sR48Ls1">
-        </div>
-      </div>
-
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:14px">
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="primary-btn" type="button" onclick="saveFirebaseConfig()">✓ सेव व कनेक्ट करें</button>
-          <button class="secondary-btn" type="button" onclick="syncToFirebase()">☁️ क्लाउड पर सेव करें</button>
-          <button class="secondary-btn" type="button" onclick="loadFromFirebase()">⬇️ क्लाउड से लोड करें</button>
-        </div>
-        <button class="danger-btn" type="button" onclick="clearFirebaseConfig()">रीसेट</button>
-      </div>
-      <p id="fbMsg" style="margin:12px 0 0;font-size:12.5px;color:var(--muted)"></p>
-    </div>
-  </div>
-</div>
-
-<!-- कस्टमाइज़ मोडल -->
+<!-- कस्टमाइज़ मॉडल -->
 <div class="overlay" id="customizeOverlay">
   <div class="modal">
     <div class="modal-head">
-      <h3>🎨 ऐप कस्टमाइज़ (थीम एवं लेआउट)</h3>
+      <h3>🎨 ऐप कस्टमाइज़ (थीम और लेआउट)</h3>
       <button class="close-btn" type="button" onclick="closeModal('customizeOverlay')">✕</button>
     </div>
     <div class="modal-body">
       <div class="field">
-        <label>1. थीम चुनें (डार्क थीम एवं मुख्य थीम):</label>
+        <label>1. थीम चुनें (डार्क थीम और मुख्य थीम):</label>
         <div class="theme-grid">
           <button type="button" class="theme-opt" data-t="dark" onclick="setTheme('dark')">🌙 डार्क थीम (डिफ़ॉल्ट)</button>
-          <button type="button" class="theme-opt" data-t="light" onclick="setTheme('light')">☀️ मुख्य थीम (लाइट)</button>
+          <button type="button" class="theme-opt" data-t="light" onclick="setTheme('light')">☀️ मुख्य थीम (साफ़ लाइट)</button>
           <button type="button" class="theme-opt" data-t="royal" onclick="setTheme('royal')">👑 रॉयल डार्क गोल्ड</button>
           <button type="button" class="theme-opt" data-t="emerald" onclick="setTheme('emerald')">🌿 एमराल्ड डार्क</button>
         </div>
       </div>
       <div class="field" style="margin-top:14px">
-        <label>2. फ़ाइल / फ़ोल्डर दिखाने का तरीका (1-लाइन या मल्टी-फ़ाइल):</label>
+        <label>2. फ़ाइल / फ़ोल्डर व्यू मोड (एक लाइन या मल्टी-फ़ाइल):</label>
         <div class="theme-grid">
-          <button type="button" class="theme-opt" onclick="setLayout('list');closeModal('customizeOverlay')">☰ 1 लाइन (प्रति पंक्ति 1 फ़ाइल)</button>
+          <button type="button" class="theme-opt" onclick="setLayout('list');closeModal('customizeOverlay')">☰ एक लाइन (प्रति पंक्ति 1 फ़ाइल)</button>
           <button type="button" class="theme-opt" onclick="setLayout('grid', 2);closeModal('customizeOverlay')">▦ मल्टी-फ़ाइल (प्रति पंक्ति 2)</button>
           <button type="button" class="theme-opt" onclick="setLayout('grid', 3);closeModal('customizeOverlay')">⊞ मल्टी-फ़ाइल (प्रति पंक्ति 3)</button>
           <button type="button" class="theme-opt" onclick="setLayout('grid', 4);closeModal('customizeOverlay')">▤ कॉम्पैक्ट (प्रति पंक्ति 4)</button>
@@ -807,13 +727,14 @@ main{
       </div>
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:16px">
         <button class="secondary-btn" type="button" onclick="downloadHtmlFile()">📥 HTML डाउनलोड (बैकअप)</button>
-        <button class="primary-btn" type="button" onclick="closeModal('customizeOverlay')">✓ पूर्ण हुआ</button>
+        <button class="secondary-btn" type="button" onclick="manualCloudSync()">☁️ फायरबेस सिंक करें</button>
+        <button class="primary-btn" type="button" onclick="closeModal('customizeOverlay')">✓ पूर्ण</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ऐप विवरण मोडल -->
+<!-- ऐप विवरण + README + डायरेक्ट एडिट मॉडल -->
 <div class="overlay" id="detailOverlay">
   <div class="modal">
     <div class="modal-head">
@@ -824,7 +745,7 @@ main{
   </div>
 </div>
 
-<!-- नया फ़ोल्डर / डायरेक्ट लिंक जोड़ें मोडल (एडमिन) -->
+<!-- नया फ़ोल्डर / डायरेक्ट लिंक जोड़ें मॉडल (एडमिन) -->
 <div class="overlay" id="addOverlay">
   <div class="modal">
     <div class="modal-head">
@@ -839,15 +760,15 @@ main{
             <input id="newTitle" required placeholder="जैसे: SSC नोट्स पोर्टल">
           </div>
           <div class="field">
-            <label>श्रेणी (Category) *</label>
+            <label>श्रेणी *</label>
             <select id="newCat">
-              <option>Portals &amp; Seva</option>
+              <option>पोर्टल और सेवा</option>
               <option>UPSC / BPSC</option>
-              <option>SSC / Govt / Railway</option>
-              <option>Boards &amp; School</option>
-              <option>Lucent Books</option>
-              <option>JEE / NEET &amp; Defence</option>
-              <option>Other</option>
+              <option>SSC / सरकारी / रेलवे</option>
+              <option>बोर्ड और स्कूल</option>
+              <option>लुसेंट किताबें</option>
+              <option>JEE / NEET और डिफेंस</option>
+              <option>अन्य</option>
             </select>
           </div>
         </div>
@@ -869,7 +790,7 @@ main{
           </div>
         </div>
         <div class="pic-preview-row" id="newLogoPreviewWrap" style="margin-bottom:10px">
-          <img id="newLogoPreview" src="" alt="प्रीव्यू" style="display:none">
+          <img id="newLogoPreview" src="" alt="पूर्वावलोकन" style="display:none">
         </div>
         <div class="grid-2">
           <div class="field">
@@ -887,11 +808,11 @@ main{
         </div>
         <div class="field">
           <label>📘 README.md नोट्स</label>
-          <textarea id="newReadme" rows="3" placeholder="# पोर्टल नाम&#10;यहाँ README विवरण लिखें..."></textarea>
+          <textarea id="newReadme" rows="3" placeholder="# पोर्टल का नाम&#10;यहाँ README विवरण लिखें..."></textarea>
         </div>
         <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
           <button class="secondary-btn" type="button" onclick="closeModal('addOverlay')">बंद करें</button>
-          <button class="primary-btn" type="submit">✓ सेव और फ़ोल्डर जोड़ें</button>
+          <button class="primary-btn" type="submit">✓ सहेजें और फ़ोल्डर जोड़ें</button>
         </div>
       </form>
     </div>
@@ -901,178 +822,130 @@ main{
 <script id="appScript">
 "use strict";
 
-/* =====================================================================
-   🔥 FIREBASE CONFIGURATION (अपनी Firebase Console वैल्यू यहाँ या 'Firebase सेटिंग' बटन से भरें)
-   Admin User UID: X1X2OR2xQ4XDrvKBSrVh0sR48Ls1
-   ===================================================================== */
-const DEFAULT_ADMIN_UID = "X1X2OR2xQ4XDrvKBSrVh0sR48Ls1";
-/*__FIREBASE_CONFIG_START__*/
-const DEFAULT_FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+/* ==================== FIREBASE कॉन्फ़िगरेशन और USER UID ==================== */
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyDZCohztyAMv5vAh5aIX98F-e7wlCiMqmk",
+  authDomain: "vikrant-study--portal.firebaseapp.com",
+  databaseURL: "https://vikrant-study--portal-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "vikrant-study--portal",
+  storageBucket: "vikrant-study--portal.firebasestorage.app",
+  messagingSenderId: "415342933896",
+  appId: "1:415342933896:web:6932b009f9c7d548acec3d",
+  measurementId: "G-3Y3DQ51RFX"
 };
-/*__FIREBASE_CONFIG_END__*/
+const FIREBASE_USER_UID = "X1X2OR2xQ4XDrvKBSrVh0sR48Ls1";
 
-const FB_CONFIG_KEY = "vs_firebase_config_v1";
-const ADMIN_UID_KEY = "vs_admin_uid_v1";
-
-let fbApp = null;
 let fbDb = null;
-let fbAuth = null;
-let firebaseReady = false;
+let fbUserRef = null;
+let fbIgnoreNext = false;
 
-function getAdminUid(){
-  return localStorage.getItem(ADMIN_UID_KEY) || DEFAULT_ADMIN_UID;
-}
-
-function getFirebaseConfig(){
-  try {
-    const saved = JSON.parse(localStorage.getItem(FB_CONFIG_KEY) || "null");
-    if (saved && saved.apiKey && saved.projectId) return saved;
-  } catch(e){}
-  return DEFAULT_FIREBASE_CONFIG;
-}
-
-function setFbStatus(text, isConnected){
-  const pill = document.getElementById("fbStatusPill");
-  if (!pill) return;
-  pill.textContent = text;
-  pill.classList.toggle("connected", Boolean(isConnected));
+function setCloudBadge(text, isWarn){
+  const el = document.getElementById("cloudSyncBadge");
+  if (!el) return;
+  el.textContent = text;
+  el.classList.toggle("warn", !!isWarn);
 }
 
 function initFirebase(){
-  const cfg = getFirebaseConfig();
-  if (typeof firebase === "undefined" || !cfg || !cfg.apiKey || !cfg.projectId) {
-    firebaseReady = false;
-    setFbStatus("⚪ Firebase: कॉन्फ़िग बाकी (लोकल सेव चालू)", false);
-    return;
-  }
   try {
-    if (!firebase.apps.length) {
-      fbApp = firebase.initializeApp(cfg);
+    if (typeof firebase !== "undefined" && firebase.initializeApp) {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      if (firebase.analytics) {
+        try { firebase.analytics(); } catch(e){}
+      }
+      fbDb = firebase.database();
+      fbUserRef = fbDb.ref("users/" + FIREBASE_USER_UID + "/vikrant_study_hub");
+
+      // रियल-टाइम सिंक लिसनर (कोई डेटा लॉस नहीं)
+      fbUserRef.on("value", snapshot => {
+        if (fbIgnoreNext) {
+          fbIgnoreNext = false;
+          return;
+        }
+        const data = snapshot.val();
+        if (data && Array.isArray(data.apps) && data.apps.length > 0) {
+          apps = data.apps.filter(a => a && a.id !== "vikrant-study").map(a => syncLegacyFields({
+            ...a,
+            logoUrl: a.logoUrl || ""
+          }));
+          localStorage.setItem(APPS_KEY, JSON.stringify(apps));
+          if (Array.isArray(data.savedIds)) {
+            savedIds = data.savedIds.filter(id => id !== "vikrant-study");
+            localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds));
+          }
+          if (data.theme) {
+            currentTheme = data.theme;
+            localStorage.setItem(THEME_KEY, currentTheme);
+          }
+          if (data.layoutMode) {
+            layoutMode = data.layoutMode;
+            localStorage.setItem(LAYOUT_KEY, layoutMode);
+          }
+          if (data.gridCols) {
+            gridCols = Number(data.gridCols) || 3;
+            localStorage.setItem(COLS_KEY, String(gridCols));
+          }
+          if (data.mobileCols) {
+            mobileCols = Number(data.mobileCols) || 1;
+            localStorage.setItem(MOBILE_COLS_KEY, String(mobileCols));
+          }
+          applyThemeAndLayout();
+          render();
+          setCloudBadge("☁️ फायरबेस सिंक: लाइव", false);
+        } else {
+          // पहली बार कनेक्ट होने पर स्थानीय डेटा को फायरबेस में सुरक्षित बैकअप करें
+          pushToFirebase();
+        }
+      }, err => {
+        setCloudBadge("☁️ ऑफ़लाइन (लोकल सुरक्षित)", true);
+      });
     } else {
-      fbApp = firebase.app();
+      setCloudBadge("☁️ ऑफ़लाइन (लोकल सुरक्षित)", true);
     }
-    fbDb = firebase.firestore();
-    fbAuth = firebase.auth();
-    firebaseReady = true;
-    setFbStatus("🟢 Firebase: कनेक्टेड (" + cfg.projectId + ")", true);
-  } catch(err){
-    firebaseReady = false;
-    console.error("Firebase init error:", err);
-    setFbStatus("🔴 Firebase त्रुटि (लोकल सेव चालू)", false);
+  } catch(e){
+    setCloudBadge("☁️ ऑफ़लाइन (लोकल सुरक्षित)", true);
   }
 }
 
-function openFirebaseModal(){
-  const cfg = getFirebaseConfig();
-  const uid = getAdminUid();
-  document.getElementById("displayAdminUid").textContent = uid;
-  document.getElementById("fbApiKey").value = cfg.apiKey || "";
-  document.getElementById("fbAuthDomain").value = cfg.authDomain || "";
-  document.getElementById("fbProjectId").value = cfg.projectId || "";
-  document.getElementById("fbStorageBucket").value = cfg.storageBucket || "";
-  document.getElementById("fbSenderId").value = cfg.messagingSenderId || "";
-  document.getElementById("fbAppId").value = cfg.appId || "";
-  document.getElementById("fbAdminUid").value = uid;
-  document.getElementById("fbMsg").textContent = firebaseReady
-    ? "स्थिति: Firebase Firestore से जुड़ा हुआ है। कोई डेटा नुकसान नहीं होगा।"
-    : "स्थिति: अभी ऑफ़लाइन / लोकल मोड में है। अपनी Firebase Config भरकर 'सेव व कनेक्ट करें' दबाएं।";
-  document.getElementById("firebaseOverlay").style.display = "block";
-}
-
-function saveFirebaseConfig(){
-  const cfg = {
-    apiKey: document.getElementById("fbApiKey").value.trim(),
-    authDomain: document.getElementById("fbAuthDomain").value.trim(),
-    projectId: document.getElementById("fbProjectId").value.trim(),
-    storageBucket: document.getElementById("fbStorageBucket").value.trim(),
-    messagingSenderId: document.getElementById("fbSenderId").value.trim(),
-    appId: document.getElementById("fbAppId").value.trim()
-  };
-  const uid = document.getElementById("fbAdminUid").value.trim() || DEFAULT_ADMIN_UID;
-  localStorage.setItem(ADMIN_UID_KEY, uid);
-  localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(cfg));
-  document.getElementById("displayAdminUid").textContent = uid;
-  initFirebase();
-  document.getElementById("fbMsg").textContent = firebaseReady
-    ? "✓ Firebase कॉन्फ़िग सेव और कनेक्ट हो गई!"
-    : "⚠️ कृपया सही apiKey और projectId भरें।";
-}
-
-function clearFirebaseConfig(){
-  if (!confirm("Firebase कॉन्फ़िग रीसेट करनी है? आपका लोकल डेटा सुरक्षित रहेगा।")) return;
-  localStorage.removeItem(FB_CONFIG_KEY);
-  initFirebase();
-  openFirebaseModal();
-}
-
-async function syncToFirebase(){
-  const msg = document.getElementById("fbMsg");
-  if (!firebaseReady || !fbDb) {
-    if (msg) msg.textContent = "⚠️ पहले Firebase Config सेव और कनेक्ट करें।";
-    return;
-  }
-  const uid = getAdminUid();
+function pushToFirebase(){
+  if (!fbUserRef) return;
   try {
-    if (msg) msg.textContent = "⏳ क्लाउड पर डेटा सेव हो रहा है...";
-    await fbDb.collection("vikrant_study_users").doc(uid).set({
-      adminUid: uid,
+    fbIgnoreNext = true;
+    fbUserRef.set({
       apps: apps,
       savedIds: savedIds,
       theme: currentTheme,
       layoutMode: layoutMode,
       gridCols: gridCols,
       mobileCols: mobileCols,
-      updatedAt: new Date().toISOString()
-    }, { merge: true });
-    if (msg) msg.textContent = "✓ सारा डेटा Firestore क्लाउड पर सफलतापूर्वक सेव हो गया!";
-    setFbStatus("🟢 Firebase: सिंक हो गया", true);
-  } catch(err){
-    console.error(err);
-    if (msg) msg.textContent = "❌ क्लाउड सेव त्रुटि: " + (err.message || err);
+      updatedAt: Date.now(),
+      uid: FIREBASE_USER_UID
+    }).then(() => {
+      setCloudBadge("☁️ फायरबेस पर सुरक्षित", false);
+    }).catch(() => {
+      fbIgnoreNext = false;
+      setCloudBadge("☁️ सिंक लंबित (लोकल सुरक्षित)", true);
+    });
+  } catch(e){
+    fbIgnoreNext = false;
   }
 }
 
-async function loadFromFirebase(){
-  const msg = document.getElementById("fbMsg");
-  if (!firebaseReady || !fbDb) {
-    if (msg) msg.textContent = "⚠️ पहले Firebase Config सेव और कनेक्ट करें।";
+function manualCloudSync(){
+  if (!fbUserRef) {
+    alert("फ़ायरबेस अभी उपलब्ध नहीं है। आपका सारा डेटा ब्राउज़र (LocalStorage) में सुरक्षित है।");
     return;
   }
-  const uid = getAdminUid();
-  try {
-    if (msg) msg.textContent = "⏳ क्लाउड से डेटा लोड हो रहा है...";
-    const doc = await fbDb.collection("vikrant_study_users").doc(uid).get();
-    if (!doc.exists) {
-      if (msg) msg.textContent = "ℹ️ क्लाउड पर इस UID का कोई सेव डेटा नहीं मिला। पहले 'क्लाउड पर सेव करें' दबाएं।";
-      return;
-    }
-    const data = doc.data() || {};
-    if (Array.isArray(data.apps) && data.apps.length) {
-      apps = data.apps.map(a => syncLegacyFields({ ...a, logoUrl: a.logoUrl || "" }));
-      persistApps();
-    }
-    if (Array.isArray(data.savedIds)) {
-      savedIds = data.savedIds;
-      localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds));
-    }
-    if (data.theme) setTheme(data.theme);
-    if (data.layoutMode) setLayout(data.layoutMode, data.gridCols || 3);
-    render();
-    if (msg) msg.textContent = "✓ क्लाउड से सारा डेटा सुरक्षित रूप से लोड हो गया!";
-  } catch(err){
-    console.error(err);
-    if (msg) msg.textContent = "❌ क्लाउड लोड त्रुटि: " + (err.message || err);
-  }
+  pushToFirebase();
+  alert("आपका सारा डेटा फ़ायरबेस क्लाउड पर सिंक करने का प्रयास कर दिया गया है!");
 }
 
+/* ==================== आइकन जनरेटर ==================== */
 function makeIcon(label, bg1, bg2, accent){
-  const clean = String(label || "VS").replace(/[<>&"]/g,"");
+  const clean = String(label || "वि").replace(/[<>&"]/g,"");
   const words = clean.split(/\s+/).filter(Boolean);
   let l1 = clean, l2 = "";
   if (clean.length > 8 && words.length >= 2) {
@@ -1099,193 +972,193 @@ function makeIcon(label, bg1, bg2, accent){
 /*__DEFAULT_APPS_START__*/
 const DEFAULT_APPS = [
   {
-    id:"vikrant-digital-seva-center", name:"Vikrant Digital Seva Center", category:"Portals & Seva", range:"S1-S6", extra:"+4",
+    id:"vikrant-digital-seva-center", name:"विक्रांत डिजिटल सेवा केंद्र", category:"पोर्टल और सेवा", range:"S1-S6", extra:"+4",
     s1:"https://vikrant440.github.io/Vikrant-Digital-Seva-Center/", s2:"vikrant-digital-seva-center.html",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"आधिकारिक डिजिटल सेवा केंद्र पोर्टल",
     accent:"#10b981", c1:"#0b2942", c2:"#134e4a", ca:"#42f59b", live:true,
-    readme:"# Vikrant Digital Seva Center\n- Official URL: https://vikrant440.github.io/Vikrant-Digital-Seva-Center/\n- Online Services & Digital Portal"
+    readme:"# विक्रांत डिजिटल सेवा केंद्र\n- आधिकारिक लिंक: https://vikrant440.github.io/Vikrant-Digital-Seva-Center/\n- ऑनलाइन सेवाएं एवं डिजिटल पोर्टल"
   },
   {
-    id:"train-radar", name:"TrainRadar", category:"Portals & Seva", range:"S1-S4", extra:"+2",
+    id:"train-radar", name:"ट्रेनराडार (TrainRadar)", category:"पोर्टल और सेवा", range:"S1-S4", extra:"+2",
     s1:"https://trainradar.co.in/", s2:"train-radar.html",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
-    desc:"लाइव ट्रेन स्टेटस, PNR और स्टेशन अपडेट",
+    desc:"लाइव ट्रेन स्थिति, PNR और स्टेशन अपडेट",
     accent:"#f59e0b", c1:"#3b2106", c2:"#78350f", ca:"#fbbf24", live:true,
-    readme:"# TrainRadar Live\n- Official URL: https://trainradar.co.in/\n- Check live train running status."
+    readme:"# ट्रेनराडार लाइव\n- आधिकारिक लिंक: https://trainradar.co.in/\n- ट्रेन की लाइव रनिंग स्थिति देखें।"
   },
   {
-    id:"upsc-study", name:"UPSC STUDY", category:"UPSC / BPSC", range:"S1-S24", extra:"+22",
+    id:"upsc-study", name:"UPSC स्टडी", category:"UPSC / BPSC", range:"S1-S24", extra:"+22",
     s1:"upsc-study.html", s2:"https://drive.google.com/drive/folders/17gWjHPBJsRslBn6-q1wsIlgPrfVLhbMS",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
-    desc:"UPSC CSE — GS माइंड मैप्स, इतिहास व भूगोल वैकल्पिक, प्रीलिम्स व मेन्स PYQ",
+    desc:"UPSC CSE — GS माइंड मैप, इतिहास और भूगोल वैकल्पिक, प्रीलिम्स और मेन्स PYQ",
     accent:"#0ea5e9", c1:"#0c2442", c2:"#1e1b4b", ca:"#38bdf8", live:true,
-    readme:"# UPSC STUDY\n- GS Prelims & Mains\n- History & Geography Optional Mind Maps\n- PYQ Archive"
+    readme:"# UPSC स्टडी\n- GS प्रीलिम्स और मेन्स\n- इतिहास और भूगोल वैकल्पिक माइंड मैप\n- पिछले वर्षों के प्रश्न पत्र (PYQ)"
   },
   {
-    id:"bpsc-study", name:"BPSC STUDY", category:"UPSC / BPSC", range:"S1-S18", extra:"+16",
+    id:"bpsc-study", name:"BPSC स्टडी", category:"UPSC / BPSC", range:"S1-S18", extra:"+16",
     s1:"bpsc-study.html", s2:"https://bpsc.bihar.gov.in/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"70वीं / 71वीं BPSC — बिहार विशेष (Bihar GK), प्रीलिम्स, मेन्स व PYQ फ़ोल्डर",
     accent:"#f97316", c1:"#3b1708", c2:"#7c2d12", ca:"#fbbf24", live:true,
-    readme:"# BPSC STUDY\n- 70th / 71st BPSC CCE\n- Bihar Special GK, Budget & Economic Survey"
+    readme:"# BPSC स्टडी\n- 70वीं / 71वीं BPSC CCE\n- बिहार विशेष GK, बजट और आर्थिक सर्वेक्षण"
   },
   {
-    id:"lucent-gk", name:"Lucent GK (लुसेंट सामान्य ज्ञान)", category:"Lucent Books", range:"S1-S15", extra:"+13",
+    id:"lucent-gk", name:"लुसेंट सामान्य ज्ञान (GK)", category:"लुसेंट किताबें", range:"S1-S15", extra:"+13",
     s1:"lucent-gk.html", s2:"https://drive.google.com/drive/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"इतिहास, भूगोल, संविधान, अर्थव्यवस्था, विविध व कंप्यूटर",
     accent:"#ef4444", c1:"#7f1d1d", c2:"#b91c1c", ca:"#fde047", live:true,
-    readme:"# Lucent GK\n- सामान्य ज्ञान के सभी अध्यायों के नोट्स और क्लासेस।"
+    readme:"# लुसेंट सामान्य ज्ञान\n- सामान्य ज्ञान के सभी अध्यायों के नोट्स और क्लासेस।"
   },
   {
-    id:"lucent-science", name:"Lucent General Science", category:"Lucent Books", range:"S1-S12", extra:"+10",
+    id:"lucent-science", name:"लुसेंट सामान्य विज्ञान", category:"लुसेंट किताबें", range:"S1-S12", extra:"+10",
     s1:"lucent-science.html", s2:"https://drive.google.com/drive/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"भौतिक विज्ञान, रसायन विज्ञान व जीव विज्ञान",
     accent:"#10b981", c1:"#064e3b", c2:"#047857", ca:"#6ee7b7", live:true,
-    readme:"# Lucent General Science\n- Physics, Chemistry & Biology Notes."
+    readme:"# लुसेंट सामान्य विज्ञान\n- भौतिकी, रसायन और जीव विज्ञान के नोट्स।"
   },
   {
-    id:"lucent-vastunisth", name:"Lucent Vastunisth (MCQ)", category:"Lucent Books", range:"S1-S14", extra:"+12",
+    id:"lucent-vastunisth", name:"लुसेंट वस्तुनिष्ठ (MCQ)", category:"लुसेंट किताबें", range:"S1-S14", extra:"+12",
     s1:"lucent-vastunisth.html", s2:"https://drive.google.com/drive/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"अध्यायवार वस्तुनिष्ठ प्रश्न (Objective MCQ) और प्रैक्टिस सेट",
     accent:"#6366f1", c1:"#312e81", c2:"#4338ca", ca:"#93c5fd", live:true,
-    readme:"# Lucent Vastunisth\n- Chapter-wise Objective MCQ Practice Sets."
+    readme:"# लुसेंट वस्तुनिष्ठ\n- अध्यायवार वस्तुनिष्ठ MCQ प्रैक्टिस सेट।"
   },
   {
-    id:"upsc-new-papers", name:"UPSC New Papers (Hi/En)", category:"UPSC / BPSC", range:"S1-S10", extra:"+8",
+    id:"upsc-new-papers", name:"UPSC नए प्रश्न पत्र (हिंदी/अंग्रेज़ी)", category:"UPSC / BPSC", range:"S1-S10", extra:"+8",
     s1:"upsc-new-papers.html", s2:"https://www.upsc.gov.in/examinations/previous-question-papers",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
-    desc:"UPSC नए प्रश्न पत्र — हिंदी और अंग्रेजी माध्यम",
+    desc:"UPSC नए प्रश्न पत्र — हिंदी और अंग्रेज़ी माध्यम",
     accent:"#64748b", c1:"#1e293b", c2:"#0f172a", ca:"#fbbf24", live:true,
-    readme:"# UPSC New Papers\n- Official Hindi & English Medium Question Papers."
+    readme:"# UPSC नए प्रश्न पत्र\n- आधिकारिक हिंदी और अंग्रेज़ी माध्यम के प्रश्न पत्र।"
   },
   {
-    id:"bpsc-exam", name:"BPSC Exam & PYQ", category:"UPSC / BPSC", range:"S1-S12", extra:"+10",
+    id:"bpsc-exam", name:"BPSC परीक्षा और PYQ", category:"UPSC / BPSC", range:"S1-S12", extra:"+10",
     s1:"bpsc-exam.html", s2:"https://bpsc.bihar.gov.in/hi/question-booklets-2/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
-    desc:"BPSC प्रीलिम्स, मेन्स, पिछले वर्ष के प्रश्न व नोट्स",
+    desc:"BPSC प्रीलिम्स, मेन्स, पिछले वर्षों के प्रश्न व नोट्स",
     accent:"#16a34a", c1:"#14532d", c2:"#166534", ca:"#fde047", live:true,
-    readme:"# BPSC Exam & PYQ\n- Official BPSC Question Booklets & Archive."
+    readme:"# BPSC परीक्षा और PYQ\n- आधिकारिक BPSC प्रश्न पुस्तिकाएं एवं संग्रह।"
   },
   {
-    id:"railway-all-exams", name:"Railway All Exams", category:"SSC / Govt / Railway", range:"S1-S16", extra:"+14",
+    id:"railway-all-exams", name:"रेलवे सभी परीक्षाएं", category:"SSC / सरकारी / रेलवे", range:"S1-S16", extra:"+14",
     s1:"railway-all-exams.html", s2:"https://drive.google.com/drive/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
-    desc:"NTPC, Group D, ALP, JE — पिछले वर्ष के प्रश्न व क्लासेस",
+    desc:"NTPC, ग्रुप D, ALP, JE — पिछले वर्षों के प्रश्न व क्लासेस",
     accent:"#2563eb", c1:"#1e3a8a", c2:"#1d4ed8", ca:"#38bdf8", live:true,
-    readme:"# Railway All Exams\n- RRB NTPC, Group D, ALP, JE complete preparation."
+    readme:"# रेलवे सभी परीक्षाएं\n- RRB NTPC, ग्रुप D, ALP, JE की संपूर्ण तैयारी।"
   },
   {
-    id:"class-10-12-pyq", name:"Class 10 & 12 PYQ", category:"Boards & School", range:"S1-S20", extra:"+18",
+    id:"class-10-12-pyq", name:"कक्षा 10 और 12 PYQ", category:"बोर्ड और स्कूल", range:"S1-S20", extra:"+18",
     s1:"class-10-12-pyq.html", s2:"https://drive.google.com/drive/folders/1ku96F1rso1EH3tDpgtivhLZojZ28jFf1",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
-    desc:"कक्षा 10 और 12 (CBSE व बिहार बोर्ड) पिछले वर्ष के प्रश्न",
+    desc:"कक्षा 10 और 12 (CBSE व बिहार बोर्ड) पिछले वर्षों के प्रश्न",
     accent:"#9333ea", c1:"#4c1d95", c2:"#6d28d9", ca:"#f472b6", live:true,
-    readme:"# Class 10 & 12 PYQ\n- CBSE & Bihar Board (BSEB) Model & Previous Year Papers."
+    readme:"# कक्षा 10 और 12 PYQ\n- CBSE एवं बिहार बोर्ड (BSEB) मॉडल और पिछले वर्षों के प्रश्न पत्र।"
   },
   {
-    id:"target-board", name:"TARGET BOARD", category:"Boards & School", range:"S1-S14", extra:"+12",
+    id:"target-board", name:"टारगेट बोर्ड", category:"बोर्ड और स्कूल", range:"S1-S14", extra:"+12",
     s1:"target-board.html", s2:"https://drive.google.com/drive/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"टारगेट बोर्ड क्लासेस और नोट्स",
     accent:"#dc2626", c1:"#991b1b", c2:"#dc2626", ca:"#fde047", live:true,
-    readme:"# TARGET BOARD\n- Bihar Board Matric & Inter classes and notes."
+    readme:"# टारगेट बोर्ड\n- बिहार बोर्ड मैट्रिक एवं इंटर क्लासेस और नोट्स।"
   },
   {
-    id:"career-will", name:"Career Will", category:"SSC / Govt / Railway", range:"S1-S19", extra:"+17",
+    id:"career-will", name:"करियर विल", category:"SSC / सरकारी / रेलवे", range:"S1-S19", extra:"+17",
     s1:"career-will.html", s2:"https://drive.google.com/drive/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"करियर विल बैच और PYQ",
     accent:"#0284c7", c1:"#0369a1", c2:"#0284c7", ca:"#7dd3fc", live:true,
-    readme:"# Career Will\n- SSC, Banking, Railway & Govt Exam batches."
+    readme:"# करियर विल\n- SSC, बैंकिंग, रेलवे और सरकारी परीक्षा बैच।"
   },
   {
-    id:"physics-wallah", name:"Physics Wallah", category:"JEE / NEET & Defence", range:"S1-S39", extra:"+37",
+    id:"physics-wallah", name:"फ़िज़िक्स वाला (PW)", category:"JEE / NEET और डिफेंस", range:"S1-S39", extra:"+37",
     s1:"physics-wallah.html", s2:"https://drive.google.com/drive/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"PW स्कूल व प्रतियोगी बैच",
     accent:"#6366f1", c1:"#111827", c2:"#1f2937", ca:"#38bdf8", live:true,
-    readme:"# Physics Wallah (PW)\n- School, Board, JEE & NEET batches."
+    readme:"# फ़िज़िक्स वाला (PW)\n- स्कूल, बोर्ड, JEE और NEET बैच।"
   },
   {
-    id:"utkarsh-class", name:"UTKARSH CLASS", category:"SSC / Govt / Railway", range:"S1-S18", extra:"+16",
+    id:"utkarsh-class", name:"उत्कर्ष क्लासेस", category:"SSC / सरकारी / रेलवे", range:"S1-S18", extra:"+16",
     s1:"utkarsh-class.html", s2:"https://drive.google.com/drive/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"उत्कर्ष क्लासेस बैच",
     accent:"#ea580c", c1:"#9a3412", c2:"#c2410c", ca:"#fed7aa", live:true,
-    readme:"# Utkarsh Classes\n- Competitive & School exam preparation batches."
+    readme:"# उत्कर्ष क्लासेस\n- प्रतियोगी एवं स्कूल परीक्षा तैयारी बैच।"
   },
   {
-    id:"mission-jeet", name:"Mission Jeet", category:"JEE / NEET & Defence", range:"S1-S21", extra:"+19",
+    id:"mission-jeet", name:"मिशन जीत", category:"JEE / NEET और डिफेंस", range:"S1-S21", extra:"+19",
     s1:"mission-jeet.html", s2:"https://drive.google.com/drive/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"मिशन जीत कोर्सेज",
     accent:"#059669", c1:"#065f46", c2:"#059669", ca:"#a7f3d0", live:true,
-    readme:"# Mission Jeet\n- Targeted courses & practice sets."
+    readme:"# मिशन जीत\n- लक्षित कोर्सेज और प्रैक्टिस सेट।"
   },
   {
-    id:"rwa", name:"RWA", category:"SSC / Govt / Railway", range:"S1-S22", extra:"+20",
+    id:"rwa", name:"RWA (रोज़गार विद अंकित)", category:"SSC / सरकारी / रेलवे", range:"S1-S22", extra:"+20",
     s1:"rwa.html", s2:"https://drive.google.com/drive/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
-    desc:"रोजगार विद अंकित बैच",
+    desc:"रोज़गार विद अंकित बैच",
     accent:"#d97706", c1:"#b45309", c2:"#d97706", ca:"#fef08a", live:true,
-    readme:"# RWA (Rojgar With Ankit)\n- Police, SSC, Teaching & Defence batches."
+    readme:"# RWA (रोज़गार विद अंकित)\n- पुलिस, SSC, टीचिंग और डिफेंस बैच।"
   },
   {
-    id:"vidykul", name:"VIDYKUL", category:"Boards & School", range:"S1-S12", extra:"+10",
+    id:"vidykul", name:"विद्याकुल", category:"बोर्ड और स्कूल", range:"S1-S12", extra:"+10",
     s1:"vidykul.html", s2:"https://drive.google.com/drive/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"विद्याकुल स्कूल बैच",
     accent:"#2563eb", c1:"#1e40af", c2:"#2563eb", ca:"#93c5fd", live:true,
-    readme:"# Vidykul\n- State Board & School live classes."
+    readme:"# विद्याकुल\n- राज्य बोर्ड एवं स्कूल लाइव क्लासेस।"
   },
   {
-    id:"pw-books", name:"PW Books", category:"Lucent Books", range:"S1-S10", extra:"+8",
+    id:"pw-books", name:"PW किताबें", category:"लुसेंट किताबें", range:"S1-S10", extra:"+8",
     s1:"pw-books.html", s2:"https://drive.google.com/drive/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"PW किताबें व नोट्स",
     accent:"#eab308", c1:"#18181b", c2:"#27272a", ca:"#fbbf24", live:true,
-    readme:"# PW Books\n- Reference books, modules & mind maps."
+    readme:"# PW किताबें\n- संदर्भ पुस्तकें, मॉड्यूल और माइंड मैप।"
   },
   {
-    id:"khan-global", name:"Khan Global", category:"UPSC / BPSC", range:"S1-S28", extra:"+26",
+    id:"khan-global", name:"खान ग्लोबल स्टडीज", category:"UPSC / BPSC", range:"S1-S28", extra:"+26",
     s1:"khan-global.html", s2:"https://drive.google.com/drive/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
-    desc:"खान ग्लोबल स्टडीज",
+    desc:"खान ग्लोबल स्टडीज (KGS)",
     accent:"#0d9488", c1:"#0f766e", c2:"#0d9488", ca:"#5eead4", live:true,
-    readme:"# Khan Global Studies (KGS)\n- UPSC, BPSC, SSC & Foundation batches."
+    readme:"# खान ग्लोबल स्टडीज (KGS)\n- UPSC, BPSC, SSC एवं फाउंडेशन बैच।"
   },
   {
-    id:"gyan-bindu", name:"GYAN BINDU", category:"UPSC / BPSC", range:"S1-S16", extra:"+14",
+    id:"gyan-bindu", name:"ज्ञान बिंदु", category:"UPSC / BPSC", range:"S1-S16", extra:"+14",
     s1:"gyan-bindu.html", s2:"https://drive.google.com/drive/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"ज्ञान बिंदु GS अकादमी",
     accent:"#7e22ce", c1:"#581c87", c2:"#7e22ce", ca:"#e9d5ff", live:true,
-    readme:"# Gyan Bindu GS Academy\n- Bihar Daroga, BPSC & GS Foundation."
+    readme:"# ज्ञान बिंदु GS अकादमी\n- बिहार दरोगा, BPSC और GS फाउंडेशन।"
   },
   {
-    id:"study-iq", name:"Study IQ", category:"UPSC / BPSC", range:"S1-S14", extra:"+12",
+    id:"study-iq", name:"स्टडी IQ", category:"UPSC / BPSC", range:"S1-S14", extra:"+12",
     s1:"study-iq.html", s2:"https://drive.google.com/drive/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"स्टडी IQ तैयारी",
     accent:"#1d4ed8", c1:"#1d4ed8", c2:"#1e3a8a", ca:"#93c5fd", live:true,
-    readme:"# Study IQ\n- Current Affairs, UPSC & State PCS courses."
+    readme:"# स्टडी IQ\n- करेंट अफेयर्स, UPSC और राज्य PCS कोर्सेज।"
   },
   {
-    id:"unacademy", name:"Unacademy", category:"JEE / NEET & Defence", range:"S1-S12", extra:"+10",
+    id:"unacademy", name:"अनएकेडमी", category:"JEE / NEET और डिफेंस", range:"S1-S12", extra:"+10",
     s1:"unacademy.html", s2:"https://drive.google.com/drive/",
     s1Label:"S1", s2Label:"S2", logoUrl:"",
     desc:"अनएकेडमी बैच",
     accent:"#059669", c1:"#064e3b", c2:"#059669", ca:"#34d399", live:true,
-    readme:"# Unacademy\n- JEE, NEET, UPSC & Govt Exam batches."
+    readme:"# अनएकेडमी\n- JEE, NEET, UPSC और सरकारी परीक्षा बैच।"
   }
 ];
 /*__DEFAULT_APPS_END__*/
 
-/* संरक्षित स्टोरेज कीज़ (Zero Data Loss — पुरानी फ़ाइल के सभी कीज़ वही हैं) */
+/* संरक्षित स्टोरेज कुंजियाँ (शून्य डेटा हानि) */
 const APPS_KEY = "vs_pic1_grid_apps_v1";
 const SAVED_KEY = "vs_favourite_batches_v1";
 const PIN_KEY = "vs_owner_pin_secure_v1";
@@ -1432,7 +1305,7 @@ function loadState(){
         ...a,
         logoUrl: a.logoUrl || ""
       }));
-      persistApps();
+      localStorage.setItem(APPS_KEY, JSON.stringify(apps));
     } else {
       apps = DEFAULT_APPS.map(a => syncLegacyFields({...a}));
     }
@@ -1445,14 +1318,15 @@ function loadState(){
   } catch(e){
     savedIds = [];
   }
-  initFirebase();
   applyThemeAndLayout();
   updateAdminUI();
   render();
+  initFirebase();
 }
 
 function persistApps(){
   localStorage.setItem(APPS_KEY, JSON.stringify(apps));
+  pushToFirebase();
 }
 
 function getFilteredApps(){
@@ -1514,6 +1388,7 @@ function setTheme(t){
   currentTheme = t;
   localStorage.setItem(THEME_KEY, t);
   applyThemeAndLayout();
+  pushToFirebase();
 }
 
 function setLayout(mode, cols){
@@ -1522,12 +1397,14 @@ function setLayout(mode, cols){
   localStorage.setItem(LAYOUT_KEY, layoutMode);
   localStorage.setItem(COLS_KEY, String(gridCols));
   applyThemeAndLayout();
+  pushToFirebase();
 }
 
 function setMobileCols(val){
   mobileCols = Number(val) === 2 ? 2 : 1;
   localStorage.setItem(MOBILE_COLS_KEY, String(mobileCols));
   applyThemeAndLayout();
+  pushToFirebase();
 }
 
 function toggleSave(id){
@@ -1537,6 +1414,7 @@ function toggleSave(id){
     savedIds.push(id);
   }
   localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds));
+  pushToFirebase();
   render();
 }
 
@@ -1581,11 +1459,10 @@ function render(){
   ].join("");
 
   const filtered = getFilteredApps();
-
   document.getElementById("visibleCount").textContent = String(filtered.length);
 
   if (!filtered.length) {
-    document.getElementById("appGrid").innerHTML = `<div class="empty">कोई ऐप / फ़ोल्डर नहीं मिला। कृपया दूसरा फ़िल्टर या शब्द खोजें।</div>`;
+    document.getElementById("appGrid").innerHTML = `<div class="empty">कोई ऐप / फ़ोल्डर नहीं मिला। दूसरा फ़िल्टर या खोज शब्द चुनें।</div>`;
     return;
   }
 
@@ -1604,8 +1481,8 @@ function render(){
     }).join("");
 
     const adminMoveHtml = isAdmin ? `
-      <button class="btn-move" type="button" title="ऊपर ले जाएं" ${idx === 0 ? "disabled" : ""} onclick="moveApp('${esc(a.id)}', -1)">▲</button>
-      <button class="btn-move" type="button" title="नीचे ले जाएं" ${idx === filtered.length - 1 ? "disabled" : ""} onclick="moveApp('${esc(a.id)}', 1)">▼</button>
+      <button class="btn-move" type="button" title="ऊपर भेजें" ${idx === 0 ? "disabled" : ""} onclick="moveApp('${esc(a.id)}', -1)">▲</button>
+      <button class="btn-move" type="button" title="नीचे भेजें" ${idx === filtered.length - 1 ? "disabled" : ""} onclick="moveApp('${esc(a.id)}', 1)">▼</button>
       <button class="btn-del" type="button" title="फ़ोल्डर हटाएं" onclick="deleteApp('${esc(a.id)}')">🗑</button>
     ` : "";
 
@@ -1615,7 +1492,7 @@ function render(){
           <div class="app-logo"><img src="${esc(iconSrc)}" alt="${esc(a.name)}" onerror="this.onerror=null;this.src='${esc(fallbackSvg)}'"></div>
           <div class="top-badges">
             <span class="s1-pill">📡 ${s1Lbl}${srvs.length > 1 ? ` +${srvs.length-1}` : ""}</span>
-            <button class="heart-btn" type="button" title="सेव करें" onclick="toggleSave('${esc(a.id)}')">${isFav ? "❤️" : "🤍"}</button>
+            <button class="heart-btn" type="button" title="सहेजें" onclick="toggleSave('${esc(a.id)}')">${isFav ? "❤️" : "🤍"}</button>
           </div>
         </div>
         <div class="card-mid">
@@ -1650,7 +1527,7 @@ function quickAddFolder(e){
     logoUrl:"",
     range:"S1", extra:"+1",
     desc:"एडमिन द्वारा जोड़ा गया डायरेक्ट लिंक",
-    readme:`# ${name}\n- Direct Link: ${s1}\n- Category: ${category}`,
+    readme:`# ${name}\n- डायरेक्ट लिंक: ${s1}\n- श्रेणी: ${category}`,
     accent:"#6366f1", c1:"#0f172a", c2:"#312e81", ca:"#55d8ff", live:true
   }));
   persistApps();
@@ -1676,7 +1553,7 @@ function openDetail(id){
     <p style="margin:0 0 12px;font-size:14px">${esc(a.desc || "")}</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
       ${openBtnsHtml}
-      <button class="secondary-btn" type="button" onclick="toggleSave('${esc(a.id)}');openDetail('${esc(a.id)}')">${savedIds.includes(a.id) ? "❤️ सेव है" : "🤍 ऐप सेव करें"}</button>
+      <button class="secondary-btn" type="button" onclick="toggleSave('${esc(a.id)}');openDetail('${esc(a.id)}')">${savedIds.includes(a.id) ? "❤️ सहेजा गया" : "🤍 ऐप सहेजें"}</button>
       ${isAdmin ? `
         <button class="secondary-btn" type="button" onclick="moveApp('${esc(a.id)}', -1);openDetail('${esc(a.id)}')">▲ ऊपर</button>
         <button class="secondary-btn" type="button" onclick="moveApp('${esc(a.id)}', 1);openDetail('${esc(a.id)}')">▼ नीचे</button>
@@ -1690,7 +1567,7 @@ function openDetail(id){
       <form onsubmit="updateApp(event,'${esc(a.id)}')">
         <div class="field"><label>फ़ोल्डर का नाम (बदलें)</label><input id="edName" value="${esc(a.name || '')}"></div>
         <div class="field">
-          <label>S बटन (S1, S2, S3, S4, S5...) — नाम और लिंक दोनों संपादित करें:</label>
+          <label>S बटन (S1, S2, S3, S4, S5...) — नाम और लिंक दोनों संपादित करें/जोड़ें:</label>
           <div class="srv-list" id="edSrvList"></div>
           <button type="button" class="add-srv-btn" onclick="addServerRow('edSrvList')">＋ और S बटन जोड़ें (S3, S4, S5...)</button>
         </div>
@@ -1699,13 +1576,13 @@ function openDetail(id){
           <div class="field"><label>🖼️ फ़ोटो / लोगो URL</label><input id="edLogoUrl" value="${esc(a.logoUrl || '')}" placeholder="https://... या अपलोड करें" oninput="updatePicPreview(this.value, 'edLogoPreview')"></div>
         </div>
         <div class="pic-preview-row" style="margin-bottom:10px">
-          <img id="edLogoPreview" src="${esc(curLogo)}" alt="प्रीव्यू" style="${curLogo ? 'display:block' : 'display:none'}">
+          <img id="edLogoPreview" src="${esc(curLogo)}" alt="पूर्वावलोकन" style="${curLogo ? 'display:block' : 'display:none'}">
           ${curLogo ? `<button type="button" class="secondary-btn" style="padding:6px 10px;font-size:11.5px" onclick="document.getElementById('edLogoUrl').value='';updatePicPreview('','edLogoPreview')">फ़ोटो हटाएं</button>` : ""}
         </div>
         <div class="field"><label>README.md संपादित करें</label><textarea id="edReadme" rows="3">${esc(a.readme || '')}</textarea></div>
-        <button class="primary-btn" type="submit">✓ अपडेट और सेव करें</button>
+        <button class="primary-btn" type="submit">✓ अपडेट और सहेजें</button>
       </form>
-    ` : `<p style="margin:12px 0 0;font-size:12px;color:var(--muted)">🔒 S1/S2/S3+ जोड़ने, नाम बदलने, फ़ोटो जोड़ने या हटाने के लिए ऊपर से एडमिन लॉक अनलॉक करें।</p>`}
+    ` : `<p style="margin:12px 0 0;font-size:12px;color:var(--muted)">🔒 S1/S2/S3+ जोड़ने, नाम बदलने, फ़ोटो लगाने, संपादन या हटाने के लिए ऊपर से एडमिन लॉक अनलॉक करें।</p>`}
   `;
   if (isAdmin) renderServerRows("edSrvList", srvs);
   document.getElementById("detailOverlay").style.display = "block";
@@ -1728,7 +1605,7 @@ function updateApp(e, id){
 }
 
 function deleteApp(id){
-  if (!isAdmin || !confirm("क्या आप सच में इस फ़ोल्डर / फ़ाइल को हटाना चाहते हैं?")) return;
+  if (!isAdmin || !confirm("क्या आप वाकई इस फ़ोल्डर / फ़ाइल को हटाना चाहते हैं?")) return;
   apps = apps.filter(x => x.id !== id);
   savedIds = savedIds.filter(x => x !== id);
   localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds));
@@ -1817,7 +1694,7 @@ function toggleAdminLock(){
 }
 
 function downloadReadme(){
-  const txt = `# विक्रांत स्टडी (VIKRANT STUDY) — S1 एवं श्रेणी-वार लर्निंग हब\n\nकुल ऐप्स: ${apps.length}\n\n` +
+  const txt = `# विक्रांत स्टडी — S1 और श्रेणी-वार लर्निंग हब\n\nकुल ऐप्स: ${apps.length}\n\n` +
     apps.map((a,i) => {
       const srvs = getServers(a).map(s => `   - ${s.label}: ${s.url}`).join("\n");
       return `${i+1}. **${a.name}** (${a.category})\n${srvs}\n   - ${a.desc}`;
@@ -1830,17 +1707,17 @@ function downloadReadme(){
 }
 
 function downloadHtmlFile(){
-  const serializedApps = JSON.stringify(apps, null, 2);
-  const serializedFb = JSON.stringify(getFirebaseConfig(), null, 2);
+  const serialized = JSON.stringify(apps, null, 2);
   let docHtml = "<!doctype html>\n" + document.documentElement.outerHTML;
   const markerRe = /\/\*__DEFAULT_APPS_START__\*\/[\s\S]*?\/\*__DEFAULT_APPS_END__\*\//;
-  const fbMarkerRe = /\/\*__FIREBASE_CONFIG_START__\*\/[\s\S]*?\/\*__FIREBASE_CONFIG_END__\*\//;
-  docHtml = docHtml.replace(markerRe, `/*__DEFAULT_APPS_START__*/\nconst DEFAULT_APPS = ${serializedApps};\n/*__DEFAULT_APPS_END__*/`);
-  docHtml = docHtml.replace(fbMarkerRe, `/*__FIREBASE_CONFIG_START__*/\nconst DEFAULT_FIREBASE_CONFIG = ${serializedFb};\n/*__FIREBASE_CONFIG_END__*/`);
+  const replacement = `/*__DEFAULT_APPS_START__*/\nconst DEFAULT_APPS = ${serialized};\n/*__DEFAULT_APPS_END__*/`;
+  if (markerRe.test(docHtml)) {
+    docHtml = docHtml.replace(markerRe, replacement);
+  }
   const blob = new Blob([docHtml], {type:"text/html;charset=utf-8"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "vikrant-study-hindi-firebase.html";
+  a.download = "vikrant-study-hindi.html";
   a.click();
 }
 
