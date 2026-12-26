@@ -1,1 +1,39 @@
+# VIKRANT STUDY
+
+> ऑल-इन-वन हिंदी लर्निंग हब और एजुकेशनल पोर्टल — जहाँ UPSC, BPSC, रेलवे, बिहार बोर्ड (कक्षा 10 व 12), लुसेंट किताबें, PW नोट्स और PYQ एक ही जगह उपलब्ध हैं।
+
+यह वेबसाइट मुख्य रूप से छात्रों के लिए बनाई गई है और इसमें बैच-वाइज़ अध्ययन सामग्री, PDF नोट्स, वीडियो लेक्चर लिंक, और कस्टमाइज़ेबल थीम सपोर्ट शामिल है।
+
+## मुख्य पोर्टल और वेबसाइट लिंक
+- [VIKRANT STUDY मुख्य पोर्टल](https://vikrant-study--portal.firebaseapp.com/): मुख्य लर्निंग हब और बैच डायरेक्टरी (Firebase Hosting)
+- [विक्रांत डिजिटल सेवा केंद्र](https://vikrant440.github.io/Vikrant-Digital-Seva-Center/): GitHub Pages पर होस्ट किया गया डिजिटल सेवा पोर्टल
+- [VPlayer / VP-Player](https://vikrant440.github.io/VP-Player/): पोर्टल में एकीकृत ब्राउज़र-आधारित वीडियो प्लेयर
+- [GitHub प्रोफ़ाइल](https://github.com/vikrant440): मुख्य सोर्स कोड और रिपॉजिटरी
+
+## प्रतियोगी परीक्षा और बैच पेज
+- [UPSC STUDY](https://vikrant-study--portal.firebaseapp.com/upsc-study.html): UPSC CSE — GS माइंड मैप, वैकल्पिक विषय और PYQ
+- [UPSC नए प्रश्न पत्र](https://vikrant-study--portal.firebaseapp.com/upsc-new-papers.html): हिंदी और अंग्रेज़ी माध्यम के नए प्रश्न पत्र
+- [BPSC STUDY](https://vikrant-study--portal.firebaseapp.com/bpsc-study.html): 70वीं / 71वीं BPSC — बिहार विशेष, प्रारंभिक, मुख्य व PYQ
+- [BPSC परीक्षा व PYQ](https://vikrant-study--portal.firebaseapp.com/bpsc-exam.html): पिछले वर्षों के प्रश्न पत्र और तैयारी सामग्री
+- [रेलवे सभी परीक्षाएँ](https://vikrant-study--portal.firebaseapp.com/railway-all-exams.html): RRB NTPC, ग्रुप D, ALP और JE के लिए बैच
+- [Career Will](https://vikrant-study--portal.firebaseapp.com/career-will.html): करियर विल बैच और PYQ
+- [Khan Global](https://vikrant-study--portal.firebaseapp.com/khan-global.html): खान ग्लोबल स्टडीज़ सामग्री
+- [GYAN BINDU](https://vikrant-study--portal.firebaseapp.com/gyan-bindu.html): ज्ञान बिंदु GS अकादमी
+- [Study IQ](https://vikrant-study--portal.firebaseapp.com/study-iq.html): स्टडी IQ तैयारी बैच
+- [मिशन जीत](https://vikrant-study--portal.firebaseapp.com/mission-jeet.html): मिशन जीत कोर्सेज
+
+## स्कूल, बोर्ड और JEE/NEET
+- [कक्षा 10 व 12 PYQ](https://vikrant-study--portal.firebaseapp.com/class-10-12-pyq.html): CBSE और बिहार बोर्ड के पिछले प्रश्न पत्र
+- [TARGET BOARD](https://vikrant-study--portal.firebaseapp.com/target-board.html): टारगेट बोर्ड क्लासेस और नोट्स
+- [Physics Wallah](https://vikrant-study--portal.firebaseapp.com/physics-wallah.html): PW स्कूल व प्रतियोगी बैच
+- [UTKARSH CLASS](https://vikrant-study--portal.firebaseapp.com/utkarsh-class.html): उत्कर्ष क्लासेस बैच
+- [RWA](https://vikrant-study--portal.firebaseapp.com/rwa.html): रोज़गार विद अंकित बैच
+- [VIDYKUL](https://vikrant-study--portal.firebaseapp.com/vidykul.html): विद्याकुल स्कूल बैच
+- [Unacademy](https://vikrant-study--portal.firebaseapp.com/unacademy.html): JEE / NEET बैच विवरण
+
+## किताबें और नोट्स
+- [लुसेंट सामान्य ज्ञान (Lucent GK)](https://vikrant-study--portal.firebaseapp.com/lucent-gk.html): इतिहास, भूगोल, संविधान, अर्थव्यवस्था, विविध व कंप्यूटर
+- [लुसेंट सामान्य विज्ञान (Lucent Science)](https://vikrant-study--portal.firebaseapp.com/lucent-science.html): भौतिक, रसायन और जीव विज्ञान
+- [लुसेंट वस्तुनिष्ठ सामान्य ज्ञान (MCQ)](https://vikrant-study--portal.firebaseapp.com/lucent-vastunisth.html): अध्यायवार वस्तुनिष्ठ प्रश्न
+- [PW किताबें](https://vikrant-study--portal.firebaseapp.com/pw-books.html): Physics Wallah किताबें और नोट्स
 
