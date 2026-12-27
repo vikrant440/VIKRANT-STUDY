@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d18">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#06133f">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="google-site-verification" content="Q27SU-SxwT9tGVJPX_9G3-Hfo9K7ZMVT2ZchvTghXY0" />
 <meta name="msvalidate.01" content="15C0F51F46D0B9857D066534D0D5D6DB" />
 <title>VIKRANT STUDY | ऑल-इन-वन लर्निंग हब</title>
@@ -2339,6 +2341,16 @@ applyLayoutPrefs();
 checkFrontStudentName();
 updateOwnerUI();
 loadData();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register(
+      "./service-worker.js",
+      { scope: "./" }
+    ).catch(console.error);
+  });
+}
 </script>
 </body>
 </html>
