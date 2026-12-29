@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VIKRANT CLOUD OS</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101827;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 12px;text-align:center;
+ background:#172b46;
+}
+h1{color:#42c5ff;margin:5px}
+main{max-width:900px;margin:auto;padding:20px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+.card{
+ background:#1d2d43;padding:22px;
+ border-radius:16px;text-align:center;
+ border:1px solid #344963;
+}
+.icon{font-size:45px}
+button{
+ background:#1688e8;color:white;
+ border:0;border-radius:9px;
+ padding:13px 20px;font-size:16px;
+ cursor:pointer;
+}
+button:disabled{opacity:.6}
+.note{
+ color:#bdcce0;font-size:13px;
+ line-height:1.6;
+}
+#status{
+ margin-top:20px;padding:15px;
+ background:#26374c;border-radius:10px;
+ text-align:center;
+}
+iframe{
+ width:100%;height:65vh;
+ border:0;border-radius:12px;
+ background:#000;display:none;
+}
+footer{text-align:center;padding:25px;color:#9eafc4}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>VIKRANT CLOUD OS</h1>
+ <p>Android + Windows Online Platform</p>
+</header>
+
+<main>
+ <h2>Choose Your Operating System</h2>
+
+ <div class="grid">
+  <section class="card">
+   <div class="icon">🤖</div>
+   <h2>Android</h2>
+   <p>Android Cloud Desktop</p>
+   <button onclick="connectOS('android')">
+    Open Android
+   </button>
+  </section>
+
+  <section class="card">
+   <div class="icon">🖥️</div>
+   <h2>Windows 10</h2>
+   <p>Windows Cloud Desktop</p>
+   <button onclick="connectOS('windows10')">
+    Open Windows 10
+   </button>
+  </section>
+
+  <section class="card">
+   <div class="icon">💻</div>
+   <h2>Windows 11</h2>
+   <p>Windows Cloud Desktop</p>
+   <button onclick="connectOS('windows11')">
+    Open Windows 11
+   </button>
+  </section>
+ </div>
+
+ <div id="status">
+  Server अभी कनेक्ट नहीं है।
+ </div>
+
+ <p class="note">
+  Cloud OS चलाने के लिए संबंधित सर्वर और
+  सुरक्षित लॉगिन की जरूरत होगी।
+ </p>
+
+ <iframe id="screen" allow="fullscreen"></iframe>
+</main>
+
+<footer>
+ VIKRANT STUDY • CLOUD OS
+</footer>
+
+<script>
+const servers = {
+ android: "",
+ windows10: "",
+ windows11: ""
+};
+
+function connectOS(type){
+ const address = servers[type];
+
+ if(!address){
+  document.getElementById("status").textContent =
+   "इस सिस्टम का Cloud Server अभी सेटअप नहीं हुआ है।";
+  return;
+ }
+
+ // केवल अपने सुरक्षित और अधिकृत सर्वर का URL जोड़ें।
+ const frame = document.getElementById("screen");
+ frame.src = address;
+ frame.style.display = "block";
+
+ document.getElementById("status").textContent =
+  "Cloud connection खोलने का प्रयास हो रहा है।";
+}
+</script>
+
+</body>
+</html>
