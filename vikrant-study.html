@@ -256,6 +256,27 @@ main{
   padding:9px 18px;font-weight:800;font-size:12.5px;cursor:pointer;flex:none;
 }
 
+/* Cloud OS Banner */
+.cloud-os-link{
+  display:block;
+  background:linear-gradient(135deg,#087cf0,#13b8c9);
+  color:white;
+  padding:16px;
+  text-align:center;
+  border-radius:12px;
+  text-decoration:none;
+  font-size:18px;
+  font-weight:bold;
+  margin:15px auto;
+  max-width:400px;
+  box-shadow:var(--shadow);
+  transition:transform .15s ease, filter .15s ease;
+}
+.cloud-os-link:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.05);
+}
+
 /* Section Head + Layout Switcher */
 .sec-head{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -430,7 +451,6 @@ main{
   align-items:center;
   margin-top:auto;
 }
-/* Single S Button replacing S1, S2... */
 .btn-s-main{
   flex:1 1 auto;
   background:linear-gradient(135deg,#4f46e5,#6366f1);
@@ -784,6 +804,13 @@ main{
     </div>
     <a class="join-btn" href="https://t.me/" target="_blank" rel="noopener">जुड़ें</a>
   </div>
+
+  <!-- VIKRANT CLOUD OS Link -->
+  <a href="cloud-android.html" class="cloud-os-link">
+    ☁️ VIKRANT CLOUD OS
+    <br>
+    <small>Android + Windows 10/11</small>
+  </a>
 
   <!-- Admin Quick Add Folder Name & Link Bar -->
   <section class="admin-quick-bar" id="adminQuickBar">
@@ -1342,16 +1369,16 @@ let mobileCols = Number(localStorage.getItem(MOBILE_COLS_KEY) || "1");
 
 /* Pic 1 Color Palette for S1, S2, S3... Badges */
 const SRV_PALETTE = [
-  { bg: "#10b981", color: "#ffffff" }, // S1 - Emerald solid
-  { bg: "#ede9fe", color: "#6d28d9" }, // S2 - Purple soft
-  { bg: "#e0f2fe", color: "#0284c7" }, // S3 - Sky soft
-  { bg: "#ffedd5", color: "#c2410c" }, // S4 - Orange soft
-  { bg: "#fce7f3", color: "#be185d" }, // S5 - Pink soft
-  { bg: "#dcfce7", color: "#15803d" }, // S6 - Green soft
-  { bg: "#e0e7ff", color: "#4338ca" }, // S7 - Indigo soft
-  { bg: "#f3e8ff", color: "#7e22ce" }, // S8 - Violet soft
-  { bg: "#cffafe", color: "#0e7490" }, // S9 - Cyan soft
-  { bg: "#fef3c7", color: "#b45309" }  // S10 - Amber soft
+  { bg: "#10b981", color: "#ffffff" },
+  { bg: "#ede9fe", color: "#6d28d9" },
+  { bg: "#e0f2fe", color: "#0284c7" },
+  { bg: "#ffedd5", color: "#c2410c" },
+  { bg: "#fce7f3", color: "#be185d" },
+  { bg: "#dcfce7", color: "#15803d" },
+  { bg: "#e0e7ff", color: "#4338ca" },
+  { bg: "#f3e8ff", color: "#7e22ce" },
+  { bg: "#cffafe", color: "#0e7490" },
+  { bg: "#fef3c7", color: "#b45309" }
 ];
 
 function esc(s){
