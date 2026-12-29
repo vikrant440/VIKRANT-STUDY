@@ -256,27 +256,6 @@ main{
   padding:9px 18px;font-weight:800;font-size:12.5px;cursor:pointer;flex:none;
 }
 
-/* Cloud OS Banner */
-.cloud-os-link{
-  display:block;
-  background:linear-gradient(135deg,#087cf0,#13b8c9);
-  color:white;
-  padding:16px;
-  text-align:center;
-  border-radius:12px;
-  text-decoration:none;
-  font-size:18px;
-  font-weight:bold;
-  margin:15px auto;
-  max-width:400px;
-  box-shadow:var(--shadow);
-  transition:transform .15s ease, filter .15s ease;
-}
-.cloud-os-link:hover{
-  transform:translateY(-2px);
-  filter:brightness(1.05);
-}
-
 /* Section Head + Layout Switcher */
 .sec-head{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -650,21 +629,52 @@ main{
 }
 .add-srv-btn:hover{background:rgba(16,185,129,0.22)}
 
-/* Bottom Navigation */
+/* Bottom Navigation — Pic 1 Icons Only (Full Colors, Text Hidden) */
 .bottom-nav{
   position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:20;
   width:min(560px, calc(100% - 24px));
   background:var(--surface);border:1px solid var(--line);border-radius:22px;
-  padding:6px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+  padding:8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
   box-shadow:0 12px 34px rgba(0,0,0,0.35);
 }
 .bnav-btn{
-  border:0;background:transparent;color:var(--muted);
-  border-radius:16px;padding:7px 4px;font-size:11px;font-weight:800;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;gap:2px;
+  border:0;background:transparent;
+  border-radius:16px;padding:10px 4px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .14s ease, background .14s ease, box-shadow .14s ease;
 }
-.bnav-btn span{font-size:17px;line-height:1}
-.bnav-btn.active{background:rgba(99,102,241,0.18);color:var(--primary)}
+.bnav-btn:hover{transform:translateY(-1px)}
+.bnav-icon{
+  width:42px;height:42px;border-radius:14px;
+  display:grid;place-items:center;
+  font-size:21px;line-height:1;color:#ffffff;
+  filter:saturate(1.25) contrast(1.08);
+  box-shadow:0 6px 14px rgba(0,0,0,0.28);
+}
+.bnav-btn[data-nav="home"] .bnav-icon{
+  background:linear-gradient(135deg,#2563eb,#38bdf8);
+}
+.bnav-btn[data-nav="saved"] .bnav-icon{
+  background:linear-gradient(135deg,#e11d48,#fb7185);
+}
+.bnav-btn[data-nav="cust"] .bnav-icon{
+  background:linear-gradient(135deg,#d97706,#facc15);
+}
+.bnav-btn[data-nav="add"] .bnav-icon{
+  background:linear-gradient(135deg,#059669,#34d399);
+}
+.bnav-btn.active{
+  background:rgba(99,102,241,0.18);
+  box-shadow:inset 0 0 0 1.5px rgba(99,102,241,0.55);
+}
+.bnav-btn.active .bnav-icon{
+  transform:scale(1.06);
+  box-shadow:0 8px 18px rgba(99,102,241,0.45);
+}
+.bnav-label-hidden{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
 
 /* Modals */
 .overlay{
@@ -805,13 +815,6 @@ main{
     <a class="join-btn" href="https://t.me/" target="_blank" rel="noopener">जुड़ें</a>
   </div>
 
-  <!-- VIKRANT CLOUD OS Link -->
-  <a href="cloud-android.html" class="cloud-os-link">
-    ☁️ VIKRANT CLOUD OS
-    <br>
-    <small>Android + Windows 10/11</small>
-  </a>
-
   <!-- Admin Quick Add Folder Name & Link Bar -->
   <section class="admin-quick-bar" id="adminQuickBar">
     <p class="aq-title">👑 एडमिन क्विक ऐड (फ़ोल्डर का नाम और लिंक):</p>
@@ -854,12 +857,24 @@ main{
   <section class="grid" id="appGrid" data-layout="grid"></section>
 </main>
 
-<!-- Floating Bottom Navigation -->
+<!-- Floating Bottom Navigation (Icons Only, Full Colors) -->
 <nav class="bottom-nav" aria-label="Bottom Navigation">
-  <button class="bnav-btn active" id="bnHome" type="button" onclick="setViewMode('all')"><span>⌂</span>होम</button>
-  <button class="bnav-btn" id="bnSaved" type="button" onclick="setViewMode('saved')"><span>♡</span>सेव्ड (<span id="bnSavedCount">0</span>)</button>
-  <button class="bnav-btn" id="bnCust" type="button" onclick="openCustomizeModal()"><span>🎨</span>कस्टमाइज़</button>
-  <button class="bnav-btn" id="bnAdd" type="button" onclick="openAddAppModal()"><span>＋</span>लिंक जोड़ें</button>
+  <button class="bnav-btn active" id="bnHome" data-nav="home" type="button" title="होम" aria-label="होम" onclick="setViewMode('all')">
+    <span class="bnav-icon" aria-hidden="true">🏠</span>
+    <span class="bnav-label-hidden">होम</span>
+  </button>
+  <button class="bnav-btn" id="bnSaved" data-nav="saved" type="button" title="सेव्ड" aria-label="सेव्ड" onclick="setViewMode('saved')">
+    <span class="bnav-icon" aria-hidden="true">❤️</span>
+    <span class="bnav-label-hidden">सेव्ड (<span id="bnSavedCount">0</span>)</span>
+  </button>
+  <button class="bnav-btn" id="bnCust" data-nav="cust" type="button" title="कस्टमाइज़" aria-label="कस्टमाइज़" onclick="openCustomizeModal()">
+    <span class="bnav-icon" aria-hidden="true">🎨</span>
+    <span class="bnav-label-hidden">कस्टमाइज़</span>
+  </button>
+  <button class="bnav-btn" id="bnAdd" data-nav="add" type="button" title="लिंक जोड़ें" aria-label="लिंक जोड़ें" onclick="openAddAppModal()">
+    <span class="bnav-icon" aria-hidden="true">➕</span>
+    <span class="bnav-label-hidden">लिंक जोड़ें</span>
+  </button>
 </nav>
 
 <!-- ==================== PIC 1 STYLE SERVER LIST MODAL ==================== -->
